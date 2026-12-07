@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur d’intérêts au taux légal, L’Expertise Augmentée</title>
+<meta name="description" content="Intérêts au taux de l’intérêt légal sur une somme due, semestre par semestre : taux du créancier particulier ou des autres cas, base 365 jours.">
+<link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://expertise-augmentee.fr/outils/interets-taux-legal.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculateur d’intérêts au taux légal">
+<meta property="og:description" content="Intérêts au taux de l’intérêt légal sur une somme due, semestre par semestre : taux du créancier particulier ou des autres cas, base 365 jours.">
+<meta property="og:url" content="https://expertise-augmentee.fr/outils/interets-taux-legal.html">
+<meta property="og:image" content="https://expertise-augmentee.fr/logo-expertise-augmentee.png">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="L’Expertise Augmentée">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="L’Expertise Augmentée" href="../flux.xml">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="page">
+<header class="entete">
+<div class="entete-interne">
+  <a class="logo" href="../index.html"><picture><source type="image/webp" srcset="../logo-entete.webp"><img src="../logo-expertise-augmentee.png" alt="L’Expertise Augmentée, accueil" width="74" height="71"></picture><span class="marque" aria-hidden="true">L’Expertise Augmentée</span></a>
+  <nav class="menu" aria-label="Navigation principale"><ul><li><a href="../publications/index.html">Publications</a></li><li><a href="../rubriques/index.html">Rubriques</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../index.html#outils" aria-current="page">Outils</a></li><li><a href="../a-propos.html">À propos</a></li><li><a href="../suivre.html">Suivre</a></li></ul></nav>
+  <details class="menu-mobile"><summary>Menu</summary><nav aria-label="Navigation principale (mobile)"><ul><li><a href="../publications/index.html">Publications</a></li><li><a href="../rubriques/index.html">Rubriques</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../index.html#outils" aria-current="page">Outils</a></li><li><a href="../a-propos.html">À propos</a></li><li><a href="../suivre.html">Suivre</a></li></ul></nav></details>
+</div>
+</header>
+<main id="contenu">
+  <p class="surtitre">Outil gratuit · Le chiffre et le droit</p>
+  <h1>Intérêts au taux légal</h1>
+  <p class="chapo">Une somme d’argent payée en retard peut produire des intérêts au taux de l’intérêt légal, par exemple après une mise en demeure ou une décision de justice. Ce taux change chaque semestre et diffère selon que le créancier est un particulier ou non.</p>
+  <p class="avertissement">Outil indicatif, la source officielle fait foi.</p>
+
+  <h2>Les taux de l’intérêt légal</h2>
+  <p>Deux taux sont publiés pour chaque semestre&#8239;: l’un quand le créancier est une personne physique qui n’agit pas pour des besoins professionnels, l’autre pour tous les autres cas (entreprises, professionnels).</p>
+  <table>
+    <caption>Taux annuels vérifiés</caption>
+    <thead><tr><th scope="col">Semestre</th><th scope="col" class="nombre">Créancier particulier</th><th scope="col" class="nombre">Autres cas</th></tr></thead>
+    <tbody id="table-taux"></tbody>
+  </table>
+  <p class="aide" data-source="taux_legal_part_2026_s2"></p>
+  <p class="carte">Les taux du 1er semestre 2027 n’étaient pas publiés à la date de vérification. Pour un semestre absent du tableau, l’outil utilise le taux que vous saisissez ci-dessous et le signale.</p>
+
+  <form id="formulaire" novalidate>
+    <fieldset>
+      <legend>La somme due</legend>
+      <div class="champ">
+        <label for="montant">Somme due (€)</label>
+        <input id="montant" type="number" inputmode="decimal" min="0" step="0.01" required value="10000">
+      </div>
+      <div class="champ">
+        <label for="debut">Point de départ des intérêts</label>
+        <input id="debut" type="date" required value="2025-03-15">
+        <span class="aide">Par exemple la date de la mise en demeure ou celle fixée par le jugement. Les intérêts courent à partir du lendemain.</span>
+      </div>
+      <div class="champ">
+        <label for="fin">Date du paiement (ou date du calcul)</label>
+        <input id="fin" type="date" required value="2026-03-15">
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Le créancier</legend>
+      <div class="choix" role="radiogroup" aria-label="Qualité du créancier">
+        <label><input type="radio" name="creancier" value="part"> Particulier&#8239;: personne physique qui n’agit pas pour des besoins professionnels</label>
+        <label><input type="radio" name="creancier" value="pro" checked> Autres cas&#8239;: entreprise, professionnel, association…</label>
+      </div>
+      <div class="champ">
+        <label for="taux-saisi">Taux annuel pour les semestres sans taux vérifié (%)</label>
+        <input id="taux-saisi" type="number" inputmode="decimal" min="0" step="0.01">
+        <span class="aide">Ne sert que pour les semestres absents du tableau. Reprenez le taux publié par arrêté pour ce semestre.</span>
+      </div>
+    </fieldset>
+    <button type="submit">Calculer</button>
+  </form>
+
+  <section id="resultat" class="resultat" hidden aria-live="polite" tabindex="-1">
+    <h2 style="margin-top:0">Résultat</h2>
+    <div id="resultat-contenu"></div>
+  </section>
+
+  <h2>Exemple</h2>
+  <p>Votre entreprise réclame à un client 10&#8239;000&nbsp;€ avec intérêts à compter du 15&nbsp;mars 2025&#8239;; le client paie le 15&nbsp;mars 2026. Le créancier est une entreprise&#8239;: taux «&#8239;autres cas&#8239;».</p>
+  <ul>
+    <li>du 16&nbsp;mars au 30&nbsp;juin 2025, 107 jours à 3,71&nbsp;%&#8239;: 10&#8239;000 × 3,71&nbsp;% × 107 ÷ 365 = 108,76&nbsp;€&#8239;;</li>
+    <li>du 1er&nbsp;juillet au 31&nbsp;décembre 2025, 184 jours à 2,76&nbsp;%&#8239;: 139,13&nbsp;€&#8239;;</li>
+    <li>du 1er&nbsp;janvier au 15&nbsp;mars 2026, 74 jours à 2,62&nbsp;%&#8239;: 53,12&nbsp;€.</li>
+  </ul>
+  <p>Total&#8239;: <strong>301,01&nbsp;€</strong> d’intérêts.</p>
+
+  <h2>Méthode</h2>
+  <p>Les intérêts courent du lendemain du point de départ jusqu’au jour du paiement. Chaque jour est compté au taux annuel du semestre auquel il appartient&#8239;: somme due × taux × jours ÷ <span data-valeur="taux_legal_base_jours">365 jours</span>, même en année bissextile.</p>
+  <p>Non traités&#8239;: la majoration de <span data-valeur="taux_legal_majoration_points">5 points</span> qui s’applique deux mois après qu’une décision de justice est devenue exécutoire, la capitalisation des intérêts (anatocisme), les paiements partiels, et les pénalités de retard entre professionnels, qui suivent d’autres règles (voir le <a href="penalites-retard.html">calculateur de pénalités de retard</a>).</p>
+
+  <section class="sources" aria-labelledby="titre-sources">
+    <h2 id="titre-sources">Sources, vérifiées le 8&nbsp;décembre 2026</h2>
+    <ul id="liste-sources" data-cles="taux_legal_part_2024_s1 taux_legal_part_2024_s2 taux_legal_part_2025_s1 taux_legal_part_2025_s2 taux_legal_part_2026_s1 taux_legal_part_2026_s2 taux_legal_pro_2024_s1 taux_legal_pro_2024_s2 taux_legal_pro_2025_s1 taux_legal_pro_2025_s2 taux_legal_pro_2026_s1 taux_legal_pro_2026_s2 taux_legal_base_jours taux_legal_majoration_points"></ul>
+  </section>
+</main>
+<footer class="pied">
+<div class="pied-interne">
+<div class="pied-colonnes">
+  <div><p class="marque-pied">L’Expertise Augmentée</p><p>Le chiffre, le droit et l’IA, décodés du lundi au vendredi, à partir des sources officielles.</p></div>
+  <nav aria-label="Lire"><h2>Lire</h2><ul><li><a href="../publications/index.html">Les publications</a></li><li><a href="../rubriques/index.html">Les rubriques</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../flux.xml">Flux Atom</a></li></ul></nav>
+  <nav aria-label="Outils"><h2>Outils</h2><ul><li><a href="../outils/facture-electronique.html">Compte à rebours de la facture électronique</a></li><li><a href="../outils/penalites-retard.html">Pénalités de retard de paiement</a></li><li><a href="../outils/franchise-tva.html">Franchise en base de TVA</a></li><li><a href="../outils/indemnites-kilometriques.html">Indemnités kilométriques</a></li><li><a href="../outils/indemnite-licenciement.html">Indemnité légale de licenciement</a></li><li><a href="../outils/interets-taux-legal.html">Intérêts au taux légal</a></li></ul></nav>
+  <nav class="liens-legaux" aria-label="Informations"><h2>Informations</h2><ul><li><a href="../a-propos.html">À propos</a></li><li><a href="../methode.html">Méthode et IA</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../suivre.html">Suivre le média</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li><li><a href="../confidentialite.html">Confidentialité</a></li></ul></nav>
+</div>
+<p class="discret">L’IA rédige, les sources officielles font foi. Aucun cookie, aucune mesure d’audience, aucune ressource extérieure.</p>
+</div>
+</footer>
+</div>
+<script src="../donnees.js"></script>
+<script src="../commun.js"></script>
+<script src="interets-taux-legal.js"></script>
+</body>
+</html>

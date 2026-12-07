@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur d’indemnité légale de licenciement, L’Expertise Augmentée</title>
+<meta name="description" content="Indemnité légale de licenciement d’un salarié en CDI : 1/4 de mois par année jusqu’à 10 ans, 1/3 au-delà, salaire de référence le plus favorable (12 ou 3 derniers mois).">
+<link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://expertise-augmentee.fr/outils/indemnite-licenciement.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculateur d’indemnité légale de licenciement">
+<meta property="og:description" content="Indemnité légale de licenciement d’un salarié en CDI : 1/4 de mois par année jusqu’à 10 ans, 1/3 au-delà, salaire de référence le plus favorable (12 ou 3 derniers mois).">
+<meta property="og:url" content="https://expertise-augmentee.fr/outils/indemnite-licenciement.html">
+<meta property="og:image" content="https://expertise-augmentee.fr/logo-expertise-augmentee.png">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="L’Expertise Augmentée">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="L’Expertise Augmentée" href="../flux.xml">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="page">
+<header class="entete">
+<div class="entete-interne">
+  <a class="logo" href="../index.html"><picture><source type="image/webp" srcset="../logo-entete.webp"><img src="../logo-expertise-augmentee.png" alt="L’Expertise Augmentée, accueil" width="74" height="71"></picture><span class="marque" aria-hidden="true">L’Expertise Augmentée</span></a>
+  <nav class="menu" aria-label="Navigation principale"><ul><li><a href="../publications/index.html">Publications</a></li><li><a href="../rubriques/index.html">Rubriques</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../index.html#outils" aria-current="page">Outils</a></li><li><a href="../a-propos.html">À propos</a></li><li><a href="../suivre.html">Suivre</a></li></ul></nav>
+  <details class="menu-mobile"><summary>Menu</summary><nav aria-label="Navigation principale (mobile)"><ul><li><a href="../publications/index.html">Publications</a></li><li><a href="../rubriques/index.html">Rubriques</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../index.html#outils" aria-current="page">Outils</a></li><li><a href="../a-propos.html">À propos</a></li><li><a href="../suivre.html">Suivre</a></li></ul></nav></details>
+</div>
+</header>
+<main id="contenu">
+  <p class="surtitre">Outil gratuit · Le chiffre et le droit</p>
+  <h1>Indemnité légale de licenciement</h1>
+  <p class="chapo">Un salarié en CDI licencié, sauf faute grave ou lourde, a droit à une indemnité minimale dès <span data-valeur="licenciement_anciennete_min_mois">8&nbsp;mois</span> d’ancienneté ininterrompue chez le même employeur. Elle dépend de son ancienneté et de son salaire de référence.</p>
+  <p class="avertissement">Outil indicatif, la source officielle fait foi.</p>
+
+  <h2>La règle de calcul</h2>
+  <ul>
+    <li><span data-valeur="licenciement_diviseur_10_ans">1/4 de mois de salaire</span> par année d’ancienneté pour les <span data-valeur="licenciement_seuil_annees">10 ans</span> premières années&#8239;;</li>
+    <li><span data-valeur="licenciement_diviseur_au_dela">1/3 de mois de salaire</span> par année d’ancienneté au-delà de 10 ans&#8239;;</li>
+    <li>une année incomplète compte au prorata des mois complets.</li>
+  </ul>
+  <p class="aide" data-source="licenciement_diviseur_10_ans"></p>
+  <p>Le salaire de référence est le montant <strong>le plus favorable au salarié</strong> entre deux moyennes de salaire brut&#8239;:</p>
+  <ul>
+    <li>la moyenne mensuelle des 12 derniers mois précédant le licenciement (ou de tous les mois travaillés si l’ancienneté est inférieure à 12 mois)&#8239;;</li>
+    <li>la moyenne des 3 derniers mois&#8239;: une prime annuelle ou exceptionnelle versée pendant ces 3 mois n’y compte qu’au prorata, soit 1/12e de son montant par mois.</li>
+  </ul>
+  <p class="aide" data-source="licenciement_reference_12_mois"></p>
+
+  <form id="formulaire" novalidate>
+    <fieldset>
+      <legend>Les dates</legend>
+      <div class="champ">
+        <label for="entree">Date d’entrée dans l’entreprise</label>
+        <input id="entree" type="date" required value="2014-01-01">
+      </div>
+      <div class="champ">
+        <label for="envoi">Date d’envoi de la lettre de licenciement</label>
+        <input id="envoi" type="date" required value="2026-08-30">
+        <span class="aide">Sert à vérifier la condition de 8 mois d’ancienneté.</span>
+      </div>
+      <div class="champ">
+        <label for="fin">Date de fin du contrat (fin du préavis)</label>
+        <input id="fin" type="date" required value="2026-09-30">
+        <span class="aide">L’ancienneté retenue pour le montant court jusqu’à la rupture effective du contrat, c’est-à-dire la fin du préavis.</span>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Le salaire brut</legend>
+      <div class="champ">
+        <label for="moyenne12">Moyenne mensuelle brute des 12 derniers mois, primes comprises (€)</label>
+        <input id="moyenne12" type="number" inputmode="decimal" min="0" step="0.01" required value="3000">
+        <span class="aide">Si l’ancienneté est inférieure à 12 mois, la moyenne de tous les mois travaillés.</span>
+      </div>
+      <div class="champ">
+        <label for="mois1">Salaire brut du 1er des 3 derniers mois, hors prime annuelle (€)</label>
+        <input id="mois1" type="number" inputmode="decimal" min="0" step="0.01" value="3100">
+      </div>
+      <div class="champ">
+        <label for="mois2">Salaire brut du 2e des 3 derniers mois, hors prime annuelle (€)</label>
+        <input id="mois2" type="number" inputmode="decimal" min="0" step="0.01" value="3100">
+      </div>
+      <div class="champ">
+        <label for="mois3">Salaire brut du dernier mois, hors prime annuelle (€)</label>
+        <input id="mois3" type="number" inputmode="decimal" min="0" step="0.01" value="3100">
+      </div>
+      <div class="champ">
+        <label for="prime">Prime annuelle versée pendant ces 3 mois, montant total (€)</label>
+        <input id="prime" type="number" inputmode="decimal" min="0" step="0.01" value="0">
+        <span class="aide">L’outil en compte 1/12e dans chacun des 3 mois. Laissez les trois salaires mensuels vides pour ne retenir que la moyenne sur 12 mois.</span>
+      </div>
+    </fieldset>
+    <button type="submit">Calculer</button>
+  </form>
+
+  <section id="resultat" class="resultat" hidden aria-live="polite" tabindex="-1">
+    <h2 style="margin-top:0">Résultat</h2>
+    <div id="resultat-contenu"></div>
+  </section>
+
+  <h2>Exemples</h2>
+  <p>Avec un salaire de référence de 1&#8239;500&nbsp;€&#8239;:</p>
+  <ul>
+    <li>3 ans et 6 mois d’ancienneté&#8239;: (1&#8239;500 × 1/4 × 3) + (1&#8239;500 × 1/4 × 6/12) = <strong>1&#8239;312,50&nbsp;€</strong>&#8239;;</li>
+    <li>12 ans et 9 mois d’ancienneté&#8239;: (1&#8239;500 × 1/4 × 10) + (1&#8239;500 × 1/3 × 2) + (1&#8239;500 × 1/3 × 9/12) = <strong>5&#8239;125&nbsp;€</strong>.</li>
+  </ul>
+  <p class="aide" data-source="licenciement_reference_3_mois"></p>
+
+  <h2>Méthode</h2>
+  <p>L’outil compte les mois complets entre la date d’entrée et la date de fin du contrat (jour de fin inclus), puis applique les fractions ci-dessus. Il retient le plus élevé des deux salaires de référence. Le montant obtenu est un <strong>minimum légal</strong>&#8239;: votre convention collective, le contrat de travail ou un usage peut prévoir une indemnité plus favorable, qui s’applique alors à la place de l’indemnité légale.</p>
+  <p>Non traités&#8239;: les périodes de suspension du contrat (qui n’interrompent pas l’ancienneté mais ne sont pas toujours prises en compte dans sa durée), les carrières mêlant temps plein et temps partiel (calcul au prorata de chaque période), la rupture conventionnelle et les autres indemnités (préavis, congés payés), le régime social et fiscal de l’indemnité.</p>
+
+  <section class="sources" aria-labelledby="titre-sources">
+    <h2 id="titre-sources">Sources, vérifiées le 8&nbsp;décembre 2026</h2>
+    <ul id="liste-sources" data-cles="licenciement_anciennete_min_mois licenciement_diviseur_10_ans licenciement_diviseur_au_dela licenciement_seuil_annees licenciement_mois_incomplets licenciement_reference_12_mois licenciement_reference_3_mois"></ul>
+  </section>
+</main>
+<footer class="pied">
+<div class="pied-interne">
+<div class="pied-colonnes">
+  <div><p class="marque-pied">L’Expertise Augmentée</p><p>Le chiffre, le droit et l’IA, décodés du lundi au vendredi, à partir des sources officielles.</p></div>
+  <nav aria-label="Lire"><h2>Lire</h2><ul><li><a href="../publications/index.html">Les publications</a></li><li><a href="../rubriques/index.html">Les rubriques</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../flux.xml">Flux Atom</a></li></ul></nav>
+  <nav aria-label="Outils"><h2>Outils</h2><ul><li><a href="../outils/facture-electronique.html">Compte à rebours de la facture électronique</a></li><li><a href="../outils/penalites-retard.html">Pénalités de retard de paiement</a></li><li><a href="../outils/franchise-tva.html">Franchise en base de TVA</a></li><li><a href="../outils/indemnites-kilometriques.html">Indemnités kilométriques</a></li><li><a href="../outils/indemnite-licenciement.html">Indemnité légale de licenciement</a></li><li><a href="../outils/interets-taux-legal.html">Intérêts au taux légal</a></li></ul></nav>
+  <nav class="liens-legaux" aria-label="Informations"><h2>Informations</h2><ul><li><a href="../a-propos.html">À propos</a></li><li><a href="../methode.html">Méthode et IA</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../suivre.html">Suivre le média</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li><li><a href="../confidentialite.html">Confidentialité</a></li></ul></nav>
+</div>
+<p class="discret">L’IA rédige, les sources officielles font foi. Aucun cookie, aucune mesure d’audience, aucune ressource extérieure.</p>
+</div>
+</footer>
+</div>
+<script src="../donnees.js"></script>
+<script src="../commun.js"></script>
+<script src="indemnite-licenciement.js"></script>
+</body>
+</html>

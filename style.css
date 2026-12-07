@@ -1,4 +1,5 @@
-/* L’Expertise Augmentée, feuille de style du site (8/12/2026).
+/* L’Expertise Augmentée, feuille de style du site (8/12/2026, revue d’accessibilité : cibles de 44 px, contrastes
+   vérifiés par tests_media/test_site_qualite.py).
    Charte V3.6 : nuit #022150, trajectoire #035CF0, signal #92A2B6, brume #E3E9F2, blanc. Inter, servie localement.
    Règles d’usage : texte en nuit ; trajectoire pour les liens et les boutons, jamais sur fond nuit ; signal seulement
    pour les filets, ou pour du texte sur fond nuit (contraste 6:1) ; jamais de signal comme couleur de texte sur fond clair.
@@ -78,20 +79,21 @@ main { flex: 1; width: 100%; max-width: var(--largeur); margin: 0 auto; padding:
 header.entete { border-bottom: 1px solid var(--brume); background: var(--blanc); }
 .entete-interne { max-width: var(--largeur); margin: 0 auto; padding: var(--space-xs) var(--space-s); display: flex; align-items: center; gap: var(--space-s); flex-wrap: wrap; }
 a.logo { display: flex; align-items: center; gap: var(--space-xs); color: var(--nuit); text-decoration: none; margin-right: auto; }
+a.logo picture { display: block; flex: none; }
 a.logo img { width: 48px; height: auto; display: block; }
 a.logo .marque { font-weight: 800; font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1.1; }
 nav.menu ul, details.menu-mobile ul { list-style: none; margin: 0; padding: 0; }
 nav.menu ul { display: flex; flex-wrap: wrap; gap: var(--space-3xs) var(--space-m); }
-nav.menu a, details.menu-mobile a { color: var(--nuit); font-weight: 600; text-decoration: none; padding: var(--space-3xs) 0; display: inline-block; }
+nav.menu a, details.menu-mobile a { color: var(--nuit); font-weight: 600; text-decoration: none; padding: var(--space-3xs) 0; display: inline-flex; align-items: center; min-height: 2.75rem; }
 nav.menu a:hover, details.menu-mobile a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--trajectoire); }
 nav.menu a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--trajectoire); }
 details.menu-mobile { display: none; }
-details.menu-mobile summary { cursor: pointer; font-weight: 700; padding: var(--space-3xs) var(--space-xs); border: 2px solid var(--nuit); border-radius: var(--rayon); list-style: none; display: inline-flex; gap: var(--space-3xs); align-items: center; }
+details.menu-mobile summary { cursor: pointer; font-weight: 700; padding: var(--space-3xs) var(--space-s); min-height: 2.75rem; min-width: 2.75rem; border: 2px solid var(--nuit); border-radius: var(--rayon); list-style: none; display: inline-flex; gap: var(--space-3xs); align-items: center; }
 details.menu-mobile summary::-webkit-details-marker { display: none; }
 details.menu-mobile[open] summary { background: var(--nuit); color: var(--blanc); }
 details.menu-mobile ul { padding: var(--space-xs) 0; }
 details.menu-mobile li { border-bottom: 1px solid var(--brume); }
-details.menu-mobile a { display: block; padding: var(--space-xs) 0; }
+details.menu-mobile a { display: flex; padding: var(--space-xs) 0; }
 @media (max-width: 52rem) {
   nav.menu { display: none; }
   details.menu-mobile { display: block; }
@@ -111,7 +113,8 @@ details.menu-mobile a { display: block; padding: var(--space-xs) 0; }
 nav.ariane { font-size: var(--step-m1); margin-bottom: var(--space-s); }
 nav.ariane ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-3xs); }
 nav.ariane li + li::before { content: "›"; margin-right: var(--space-3xs); }
-nav.ariane a { color: var(--nuit); }
+nav.ariane li { display: flex; align-items: center; }
+nav.ariane a { color: var(--nuit); display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 /* --- Boutons --- */
 a.suivre, a.bouton, button {
@@ -148,6 +151,7 @@ p.reperes { font-weight: 600; margin-top: var(--space-m); }
 .carte.vedette { display: grid; gap: var(--space-m); grid-template-columns: minmax(0, 1fr); border-top: 0; background: var(--brume); border-radius: var(--rayon); padding: var(--space-m); margin: var(--space-s) 0 var(--space-l); }
 .carte.vedette h3, .carte.vedette h2 { font-size: var(--step-3); }
 .carte.vedette p { font-size: var(--step-0); }
+.carte.vedette picture { display: block; max-width: 22rem; }
 .carte.vedette img { display: block; border-radius: var(--rayon); max-width: 22rem; width: 100%; }
 @media (min-width: 52rem) { .carte.vedette:has(img) { grid-template-columns: 22rem minmax(0, 1fr); align-items: start; } }
 .carte-rubrique { border-top: 3px solid var(--nuit); padding-top: var(--space-xs); position: relative; }
@@ -177,6 +181,7 @@ ul.chiffres li a { color: var(--nuit); }
 .source-officielle ul { list-style: none; padding: 0; margin: 0; }
 .carrousel { list-style: none; padding: 0; display: grid; gap: var(--space-s); grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr)); margin: var(--space-s) 0; max-width: none; }
 .carrousel figure { margin: 0; }
+.carrousel picture { display: block; }
 .carrousel img { border-radius: var(--rayon); border: 1px solid var(--brume); display: block; }
 @media (max-width: 40rem) {
   .carrousel { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-2xs); }
@@ -222,8 +227,8 @@ footer.pied { background: var(--nuit); color: var(--blanc); margin-top: var(--sp
 .pied-colonnes { display: grid; gap: var(--space-l); grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); }
 footer.pied h2 { font-size: var(--step-0); margin: 0 0 var(--space-xs); color: var(--blanc); text-transform: uppercase; letter-spacing: 0.06em; }
 footer.pied ul { list-style: none; padding: 0; margin: 0; }
-footer.pied li { margin-bottom: var(--space-3xs); }
-footer.pied a { color: var(--blanc); text-decoration: underline; text-decoration-color: var(--signal); }
+footer.pied li { margin-bottom: 0; }
+footer.pied a { color: var(--blanc); text-decoration: underline; text-decoration-color: var(--signal); display: inline-flex; align-items: center; min-height: 2.75rem; }
 footer.pied a:hover { text-decoration-color: var(--blanc); }
 footer.pied :focus-visible { outline-color: var(--blanc); }
 footer.pied .marque-pied { font-weight: 800; font-size: var(--step-1); margin-bottom: var(--space-2xs); }
