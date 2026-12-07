@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compte à rebours de la facture électronique, L’Expertise Augmentée</title>
+<meta name="description" content="Facture électronique : les échéances de réception, d’émission et d’e-reporting selon la taille de l’entreprise, vérifiées sur les sources officielles.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="page">
+<header class="entete">
+  <a href="../index.html"><img src="../logo-expertise-augmentee.png" alt="L’Expertise Augmentée, accueil" width="74" height="71"></a>
+  <a class="marque" href="../index.html">L’Expertise Augmentée</a>
+</header>
+<main id="contenu">
+  <p class="surtitre">Outil gratuit · Le chiffre et le droit</p>
+  <h1>Facture électronique&#8239;: le compte à rebours</h1>
+  <p class="chapo">Depuis le 1er&nbsp;septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques. L’obligation d’émettre arrive selon la taille de l’entreprise.</p>
+  <p class="avertissement">Outil indicatif, la source officielle fait foi.</p>
+
+  <form id="formulaire" novalidate>
+    <fieldset>
+      <legend>Votre entreprise</legend>
+      <div class="choix" role="radiogroup" aria-label="Catégorie d’entreprise">
+        <label><input type="radio" name="categorie" value="pme" checked> PME, TPE ou micro-entreprise</label>
+        <label><input type="radio" name="categorie" value="ge"> Grande entreprise ou entreprise de taille intermédiaire (ETI)</label>
+      </div>
+      <p class="aide">L’outil ne détermine pas votre catégorie&#8239;: ses critères ne sont pas repris ici. Reportez-vous à la source officielle ou à votre expert-comptable.</p>
+    </fieldset>
+  </form>
+
+  <section id="resultat" class="resultat" aria-live="polite">
+    <h2 style="margin-top:0" id="titre-resultat">Vos échéances</h2>
+    <div id="resultat-contenu"><p>Activez JavaScript pour afficher le compte à rebours&#8239;; le calendrier complet figure ci-dessous.</p></div>
+  </section>
+
+  <table>
+    <caption>Calendrier officiel</caption>
+    <thead><tr><th scope="col">Obligation</th><th scope="col">Grandes entreprises et ETI</th><th scope="col">PME, TPE et micro-entreprises</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Recevoir des factures électroniques</th><td data-valeur="fe_reception_toutes">1er septembre 2026</td><td data-valeur="fe_reception_toutes">1er septembre 2026</td></tr>
+      <tr><th scope="row">Émettre des factures électroniques</th><td data-valeur="fe_emission_ge_eti">1er septembre 2026</td><td data-valeur="fe_emission_pme_micro">1er septembre 2027</td></tr>
+      <tr><th scope="row">Transmettre les données (e-reporting)</th><td data-valeur="fe_ereporting_ge_eti">1er septembre 2026</td><td data-valeur="fe_ereporting_pme_micro">1er septembre 2027</td></tr>
+    </tbody>
+  </table>
+  <p>Une PME peut entrer volontairement dans la facturation électronique avant son échéance, mais un client ne peut pas la lui imposer au titre de la réforme. Pendant la phase de démarrage, l’administration indique ne pas appliquer de sanctions aux entreprises engagées dans une démarche sérieuse de mise en conformité, sans que ce soit un report de l’obligation. <span data-source="fe_ereporting_ge_eti"></span></p>
+
+  <section class="sources" aria-labelledby="titre-sources">
+    <h2 id="titre-sources">Sources, vérifiées le 6&nbsp;décembre 2026</h2>
+    <ul id="liste-sources" data-cles="fe_reception_toutes fe_emission_ge_eti fe_emission_pme_micro fe_ereporting_ge_eti fe_ereporting_pme_micro"></ul>
+  </section>
+</main>
+<footer class="pied">
+  <p>Outil indicatif, la source officielle fait foi.</p>
+  <p><a href="../index.html">Retour à l’accueil</a></p>
+</footer>
+</div>
+<script src="../donnees.js"></script>
+<script src="../commun.js"></script>
+<script src="facture-electronique.js"></script>
+</body>
+</html>

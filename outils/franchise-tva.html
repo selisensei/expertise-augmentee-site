@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulateur de franchise en base de TVA, L’Expertise Augmentée</title>
+<meta name="description" content="Franchise en base de TVA : seuils et seuils majorés pour les ventes et les prestations de services, vérifiés sur les sources officielles.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="page">
+<header class="entete">
+  <a href="../index.html"><img src="../logo-expertise-augmentee.png" alt="L’Expertise Augmentée, accueil" width="74" height="71"></a>
+  <a class="marque" href="../index.html">L’Expertise Augmentée</a>
+</header>
+<main id="contenu">
+  <p class="surtitre">Outil gratuit · Le chiffre et le droit</p>
+  <h1>Franchise en base de TVA&#8239;: restez-vous sous les seuils&#8239;?</h1>
+  <p class="chapo">La franchise dispense de facturer la TVA tant que le chiffre d’affaires reste sous deux seuils&#8239;: le seuil, apprécié sur l’année précédente, et le seuil majoré, apprécié sur l’année en cours.</p>
+  <p class="avertissement">Outil indicatif, la source officielle fait foi.</p>
+
+  <table>
+    <caption>Seuils en vigueur (chiffre d’affaires hors taxes)</caption>
+    <thead><tr><th scope="col">Activité</th><th scope="col" class="nombre">Seuil (année N-1)</th><th scope="col" class="nombre">Seuil majoré (année N)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Ventes de marchandises, ventes à consommer sur place, hébergement</th><td class="nombre" data-valeur="tva_seuil_ventes">85&#8239;000&nbsp;€</td><td class="nombre" data-valeur="tva_seuil_majore_ventes">93&#8239;500&nbsp;€</td></tr>
+      <tr><th scope="row">Prestations de services</th><td class="nombre" data-valeur="tva_seuil_services">37&#8239;500&nbsp;€</td><td class="nombre" data-valeur="tva_seuil_majore_services">41&#8239;250&nbsp;€</td></tr>
+    </tbody>
+  </table>
+  <p class="aide" data-source="tva_seuil_ventes"></p>
+  <p class="carte">Ces seuils sont inchangés pour 2026&#8239;; le projet de seuil unique à 25&#8239;000&nbsp;€ de la loi de finances pour 2025 a été abandonné. <span data-source="tva_seuils_2026_inchanges"></span> Pour 2027, aucune source officielle consultée ne fixe d’autres montants à la date de vérification&#8239;: le simulateur applique les mêmes seuils et le signale. À revérifier après la publication de la loi de finances pour 2027.</p>
+
+  <form id="formulaire" novalidate>
+    <fieldset>
+      <legend>Votre situation</legend>
+      <div class="champ">
+        <label for="annee">Année étudiée (N)</label>
+        <select id="annee"><option value="2026">2026</option><option value="2027">2027</option></select>
+      </div>
+      <div class="champ">
+        <label for="activite">Activité</label>
+        <select id="activite">
+          <option value="ventes">Ventes de marchandises, restauration sur place ou hébergement</option>
+          <option value="services">Prestations de services</option>
+          <option value="mixte">Activité mixte (ventes et services)</option>
+        </select>
+      </div>
+      <div class="champ">
+        <label for="ca-prec">Chiffre d’affaires HT de l’année N-1, total (€)</label>
+        <input id="ca-prec" type="number" inputmode="decimal" min="0" step="1" value="80000">
+      </div>
+      <div class="champ bloc-mixte" hidden>
+        <label for="ca-prec-services">dont prestations de services, année N-1 (€)</label>
+        <input id="ca-prec-services" type="number" inputmode="decimal" min="0" step="1" value="0">
+      </div>
+      <div class="champ">
+        <label for="ca-cours">Chiffre d’affaires HT de l’année N, total à ce jour ou prévu (€)</label>
+        <input id="ca-cours" type="number" inputmode="decimal" min="0" step="1" value="90000">
+      </div>
+      <div class="champ bloc-mixte" hidden>
+        <label for="ca-cours-services">dont prestations de services, année N (€)</label>
+        <input id="ca-cours-services" type="number" inputmode="decimal" min="0" step="1" value="0">
+      </div>
+    </fieldset>
+    <button type="submit">Simuler</button>
+  </form>
+
+  <section id="resultat" class="resultat" hidden aria-live="polite" tabindex="-1">
+    <h2 style="margin-top:0">Résultat</h2>
+    <div id="resultat-contenu"></div>
+  </section>
+
+  <h2>La logique du seuil majoré</h2>
+  <ul>
+    <li>Chiffre d’affaires de N-1 au-dessus du seuil&#8239;: pas de franchise en N, la TVA est due dès le 1er&nbsp;janvier.</li>
+    <li>Chiffre d’affaires de N entre le seuil et le seuil majoré&#8239;: la franchise est conservée toute l’année N, puis perdue au 1er&nbsp;janvier N+1.</li>
+    <li>Chiffre d’affaires de N au-dessus du seuil majoré&#8239;: la franchise cesse à la date du dépassement, sans attendre la fin de l’année.</li>
+    <li>Activité mixte&#8239;: le chiffre d’affaires total est comparé aux seuils des ventes, et la part des services aux seuils des services&#8239;; les deux conditions doivent être remplies.</li>
+  </ul>
+  <p>Non traités&#8239;: la création d’activité en cours d’année, les avocats, les auteurs et artistes-interprètes (seuils spécifiques), les entreprises établies dans un autre État membre (franchise européenne).</p>
+
+  <section class="sources" aria-labelledby="titre-sources">
+    <h2 id="titre-sources">Sources, vérifiées le 6&nbsp;décembre 2026</h2>
+    <ul id="liste-sources" data-cles="tva_seuil_ventes tva_seuil_majore_ventes tva_seuil_services tva_seuil_majore_services tva_seuils_2026_inchanges"></ul>
+  </section>
+</main>
+<footer class="pied">
+  <p>Outil indicatif, la source officielle fait foi. Aucune donnée saisie ne quitte votre navigateur.</p>
+  <p><a href="../index.html">Retour à l’accueil</a></p>
+</footer>
+</div>
+<script src="../donnees.js"></script>
+<script src="../commun.js"></script>
+<script src="franchise-tva.js"></script>
+</body>
+</html>

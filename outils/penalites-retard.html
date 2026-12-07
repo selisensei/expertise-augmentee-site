@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de pénalités de retard entre professionnels, L’Expertise Augmentée</title>
+<meta name="description" content="Pénalités de retard de paiement entre professionnels (B2B, France) : taux BCE + 10 points ou taux contractuel, indemnité forfaitaire de 40 €.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="page">
+<header class="entete">
+  <a href="../index.html"><img src="../logo-expertise-augmentee.png" alt="L’Expertise Augmentée, accueil" width="74" height="71"></a>
+  <a class="marque" href="../index.html">L’Expertise Augmentée</a>
+</header>
+<main id="contenu">
+  <p class="surtitre">Outil gratuit · Le chiffre et le droit</p>
+  <h1>Pénalités de retard de paiement entre professionnels</h1>
+  <p class="chapo">Une facture B2B payée en retard ouvre droit à des pénalités, dues dès le lendemain de l’échéance sans rappel, et à une indemnité forfaitaire de <span data-valeur="indemnite_forfaitaire">40&nbsp;€</span> par facture.</p>
+  <p class="avertissement">Outil indicatif, la source officielle fait foi.</p>
+
+  <h2>Les taux de référence</h2>
+  <p>Sauf clause contraire, le taux des pénalités est le taux de refinancement de la BCE majoré de <span data-valeur="majoration_points">10 points</span>. Le taux retenu pour le 1er semestre est celui en vigueur au 1er janvier, pour le 2e semestre celui en vigueur au 1er juillet. Un taux contractuel ne peut pas être inférieur à <span data-valeur="plancher_multiple_taux_legal">3</span> fois le taux de l’intérêt légal.</p>
+  <p class="aide" data-source="majoration_points"></p>
+  <table>
+    <caption>Taux BCE de référence vérifiés</caption>
+    <thead><tr><th scope="col">Semestre</th><th scope="col" class="nombre">Taux BCE</th><th scope="col" class="nombre">Taux des pénalités</th></tr></thead>
+    <tbody id="table-references"></tbody>
+  </table>
+  <p class="carte">Dernier taux de refinancement publié par la BCE&#8239;: <strong data-valeur="bce_refi_dernier">2,65&nbsp;%</strong>, en vigueur depuis le 16&nbsp;septembre 2026. Il ne sera la référence du 1er semestre 2027 que s’il est toujours en vigueur au 1er janvier 2027&#8239;: vérifiez-le sur le site de la BCE et corrigez-le ci-dessous si besoin. <span data-source="bce_refi_dernier"></span></p>
+
+  <form id="formulaire" novalidate>
+    <fieldset>
+      <legend>La facture</legend>
+      <div class="champ">
+        <label for="montant">Montant restant dû (€)</label>
+        <input id="montant" type="number" inputmode="decimal" min="0" step="0.01" required value="1000">
+        <span class="aide">En pratique, le montant TTC impayé&#8239;; vérifiez vos conditions générales de vente.</span>
+      </div>
+      <div class="champ">
+        <label for="echeance">Date d’échéance figurant sur la facture</label>
+        <input id="echeance" type="date" required value="2026-06-30">
+      </div>
+      <div class="champ">
+        <label for="paiement">Date du paiement (ou date du calcul)</label>
+        <input id="paiement" type="date" required value="2026-07-30">
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Le taux des pénalités</legend>
+      <div class="choix" role="radiogroup" aria-label="Taux applicable">
+        <label><input type="radio" name="mode" value="legal" checked> Taux légal par défaut&#8239;: taux BCE de référence + 10 points</label>
+        <label><input type="radio" name="mode" value="contrat"> Taux prévu au contrat ou dans les conditions générales de vente</label>
+      </div>
+      <div class="champ" id="bloc-bce">
+        <label for="bce">Taux BCE pour les semestres sans valeur vérifiée (%)</label>
+        <input id="bce" type="number" inputmode="decimal" min="0" step="0.01" value="2.65">
+        <span class="aide">Prérempli avec le dernier taux publié. Il ne sert que pour les semestres absents du tableau ci-dessus.</span>
+        <div class="choix"><label><input id="bce-unique" type="checkbox"> Appliquer ce taux BCE à toute la période (remplace les valeurs du tableau)</label></div>
+      </div>
+      <div class="champ" id="bloc-contrat" hidden>
+        <label for="taux-contrat">Taux annuel prévu au contrat (%)</label>
+        <input id="taux-contrat" type="number" inputmode="decimal" min="0" step="0.01" value="10">
+      </div>
+    </fieldset>
+    <button type="submit">Calculer</button>
+  </form>
+
+  <section id="resultat" class="resultat" hidden aria-live="polite" tabindex="-1">
+    <h2 style="margin-top:0">Résultat</h2>
+    <div id="resultat-contenu"></div>
+  </section>
+
+  <h2>Méthode</h2>
+  <p>Les pénalités courent du lendemain de la date d’échéance jusqu’au jour du paiement. L’outil applique à chaque jour de retard le taux annuel du semestre auquel il appartient, au prorata&#8239;: montant × taux × jours ÷ 365. Ce prorata est la méthode usuelle&#8239;; la page officielle consultée ne détaille pas de formule, vérifiez vos conditions générales de vente. L’indemnité forfaitaire de 40&nbsp;€ est due une fois par facture, n’est pas soumise à la TVA et n’entre pas dans la base des pénalités.</p>
+  <p>Non traités&#8239;: les baux commerciaux et crédits-baux (sans indemnité forfaitaire), les procédures collectives, les frais de recouvrement supérieurs à 40&nbsp;€ (réclamables sur justificatifs), les marchés publics (intérêts moratoires).</p>
+
+  <section class="sources" aria-labelledby="titre-sources">
+    <h2 id="titre-sources">Sources, vérifiées le 6&nbsp;décembre 2026</h2>
+    <ul id="liste-sources" data-cles="majoration_points plancher_multiple_taux_legal bce_refi_2025_s1 bce_refi_2025_s2 bce_refi_2026_s1 bce_refi_2026_s2 bce_refi_dernier taux_legal_pro_2026_s1 taux_legal_pro_2026_s2 indemnite_forfaitaire"></ul>
+  </section>
+</main>
+<footer class="pied">
+  <p>Outil indicatif, la source officielle fait foi. Aucune donnée saisie ne quitte votre navigateur.</p>
+  <p><a href="../index.html">Retour à l’accueil</a></p>
+</footer>
+</div>
+<script src="../donnees.js"></script>
+<script src="../commun.js"></script>
+<script src="penalites-retard.js"></script>
+</body>
+</html>
