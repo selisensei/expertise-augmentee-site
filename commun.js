@@ -31,6 +31,8 @@
   }
   function valeurTexte(cle) {
     var v = c(cle);
+    /* Barème ou fraction : la constante porte elle-même le texte de sa valeur. */
+    if (typeof v.texte === "string") { return v.texte; }
     if (v.unite === "%") { return pct(v.valeur); }
     if (v.unite === "€") { return v.valeur >= 1000 ? eurosEntiers(v.valeur) : nombre(v.valeur, 0) + NBSP + "€"; }
     if (v.unite === "date") { return dateTexte(v.valeur); }
