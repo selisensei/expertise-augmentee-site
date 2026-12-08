@@ -48,7 +48,14 @@
 
   <section id="inscription">
   <h2>Recevoir la lettre par e-mail</h2>
-  <p>L’inscription par e-mail arrive bientôt. En attendant, la lettre se lit sur ce site.</p>
+  <p>Chaque semaine, les publications de la semaine en une page, avec leurs sources, dans votre boîte e-mail.</p>
+  <form class="inscription" action="https://buttondown.com/api/emails/embed-subscribe/expertise-augmentee" method="post">
+    <div class="champ"><label for="email-lettre">Votre adresse e-mail</label>
+    <input type="email" name="email" id="email-lettre" required autocomplete="email" placeholder="prenom.nom@cabinet.fr"></div>
+    <input type="hidden" name="embed" value="1">
+    <button type="submit">Recevoir la lettre</button>
+  </form>
+  <p class="aide">Gratuit. Un e-mail de confirmation vous est envoyé&#8239;; la désinscription se fait en un clic, en bas de chaque lettre. Votre adresse est confiée au service Buttondown&#8239;: voir <a href="confidentialite.html#lettre">la page Confidentialité</a>.</p>
   </section>
 </main>
 <footer class="pied">

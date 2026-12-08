@@ -35,6 +35,15 @@
   <p class="surtitre">La lettre</p>
   <h1>La lettre de la semaine</h1>
   <p>Chaque lettre reprend les publications de la semaine, avec leur source officielle et la décision à prendre.</p>
+  <h2>La recevoir par e-mail</h2>
+  <form class="inscription" action="https://buttondown.com/api/emails/embed-subscribe/expertise-augmentee" method="post">
+    <div class="champ"><label for="email-lettre">Votre adresse e-mail</label>
+    <input type="email" name="email" id="email-lettre" required autocomplete="email" placeholder="prenom.nom@cabinet.fr"></div>
+    <input type="hidden" name="embed" value="1">
+    <button type="submit">Recevoir la lettre</button>
+  </form>
+  <p class="aide">Gratuit. Un e-mail de confirmation vous est envoyé&#8239;; la désinscription se fait en un clic, en bas de chaque lettre. Votre adresse est confiée au service Buttondown&#8239;: voir <a href="../confidentialite.html#lettre">la page Confidentialité</a>.</p>
+  <h2>Les lettres parues</h2>
   <!-- Liste des lettres : une ligne par fichier AAAA-Snn.html copié dans ce dossier (voir LISEZMOI.md). -->
   <ul id="lettres">
     <li><a href="2026-S50.html">N° 1, semaine 50, 2026</a></li>
