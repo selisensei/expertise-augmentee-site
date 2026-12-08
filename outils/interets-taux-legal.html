@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculateur d’intérêts au taux légal, L’Expertise Augmentée</title>
-<meta name="description" content="Intérêts au taux de l’intérêt légal sur une somme due, semestre par semestre : taux du créancier particulier ou des autres cas, base 365 jours.">
+<title>Comment calculer les intérêts au taux légal d’une somme due, L’Expertise Augmentée</title>
+<meta name="description" content="Comment calculer les intérêts au taux légal d’une somme due : taux de chaque semestre, créancier particulier ou professionnel, base de 365 jours, exemple chiffré.">
+<link rel="canonical" href="https://expertise-augmentee.fr/outils/interets-taux-legal.html">
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
-<link rel="canonical" href="https://expertise-augmentee.fr/outils/interets-taux-legal.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Pourquoi y a-t-il deux taux de l’intérêt légal ?", "acceptedAnswer": {"@type": "Answer", "text": "Deux taux sont publiés pour chaque semestre : l’un quand le créancier est une personne physique qui n’agit pas pour des besoins professionnels, l’autre pour tous les autres cas (entreprises, professionnels)."}}, {"@type": "Question", "name": "Quel est le taux de l’intérêt légal au 2e semestre 2026 ?", "acceptedAnswer": {"@type": "Answer", "text": "6,84 % quand le créancier est un particulier, 2,75 % dans les autres cas. Les taux du 1er semestre 2027 n’étaient pas publiés à la date de vérification."}}, {"@type": "Question", "name": "À partir de quand les intérêts courent-ils ?", "acceptedAnswer": {"@type": "Answer", "text": "À partir du lendemain du point de départ, par exemple la date de la mise en demeure ou celle fixée par le jugement, et jusqu’au jour du paiement."}}, {"@type": "Question", "name": "Comment se calculent les intérêts ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque jour est compté au taux annuel de son semestre : somme due × taux × jours ÷ 365, même en année bissextile. Exemple : 10 000 € réclamés par une entreprise avec intérêts à compter du 15 mars 2025 et payés le 15 mars 2026 produisent 301,01 € d’intérêts."}}, {"@type": "Question", "name": "Intérêts au taux légal ou pénalités de retard ?", "acceptedAnswer": {"@type": "Answer", "text": "Les pénalités de retard entre professionnels suivent d’autres règles : cet outil ne les calcule pas, utilisez le calculateur de pénalités de retard."}}]}</script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Calculateur d’intérêts au taux légal">
-<meta property="og:description" content="Intérêts au taux de l’intérêt légal sur une somme due, semestre par semestre : taux du créancier particulier ou des autres cas, base 365 jours.">
+<meta property="og:title" content="Comment calculer les intérêts au taux légal d’une somme due">
+<meta property="og:description" content="Comment calculer les intérêts au taux légal d’une somme due : taux de chaque semestre, créancier particulier ou professionnel, base de 365 jours, exemple chiffré.">
 <meta property="og:url" content="https://expertise-augmentee.fr/outils/interets-taux-legal.html">
 <meta property="og:image" content="https://expertise-augmentee.fr/logo-expertise-augmentee.png">
 <meta property="og:locale" content="fr_FR">
@@ -32,8 +33,9 @@
 </div>
 </header>
 <main id="contenu">
+<nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../index.html">Accueil</a></li><li><a href="index.html">Outils</a></li><li aria-current="page">Intérêts au taux légal</li></ol></nav>
   <p class="surtitre">Outil gratuit · Le chiffre et le droit</p>
-  <h1>Intérêts au taux légal</h1>
+  <h1>Calculer les intérêts au taux légal d’une somme due</h1>
   <p class="chapo">Une somme d’argent payée en retard peut produire des intérêts au taux de l’intérêt légal, par exemple après une mise en demeure ou une décision de justice. Ce taux change chaque semestre et diffère selon que le créancier est un particulier ou non.</p>
   <p class="avertissement">Outil indicatif, la source officielle fait foi.</p>
 
@@ -96,6 +98,30 @@
   <h2>Méthode</h2>
   <p>Les intérêts courent du lendemain du point de départ jusqu’au jour du paiement. Chaque jour est compté au taux annuel du semestre auquel il appartient&#8239;: somme due × taux × jours ÷ <span data-valeur="taux_legal_base_jours">365 jours</span>, même en année bissextile.</p>
   <p>Non traités&#8239;: la majoration de <span data-valeur="taux_legal_majoration_points">5 points</span> qui s’applique deux mois après qu’une décision de justice est devenue exécutoire, la capitalisation des intérêts (anatocisme), les paiements partiels, et les pénalités de retard entre professionnels, qui suivent d’autres règles (voir le <a href="penalites-retard.html">calculateur de pénalités de retard</a>).</p>
+
+  <section aria-labelledby="titre-faq">
+    <h2 id="titre-faq">Questions fréquentes</h2>
+    <h3>Pourquoi y a-t-il deux taux de l’intérêt légal&#8239;?</h3>
+    <p>Deux taux sont publiés pour chaque semestre&#8239;: l’un quand le créancier est une personne physique qui n’agit pas pour des besoins professionnels, l’autre pour tous les autres cas (entreprises, professionnels).</p>
+    <h3>Quel est le taux de l’intérêt légal au 2e semestre 2026&#8239;?</h3>
+    <p>6,84&nbsp;% quand le créancier est un particulier, 2,75&nbsp;% dans les autres cas. Les taux du 1er semestre 2027 n’étaient pas publiés à la date de vérification.</p>
+    <h3>À partir de quand les intérêts courent-ils&#8239;?</h3>
+    <p>À partir du lendemain du point de départ, par exemple la date de la mise en demeure ou celle fixée par le jugement, et jusqu’au jour du paiement.</p>
+    <h3>Comment se calculent les intérêts&#8239;?</h3>
+    <p>Chaque jour est compté au taux annuel de son semestre&#8239;: somme due × taux × jours ÷ 365, même en année bissextile. Exemple&#8239;: 10&#8239;000&nbsp;€ réclamés par une entreprise avec intérêts à compter du 15 mars 2025 et payés le 15 mars 2026 produisent 301,01&nbsp;€ d’intérêts.</p>
+    <h3>Intérêts au taux légal ou pénalités de retard&#8239;?</h3>
+    <p>Les pénalités de retard entre professionnels suivent d’autres règles&#8239;: cet outil ne les calcule pas, utilisez le calculateur de pénalités de retard.</p>
+  </section>
+
+  <section aria-labelledby="titre-voisins">
+    <h2 id="titre-voisins">Outils voisins</h2>
+    <ul>
+      <li><a href="penalites-retard.html">Pénalités de retard de paiement</a>&#8239;: pénalités et indemnité de 40&nbsp;€ d’une facture payée en retard.</li>
+      <li><a href="delai-paiement.html">Date limite de paiement</a>&#8239;: l’échéance légale d’une facture entre professionnels.</li>
+      <li><a href="jours-ouvres.html">Jours ouvrés et jours ouvrables</a>&#8239;: compter les jours entre deux dates, jours fériés écartés.</li>
+    </ul>
+    <p><a href="index.html">Tous les outils</a></p>
+  </section>
 
   <section class="sources" aria-labelledby="titre-sources">
     <h2 id="titre-sources">Sources, vérifiées le 8&nbsp;décembre 2026</h2>

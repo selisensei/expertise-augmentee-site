@@ -486,9 +486,9 @@ window.EA_DONNEES = {
       "valeur": 20,
       "unite": "%",
       "texte": "20 %",
-      "precision": "Applicable depuis l’imposition des revenus de 2020 (CGI, annexe IV, article 6 B). Le simulateur d’impots.gouv.fr la réserve aux véhicules 100 % électriques.",
-      "source_url": "https://bofip.impots.gouv.fr/bofip/2185-PGP.html/identifiant=BOI-BAREME-000001-20230720",
-      "source_titre": "BOFiP, BOI-BAREME-000001 du 20 juillet 2023, barèmes d’évaluation forfaitaire du prix de revient kilométrique",
+      "precision": "Applicable depuis l’imposition des revenus de 2020 (CGI, annexe IV, article 6 B, II). Elle s’applique au montant calculé avec tout le barème du I : automobiles, motocyclettes et cyclomoteurs 100 % électriques.",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043158349/",
+      "source_titre": "Légifrance, Code général des impôts, annexe IV, article 6 B (version en vigueur depuis le 8 avril 2023)",
       "verifie_le": "2026-12-08"
     },
     "licenciement_anciennete_min_mois": {
@@ -658,8 +658,8 @@ window.EA_DONNEES = {
       "unite": "coefficient",
       "texte": "1,25",
       "precision": "Article 39 A du CGI : taux dégressif = taux linéaire × coefficient.",
-      "source_url": "https://bofip.impots.gouv.fr/bofip/4699-PGP.html/identifiant=BOI-BIC-AMT-20-20-30-20120912",
-      "source_titre": "BOFiP, BOI-BIC-AMT-20-20-30, taux de l’amortissement dégressif",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037987291",
+      "source_titre": "Légifrance, Code général des impôts, article 39 A (version en vigueur depuis le 31 décembre 2018)",
       "verifie_le": "2026-12-08"
     },
     "amort_coef_5_6": {
@@ -667,8 +667,8 @@ window.EA_DONNEES = {
       "valeur": 1.75,
       "unite": "coefficient",
       "texte": "1,75",
-      "source_url": "https://bofip.impots.gouv.fr/bofip/4699-PGP.html/identifiant=BOI-BIC-AMT-20-20-30-20120912",
-      "source_titre": "BOFiP, BOI-BIC-AMT-20-20-30, taux de l’amortissement dégressif",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037987291",
+      "source_titre": "Légifrance, Code général des impôts, article 39 A (version en vigueur depuis le 31 décembre 2018)",
       "verifie_le": "2026-12-08"
     },
     "amort_coef_plus_6": {
@@ -676,8 +676,8 @@ window.EA_DONNEES = {
       "valeur": 2.25,
       "unite": "coefficient",
       "texte": "2,25",
-      "source_url": "https://bofip.impots.gouv.fr/bofip/4699-PGP.html/identifiant=BOI-BIC-AMT-20-20-30-20120912",
-      "source_titre": "BOFiP, BOI-BIC-AMT-20-20-30, taux de l’amortissement dégressif",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037987291",
+      "source_titre": "Légifrance, Code général des impôts, article 39 A (version en vigueur depuis le 31 décembre 2018)",
       "verifie_le": "2026-12-08"
     },
     "is_taux_normal": {
@@ -701,9 +701,9 @@ window.EA_DONNEES = {
       "libelle": "Impôt sur les sociétés : plafond de bénéfice imposé au taux réduit, par période de 12 mois",
       "valeur": 42500,
       "unite": "€",
-      "precision": "Ramené au prorata pour un exercice plus court ou plus long que 12 mois.",
-      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23575",
-      "source_titre": "Entreprendre.Service-Public, Impôt sur les sociétés (IS) : taux, déclaration, paiement",
+      "precision": "Ramené au prorata pour un exercice plus court ou plus long que 12 mois. Montant inchangé dans l’article 219 du CGI en vigueur au 8 décembre 2026 ; la loi de finances pour 2027 n’était pas publiée à cette date.",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046868562",
+      "source_titre": "Légifrance, Code général des impôts, article 219 (version en vigueur depuis le 21 février 2026)",
       "verifie_le": "2026-12-08"
     },
     "is_ca_max_reduit": {
