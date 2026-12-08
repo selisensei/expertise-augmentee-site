@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jours ouvrés et jours ouvrables, L’Expertise Augmentée</title>
+<meta name="description" content="Compter les jours ouvrés ou ouvrables entre deux dates, ou trouver la date après un nombre de jours ouvrés, jours fériés français et Alsace-Moselle compris.">
+<link rel="canonical" href="https://expertise-augmentee.fr/outils/jours-ouvres.html">
+<link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jours ouvrés et jours ouvrables">
+<meta property="og:description" content="Compter les jours ouvrés ou ouvrables entre deux dates, ou trouver la date après un nombre de jours ouvrés, jours fériés français et Alsace-Moselle compris.">
+<meta property="og:url" content="https://expertise-augmentee.fr/outils/jours-ouvres.html">
+<meta property="og:image" content="https://expertise-augmentee.fr/logo-expertise-augmentee.png">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="L’Expertise Augmentée">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="L’Expertise Augmentée" href="../flux.xml">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="page">
+<header class="entete">
+<div class="entete-interne">
+  <a class="logo" href="../index.html"><picture><source type="image/webp" srcset="../logo-entete.webp"><img src="../logo-expertise-augmentee.png" alt="L’Expertise Augmentée, accueil" width="74" height="71"></picture><span class="marque" aria-hidden="true">L’Expertise Augmentée</span></a>
+  <nav class="menu" aria-label="Navigation principale"><ul><li><a href="../publications/index.html">Publications</a></li><li><a href="../rubriques/index.html">Rubriques</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../outils/index.html" aria-current="page">Outils</a></li><li><a href="../pour/index.html">Pour vous</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../a-propos.html">À propos</a></li><li><a href="../suivre.html">Suivre</a></li></ul></nav>
+  <details class="menu-mobile"><summary>Menu</summary><nav aria-label="Navigation principale (mobile)"><ul><li><a href="../publications/index.html">Publications</a></li><li><a href="../rubriques/index.html">Rubriques</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../outils/index.html" aria-current="page">Outils</a></li><li><a href="../pour/index.html">Pour vous</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../a-propos.html">À propos</a></li><li><a href="../suivre.html">Suivre</a></li></ul></nav></details>
+</div>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../index.html">Accueil</a></li><li><a href="index.html">Outils</a></li><li aria-current="page">Jours ouvrés et jours ouvrables</li></ol></nav>
+  <p class="surtitre">Outil gratuit · Le chiffre et le droit</p>
+  <h1>Jours ouvrés et jours ouvrables</h1>
+  <p class="chapo">Préavis, congés, délais de procédure ou de livraison&#8239;: comptez les jours ouvrés (du lundi au vendredi) ou ouvrables (du lundi au samedi) entre deux dates, ou trouvez la date qui tombe après un nombre de jours. Les jours fériés légaux sont écartés automatiquement.</p>
+  <p class="avertissement">Outil indicatif, la source officielle fait foi.</p>
+
+  <form id="formulaire" novalidate>
+    <fieldset>
+      <legend>Que cherchez-vous&#8239;?</legend>
+      <div class="choix" role="radiogroup" aria-label="Type de calcul">
+        <label><input type="radio" name="mode" value="compter" checked> Le nombre de jours entre deux dates</label>
+        <label><input type="radio" name="mode" value="ajouter"> La date après un nombre de jours</label>
+      </div>
+      <div class="choix" role="radiogroup" aria-label="Jours comptés">
+        <label><input type="radio" name="type" value="ouvres" checked> Jours ouvrés&#8239;: du lundi au vendredi</label>
+        <label><input type="radio" name="type" value="ouvrables"> Jours ouvrables&#8239;: du lundi au samedi</label>
+      </div>
+      <label><input type="checkbox" name="alsace"> Alsace-Moselle (<span data-valeur="ferie_alsace_moselle">2 jours de plus</span>)</label>
+    </fieldset>
+    <fieldset>
+      <legend>Les dates</legend>
+      <div class="champ">
+        <label for="debut">Date de départ</label>
+        <input id="debut" name="debut" type="date" value="2027-01-04">
+      </div>
+      <div class="champ" id="champ-fin">
+        <label for="fin">Date de fin (incluse)</label>
+        <input id="fin" name="fin" type="date" value="2027-01-31">
+      </div>
+      <div class="champ" id="champ-n">
+        <label for="n">Nombre de jours</label>
+        <input id="n" name="n" type="number" inputmode="numeric" min="1" max="2000" step="1" value="10">
+        <span class="aide">Le décompte commence le lendemain de la date de départ.</span>
+      </div>
+    </fieldset>
+    <button type="submit">Calculer</button>
+  </form>
+
+  <section id="resultat" class="resultat" hidden aria-live="polite" tabindex="-1">
+    <h2>Résultat</h2>
+    <div id="resultat-contenu"></div>
+  </section>
+
+  <h2>Les jours fériés pris en compte</h2>
+  <p><span data-valeur="ferie_liste">11 jours fériés</span>&#8239;: 1er&nbsp;janvier, lundi de Pâques, 1er&nbsp;mai, 8&nbsp;mai, Ascension, lundi de Pentecôte, 14&nbsp;juillet, 15&nbsp;août, 1er&nbsp;novembre, 11&nbsp;novembre et 25&nbsp;décembre. Les dates mobiles sont calculées à partir de Pâques. En Alsace-Moselle s’ajoutent le Vendredi saint et le 26&nbsp;décembre.</p>
+  <p>Le lundi de Pentecôte reste un jour férié, même s’il sert souvent de journée de solidarité&#8239;: si votre entreprise le travaille, ajoutez un jour au résultat. Une convention collective ou un usage peut aussi rendre chômés d’autres jours.</p>
+
+  <h2>Ouvrés ou ouvrables&#8239;?</h2>
+  <ul>
+    <li><strong>Jours ouvrables</strong>&#8239;: tous les jours de la semaine sauf le dimanche et les jours fériés chômés. C’est l’unité légale des congés payés (30 jours ouvrables par an).</li>
+    <li><strong>Jours ouvrés</strong>&#8239;: les jours effectivement travaillés dans l’entreprise, en général du lundi au vendredi.</li>
+  </ul>
+  <p>Les délais de procédure ont leurs propres règles de computation (un délai qui expire un samedi, un dimanche ou un jour férié est prorogé au premier jour ouvrable suivant)&#8239;: vérifiez le texte qui fixe votre délai.</p>
+
+  <section class="sources" aria-labelledby="titre-sources">
+    <h2 id="titre-sources">Sources, vérifiées le 8&nbsp;décembre 2026</h2>
+    <ul id="liste-sources" data-cles="ferie_liste ferie_alsace_moselle"></ul>
+  </section>
+</main>
+<footer class="pied">
+<div class="pied-interne">
+<div class="pied-colonnes">
+  <div><p class="marque-pied">L’Expertise Augmentée</p><p>Le chiffre, le droit et l’IA, décodés du lundi au vendredi, à partir des sources officielles.</p></div>
+  <nav aria-label="Lire"><h2>Lire</h2><ul><li><a href="../publications/index.html">Les publications</a></li><li><a href="../rubriques/index.html">Les rubriques</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../fiches/index.html">Fiches pratiques</a></li><li><a href="../glossaire.html">Glossaire</a></li><li><a href="../pour/index.html">Pour vous</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../flux.xml">Flux Atom</a></li></ul></nav>
+  <nav aria-label="Outils"><h2>Outils</h2><ul><li><a href="../outils/index.html">Tous les outils</a></li><li><a href="../outils/facture-electronique.html">Compte à rebours de la facture électronique</a></li><li><a href="../outils/penalites-retard.html">Pénalités de retard de paiement</a></li><li><a href="../outils/franchise-tva.html">Franchise en base de TVA</a></li><li><a href="../outils/indemnites-kilometriques.html">Indemnités kilométriques</a></li><li><a href="../outils/indemnite-licenciement.html">Indemnité légale de licenciement</a></li><li><a href="../outils/interets-taux-legal.html">Intérêts au taux légal</a></li></ul></nav>
+  <nav class="liens-legaux" aria-label="Informations"><h2>Informations</h2><ul><li><a href="../a-propos.html">À propos</a></li><li><a href="../methode.html">Méthode et IA</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../suivre.html">Suivre le média</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li><li><a href="../confidentialite.html">Confidentialité</a></li></ul></nav>
+</div>
+<p class="discret">L’IA rédige, les sources officielles font foi. Aucun cookie, aucune mesure d’audience, aucune ressource extérieure.</p>
+</div>
+</footer>
+</div>
+<script src="../donnees.js"></script>
+<script src="../commun.js"></script>
+<script src="jours-ouvres.js"></script>
+</body>
+</html>

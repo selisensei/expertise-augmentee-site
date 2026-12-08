@@ -245,3 +245,26 @@ footer.pied .discret { color: var(--signal); font-size: var(--step-m1); border-t
   main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
   aside, .source-officielle, ul.chiffres li, .resultat { break-inside: avoid; }
 }
+
+/* --- Ressources (8/12/2026) : check-lists des fiches pratiques, glossaire, impression --- */
+ul.checklist { list-style: none; padding: 0; margin: 0 0 var(--space-m); max-width: var(--mesure); }
+ul.checklist li { border-bottom: 1px solid var(--brume); }
+ul.checklist label { display: flex; gap: var(--space-xs); align-items: flex-start; min-height: 44px; padding: var(--space-2xs) 0; cursor: pointer; }
+ul.checklist input { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.2rem; accent-color: var(--trajectoire); }
+ul.checklist label:has(input:checked) { color: var(--nuit); text-decoration: line-through; text-decoration-color: var(--signal); }
+nav.lettres ul { list-style: none; padding: 0; margin: 0 0 var(--space-m); display: flex; flex-wrap: wrap; gap: var(--space-3xs); max-width: none; }
+nav.lettres a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border: 2px solid var(--brume); border-radius: var(--rayon); text-decoration: none; font-weight: 600; }
+nav.lettres a:hover { border-color: var(--trajectoire); }
+dl.glossaire { max-width: var(--mesure); margin: 0 0 var(--space-m); }
+dl.glossaire dt { font-weight: 700; margin-top: var(--space-s); scroll-margin-top: var(--space-m); }
+dl.glossaire dd { margin: var(--space-3xs) 0 0; }
+dl.glossaire dt:target { color: var(--trajectoire); }
+
+@media print {
+  header.entete, footer.pied, nav.ariane, nav.lettres, .saut, button, .actions { display: none !important; }
+  body { font-size: 11pt; }
+  a { color: inherit; text-decoration: none; }
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
+  ul.checklist label { min-height: 0; text-decoration: none !important; }
+  aside.decider { border: 1px solid var(--nuit); }
+}

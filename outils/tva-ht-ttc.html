@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertisseur HT, TVA et TTC, L’Expertise Augmentée</title>
+<meta name="description" content="Passer d’un montant hors taxes à un montant toutes taxes comprises, et inversement, aux taux de TVA de 20 %, 10 %, 5,5 % et 2,1 %.">
+<link rel="canonical" href="https://expertise-augmentee.fr/outils/tva-ht-ttc.html">
+<link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Convertisseur HT, TVA et TTC">
+<meta property="og:description" content="Passer d’un montant hors taxes à un montant toutes taxes comprises, et inversement, aux taux de TVA de 20 %, 10 %, 5,5 % et 2,1 %.">
+<meta property="og:url" content="https://expertise-augmentee.fr/outils/tva-ht-ttc.html">
+<meta property="og:image" content="https://expertise-augmentee.fr/logo-expertise-augmentee.png">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="L’Expertise Augmentée">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="L’Expertise Augmentée" href="../flux.xml">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="page">
+<header class="entete">
+<div class="entete-interne">
+  <a class="logo" href="../index.html"><picture><source type="image/webp" srcset="../logo-entete.webp"><img src="../logo-expertise-augmentee.png" alt="L’Expertise Augmentée, accueil" width="74" height="71"></picture><span class="marque" aria-hidden="true">L’Expertise Augmentée</span></a>
+  <nav class="menu" aria-label="Navigation principale"><ul><li><a href="../publications/index.html">Publications</a></li><li><a href="../rubriques/index.html">Rubriques</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../outils/index.html" aria-current="page">Outils</a></li><li><a href="../pour/index.html">Pour vous</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../a-propos.html">À propos</a></li><li><a href="../suivre.html">Suivre</a></li></ul></nav>
+  <details class="menu-mobile"><summary>Menu</summary><nav aria-label="Navigation principale (mobile)"><ul><li><a href="../publications/index.html">Publications</a></li><li><a href="../rubriques/index.html">Rubriques</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../outils/index.html" aria-current="page">Outils</a></li><li><a href="../pour/index.html">Pour vous</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../a-propos.html">À propos</a></li><li><a href="../suivre.html">Suivre</a></li></ul></nav></details>
+</div>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../index.html">Accueil</a></li><li><a href="index.html">Outils</a></li><li aria-current="page">Convertisseur HT, TVA et TTC</li></ol></nav>
+  <p class="surtitre">Outil gratuit · Le chiffre et le droit</p>
+  <h1>Convertisseur HT, TVA et TTC</h1>
+  <p class="chapo">Pour un devis, une facture ou un contrôle de note de frais&#8239;: retrouvez le hors taxes, la TVA et le toutes taxes comprises en un clic, à chacun des quatre taux applicables en France métropolitaine.</p>
+  <p class="avertissement">Outil indicatif, la source officielle fait foi.</p>
+
+  <form id="formulaire" novalidate>
+    <fieldset>
+      <legend>Le montant</legend>
+      <div class="champ">
+        <label for="montant">Montant (€)</label>
+        <input id="montant" name="montant" type="number" inputmode="decimal" min="0" step="0.01" required value="1000">
+      </div>
+      <div class="choix" role="radiogroup" aria-label="Nature du montant saisi">
+        <label><input type="radio" name="sens" value="ht" checked> Ce montant est hors taxes (HT)</label>
+        <label><input type="radio" name="sens" value="ttc"> Ce montant est toutes taxes comprises (TTC)</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Le taux de TVA</legend>
+      <div class="choix" role="radiogroup" aria-label="Taux de TVA">
+        <label><input type="radio" name="taux" value="normal" checked> Taux normal, <span data-valeur="tva_taux_normal">20 %</span></label>
+        <label><input type="radio" name="taux" value="intermediaire"> Taux intermédiaire, <span data-valeur="tva_taux_intermediaire">10 %</span></label>
+        <label><input type="radio" name="taux" value="reduit"> Taux réduit, <span data-valeur="tva_taux_reduit">5,5 %</span></label>
+        <label><input type="radio" name="taux" value="particulier"> Taux particulier, <span data-valeur="tva_taux_particulier">2,1 %</span></label>
+      </div>
+    </fieldset>
+    <button type="submit">Calculer</button>
+  </form>
+
+  <section id="resultat" class="resultat" hidden aria-live="polite" tabindex="-1">
+    <h2>Résultat</h2>
+    <div id="resultat-contenu"></div>
+  </section>
+
+  <h2>Quel taux pour quelle opération&#8239;?</h2>
+  <table>
+    <caption>Les quatre taux en France métropolitaine</caption>
+    <thead><tr><th scope="col">Taux</th><th scope="col">Exemples d’opérations</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span data-valeur="tva_taux_normal">20 %</span></th><td>La plupart des ventes de biens et des prestations de services, dont les honoraires des cabinets.</td></tr>
+      <tr><th scope="row"><span data-valeur="tva_taux_intermediaire">10 %</span></th><td>Restauration, hébergement, transport de voyageurs, certains travaux dans les logements.</td></tr>
+      <tr><th scope="row"><span data-valeur="tva_taux_reduit">5,5 %</span></th><td>La plupart des produits alimentaires, certains travaux de rénovation énergétique.</td></tr>
+      <tr><th scope="row"><span data-valeur="tva_taux_particulier">2,1 %</span></th><td>Médicaments remboursables, presse.</td></tr>
+    </tbody>
+  </table>
+  <p>Les départements d’outre-mer appliquent d’autres taux. Le taux dépend de chaque opération&#8239;: vérifiez-le sur la fiche officielle avant de facturer. Si votre entreprise bénéficie de la franchise en base, vous ne facturez pas de TVA&#8239;: voir l’outil <a href="franchise-tva.html">franchise en base de TVA</a>.</p>
+
+  <h2>Méthode</h2>
+  <ul>
+    <li>Du HT au TTC&#8239;: TVA = HT × taux, puis TTC = HT + TVA.</li>
+    <li>Du TTC au HT&#8239;: HT = TTC ÷ (1 + taux), puis TVA = TTC − HT.</li>
+  </ul>
+  <p>Exemple&#8239;: 1&#8239;200&nbsp;€ TTC au taux normal donnent 1&#8239;000&nbsp;€ HT et 200&nbsp;€ de TVA. Chaque montant est arrondi au centime.</p>
+
+  <section class="sources" aria-labelledby="titre-sources">
+    <h2 id="titre-sources">Sources, vérifiées le 8&nbsp;décembre 2026</h2>
+    <ul id="liste-sources" data-cles="tva_taux_normal tva_taux_intermediaire tva_taux_reduit tva_taux_particulier"></ul>
+  </section>
+</main>
+<footer class="pied">
+<div class="pied-interne">
+<div class="pied-colonnes">
+  <div><p class="marque-pied">L’Expertise Augmentée</p><p>Le chiffre, le droit et l’IA, décodés du lundi au vendredi, à partir des sources officielles.</p></div>
+  <nav aria-label="Lire"><h2>Lire</h2><ul><li><a href="../publications/index.html">Les publications</a></li><li><a href="../rubriques/index.html">Les rubriques</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../fiches/index.html">Fiches pratiques</a></li><li><a href="../glossaire.html">Glossaire</a></li><li><a href="../pour/index.html">Pour vous</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../flux.xml">Flux Atom</a></li></ul></nav>
+  <nav aria-label="Outils"><h2>Outils</h2><ul><li><a href="../outils/index.html">Tous les outils</a></li><li><a href="../outils/facture-electronique.html">Compte à rebours de la facture électronique</a></li><li><a href="../outils/penalites-retard.html">Pénalités de retard de paiement</a></li><li><a href="../outils/franchise-tva.html">Franchise en base de TVA</a></li><li><a href="../outils/indemnites-kilometriques.html">Indemnités kilométriques</a></li><li><a href="../outils/indemnite-licenciement.html">Indemnité légale de licenciement</a></li><li><a href="../outils/interets-taux-legal.html">Intérêts au taux légal</a></li></ul></nav>
+  <nav class="liens-legaux" aria-label="Informations"><h2>Informations</h2><ul><li><a href="../a-propos.html">À propos</a></li><li><a href="../methode.html">Méthode et IA</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../suivre.html">Suivre le média</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li><li><a href="../confidentialite.html">Confidentialité</a></li></ul></nav>
+</div>
+<p class="discret">L’IA rédige, les sources officielles font foi. Aucun cookie, aucune mesure d’audience, aucune ressource extérieure.</p>
+</div>
+</footer>
+</div>
+<script src="../donnees.js"></script>
+<script src="../commun.js"></script>
+<script src="tva-ht-ttc.js"></script>
+</body>
+</html>

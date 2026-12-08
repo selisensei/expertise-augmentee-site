@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taille de la société et commissaire aux comptes, L’Expertise Augmentée</title>
+<meta name="description" content="Savoir si une société est une micro, petite, moyenne ou grande entreprise au sens du Code de commerce, et si la nomination d’un commissaire aux comptes est obligatoire.">
+<link rel="canonical" href="https://expertise-augmentee.fr/outils/taille-entreprise.html">
+<link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Taille de la société et commissaire aux comptes">
+<meta property="og:description" content="Savoir si une société est une micro, petite, moyenne ou grande entreprise au sens du Code de commerce, et si la nomination d’un commissaire aux comptes est obligatoire.">
+<meta property="og:url" content="https://expertise-augmentee.fr/outils/taille-entreprise.html">
+<meta property="og:image" content="https://expertise-augmentee.fr/logo-expertise-augmentee.png">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="L’Expertise Augmentée">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="L’Expertise Augmentée" href="../flux.xml">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="page">
+<header class="entete">
+<div class="entete-interne">
+  <a class="logo" href="../index.html"><picture><source type="image/webp" srcset="../logo-entete.webp"><img src="../logo-expertise-augmentee.png" alt="L’Expertise Augmentée, accueil" width="74" height="71"></picture><span class="marque" aria-hidden="true">L’Expertise Augmentée</span></a>
+  <nav class="menu" aria-label="Navigation principale"><ul><li><a href="../publications/index.html">Publications</a></li><li><a href="../rubriques/index.html">Rubriques</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../outils/index.html" aria-current="page">Outils</a></li><li><a href="../pour/index.html">Pour vous</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../a-propos.html">À propos</a></li><li><a href="../suivre.html">Suivre</a></li></ul></nav>
+  <details class="menu-mobile"><summary>Menu</summary><nav aria-label="Navigation principale (mobile)"><ul><li><a href="../publications/index.html">Publications</a></li><li><a href="../rubriques/index.html">Rubriques</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../outils/index.html" aria-current="page">Outils</a></li><li><a href="../pour/index.html">Pour vous</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../a-propos.html">À propos</a></li><li><a href="../suivre.html">Suivre</a></li></ul></nav></details>
+</div>
+</header>
+<main id="contenu">
+<nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../index.html">Accueil</a></li><li><a href="index.html">Outils</a></li><li aria-current="page">Taille de la société et commissaire aux comptes</li></ol></nav>
+  <p class="surtitre">Outil gratuit · Le chiffre et le droit</p>
+  <h1>Taille de la société et commissaire aux comptes</h1>
+  <p class="chapo">Trois chiffres suffisent&#8239;: total du bilan, chiffre d’affaires et effectif. L’outil donne la catégorie de la société au sens du Code de commerce, relevée en 2024, et vous dit si un commissaire aux comptes est obligatoire.</p>
+  <p class="avertissement">Outil indicatif, la source officielle fait foi.</p>
+
+  <form id="formulaire" novalidate>
+    <fieldset>
+      <legend>Les chiffres du dernier exercice clos</legend>
+      <div class="champ">
+        <label for="bilan">Total du bilan (€)</label>
+        <input id="bilan" name="bilan" type="number" inputmode="decimal" min="0" step="1" required value="3000000">
+      </div>
+      <div class="champ">
+        <label for="ca">Chiffre d’affaires net hors taxes (€)</label>
+        <input id="ca" name="ca" type="number" inputmode="decimal" min="0" step="1" required value="6000000">
+      </div>
+      <div class="champ">
+        <label for="salaries">Nombre moyen de salariés</label>
+        <input id="salaries" name="salaries" type="number" inputmode="decimal" min="0" step="1" required value="25">
+      </div>
+    </fieldset>
+    <button type="submit">Déterminer</button>
+  </form>
+
+  <section id="resultat" class="resultat" hidden aria-live="polite" tabindex="-1">
+    <h2>Résultat</h2>
+    <div id="resultat-contenu"></div>
+  </section>
+
+  <h2>Les seuils</h2>
+  <p>Une société relève d’une catégorie tant qu’elle ne dépasse pas deux des trois seuils.</p>
+  <table>
+    <caption>Catégories de sociétés (article D230-1 du Code de commerce)</caption>
+    <thead><tr><th scope="col">Catégorie</th><th scope="col" class="nombre">Total du bilan</th><th scope="col" class="nombre">Chiffre d’affaires net</th><th scope="col" class="nombre">Salariés</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Micro-entreprise</th><td class="nombre" data-valeur="taille_micro_bilan">450 000 €</td><td class="nombre" data-valeur="taille_micro_ca">900 000 €</td><td class="nombre" data-valeur="taille_micro_salaries">10</td></tr>
+      <tr><th scope="row">Petite entreprise</th><td class="nombre" data-valeur="taille_petite_bilan">7 500 000 €</td><td class="nombre" data-valeur="taille_petite_ca">15 000 000 €</td><td class="nombre" data-valeur="taille_petite_salaries">50</td></tr>
+      <tr><th scope="row">Moyenne entreprise</th><td class="nombre" data-valeur="taille_moyenne_bilan">25 000 000 €</td><td class="nombre" data-valeur="taille_moyenne_ca">50 000 000 €</td><td class="nombre" data-valeur="taille_moyenne_salaries">250</td></tr>
+    </tbody>
+  </table>
+  <p>Commissaire aux comptes obligatoire dans une SA, une SAS, une SARL ou une SNC qui dépasse deux de ces trois seuils&#8239;: <span data-valeur="cac_seuil_bilan">5 000 000 €</span> de total du bilan, <span data-valeur="cac_seuil_ca">10 000 000 €</span> de chiffre d’affaires HT, <span data-valeur="cac_seuil_salaries">50 salariés</span>.</p>
+
+  <h2>Ce que la catégorie change</h2>
+  <ul>
+    <li>La présentation des comptes annuels (bilan et compte de résultat simplifiés ou abrégés, annexe allégée).</li>
+    <li>La publicité des comptes&#8239;: une micro-entreprise peut demander que ses comptes annuels ne soient pas rendus publics, une petite entreprise que son compte de résultat ne le soit pas. Voir la fiche officielle sur le dépôt des comptes et la <a href="../fiches/cloture-annuelle.html">check-list de clôture</a>.</li>
+    <li>Le rapport de gestion et certaines obligations de durabilité, qui dépendent aussi de la taille.</li>
+  </ul>
+  <p>Seuils appréciés à la clôture&#8239;; une catégorie ne change qu’après deux exercices consécutifs au-dessus ou au-dessous des seuils. Les sociétés civiles et les groupes suivent d’autres seuils.</p>
+
+  <section class="sources" aria-labelledby="titre-sources">
+    <h2 id="titre-sources">Sources, vérifiées le 8&nbsp;décembre 2026</h2>
+    <ul id="liste-sources" data-cles="taille_micro_bilan taille_micro_ca taille_micro_salaries taille_petite_bilan taille_petite_ca taille_petite_salaries taille_moyenne_bilan taille_moyenne_ca taille_moyenne_salaries cac_seuil_bilan cac_seuil_ca cac_seuil_salaries"></ul>
+  </section>
+</main>
+<footer class="pied">
+<div class="pied-interne">
+<div class="pied-colonnes">
+  <div><p class="marque-pied">L’Expertise Augmentée</p><p>Le chiffre, le droit et l’IA, décodés du lundi au vendredi, à partir des sources officielles.</p></div>
+  <nav aria-label="Lire"><h2>Lire</h2><ul><li><a href="../publications/index.html">Les publications</a></li><li><a href="../rubriques/index.html">Les rubriques</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../fiches/index.html">Fiches pratiques</a></li><li><a href="../glossaire.html">Glossaire</a></li><li><a href="../pour/index.html">Pour vous</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../flux.xml">Flux Atom</a></li></ul></nav>
+  <nav aria-label="Outils"><h2>Outils</h2><ul><li><a href="../outils/index.html">Tous les outils</a></li><li><a href="../outils/facture-electronique.html">Compte à rebours de la facture électronique</a></li><li><a href="../outils/penalites-retard.html">Pénalités de retard de paiement</a></li><li><a href="../outils/franchise-tva.html">Franchise en base de TVA</a></li><li><a href="../outils/indemnites-kilometriques.html">Indemnités kilométriques</a></li><li><a href="../outils/indemnite-licenciement.html">Indemnité légale de licenciement</a></li><li><a href="../outils/interets-taux-legal.html">Intérêts au taux légal</a></li></ul></nav>
+  <nav class="liens-legaux" aria-label="Informations"><h2>Informations</h2><ul><li><a href="../a-propos.html">À propos</a></li><li><a href="../methode.html">Méthode et IA</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../suivre.html">Suivre le média</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li><li><a href="../confidentialite.html">Confidentialité</a></li></ul></nav>
+</div>
+<p class="discret">L’IA rédige, les sources officielles font foi. Aucun cookie, aucune mesure d’audience, aucune ressource extérieure.</p>
+</div>
+</footer>
+</div>
+<script src="../donnees.js"></script>
+<script src="../commun.js"></script>
+<script src="taille-entreprise.js"></script>
+</body>
+</html>
