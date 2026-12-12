@@ -8,6 +8,42 @@
     if (texte) e.textContent = texte;
     return e;
   }
+  // Répéter les en-têtes dans les tableaux étroits sans dupliquer les valeurs ni les liens.
+  function presenter(table) {
+    if (!table.tHead || table.tHead.rows.length !== 1 || !table.tBodies.length) return;
+    const colonnes = Array.from(table.tHead.rows[0].cells, c => c.textContent.trim());
+    const lignes = Array.from(table.tBodies[0].rows);
+    if (colonnes.length < 3 || lignes.some(l => l.cells.length !== colonnes.length)) return;
+    table.classList.add("lecture-table");
+    table.setAttribute("role", "table");
+    for (const section of [table.tHead, table.tBodies[0]]) {
+      section.setAttribute("role", "rowgroup");
+      for (const ligne of section.rows) {
+        ligne.setAttribute("role", "row");
+        Array.from(ligne.cells).forEach((cellule, i) => {
+          if (section === table.tHead) {
+            cellule.setAttribute("role", "columnheader");
+            return;
+          }
+          cellule.setAttribute("role", cellule.tagName === "TH" ? "rowheader" : "cell");
+          const etiquette = element("span", colonnes[i]);
+          etiquette.className = "colonne";
+          etiquette.setAttribute("aria-hidden", "true");
+          cellule.prepend(etiquette);
+        });
+      }
+    }
+    const cadre = table.closest(".table-defilante");
+    if (cadre && table.caption) {
+      cadre.setAttribute("aria-label", table.caption.textContent.trim());
+      if (cadre.scrollWidth <= cadre.clientWidth) cadre.removeAttribute("tabindex");
+    }
+  }
+  // Les barèmes kilométriques sont assemblés lors de DOMContentLoaded.
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("main .table-defilante table").forEach(presenter);
+  });
+
   const outils = document.querySelector(".trouver-outil");
   if (outils) {
     const champ = outils.querySelector("input");

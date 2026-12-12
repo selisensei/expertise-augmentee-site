@@ -10,6 +10,13 @@
     }
     return d;
   }
+  function lirePassage(fragment, missions) {
+    if (fragment.length > 1024 || !/^[a-z]+~[a-f0-9]{16}(?:\.[a-f0-9]{16})*$/.test(fragment)) {
+      throw new Error("Étapes incompatibles");
+    }
+    const [mission, ids] = fragment.split("~");
+    return lireCopie(JSON.stringify({format:"ea-dossier-1", mission, fait:ids.split(".")}), missions);
+  }
   const questions = {
     factures: ["Qui vérifie la réception et qui peut le remplacer ?", "Comment retrouver une facture rejetée ?", "Quel test confirme le passage en comptabilité ?"],
     impayes: ["Quelles pièces établissent la créance et son échéance ?", "Quels échanges ont déjà eu lieu ?", "Qui décide de la prochaine relance ?"],
@@ -31,7 +38,7 @@
       ...(reste.length > 3 ? ["", "À programmer ensuite", ...reste.slice(3).map(t => "• " + t)] : [])
     ].join("\n");
   }
-  if (typeof module !== "undefined" && module.exports) module.exports = {lireCopie, ordreDuJour};
+  if (typeof module !== "undefined" && module.exports) module.exports = {lireCopie, ordreDuJour, lirePassage};
   if (typeof document === "undefined") return;
   const page = document.querySelector(".dossiers");
   const panneaux = Array.from(page.querySelectorAll(".mission"));
@@ -147,7 +154,27 @@
     history.replaceState(null, "", a.hash);
   }));
   window.addEventListener("hashchange", () => choisir(location.hash.slice(1)));
-  choisir(location.hash.slice(1));
+  const fragment = location.hash.slice(1);
+  if (fragment.includes("~")) {
+    const cle = fragment.split("~")[0];
+    choisir(cle);
+    try {
+      history.replaceState(null, "", "#" + actuel.id);
+    } catch {
+      location.replace("#" + actuel.id);
+    }
+    try {
+      const d = lirePassage(fragment, missions);
+      cases(actuel).forEach(c => { c.checked = d.fait.includes(c.value); });
+      modifier(actuel.id, true);
+      afficher();
+      message.textContent = "Étapes reprises depuis la fiche. Vérifiez les coches et enregistrez une copie.";
+    } catch {
+      message.textContent = "Étapes non reconnues. Revenez à la fiche pour vérifier vos choix.";
+    }
+  } else {
+    choisir(fragment);
+  }
   const petit = window.matchMedia("(max-width: 49rem)");
   const commandes = actions.querySelector(".commandes");
   commandes.open = !petit.matches;

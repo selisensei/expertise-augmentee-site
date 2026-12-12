@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 380" fill="#022150">
+<title>Le fichier de travail</title>
+<defs>
+ <pattern id="hachures" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0V5" stroke="#022150" stroke-width="1.3"/></pattern>
+ <pattern id="trame" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#035cf0"/></pattern>
+ <g id="fiche"><path d="M0 0h242v155H0z" fill="#fff" stroke="#022150" stroke-width="3"/><path d="M14 15h58v6H14zM14 28h114v3H14z"/><path d="M15 43h210M15 54h210M15 65h210M15 76h210M15 87h210M15 98h210M15 109h210M15 120h210M15 131h210M15 142h210M163 43v100M198 43v100" stroke="#92a2b6" stroke-width="1.5"/></g>
+</defs>
+<path d="M0 0H540V380H0z" fill="#e3e9f2"/>
+<circle cx="140" cy="170" r="134" fill="url(#trame)"/>
+<path d="m27 281 169 79h203l136-73-226-58z" fill="url(#hachures)"/>
+<path d="m91 161 159-78 220 70v135L307 364 91 291z"/>
+<g transform="matrix(.92 .31 -.09 .96 239 14)">
+ <path d="M153 0v-17h76V1" fill="#035cf0"/><use href="#fiche"/>
+</g>
+<g transform="matrix(.92 .31 -.065 .94 200 59)">
+ <path d="M86 0v-18h65V2" fill="#022150"/><use href="#fiche"/>
+</g>
+<g transform="matrix(.92 .31 -.06 .98 162 95)">
+ <path d="M12 0v-18h68V2" fill="#035cf0"/><use href="#fiche"/>
+</g>
+<g transform="matrix(.92 .31 -.05 .96 118 130)">
+ <use href="#fiche"/><path d="M185 15l8 7 19-25" stroke="#035cf0" fill="none" stroke-width="7"/>
+</g>
+<path d="m91 161 219 74v129L91 291z" fill="#035cf0"/>
+<path d="m310 235 160-82v135l-160 76z" fill="#022150"/>
+<path d="m316 239 147-75v119l-147 71z" fill="url(#trame)"/>
+<g transform="matrix(1 .334 0 1 152 215)">
+ <path d="M0 0H98V45H0z"/><path d="M6 6h86v33H6z" fill="#fff"/>
+ <path d="M17 16h65v4H17zM17 26h46v3H17z"/>
+ <path d="M30 61h38v10q0 11-19 11T30 71z"/>
+</g></svg>
