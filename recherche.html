@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recherche, L’Expertise Augmentée</title>
+<meta name="description" content="Rechercher sur L’Expertise Augmentée : publications parues, outils de calcul gratuits, fiches pratiques, repères et glossaire. Sans cookie ni suivi.">
+<link rel="canonical" href="https://expertise-augmentee.fr/recherche.html">
+<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Recherche">
+<meta property="og:description" content="Rechercher sur L’Expertise Augmentée : publications parues, outils de calcul gratuits, fiches pratiques, repères et glossaire. Sans cookie ni suivi.">
+<meta property="og:url" content="https://expertise-augmentee.fr/recherche.html">
+<meta property="og:image" content="https://expertise-augmentee.fr/logo-expertise-augmentee.png">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="L’Expertise Augmentée">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="L’Expertise Augmentée" href="flux.xml">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="page">
+<header class="entete">
+<div class="entete-interne">
+  <a class="logo" href="index.html"><picture><source type="image/webp" srcset="logo-entete.webp"><img src="logo-expertise-augmentee.png" alt="L’Expertise Augmentée, accueil" width="74" height="71"></picture><span class="marque" aria-hidden="true">L’Expertise Augmentée</span></a>
+  <nav class="menu" aria-label="Navigation principale"><ul><li><a href="publications/index.html">Analyses</a></li><li><a href="fiches/index.html">Fiches pratiques</a></li><li><a href="outils/index.html">Outils</a></li><li><a href="reperes/index.html">Repères</a></li><li><a href="lettre/index.html">La lettre</a></li><li><a href="recherche.html" aria-current="page">Rechercher</a></li></ul></nav>
+  <a class="mon-dossier" href="reperes/dossiers.html">Mon dossier</a>
+  <details class="menu-mobile"><summary>Menu</summary><nav aria-label="Navigation principale (mobile)"><ul><li><a href="publications/index.html">Analyses</a></li><li><a href="fiches/index.html">Fiches pratiques</a></li><li><a href="outils/index.html">Outils</a></li><li><a href="reperes/index.html">Repères</a></li><li><a href="lettre/index.html">La lettre</a></li><li><a href="recherche.html" aria-current="page">Rechercher</a></li></ul><a class="mon-dossier" href="reperes/dossiers.html">Mon dossier</a></nav></details>
+</div>
+</header>
+<script defer src="navigation.js" data-racine=""></script>
+<main id="contenu">
+  <nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Recherche</li></ol></nav>
+  <p class="surtitre">Recherche</p>
+  <h1>Assistant documentaire</h1>
+  <p class="chapo">Décrivez votre besoin. Le moteur rapproche votre question des fiches et des analyses du site, puis affiche les passages disponibles avec leurs sources. Les recherches restent sur cet appareil.</p>
+
+  <form id="form-recherche" role="search" action="recherche.html" method="get">
+    <div class="champ">
+      <label for="champ-recherche">Votre question ou vos mots-clés</label>
+      <input type="text" id="champ-recherche" name="q" inputmode="search" autocomplete="off" placeholder="Ex. : TVA, facture électronique, CFE, retard de paiement…">
+      <span class="aide">Les accents et la casse sont ignorés.</span>
+    </div>
+    <div class="actions" role="group" aria-label="Filtrer par type de contenu">
+      <button type="button" data-filtre="tout" aria-pressed="true">Tout</button>
+      <button type="button" data-filtre="publication" aria-pressed="false">Publications</button>
+      <button type="button" data-filtre="outil" aria-pressed="false">Outils</button>
+      <button type="button" data-filtre="fiche" aria-pressed="false">Fiches</button>
+      <button type="button" data-filtre="repere" aria-pressed="false">Repères</button>
+      <button type="button" data-filtre="glossaire" aria-pressed="false">Glossaire</button>
+    </div>
+  </form>
+
+  <div id="exemples" class="exemples" hidden>
+    <button type="button">Mon client ne paie pas</button>
+    <button type="button">Comment préparer mon bilan ?</button>
+    <button type="button">Quel délai pour recruter ?</button>
+    <button type="button">Comment recevoir mes factures ?</button>
+  </div>
+  <div id="reponse" class="decider" hidden aria-live="polite"></div>
+  <p id="statut-recherche" class="meta" role="status" aria-live="polite"></p>
+  <div id="resultats-recherche" class="grille"></div>
+  <button id="suite-recherche" aria-controls="resultats-recherche" type="button" class="bouton" hidden>Afficher la suite</button>
+
+  <p id="acces-direct" hidden><a href="outils/index.html">Outils</a> · <a href="fiches/index.html">Fiches</a> · <a href="publications/index.html">Publications</a> · <a href="glossaire.html">Glossaire</a></p>
+  <noscript>
+    <p class="alerte">Activez JavaScript pour utiliser la recherche instantanée, ou parcourez directement les <a href="publications/index.html">publications</a>, les <a href="outils/index.html">outils</a>, les <a href="fiches/index.html">fiches pratiques</a>, les <a href="reperes/index.html">repères</a> et le <a href="glossaire.html">glossaire</a>.</p>
+  </noscript>
+
+  <p class="avertissement">L’IA rédige, les sources officielles font foi. Relisez la source avant de décider. <a href="methode.html">Méthode et IA</a></p>
+</main>
+<footer class="pied">
+<div class="pied-interne">
+<div class="pied-colonnes">
+  <div><p class="marque-pied">L’Expertise Augmentée</p><p>Les décisions des cabinets et des directions financières, à partir des sources officielles.</p></div>
+  <nav aria-label="Lire"><h2>Lire</h2><ul><li><a href="publications/index.html">Les publications</a></li><li><a href="rubriques/index.html">Les rubriques</a></li><li><a href="reperes/index.html">Repères</a></li><li><a href="fiches/index.html">Fiches pratiques</a></li><li><a href="recherche.html">Rechercher</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="pour/index.html">Pour vous</a></li><li><a href="lettre/index.html">La lettre</a></li><li><a href="flux.xml">Flux Atom</a></li></ul></nav>
+  <nav aria-label="Outils"><h2>Outils</h2><ul><li><a href="outils/index.html">Tous les outils</a></li><li><a href="outils/facture-electronique.html">Compte à rebours de la facture électronique</a></li><li><a href="outils/penalites-retard.html">Pénalités de retard de paiement</a></li><li><a href="outils/franchise-tva.html">Franchise en base de TVA</a></li><li><a href="outils/indemnites-kilometriques.html">Indemnités kilométriques</a></li><li><a href="outils/indemnite-licenciement.html">Indemnité légale de licenciement</a></li><li><a href="outils/interets-taux-legal.html">Intérêts au taux légal</a></li></ul></nav>
+  <nav class="liens-legaux" aria-label="Informations"><h2>Informations</h2><ul><li><a href="a-propos.html">À propos</a></li><li><a href="methode.html">Méthode et IA</a></li><li><a href="contact.html">Contact</a></li><li><a href="suivre.html">Suivre le média</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul></nav>
+</div>
+<p class="discret">L’IA rédige, les sources officielles font foi. Aucun cookie, aucune mesure d’audience, aucune ressource extérieure.</p>
+</div>
+</footer>
+</div>
+<script src="recherche.js"></script>
+<script src="recherche-ui.js"></script>
+</body>
+</html>

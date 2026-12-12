@@ -47,12 +47,37 @@
     var liste = document.getElementById("liste-sources");
     if (liste) {
       var cles = liste.getAttribute("data-cles").split(/\s+/);
+      var series = liste.getAttribute("data-semestres");
+      if (series) {
+        series.split(" ").forEach(function (type) {
+          var references = tauxParSemestre(type);
+          Object.keys(references).forEach(function (s) {
+            if (cles.indexOf(references[s]) === -1) { cles.push(references[s]); }
+          });
+        });
+        var derniere = cles.map(function (cle) { return c(cle).verifie_le; }).sort().pop();
+        var titre = document.getElementById("titre-sources");
+        if (titre && derniere) { titre.textContent = "Sources, vérifiées le " + dateTexte(derniere); }
+      }
       liste.innerHTML = cles.map(function (k) {
         var v = c(k);
         return "<li><strong>" + echapper(v.libelle) + "</strong>" + NBSP + ": " + valeurTexte(k) + ". " + citation(k) + "</li>";
       }).join("");
     }
   }
-  window.EA = { c: c, nombre: nombre, euros: euros, eurosEntiers: eurosEntiers, pct: pct, dateIso: dateIso, dateTexte: dateTexte, echapper: echapper, citation: citation, valeurTexte: valeurTexte, remplir: remplir };
+  function tauxParSemestre(prefixe) {
+    var refs = {};
+    Object.keys(D.constantes).sort().forEach(function (cle) {
+      var m = /^(taux_legal_pro|taux_legal_part|bce_refi)_(\d{4})_s([12])$/.exec(cle);
+      if (!m || m[1].split("_").pop() !== prefixe) { return; }
+      var v = D.constantes[cle];
+      if (!v || !Number.isFinite(v.valeur) || v.unite !== "%" || !/^https:\/\/\S+$/.test(v.source_url) ||
+          !v.source_titre || !/^\d{4}-\d{2}-\d{2}$/.test(v.verifie_le) ||
+          !Number.isFinite(Date.parse(v.verifie_le)) || new Date(v.verifie_le).toISOString().slice(0, 10) !== v.verifie_le) { return; }
+      refs[m[2] + "-" + m[3]] = cle;
+    });
+    return refs;
+  }
+  window.EA = { tauxParSemestre: tauxParSemestre, c: c, nombre: nombre, euros: euros, eurosEntiers: eurosEntiers, pct: pct, dateIso: dateIso, dateTexte: dateTexte, echapper: echapper, citation: citation, valeurTexte: valeurTexte, remplir: remplir };
   document.addEventListener("DOMContentLoaded", remplir);
 })();

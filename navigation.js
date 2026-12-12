@@ -1,0 +1,180 @@
+/* Navigation enrichie à la demande. Les liens ordinaires restent disponibles sans script. */
+(function () {
+  "use strict";
+  const up = document.currentScript.dataset.racine;
+  const lots = 0;
+  function element(tag, texte) {
+    const e = document.createElement(tag);
+    if (texte) e.textContent = texte;
+    return e;
+  }
+  const outils = document.querySelector(".trouver-outil");
+  if (outils) {
+    const champ = outils.querySelector("input");
+    const groupes = Array.from(document.querySelectorAll("main ul.outils"));
+    const normaliser = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+      .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const termes = {"impayes":"retard", "impaye":"retard", "bilan":"comptabilite",
+      "vehicule":"kilometriques", "voiture":"kilometriques", "cac":"commissaire",
+      "is":"impot", "jours":"ouvres", "facturation":"facture"};
+    function filtrerOutils() {
+      const mots = normaliser(champ.value).split(" ").map(m => Object.hasOwn(termes, m) ? termes[m] : m);
+      let n = 0;
+      for (const groupe of groupes) {
+        const titre = groupe.previousElementSibling;
+        let visibles = 0;
+        for (const ligne of groupe.children) {
+          const texte = normaliser(ligne.textContent + " " + (mots.includes("facture") ? "" : titre.textContent));
+          ligne.hidden = !mots.every(m => texte.includes(m));
+          if (!ligne.hidden) visibles++;
+        }
+        titre.hidden = groupe.hidden = !visibles;
+        n += visibles;
+      }
+      outils.querySelector("[role=status]").textContent = n ?
+        n + (n === 1 ? " outil disponible" : " outils disponibles") : "Aucun outil trouvé. Essayez un autre mot ou affichez tous les outils.";
+    }
+    champ.addEventListener("input", filtrerOutils);
+    outils.querySelector("button").onclick = () => { champ.value = ""; filtrerOutils(); champ.focus(); };
+    outils.hidden = false;
+    window.addEventListener("hashchange", () => { champ.value = ""; filtrerOutils(); });
+    filtrerOutils();
+  }
+  const archives = document.querySelector(".archives");
+  if (archives) {
+    const cartes = Array.from(archives.children);
+    const rubriques = new Set(cartes.map(c => c.dataset.rubrique));
+    const label = element("label", "Rubrique ");
+    label.className = "tri-archives";
+    const choix = element("select");
+    choix.add(new Option("Toutes les rubriques", ""));
+    rubriques.forEach(r => choix.add(new Option(r, r)));
+    const compteur = element("span");
+    compteur.setAttribute("role", "status");
+    label.append(choix, compteur);
+    archives.before(label);
+    function filtrer() {
+      let n = 0;
+      cartes.forEach(c => {
+        c.hidden = Boolean(choix.value && c.dataset.rubrique !== choix.value);
+        if (!c.hidden) n++;
+      });
+      compteur.textContent = n + (n === 1 ? " analyse" : " analyses");
+    }
+    choix.onchange = filtrer;
+    window.addEventListener("hashchange", () => { choix.value = ""; filtrer(); });
+    filtrer();
+  }
+  if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+  const menu = document.querySelector(".menu-mobile");
+  const lien = document.querySelector('.menu a[href$="recherche.html"]');
+  if (!menu || !lien) return;
+  function panneau(titre, classe) {
+    const d = element("dialog");
+    d.className = "volet " + classe;
+    d.setAttribute("aria-label", titre);
+    const entete = element("div");
+    const fermer = element("button", "Fermer");
+    fermer.type = "button";
+    fermer.onclick = () => d.close();
+    entete.append(element("strong", titre), fermer);
+    d.append(entete);
+    document.body.append(d);
+    return d;
+  }
+  const mobile = panneau("Menu", "volet-menu");
+  const nav = menu.querySelector("nav").cloneNode(true);
+  mobile.append(nav);
+  menu.querySelector("summary").onclick = e => {
+    e.preventDefault();
+    mobile.showModal();
+  };
+  const recherche = panneau("Recherche rapide", "volet-recherche");
+  const champ = element("input");
+  champ.type = "search";
+  champ.maxLength = 140;
+  champ.autofocus = true;
+  champ.placeholder = "Ex. clôture, impayés, TVA…";
+  champ.setAttribute("aria-label", "Rechercher sur le site");
+  const info = element("p");
+  info.setAttribute("role", "status");
+  const liste = element("ul");
+  const plus = element("a", "Ouvrir la recherche complète →");
+  plus.href = up + "recherche.html";
+  recherche.append(champ, info, liste, plus);
+  const raccourcis = [
+    {titre:"Préparer ou reprendre un dossier", url:"reperes/dossiers.html"},
+    {titre:"Consulter l’agenda fiscal et social", url:"reperes/agenda.html"},
+    {titre:"Trouver un calculateur", url:"outils/index.html"}
+  ];
+  let index, attente;
+  function charger(nom) {
+    return new Promise((ok, erreur) => {
+      const script = element("script");
+      script.src = up + nom;
+      script.onload = ok;
+      script.onerror = erreur;
+      document.head.append(script);
+    });
+  }
+  async function preparer() {
+    if (!window.EA_RECHERCHE_UI) await charger("recherche-ui.js");
+    if (!window.EA_RECHERCHE || !document.querySelector('body > script[src="recherche.js"]')) {
+      await charger("recherche.js");
+      for (let i = 1; i <= lots; i++) await charger("recherche-part-" + i + ".js");
+    }
+    index = window.EA_RECHERCHE_UI.preparer(window.EA_RECHERCHE);
+  }
+  function autorise(item) {
+    return /^[\w/-]+\.html(?:#[\w-]+)?$/.test(item.url) && !item.url.startsWith("/");
+  }
+  function afficher() {
+    liste.replaceChildren();
+    const texte = champ.value.trim();
+    if (texte && !index) {
+      info.textContent = "Chargement de l’index…";
+      if (!attente) attente = preparer().then(afficher).catch(() => {
+        attente = null;
+        if (champ.value.trim()) info.textContent = "Index indisponible. Essayez la recherche complète.";
+      });
+      return;
+    }
+    const resultats = texte ? window.EA_RECHERCHE_UI.rechercher(index, texte, "tout").filter(autorise) : raccourcis;
+    info.textContent = !texte ? "Accès directs" : !resultats.length ? "Aucun résultat. Essayez un terme plus court." :
+      resultats.length > 6 ? "6 premiers résultats sur " + resultats.length :
+      resultats.length + (resultats.length === 1 ? " résultat" : " résultats");
+    resultats.slice(0, 6).forEach(item => {
+      const a = element("a", item.titre);
+      a.href = up + item.url;
+      const li = element("li");
+      li.append(a);
+      liste.append(li);
+    });
+  }
+  champ.oninput = afficher;
+  champ.onkeydown = e => {
+    if (e.key === "Enter" && !e.isComposing && liste.firstChild) liste.querySelector("a").click();
+  };
+  function ouvrir() {
+    mobile.close();
+    afficher();
+    recherche.showModal();
+    champ.select();
+  }
+  lien.title = "Recherche rapide (Ctrl + K)";
+  lien.setAttribute("aria-keyshortcuts", "Control+k Meta+k");
+  [lien, nav.querySelector('a[href$="recherche.html"]')].forEach(a => {
+    a.onclick = e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      ouvrir();
+    };
+  });
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && !e.altKey && !e.shiftKey) {
+      e.preventDefault();
+      if (!recherche.open) ouvrir();
+      else champ.select();
+    }
+  });
+})();

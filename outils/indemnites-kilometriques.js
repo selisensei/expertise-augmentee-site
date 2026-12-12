@@ -38,7 +38,7 @@
     var h = "";
     Object.keys(BAREMES).forEach(function (type) {
       var b = bareme(type);
-      h += "<table><caption>" + BAREMES[type].titre + " (d" + NBSP + "= distance annuelle en km)</caption><thead><tr><th scope=\"col\">Puissance</th>";
+      h += '<div class="table-defilante" role="region" tabindex="0" aria-label="Barème ' + EA.echapper(BAREMES[type].titre) + '"><table><caption>' + BAREMES[type].titre + " (d" + NBSP + "= distance annuelle en km)</caption><thead><tr><th scope=\"col\">Puissance</th>";
       [0, 1, 2].forEach(function (i) { h += "<th scope=\"col\" class=\"nombre\">" + libelleTranche(b.seuils, i) + "</th>"; });
       h += "</tr></thead><tbody>";
       b.lignes.forEach(function (l) {
@@ -46,7 +46,7 @@
         l.tranches.forEach(function (t) { h += "<td class=\"nombre\">" + formule(t) + "</td>"; });
         h += "</tr>";
       });
-      h += "</tbody></table>";
+      h += "</tbody></table></div>";
     });
     document.getElementById("tables-baremes").innerHTML = h;
   }

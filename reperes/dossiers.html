@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon dossier, L’Expertise Augmentée</title>
+<meta name="description" content="Préparez vos rendez-vous, suivez les étapes et reprenez votre dossier à partir d’une copie locale.">
+<link rel="canonical" href="https://expertise-augmentee.fr/reperes/dossiers.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mon dossier">
+<meta property="og:description" content="Préparez vos rendez-vous, suivez les étapes et reprenez votre dossier à partir d’une copie locale.">
+<meta property="og:url" content="https://expertise-augmentee.fr/reperes/dossiers.html">
+<meta property="og:image" content="https://expertise-augmentee.fr/logo-expertise-augmentee.png">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="L’Expertise Augmentée">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="L’Expertise Augmentée" href="../flux.xml">
+<link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="page">
+<header class="entete">
+<div class="entete-interne">
+  <a class="logo" href="../index.html"><picture><source type="image/webp" srcset="../logo-entete.webp"><img src="../logo-expertise-augmentee.png" alt="L’Expertise Augmentée, accueil" width="74" height="71"></picture><span class="marque" aria-hidden="true">L’Expertise Augmentée</span></a>
+  <nav class="menu" aria-label="Navigation principale"><ul><li><a href="../publications/index.html">Analyses</a></li><li><a href="../fiches/index.html">Fiches pratiques</a></li><li><a href="../outils/index.html">Outils</a></li><li><a href="../reperes/index.html" aria-current="page">Repères</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../recherche.html">Rechercher</a></li></ul></nav>
+  <a class="mon-dossier" href="../reperes/dossiers.html">Mon dossier</a>
+  <details class="menu-mobile"><summary>Menu</summary><nav aria-label="Navigation principale (mobile)"><ul><li><a href="../publications/index.html">Analyses</a></li><li><a href="../fiches/index.html">Fiches pratiques</a></li><li><a href="../outils/index.html">Outils</a></li><li><a href="../reperes/index.html" aria-current="page">Repères</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../recherche.html">Rechercher</a></li></ul><a class="mon-dossier" href="../reperes/dossiers.html">Mon dossier</a></nav></details>
+</div>
+</header>
+<script defer src="../navigation.js" data-racine="../"></script>
+<main id="contenu">
+<p class="kicker"><a href="index.html">Repères</a> / L’Expertise Augmentée</p><div class="dossiers">
+    <h1>Mon dossier</h1>
+    <p class="chapo">Choisissez une mission, cochez les étapes réalisées et emportez la liste des points à traiter en rendez-vous.</p>
+    <nav aria-label="Choisir une mission"><a href="#factures">Facturation électronique <small>6 étapes</small></a><a href="#impayes">Recouvrement <small>5 étapes</small></a><a href="#cloture">Clôture annuelle <small>18 étapes</small></a><a href="#ia">IA au cabinet <small>12 étapes</small></a></nav>
+    <div class="travail"><aside hidden>
+    <div class="avancement"><p class="kicker">Ma progression</p><strong role="status"></strong>
+    <progress aria-label="Étapes réalisées"></progress>
+    <h3>Prochaine étape</h3><p class="prochaine"></p></div>
+    <div class="gestion">
+    <button type="button" class="sauver">Enregistrer une copie</button>
+    <button type="button" class="ouvrir">Reprendre un dossier</button>
+    <input type="file" accept=".json,application/json" hidden aria-label="Choisir une copie du dossier">
+    <p class="message" role="status"></p>
+    <p class="note">Enregistrez avant de quitter. Le fichier JSON contient uniquement la mission et les étapes cochées. Aucune sauvegarde automatique.</p>
+    <button type="button" class="imprimer">Imprimer le reste à faire</button>
+    </div></aside><div><section id="factures" class="mission">
+        <h2 tabindex="-1">Facturation électronique</h2><p>Préparer un test de réception avec le cabinet.</p>
+        <div class="source-fiche"><small>Ressources en nouvel onglet</small>
+        <a href="dossier-factures.html" target="_blank" rel="noopener">Fiche complète ↗</a><a href="../outils/facture-electronique.html" target="_blank" rel="noopener">Échéances de facturation ↗</a></div>
+        <div class="suivi" hidden><label><input type="checkbox" autocomplete="off"> Masquer les étapes faites</label></div>
+        <ol><li><label><input type="checkbox" autocomplete="off" value="8c8c5716e2671e60"><span>Identifier la plateforme choisie et la personne responsable de la réception.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="7af23861947746af"><span>Vérifier qui peut accéder aux factures et qui assure le relais en cas d’absence.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="7e33cbf72c3657ec"><span>Réaliser un essai avec une facture fictive dans l’environnement de test.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="31c3785d096d9012"><span>Suivre son parcours jusqu’au logiciel comptable et contrôler les doublons.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="b13aaeb5d5d0321d"><span>Simuler un rejet et convenir de la procédure de correction avec le cabinet.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="749d3f85baefe70b"><span>Consigner les écarts et fixer la date du prochain contrôle.</span></label></li></ol></section><section id="impayes" class="mission">
+        <h2 tabindex="-1">Recouvrement</h2><p>Faire le point sur une facture impayée.</p>
+        <div class="source-fiche"><small>Ressources en nouvel onglet</small>
+        <a href="../fiches/recouvrement-impayes.html" target="_blank" rel="noopener">Fiche complète ↗</a><a href="../outils/delai-paiement.html" target="_blank" rel="noopener">Date limite de paiement ↗</a><a href="../outils/penalites-retard.html" target="_blank" rel="noopener">Pénalités de retard ↗</a><a href="../outils/interets-taux-legal.html" target="_blank" rel="noopener">Calculateur d’intérêts au taux légal ↗</a></div>
+        <div class="suivi" hidden><label><input type="checkbox" autocomplete="off"> Masquer les étapes faites</label></div>
+        <ol><li><label><input type="checkbox" autocomplete="off" value="fcd2c71583e8addd"><span>Vérifier l’échéance et les conditions de paiement (voir l’outil date limite de paiement).</span></label></li><li><label><input type="checkbox" autocomplete="off" value="74d04c824fb67319"><span>Relancer le client par écrit, puis par téléphone, en rappelant le numéro et le montant de la facture.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="255920852a8949af"><span>Calculer les pénalités de retard et l’indemnité forfaitaire de 40 € (voir le calculateur).</span></label></li><li><label><input type="checkbox" autocomplete="off" value="16b4f9b0782be769"><span>Envoyer une mise en demeure par lettre recommandée avec avis de réception : montant, délai pour payer, suite envisagée.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="6f6916e0c14a3560"><span>Conserver toutes les pièces : bon de commande, contrat, facture, preuve de livraison, échanges.</span></label></li></ol></section><section id="cloture" class="mission">
+        <h2 tabindex="-1">Clôture annuelle</h2><p>Réunir les pièces et préparer l’arrêté des comptes.</p>
+        <div class="source-fiche"><small>Ressources en nouvel onglet</small>
+        <a href="../fiches/cloture-annuelle.html" target="_blank" rel="noopener">Fiche complète ↗</a><a href="../outils/amortissement.html" target="_blank" rel="noopener">Plan d’amortissement ↗</a><a href="../outils/impot-societes.html" target="_blank" rel="noopener">Simulateur d’IS ↗</a><a href="../outils/taille-entreprise.html" target="_blank" rel="noopener">Taille de la société ↗</a><a href="../reperes/calendrier-fiscal-2027.html" target="_blank" rel="noopener">Calendrier fiscal ↗</a></div>
+        <div class="suivi" hidden><label><input type="checkbox" autocomplete="off"> Masquer les étapes faites</label></div>
+        <ol><li><label><input type="checkbox" autocomplete="off" value="5b6e1498245169fb"><span>Fixer le calendrier de clôture avec le client ou les équipes : dates d’inventaire, remise des pièces, arrêté, assemblée.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="6efd01df6d547ed4"><span>Organiser l’inventaire physique des stocks et des immobilisations.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="79db4cfa164a27c8"><span>Demander les relevés bancaires, d’emprunts et de placements au jour de la clôture.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="2157405020e6c34d"><span>Lister les contrats en cours : baux, crédit-bail, contrats pluriannuels, litiges.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="1ff20e0ba39ba245"><span>Rapprocher chaque compte bancaire de son relevé.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="72a83646e9de2af4"><span>Lettrer les comptes clients et fournisseurs ; analyser les soldes anciens.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="81f0da5a1bb3df12"><span>Rattacher les charges et produits à l’exercice : factures non parvenues, à établir, charges et produits constatés d’avance.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="3af805e794b63b11"><span>Valoriser les stocks et en-cours.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="8bc01a8c05979fd9"><span>Passer les dotations aux amortissements (voir le plan d’amortissement) et tester les dépréciations.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="bf187a25f6b609bd"><span>Déprécier les créances douteuses et provisionner les risques (litiges, garanties, congés payés).</span></label></li><li><label><input type="checkbox" autocomplete="off" value="1fc3abad43a533e2"><span>Justifier les comptes de TVA, de charges sociales et d’impôts.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="51a64dd0e727b154"><span>Calculer l’impôt sur les sociétés (voir le simulateur d’IS) et vérifier les acomptes versés.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="d60247408ef58bc2"><span>Faire arrêter les comptes annuels (bilan, compte de résultat, annexe) par le dirigeant ou le conseil.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="3b7cecaaacaa92d3"><span>Préparer le rapport de gestion si la société y est tenue, et la proposition d’affectation du résultat.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="059c9b088c773821"><span>Transmettre les comptes au commissaire aux comptes s’il y en a un (voir l’outil taille de la société).</span></label></li><li><label><input type="checkbox" autocomplete="off" value="5c5d9f64e65ef24d"><span>Convoquer l’assemblée et faire approuver les comptes : dans les six mois de la clôture pour une SA ou une SARL, dans le délai prévu par les statuts pour une SAS.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="dbd66ef01d700025"><span>Déposer les comptes au greffe dans le mois de l’approbation, deux mois par voie électronique ; demander, si la société y a droit, la confidentialité des comptes.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="fc0d96400ea764c7"><span>Déposer la liasse fiscale à la date du calendrier fiscal et payer le solde d’IS.</span></label></li></ol></section><section id="ia" class="mission">
+        <h2 tabindex="-1">IA au cabinet</h2><p>Organiser la revue des usages de l’IA.</p>
+        <div class="source-fiche"><small>Ressources en nouvel onglet</small>
+        <a href="../fiches/ia-au-cabinet.html" target="_blank" rel="noopener">Fiche complète ↗</a></div>
+        <div class="suivi" hidden><label><input type="checkbox" autocomplete="off"> Masquer les étapes faites</label></div>
+        <ol><li><label><input type="checkbox" autocomplete="off" value="7646f111ad73d1d8"><span>Recenser les outils d’IA déjà utilisés dans le cabinet, y compris à titre personnel par les collaborateurs.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="8693c2bea99a6997"><span>Écrire une charte d’usage : usages autorisés, usages interdits, données qui ne doivent jamais être saisies.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="7bda235a746d0be1"><span>Désigner une personne responsable du sujet et, le cas échéant, associer le délégué à la protection des données.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="8551418837389592"><span>Lire les conditions du fournisseur : réutilisation des données pour l’entraînement, durée de conservation, lieu d’hébergement.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="02fa38e25117a96f"><span>Signer un contrat de sous-traitance conforme au RGPD (article 28) si des données personnelles y entrent.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="77136404a7c11ff9"><span>Préférer, pour les données sensibles, une offre professionnelle sans réutilisation des données, ou un déploiement maîtrisé par le cabinet.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="e1011bb40d5a9393"><span>Demander au fournisseur sa documentation sur la conformité au RGPD et au règlement européen sur l’IA.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="40c78d598effa1db"><span>Retirer ou remplacer les noms et identifiants des clients quand ce n’est pas nécessaire au travail demandé.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="5ea16b027146f1c1"><span>Relire et vérifier chaque production : chiffres, références d’articles, jurisprudence, dates.</span></label></li><li><label><input type="checkbox" autocomplete="off" value="c588c249f52ab811"><span>Garder la trace des usages qui comptent (dossier, outil, relecteur).</span></label></li><li><label><input type="checkbox" autocomplete="off" value="f39811f4f1d14cb9"><span>Former l’équipe : depuis le 2 février 2025, le règlement européen impose aux utilisateurs professionnels d’un système d’IA de veiller à la maîtrise de l’IA de leur personnel (article 4).</span></label></li><li><label><input type="checkbox" autocomplete="off" value="4c57fd19c0715e5c"><span>Signaler qu’un contenu a été généré par IA quand le règlement l’exige (article 50, applicable depuis le 2 août 2026 ; les fournisseurs d’outils d’IA ont jusqu’au 2 décembre 2026 pour le marquage technique des contenus générés), par exemple pour un texte publié pour informer le public sans contrôle éditorial humain.</span></label></li></ol></section>
+    <section class="preparation" hidden><p class="kicker">Avant le rendez-vous</p>
+    <h2>Mon ordre du jour</h2>
+    <p>Réservez 20 minutes pour faire le point. Retrouvez les questions à poser, les étapes restantes et les décisions à consigner.</p>
+    <button type="button" class="composer" aria-expanded="false" aria-controls="consigne">Préparer le rendez-vous</button>
+    <div id="consigne" hidden>
+    <label for="texte-consigne">Ordre du jour de la mission</label>
+    <textarea id="texte-consigne" rows="12" readonly></textarea>
+    <button type="button" class="copier">Copier</button>
+    <button type="button" class="exporter">Télécharger le texte</button>
+    <p role="status"></p><p class="note">Le document est préparé sur cet appareil. Pour reprendre vos étapes plus tard, utilisez « Enregistrer une copie ».</p>
+    </div></section></div></div>
+    <noscript>Activez JavaScript pour enregistrer ou reprendre une copie de votre progression.</noscript>
+    </div><script defer src="../dossiers.js"></script><p class="avertissement">Rédaction assistée par IA. Vérifiez les sources avant de décider. <a href="../methode.html">Méthode</a></p><script defer src="../edition.js"></script>
+</main>
+<footer class="pied">
+<div class="pied-interne">
+<div class="pied-colonnes">
+  <div><p class="marque-pied">L’Expertise Augmentée</p><p>Les décisions des cabinets et des directions financières, à partir des sources officielles.</p></div>
+  <nav aria-label="Lire"><h2>Lire</h2><ul><li><a href="../publications/index.html">Les publications</a></li><li><a href="../rubriques/index.html">Les rubriques</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../fiches/index.html">Fiches pratiques</a></li><li><a href="../recherche.html">Rechercher</a></li><li><a href="../glossaire.html">Glossaire</a></li><li><a href="../pour/index.html">Pour vous</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../flux.xml">Flux Atom</a></li></ul></nav>
+  <nav aria-label="Outils"><h2>Outils</h2><ul><li><a href="../outils/index.html">Tous les outils</a></li><li><a href="../outils/facture-electronique.html">Compte à rebours de la facture électronique</a></li><li><a href="../outils/penalites-retard.html">Pénalités de retard de paiement</a></li><li><a href="../outils/franchise-tva.html">Franchise en base de TVA</a></li><li><a href="../outils/indemnites-kilometriques.html">Indemnités kilométriques</a></li><li><a href="../outils/indemnite-licenciement.html">Indemnité légale de licenciement</a></li><li><a href="../outils/interets-taux-legal.html">Intérêts au taux légal</a></li></ul></nav>
+  <nav class="liens-legaux" aria-label="Informations"><h2>Informations</h2><ul><li><a href="../a-propos.html">À propos</a></li><li><a href="../methode.html">Méthode et IA</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../suivre.html">Suivre le média</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li><li><a href="../confidentialite.html">Confidentialité</a></li></ul></nav>
+</div>
+<p class="discret">L’IA rédige, les sources officielles font foi. Aucun cookie, aucune mesure d’audience, aucune ressource extérieure.</p>
+</div>
+</footer>
+</div>
+</body>
+</html>

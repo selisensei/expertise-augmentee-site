@@ -2,16 +2,13 @@
   "use strict";
   var EA = window.EA, NBSP = " ", NNBSP = " ";
   var JOUR = 86400000;
-  /* Semestres dont les taux ont été vérifiés : clés de donnees.json, par qualité du créancier. */
-  var SEMESTRES = ["2024-1", "2024-2", "2025-1", "2025-2", "2026-1", "2026-2"];
-  var REF = {
-    part: { "2024-1": "taux_legal_part_2024_s1", "2024-2": "taux_legal_part_2024_s2", "2025-1": "taux_legal_part_2025_s1", "2025-2": "taux_legal_part_2025_s2", "2026-1": "taux_legal_part_2026_s1", "2026-2": "taux_legal_part_2026_s2" },
-    pro: { "2024-1": "taux_legal_pro_2024_s1", "2024-2": "taux_legal_pro_2024_s2", "2025-1": "taux_legal_pro_2025_s1", "2025-2": "taux_legal_pro_2025_s2", "2026-1": "taux_legal_pro_2026_s1", "2026-2": "taux_legal_pro_2026_s2" }
-  };
+  var REF = { part: EA.tauxParSemestre("part"), pro: EA.tauxParSemestre("pro") };
+  var SEMESTRES = Object.keys(REF.part).filter(function (s) { return REF.pro[s]; });
 
   function utc(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
-    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN;
+    var t = m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN;
+    return Number.isFinite(t) && new Date(t).toISOString().slice(0, 10) === iso ? t : NaN;
   }
   function semestre(t) { var d = new Date(t); return d.getUTCFullYear() + "-" + (d.getUTCMonth() < 6 ? 1 : 2); }
   function libelleSemestre(s) { var p = s.split("-"); return (p[1] === "1" ? "1er" : "2e") + " semestre " + p[0]; }
@@ -20,8 +17,8 @@
   function calculer(p) {
     var debut = utc(p.debut), fin = utc(p.fin);
     if (isNaN(debut) || isNaN(fin)) { return { erreur: "Indiquez les deux dates." }; }
-    if (!(p.montant > 0)) { return { erreur: "Indiquez une somme positive." }; }
-    if (!REF[p.creancier]) { return { erreur: "Choisissez la qualité du créancier." }; }
+    if (!Number.isFinite(p.montant) || !(p.montant > 0)) { return { erreur: "Indiquez une somme positive." }; }
+    if (p.creancier !== "part" && p.creancier !== "pro") { return { erreur: "Choisissez la qualité du créancier." }; }
     var jours = Math.round((fin - debut) / JOUR);
     if (jours <= 0) { return { jours: 0, lignes: [], interets: 0, alertes: [] }; }
     var groupes = [], index = {};
@@ -30,12 +27,15 @@
       if (!(s in index)) { index[s] = groupes.length; groupes.push({ semestre: s, jours: 0 }); }
       groupes[index[s]].jours += 1;
     }
+    if (groupes.filter(function (g) { return !REF[p.creancier][g.semestre]; }).length > 1) {
+      return { erreur: "Plusieurs taux manquent. Calculez chaque semestre séparément avec son taux publié." };
+    }
     var base = EA.c("taux_legal_base_jours").valeur, alertes = [], interets = 0;
     for (var i = 0; i < groupes.length; i++) {
       var g = groupes[i], cle = REF[p.creancier][g.semestre];
       if (cle) { g.taux = EA.c(cle).valeur; g.verifie = true; }
       else {
-        if (!(p.tauxSaisi >= 0)) { return { erreur: "Le taux du " + libelleSemestre(g.semestre) + " n’est pas vérifié par cet outil" + NNBSP + ": saisissez le taux publié pour ce semestre." }; }
+        if (!Number.isFinite(p.tauxSaisi) || p.tauxSaisi < 0) { return { erreur: "Le taux du " + libelleSemestre(g.semestre) + " n’est pas vérifié par cet outil" + NNBSP + ": saisissez le taux publié pour ce semestre." }; }
         g.taux = p.tauxSaisi; g.verifie = false;
         alertes.push("Taux du " + libelleSemestre(g.semestre) + " non vérifié par cet outil" + NNBSP + ": le taux saisi (" + EA.pct(p.tauxSaisi) + ") a été utilisé.");
       }

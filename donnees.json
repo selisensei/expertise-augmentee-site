@@ -843,6 +843,80 @@
       "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F31440",
       "source_titre": "Entreprendre.Service-Public, La désignation d’un commissaire aux comptes est-elle obligatoire ?",
       "verifie_le": "2026-12-08"
+    },
+    "pfu_taux_global": {
+      "libelle": "Prélèvement global sur les dividendes de droit commun",
+      "valeur": 31.4,
+      "unite": "%",
+      "source_url": "https://www.impots.gouv.fr/particulier/questions/jai-des-valeurs-mobilieres-comment-sont-elles-imposees",
+      "source_titre": "DGFiP, imposition des valeurs mobilières",
+      "verifie_le": "2026-12-12"
+    },
+    "pfu_taux_ps": {
+      "libelle": "Prélèvements sociaux sur les dividendes de droit commun",
+      "valeur": 18.6,
+      "unite": "%",
+      "source_url": "https://www.impots.gouv.fr/particulier/questions/jai-des-valeurs-mobilieres-comment-sont-elles-imposees",
+      "source_titre": "DGFiP, imposition des valeurs mobilières",
+      "verifie_le": "2026-12-12"
+    },
+    "pfu_taux_ir": {
+      "libelle": "Impôt forfaitaire sur les dividendes",
+      "valeur": 12.8,
+      "unite": "%",
+      "source_url": "https://www.impots.gouv.fr/particulier/questions/jai-des-valeurs-mobilieres-comment-sont-elles-imposees",
+      "source_titre": "DGFiP, imposition des valeurs mobilières",
+      "verifie_le": "2026-12-12"
+    },
+    "dividendes_abattement_bareme": {
+      "libelle": "Abattement sur les dividendes éligibles au barème",
+      "valeur": 40,
+      "unite": "%",
+      "source_url": "https://www.impots.gouv.fr/particulier/les-revenus-mobiliers",
+      "source_titre": "DGFiP, revenus mobiliers",
+      "verifie_le": "2026-12-12"
+    },
+    "dividendes_csg_deductible": {
+      "libelle": "Part de CSG déductible au barème",
+      "valeur": 6.8,
+      "unite": "%",
+      "source_url": "https://www.impots.gouv.fr/particulier/les-revenus-mobiliers",
+      "source_titre": "DGFiP, revenus mobiliers",
+      "verifie_le": "2026-12-12"
+    },
+    "dividendes_tns_seuil_capital": {
+      "libelle": "Seuil applicable aux dividendes du gérant associé unique",
+      "valeur": 10,
+      "unite": "%",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F37777",
+      "source_titre": "Service Public, EURL",
+      "verifie_le": "2026-12-12"
+    },
+    "rupture_contribution_patronale": {
+      "libelle": "Contribution sur la part exonérée de cotisations depuis 2026",
+      "valeur": 40,
+      "unite": "%",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053282399/2026-04-27",
+      "source_titre": "Légifrance, Code de la sécurité sociale, article L137-12",
+      "verifie_le": "2026-12-12"
+    },
+    "rupture_delai_retractation_jours": {
+      "libelle": "Rétractation",
+      "valeur": 15,
+      "unite": "jours calendaires",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F19030",
+      "source_titre": "Service Public, rupture conventionnelle",
+      "verifie_le": "2026-12-12",
+      "texte": "15 jours calendaires"
+    },
+    "rupture_delai_homologation_jours": {
+      "libelle": "Instruction de la demande d’homologation",
+      "valeur": 15,
+      "unite": "jours ouvrables",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F19030",
+      "source_titre": "Service Public, rupture conventionnelle",
+      "verifie_le": "2026-12-12",
+      "texte": "15 jours ouvrables"
     }
   }
 }

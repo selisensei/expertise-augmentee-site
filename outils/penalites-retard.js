@@ -2,13 +2,13 @@
   "use strict";
   var EA = window.EA, NBSP = " ", NNBSP = " ";
   var JOUR = 86400000;
-  /* Semestres dont le taux BCE de référence a été vérifié : clé de donnees.json. */
-  var REF_BCE = { "2025-1": "bce_refi_2025_s1", "2025-2": "bce_refi_2025_s2", "2026-1": "bce_refi_2026_s1", "2026-2": "bce_refi_2026_s2" };
-  var REF_LEGAL = { "2026-1": "taux_legal_pro_2026_s1", "2026-2": "taux_legal_pro_2026_s2" };
+  var REF_BCE = EA.tauxParSemestre("refi");
+  var REF_LEGAL = EA.tauxParSemestre("pro");
 
   function utc(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
-    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN;
+    var t = m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN;
+    return Number.isFinite(t) && new Date(t).toISOString().slice(0, 10) === iso ? t : NaN;
   }
   function semestre(t) { var d = new Date(t); return d.getUTCFullYear() + "-" + (d.getUTCMonth() < 6 ? 1 : 2); }
   function libelleSemestre(s) { var p = s.split("-"); return (p[1] === "1" ? "1er" : "2e") + " semestre " + p[0]; }
@@ -19,7 +19,7 @@
   function calculer(p) {
     var debut = utc(p.echeance), fin = utc(p.paiement);
     if (isNaN(debut) || isNaN(fin)) { return { erreur: "Indiquez les deux dates." }; }
-    if (!(p.montant > 0)) { return { erreur: "Indiquez un montant positif." }; }
+    if (!Number.isFinite(p.montant) || !(p.montant > 0)) { return { erreur: "Indiquez un montant positif." }; }
     var jours = Math.round((fin - debut) / JOUR);
     if (jours <= 0) { return { jours: 0, lignes: [], penalites: 0, indemnite: 0, total: 0, alertes: [] }; }
     var groupes = [], index = {};
@@ -27,6 +27,17 @@
       var s = semestre(t);
       if (!(s in index)) { index[s] = groupes.length; groupes.push({ semestre: s, jours: 0 }); }
       groupes[index[s]].jours += 1;
+    }
+    if (p.mode === "contrat") {
+      if (!Number.isFinite(p.tauxContrat) || p.tauxContrat < 0) { return { erreur: "Indiquez le taux prévu au contrat." }; }
+    } else {
+      var inconnus = groupes.filter(function (g) { return !REF_BCE[g.semestre]; });
+      if (!p.bceUnique && inconnus.length > 1) {
+        return { erreur: "Plusieurs taux BCE manquent. Calculez chaque semestre séparément." };
+      }
+      if ((p.bceUnique || inconnus.length) && (!Number.isFinite(p.bceSaisi) || p.bceSaisi < 0)) {
+        return { erreur: "Renseignez le taux BCE " + (p.bceUnique ? "à appliquer à toute la période." : "du " + libelleSemestre(inconnus[0].semestre) + ".") };
+      }
     }
     var alertes = [], penalites = 0;
     groupes.forEach(function (g) {
@@ -63,7 +74,6 @@
       var v = EA.c(REF_BCE[s]).valeur;
       return "<tr><th scope=\"row\">" + libelleSemestre(s) + "</th><td class=\"nombre\">" + EA.pct(v) + "</td><td class=\"nombre\">" + EA.pct(v + majoration()) + "</td></tr>";
     }).join("");
-    document.getElementById("bce").value = EA.c("bce_refi_dernier").valeur;
   }
 
   function lireParametres() {
@@ -114,7 +124,6 @@
       e.preventDefault();
       var p = lireParametres();
       if (p.mode === "contrat" && !(p.tauxContrat >= 0)) { rendre({ erreur: "Indiquez le taux prévu au contrat." }); return; }
-      if (p.mode === "legal" && !(p.bceSaisi >= 0)) { rendre({ erreur: "Indiquez un taux BCE." }); return; }
       rendre(calculer(p));
     });
   });
