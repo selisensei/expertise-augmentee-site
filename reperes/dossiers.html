@@ -27,29 +27,31 @@
 <header class="entete">
 <div class="entete-interne">
   <a class="logo" href="../index.html"><picture><source type="image/webp" srcset="../logo-entete.webp"><img src="../logo-expertise-augmentee.png" alt="L’Expertise Augmentée, accueil" width="74" height="71"></picture><span class="marque" aria-hidden="true">L’Expertise Augmentée</span></a>
-  <nav class="menu" aria-label="Navigation principale"><ul><li><a href="../publications/index.html">Analyses</a></li><li><a href="../fiches/index.html">Fiches pratiques</a></li><li><a href="../outils/index.html">Outils</a></li><li><a href="../reperes/index.html" aria-current="page">Repères</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../recherche.html">Rechercher</a></li></ul></nav>
-  <a class="mon-dossier" href="../reperes/dossiers.html">Mon dossier</a>
-  <details class="menu-mobile"><summary>Menu</summary><nav aria-label="Navigation principale (mobile)"><ul><li><a href="../publications/index.html">Analyses</a></li><li><a href="../fiches/index.html">Fiches pratiques</a></li><li><a href="../outils/index.html">Outils</a></li><li><a href="../reperes/index.html" aria-current="page">Repères</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../recherche.html">Rechercher</a></li></ul><a class="mon-dossier" href="../reperes/dossiers.html">Mon dossier</a></nav></details>
+  <p class="signature">Le journal du chiffre et du droit<span><br>pour les cabinets et les directions financières</span></p>
+  <nav class="menu" aria-label="Navigation principale"><ul><li><a href="../publications/index.html">Analyses</a></li><li><a href="../fiches/index.html">Fiches pratiques</a></li><li><a href="../outils/index.html">Outils</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../recherche.html">Rechercher</a></li></ul></nav>
+  <a class="mon-dossier" href="../reperes/dossiers.html" aria-current="page"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 19V5h7l3 3h10v11z M2 11h20"/></svg>Mon dossier</a>
+  <details class="menu-mobile"><summary>Menu</summary><nav aria-label="Navigation principale (mobile)"><ul><li><a href="../publications/index.html">Analyses</a></li><li><a href="../fiches/index.html">Fiches pratiques</a></li><li><a href="../outils/index.html">Outils</a></li><li><a href="../reperes/index.html">Repères</a></li><li><a href="../lettre/index.html">La lettre</a></li><li><a href="../recherche.html">Rechercher</a></li></ul><a class="mon-dossier" href="../reperes/dossiers.html" aria-current="page"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 19V5h7l3 3h10v11z M2 11h20"/></svg>Mon dossier</a></nav></details>
 </div>
 </header>
 <script defer src="../navigation.js" data-racine="../"></script>
 <main id="contenu">
 <p class="kicker"><a href="index.html">Repères</a> / L’Expertise Augmentée</p><div class="dossiers">
-    <h1>Mon dossier</h1>
-    <p class="chapo">Choisissez une mission, cochez les étapes réalisées et emportez la liste des points à traiter en rendez-vous.</p>
+    <div class="intro-dossier"><div><h1>Mon dossier</h1>
+    <p class="chapo">Choisissez une mission et cochez les étapes réalisées pour préparer votre rendez-vous.</p></div>
+    <img width="640" height="560" src="../illustrations/bureau.svg" alt="Les pièces du dossier, un stylo et une calculatrice."></div>
     <nav aria-label="Choisir une mission"><a href="#factures">Facturation électronique <small>6 étapes</small></a><a href="#impayes">Recouvrement <small>5 étapes</small></a><a href="#cloture">Clôture annuelle <small>18 étapes</small></a><a href="#ia">IA au cabinet <small>12 étapes</small></a></nav>
     <div class="travail"><aside hidden>
     <div class="avancement"><p class="kicker">Ma progression</p><strong role="status"></strong>
     <progress aria-label="Étapes réalisées"></progress>
     <h3>Prochaine étape</h3><p class="prochaine"></p></div>
-    <div class="gestion">
+    <details class="commandes" open><summary>Enregistrer, reprendre ou imprimer</summary><div class="gestion">
     <button type="button" class="sauver">Enregistrer une copie</button>
     <button type="button" class="ouvrir">Reprendre un dossier</button>
     <input type="file" accept=".json,application/json" hidden aria-label="Choisir une copie du dossier">
     <p class="message" role="status"></p>
     <p class="note">Enregistrez avant de quitter. Le fichier JSON contient uniquement la mission et les étapes cochées. Aucune sauvegarde automatique.</p>
     <button type="button" class="imprimer">Imprimer le reste à faire</button>
-    </div></aside><div><section id="factures" class="mission">
+    </div></details></aside><div><section id="factures" class="mission">
         <h2 tabindex="-1">Facturation électronique</h2><p>Préparer un test de réception avec le cabinet.</p>
         <div class="source-fiche"><small>Ressources en nouvel onglet</small>
         <a href="dossier-factures.html" target="_blank" rel="noopener">Fiche complète ↗</a><a href="../outils/facture-electronique.html" target="_blank" rel="noopener">Échéances de facturation ↗</a></div>

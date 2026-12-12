@@ -302,9 +302,6 @@ dl.glossaire dt:target { color: var(--trajectoire); }
 header.entete { border-bottom: 0; }
 .entete-interne { padding-block: 1.15rem; }
 a.logo img { width: 3.65rem; }
-a.logo .marque { font-weight: 810; font-size: clamp(1.38rem, 2.25vw, 2rem); letter-spacing: -.055em; }
-nav.menu ul { column-gap: clamp(.85rem, 1.5vw, 1.7rem); }
-nav.menu a { font-size: .92rem; font-weight: 660; }
 nav.menu li:last-child a { color: var(--trajectoire); }
 main { border-top: 3px solid var(--nuit); padding-top: var(--space-m); overflow-wrap: anywhere; }
 main:not(:has(.journal)) { max-width: 68rem; }
@@ -319,13 +316,11 @@ article.publication .annexe, main details:not(.menu-mobile) { border-block: 1px 
 main summary { min-height: 2.75rem; padding-block: .8rem; cursor: pointer; font-weight: 680; }
 main .kicker, .edition .carte.vedette p.kicker { font-size: .735rem; line-height: 1.4; font-weight: 780; letter-spacing: .075em; text-transform: uppercase; color: var(--trajectoire); margin: 0 0 .62rem; }
 main .note, .edition .carte.vedette .note { font-size: .84rem; line-height: 1.43; margin-top: .65rem; }
-.edition { display: grid; grid-template-columns: minmax(0, 2.7fr) minmax(15rem, 1fr); gap: 3.15%; padding: 1rem 0 2.1rem; }
 .edition > *, .edition .vedette > *, .metiers > *, .services > * { min-width: 0; }
 .edition .carte.vedette { display: block; position: static; padding: 0; margin: 0; background: var(--blanc); }
-.edition .carte.vedette:has(.serie), .edition .carte.vedette:has(picture) { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,1fr); align-items: start; gap: 5%; }
 .edition .vedette h1 { font-size: clamp(2.2rem, 3.85vw, 3.45rem); line-height: 1.035; margin: 1rem 0 1.2rem; max-width: 23ch; letter-spacing: -.057em; }
 .edition .vedette .synthese { font-size: clamp(1rem, 1.22vw, 1.16rem); line-height: 1.58; max-width: 58ch; }
-.edition .suite, .breves .suite { display: flex; flex-wrap: wrap; gap: .55rem 1.3rem; margin: 1.2rem 0 0; }
+.edition .suite { display: flex; flex-wrap: wrap; gap: .55rem 1.3rem; margin: 1.2rem 0 0; }
 .suite a, .metiers .vue a, .services a, .priorites > a { font-size: .96rem; font-weight: 680; text-decoration: none; }
 .suite a:hover, .metiers .vue a:hover, .services a:hover, .priorites > a:hover { text-decoration: underline; }
 .serie { margin: .25rem auto 0; width: 100%; max-width: 29rem; }
@@ -337,13 +332,8 @@ main .note, .edition .carte.vedette .note { font-size: .84rem; line-height: 1.43
 .serie text { font-size: 16px; font-weight: 720; fill: var(--nuit); }
 .serie circle { fill: var(--trajectoire); }
 .serie text.periode { font-size: 14px; font-weight: 520; }
-.breves { border-left: 1px solid var(--signal); padding-left: 9%; }
-.breves h2 { font-size: 1.34rem; margin: 0 0 .75rem; }
-.breves div { border-top: 1px solid var(--brume); padding: .8rem 0; }
-.breves .kicker { font-size: .68rem; margin: 0 0 .32rem; }
 .breves div a { display: block; font-size: 1.03rem; line-height: 1.32; font-weight: 680; letter-spacing: -.022em; color: var(--nuit); text-decoration: none; }
 .breves div a:hover, .raccourcis a:hover { color: var(--trajectoire); text-decoration: underline; }
-.breves .suite { margin-top: .35rem; }
 .metiers, .services, .comparaison { display: grid; grid-template-columns: 1fr 2fr; gap: 4%; padding: 1.65rem 0 1.85rem; border-top: 3px solid var(--nuit); }
 .metiers h2, .services h2, .comparaison h2, .priorites h2 { margin: .25rem 0 .7rem; }
 .metiers h2 { font-size: clamp(1.9rem, 2.8vw, 2.5rem); max-width: 15ch; line-height: 1.08; }
@@ -379,15 +369,11 @@ main .note, .edition .carte.vedette .note { font-size: .84rem; line-height: 1.43
 .choix-lettre li a { font-size: .95rem; margin-right: .9rem; }
 .choix-lettre li p { margin-bottom: .5rem; }
 @media (max-width: 67rem) {
-  .edition { grid-template-columns: minmax(0,1fr); gap: 1.8rem; }
-  .breves { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem 1.5rem; padding-left: 0; border: none; }
-  .breves h2, .breves .suite { grid-column: 1/-1; }
   .metiers { grid-template-columns: 1fr; gap: .8rem; }
   .metiers h2 { max-width: none; }
 }
 @media (max-width: 47rem) {
-  .edition .carte.vedette:has(.serie), .edition .carte.vedette:has(picture), .metiers, .services, .comparaison, .breves, .chronologie li { display: block; }
-  .edition { padding: 0 0 1.3rem; }
+  .metiers, .services, .comparaison, .chronologie li { display: block; }
   .serie, .breves, .abonnement, .comparaison > div + div { margin-top: 1.3rem; }
   .choix-metier { gap: .45rem .8rem; margin-top: 1rem; }
   .choix-metier button { font-size: .87rem; }
@@ -429,7 +415,6 @@ main .note, .edition .carte.vedette .note { font-size: .84rem; line-height: 1.43
   nav.menu a[aria-keyshortcuts]::after { content: "Ctrl K"; padding: .15rem .3rem; border: 1px solid var(--brume); margin-left: .4rem; font-size: .66rem; color: var(--nuit); }
   .metiers { background: var(--nuit); color: var(--blanc); border: none; padding: clamp(1.3rem,3vw,2.4rem); margin-block: 0 2.25rem; }
   .metiers :is(h2,h3,p,a,.kicker) { color: var(--blanc); }
-  .metiers > div:first-child a { display: inline-block; font-size: .92rem; font-weight: 650; margin-top: .5rem; }
   .metiers .choix-metier { border-color: var(--signal); }
   .metiers .choix-metier button { background: var(--nuit); color: var(--blanc); }
   .metiers .choix-metier button:is(:hover,[aria-pressed=true]) { color: var(--blanc); border-color: var(--blanc); }
@@ -528,9 +513,6 @@ body:has(.volet[open]) { overflow: hidden; }
 .indicateur .choix-metier { gap: .3rem 1rem; margin-top: 0; }
 .indicateur .choix-metier button { font-size: .88rem; padding-bottom: .15rem; }
 .indicateur .serie { margin-top: .8rem; }
-.indicateur > a { font-size: .88rem; font-weight: 680; }
-.indicateur .serie .note { margin-bottom: .25rem; }
-.indicateur .serie .mesure b { font-size: clamp(2.85rem, 5vw, 4.25rem); }
 .source-fiche { display: flex; flex-wrap: wrap; gap: .2rem .9rem; }
 .source-fiche small { width: 100%; font-weight: 650; }
 .source-fiche a { display: inline-flex; align-items: center; min-height: 2.75rem; }
@@ -573,3 +555,210 @@ body:has(.volet[open]) { overflow: hidden; }
   .preparation .copier, .preparation .exporter { width: 100%; justify-content: center; margin-right: 0; }
 }
 @media print { .trouver-outil { display: none !important; } }
+
+/* Journal web. Les titres de lecture se distinguent des commandes et des chiffres. */
+@font-face {
+  font-family: Newsreader;
+  src: url("fonts/Newsreader.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root { --titre: Newsreader, Georgia, serif; --largeur: 81rem; --rayon: 2px; }
+.signature { margin: 0; font-size: .88rem; font-weight: 530; line-height: 1.48; letter-spacing: -.012em; }
+.mon-dossier { gap: .6rem; }
+.mon-dossier[aria-current] { background: var(--trajectoire); }
+.entete-interne { display: grid; grid-template-columns: auto 1fr auto; column-gap: 2.2rem; row-gap: 1.05rem; padding: 1.35rem 2rem 0; }
+a.logo { gap: .9rem; }
+a.logo img { width: 4.25rem; }
+a.logo .marque, footer.pied .marque-pied { font-family: var(--titre); font-weight: 640; letter-spacing: -.053em; }
+a.logo .marque { font-size: clamp(2.15rem, 3.65vw, 3.4rem); padding-top: .23em; }
+.signature { border-left: 1px solid var(--signal); padding-left: 1.5rem; }
+.entete-interne > .mon-dossier { grid-column: 3; grid-row: 1; }
+nav.menu { grid-column: 1/-1; grid-row: 2; border-block: 1px solid var(--nuit); }
+nav.menu ul { column-gap: clamp(1.7rem, 3.6vw, 3.6rem); }
+nav.menu li:last-child { margin-left: auto; }
+nav.menu li:last-child a { gap: .35rem; }
+nav.menu li:last-child a::before { content: ""; width: 1.15rem; height: 1.15rem; background: currentColor; mask: url("illustrations/loupe.svg") center/contain no-repeat; }
+nav.menu a { min-height: 2.75rem; padding-block: .4rem; font-size: .96rem; font-weight: 610; }
+main { border: 0; padding-inline: 2rem; }
+main:not(:has(.journal)) { padding-top: 1.4rem; }
+main:has(.journal) { padding-top: 0; }
+main h1, .publication h1, .actualites h2, .journal h2, .carte h2, .carte h3, .carte-rubrique h2,
+.choix-lettre h3, .chronologie h3, .mission h2, .publication .corps h2, .dossiers h2 {
+  font-family: var(--titre); font-weight: 560; line-height: 1.08; letter-spacing: -.032em;
+}
+main h1 { font-size: clamp(2.4rem,4.35vw,4rem); max-width: 32ch; margin-bottom: .85rem; }
+main:has(form:not(#form-recherche)) h1 { font-size: clamp(2.12rem,3.8vw,3.35rem); }
+.chapo { font-size: clamp(1.06rem,1.42vw,1.28rem); line-height: 1.55; max-width: 65ch; }
+main .surtitre, main .kicker { font-size: .775rem; font-weight: 690; letter-spacing: .075em; }
+nav.ariane { margin-bottom: .85rem; font-size: .86rem; }
+nav.ariane a { text-decoration: none; }
+nav.ariane a:hover { text-decoration: underline; }
+nav.ariane li + li::before { margin-inline: .35rem; }
+nav.ariane + .surtitre, .publication header .surtitre { display: none; }
+.publication .meta, article.publication .meta { font-size: .85rem; line-height: 1.55; font-weight: 490; }
+.publication .corps { max-width: 43rem; }
+.publication .corps p, .publication .corps li { font-size: clamp(1.07rem,1.45vw,1.23rem); }
+main .decider { border: 0; border-left: 3px solid var(--trajectoire); background: var(--brume); padding: 1.2rem 1.5rem; }
+.publication .decider h2 { font-size: .84rem; text-transform: uppercase; letter-spacing: .07em; }
+main .avertissement { padding-block: .7rem; font-weight: 520; font-size: .92rem; }
+main fieldset { border: 1px solid var(--signal); padding: clamp(.85rem,2vw,1.6rem); }
+main legend { letter-spacing: -.025em; }
+main .champ label { font-size: .98rem; }
+.date-edition, .ligne-titre { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: center; justify-content: space-between; }
+.date-edition { font-size: .83rem; font-weight: 580; padding: .8rem 0; border-bottom: 1px solid var(--brume); }
+.date-edition a, .ligne-titre a, .indicateur > a { font-size: .87rem; font-weight: 640; text-decoration: none; }
+.date-edition a:hover, .ligne-titre a:hover, .indicateur > a:hover { text-decoration: underline; }
+.edition { display: block; padding: 2.05rem 0; }
+.edition:has(.indicateur) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(16rem,1fr); gap: 2.6%; align-items: center; }
+.edition .carte.vedette:has(.gravure) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 4.5%; align-items: center; }
+
+.edition .carte.vedette img.gravure { display: block; width: 100%; max-width: none; border-radius: 0; }
+.edition .carte.vedette .manchette h1 { font-family: var(--titre); font-size: clamp(2.95rem, 4.42vw, 4rem); font-weight: 565; letter-spacing: -.043em; line-height: 1; margin: 1.1rem 0 .95rem; max-width: 21ch; text-wrap: balance; }
+.edition .carte.vedette .manchette p.kicker { font-size: .78rem; display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+.manchette .kicker span { color: var(--nuit); border-left: 1px solid var(--signal); padding-left: .75rem; }
+.edition .vedette .synthese { line-height: 1.55; font-size: clamp(1.03rem,1.32vw,1.17rem); margin-bottom: 1rem; }
+.edition .vedette .suite a:first-child { padding: .75rem 1.05rem; font-size: .93rem; }
+.edition .vedette .suite { margin-top: .9rem; }
+.edition .carte.vedette .note { font-size: .8rem; }
+.manchette .note { margin-bottom: 0; }
+.edition .indicateur { border-left: 1px solid var(--signal); padding-left: 9%; }
+.indicateur h2 { font-size: 1.7rem; margin: 0; }
+.indicateur .choix-metier { gap: 0 .95rem; }
+.indicateur .choix-metier button { font-size: .795rem; font-weight: 580; }
+.indicateur .serie figcaption { font-size: .89rem; font-weight: 600; }
+.indicateur .serie .mesure b { font-size: clamp(2.8rem,4vw,3.6rem); font-weight: 670; }
+.indicateur .mesure span { font-size: .81rem; }
+.indicateur .serie text { font-size: 18px; }
+.indicateur .serie .periode { font-size: 16px; }
+.indicateur .serie .note { margin-block: .5rem; font-size: .825rem; }
+.actualites { border-top: 2px solid var(--nuit); }
+.ligne-titre { padding: 1.12rem 0 .7rem; }
+.journal .ligne-titre h2 { margin: 0; font-size: 2rem; }
+.breves { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0; margin: 0 0 2.1rem; border: 0; padding: 0; }
+.breves div { padding: .15rem 1.6rem .1rem; border: 0; display: flex; flex-direction: column; }
+.breves div + div { border-left: 1px solid var(--signal); }
+.breves div:first-child { padding-left: 0; }
+.breves div:last-child { padding-right: 0; }
+.breves div p.kicker { font-size: .73rem; margin: 0 0 .6rem; }
+.breves div a { font-family: var(--titre); font-size: clamp(1.4rem,2vw,1.83rem); line-height: 1.12; font-weight: 575; letter-spacing: -.022em; margin-bottom: .6rem; }
+.breves time { font-size: .81rem; font-weight: 500; margin-top: auto; }
+.journal .metiers h2 { font-size: clamp(1.85rem,3vw,2.7rem); font-weight: 500; }
+.journal .metiers .vue p { font-weight: 440; }
+.journal .metiers .choix-metier button { font-weight: 570; }
+.journal .metiers .choix-metier button[aria-pressed=true] { font-weight: 760; }
+.journal .metiers .vue a { text-decoration: underline; text-underline-offset: .35em; }
+main ul.outils { gap: .65rem 1.9rem; }
+main ul.outils a { border: 0; border-top: 1px solid var(--signal); border-radius: 0; padding: 1.05rem 0; gap: .55rem; font-size: 1rem; line-height: 1.52; }
+main ul.outils a:hover { transform: none; border-color: var(--trajectoire); }
+main ul.outils a strong { font-size: 1.16rem; font-weight: 640; color: var(--nuit); }
+main ul.outils a:hover strong { color: var(--trajectoire); text-decoration: underline; }
+main .carte h2, main .carte h3, main .carte-rubrique h2 { font-size: clamp(1.47rem,2.05vw,1.85rem); line-height: 1.13; }
+main .carte:not(.vedette), main .carte-rubrique { border-top-width: 1px; }
+main .carte:not(.vedette) p.surtitre { margin-bottom: .65rem; }
+main:has(#form-recherche) #champ-recherche { display: block; width: 100%; max-width: none; font-size: 1.1rem; padding: 1rem; }
+#form-recherche .champ { max-width: none; }
+#form-recherche .actions { margin: .5rem 0; gap: .1rem 1.25rem; border-bottom: 1px solid var(--signal); }
+#form-recherche .actions button { padding: .4rem .1rem; border: 0; border-bottom: 3px solid transparent; background: var(--blanc); color: var(--nuit); border-radius: 0; font-size: .97rem; }
+#form-recherche .actions button:is(:hover,[aria-pressed=true]) { border-color: var(--trajectoire); color: var(--trajectoire); }
+#exemples { gap: .4rem 1.25rem; }
+#exemples button { border: none; border-radius: 0; padding: 0; text-decoration: underline; font-weight: 510; color: var(--trajectoire); }
+#exemples button:hover { color: var(--nuit); background: var(--blanc); }
+.travail aside { border-top: 3px solid var(--trajectoire); }
+.dossiers > nav a { padding-inline: .68rem; }
+@media (max-width: 69rem) {
+  .entete-interne { grid-template-columns: 1fr auto auto; padding-block: .9rem; border-bottom: 1px solid var(--nuit); gap: 1rem; }
+  .signature { display: none; }
+  .entete-interne > .mon-dossier { grid-column: 2; }
+  details.menu-mobile[open] { grid-column: 1/-1; }
+  .edition:has(.indicateur) { grid-template-columns: 1fr; gap: 1.8rem; }
+  .edition .indicateur { display: grid; grid-template-columns: minmax(13rem,1fr) 2.4fr; border: none; border-top: 1px solid var(--signal); padding: 1.2rem 0 0; gap: 0 1.6rem; align-items: center; }
+  .indicateur [aria-live] { grid-area: 1 / 2 / span 3; }
+  .indicateur .serie { margin: 0; max-width: none; display: grid; grid-template-columns: minmax(9.7rem,1fr) 1.4fr; gap: 0 .8rem; align-items: center; }
+  .indicateur .mesure { display: block; margin: .28rem 0; }
+  .indicateur .mesure span { display: block; }
+  .indicateur .mesure br { display: none; }
+  .indicateur .serie svg { grid-area: 1 / 2 / span 3; }
+}
+@media (max-width: 49rem) {
+  .entete-interne, main { padding-inline: 1.12rem; }
+  .entete-interne { gap: .5rem; }
+  .entete-interne > .mon-dossier { display: none; }
+  a.logo { max-width: none; gap: .48rem; }
+  a.logo img { width: 2.85rem; }
+  a.logo .marque { font-size: clamp(1.32rem,4.4vw,2rem); letter-spacing: -.043em; line-height: .96; }
+  details.menu-mobile summary { font-size: .92rem; padding-inline: .55rem; border-width: 1px; }
+  .journal .express { margin-block: 0; }
+  .date-edition { font-size: .77rem; border: none; padding-block: 1.15rem .65rem; }
+  .date-edition a { display: none; }
+  .edition:has(.indicateur) { display: flex; flex-direction: column; align-items: stretch; gap: .8rem; }
+  .journal .edition { padding: 0 0 1.4rem; }
+  .edition .carte.vedette .manchette h1 { font-size: clamp(2.37rem,8vw,3rem); max-width: 25ch; margin: .65rem 0; line-height: 1.04; }
+  .edition .carte.vedette img.gravure { margin-top: 1.3rem; width: 100%; max-height: 22rem; object-fit: cover; object-position: center 52%; }
+  .edition .indicateur { display: block; margin-top: .8rem; }
+  .indicateur .serie { display: block; margin: .7rem 0 0; }
+  .indicateur .choix-metier { justify-content: flex-start; }
+  .breves { display: block; margin-bottom: 1.3rem; }
+  .breves div, .breves div + div { border-left: 0; border-top: 1px solid var(--brume); padding: .95rem 0; }
+  .breves time { margin-top: 0; }
+  main:not(:has(.journal)) { padding-top: .85rem; }
+  nav.ariane { margin-bottom: .6rem; }
+  nav.ariane li[aria-current] { display: none; }
+  .travail .gestion p.note { font-size: .88rem; }
+  .dossiers > nav a { padding-inline: .35rem; }
+}
+@media print {
+  .signature, .date-edition a, .gravure, .express { display: none !important; }
+  .edition, .breves { display: block; }
+}
+
+.intro-dossier { display: flex; justify-content: space-between; align-items: center; gap: 1.8rem; }
+.intro-dossier img { width: clamp(8rem,14vw,12rem); }
+.intro-dossier .chapo { margin: 0; max-width: 48ch; }
+main details.commandes { margin: 0; border: 0; }
+.commandes summary { font-size: .9rem; padding: 1rem; }
+.dossiers > nav { margin-bottom: 1.6rem; }
+.indicateur .mesure b { white-space: nowrap; }
+.indicateur .mesure span { min-width: 5rem; }
+@media (max-width:49rem) { .indicateur .mesure { display: flex; } }
+.carte.vedette p.surtitre { font-size: .77rem; }
+.journal .metiers .vue a { text-decoration: none; }
+.journal .metiers .vue a:hover { text-decoration: underline; }
+.edition:not(:has(.indicateur)) .carte.vedette:has(.gravure) { grid-template-columns: minmax(0, 1.3fr) minmax(0,1fr); }
+.edition .manchette details.couverture { font-size: .9rem; margin-bottom: 0; }
+.edition .manchette .couverture img { width: 100%; max-width: 20rem; }
+@media (min-width: 49.01rem) {
+  .commandes[open] summary { display: none; }
+}
+@media (max-width: 69rem) {
+  main:has(.journal) .date-edition { padding-top: .82rem; }
+  .page:has(.journal) .entete .signature { display: block; grid-row: 2; grid-column: 1/-1; border: 0; padding: 0; text-align: center; font-size: .84rem; }
+  .entete .signature br { display: none; }
+  .entete .signature span::before { content: " "; }
+  .entete-interne { row-gap: .35rem; }
+}
+@media (max-width: 49rem) {
+  .intro-dossier img { display: none; }
+  .intro-dossier .chapo { font-size: 1rem; }
+  .travail .avancement { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .45rem; }
+  .travail .avancement p.kicker { margin: 0; }
+  .travail .avancement progress { grid-column: 1/-1; }
+  .travail .avancement strong { font-size: 1.15rem; }
+  .commandes summary { padding: .8rem .7rem; font-size: .84rem; }
+  .travail .gestion { padding-top: 0; }
+  .entete .signature span { display: none; }
+  .page:has(.journal) .entete .signature { text-align: left; font-size: .79rem; }
+  .edition .carte.vedette:has(.gravure) { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .edition .carte.vedette:has(.gravure) .manchette { display: contents; }
+  .edition .carte.vedette .gravure { order: 2; }
+  .edition .carte.vedette img.gravure { margin: 0 0 1.1rem; max-height: 20rem; }
+  .manchette .synthese, .manchette .suite, .manchette .note, .manchette .couverture { order: 3; }
+  .edition .manchette p.synthese { margin-bottom: .12rem; }
+  .manchette .kicker { margin-bottom: 0; }
+  .date-edition { padding-bottom: .35rem; }
+  .archives .carte.vedette img.gravure { width: 100%; max-width: 18rem; }
+}
+@media print {
+  .intro-dossier img, .intro-dossier .chapo { display: none !important; }
+}

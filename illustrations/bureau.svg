@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" fill="#022150">
+<title>Le bureau</title>
+<defs>
+ <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#035cf0"/></pattern>
+ <pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0V5" stroke="#022150" stroke-width="1.1"/></pattern>
+ <pattern id="sheet" width="48" height="23" patternUnits="userSpaceOnUse"><path d="M0 0H48V23H0Z" fill="none" stroke="#92a2b6" stroke-width="1.6"/></pattern>
+ <g id="row"><rect width="29" height="22" rx="3"/><rect x="39" width="29" height="22" rx="3"/><rect x="78" width="29" height="22" rx="3"/><rect x="117" width="29" height="22" rx="3" fill="#035cf0"/></g>
+</defs>
+<path d="M0 0h640v560H0z" fill="#e3e9f2"/>
+<path d="M0 0h640v560H0z" fill="url(#dots)" opacity=".55"/>
+<path d="M0 120L400 560H0z" fill="#035cf0"/><path d="M0 300l235 260H0z" fill="url(#lines)"/>
+<circle cx="452" cy="202" r="182" fill="#035cf0"/>
+<g transform="translate(125 48) rotate(10 170 210)">
+ <rect x="23" y="21" width="337" height="451" fill="url(#lines)"/>
+ <rect x="10" y="11" width="337" height="451"/>
+ <rect x="6" y="6" width="337" height="451" fill="#e3e9f2"/>
+ <rect width="337" height="451" fill="#fff" stroke="#022150" stroke-width="2"/>
+ <path d="M26 29h90v16H26zm0 28h167v5H26zm0 17h127v5H26z"/>
+ <path d="M26 104h286v139H26z" fill="url(#sheet)"/>
+ <path d="M26 103h286v14H26zm0 150h286v4H26z"/>
+ <path d="M26 280h151v6H26zm0 16h181v6H26zm0 16h110v6H26z" fill="#92a2b6"/>
+ <path d="M33 396q30-57 18 2q-4 14 29-34t-10 34q76-59 35-2q63-24 109-19" fill="none" stroke="#035cf0" stroke-width="4"/>
+ <path d="M25 411h285" stroke="#022150" stroke-width="2"/>
+ <circle cx="273" cy="59" r="33" fill="#035cf0"/><path d="M255 58l12 13 24-27" fill="none" stroke="#fff" stroke-width="6"/>
+</g>
+<g transform="translate(330 296) rotate(-17)">
+ <rect x="17" y="24" width="186" height="232" fill="url(#lines)"/>
+ <rect x="4" y="9" width="186" height="232" rx="7"/>
+ <rect width="186" height="232" rx="7" stroke="#022150" stroke-width="3" fill="#e3e9f2"/>
+ <rect x="20" y="19" width="146" height="51" rx="2"/>
+ <path d="M34 33h92v22H34z" fill="url(#lines)"/>
+ <path d="M135 32h17v24h-17z" fill="none" stroke="#fff" stroke-width="4"/>
+ <use href="#row" x="20" y="89"/><use href="#row" x="20" y="122"/><use href="#row" x="20" y="155"/><use href="#row" x="20" y="188"/>
+</g>
+<g transform="translate(35 467) rotate(-56)">
+ <path d="M0 15L80 8l322 33-1 35-328-32Z" fill="url(#lines)"/>
+ <path d="M0 15L68 0h337v30H68z"/>
+ <path d="M3 15L69 1l24 14-24 14z" fill="#fff" stroke="#022150" stroke-width="2"/>
+ <path d="M4 15h65m40-10h260" stroke="#035cf0" stroke-width="5"/><circle cx="69" cy="15" r="5"/>
+ <path d="M275-2h129v35H275z"/><path d="M288-1v33m94-33v33" stroke="#fff" stroke-width="4"/>
+</g>
+</svg>

@@ -148,6 +148,10 @@
   }));
   window.addEventListener("hashchange", () => choisir(location.hash.slice(1)));
   choisir(location.hash.slice(1));
+  const petit = window.matchMedia("(max-width: 49rem)");
+  const commandes = actions.querySelector(".commandes");
+  commandes.open = !petit.matches;
+  if (petit.addEventListener) petit.addEventListener("change", () => { commandes.open = !petit.matches; });
   actions.hidden = false;
   if (missions.has(location.hash.slice(1))) {
     requestAnimationFrame(() => page.querySelector("nav").scrollIntoView({block:"start"}));
