@@ -556,15 +556,8 @@ body:has(.volet[open]) { overflow: hidden; }
 }
 @media print { .trouver-outil { display: none !important; } }
 
-/* Journal web. Les titres de lecture se distinguent des commandes et des chiffres. */
-@font-face {
-  font-family: Newsreader;
-  src: url("fonts/Newsreader.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 200 800;
-  font-display: swap;
-}
-:root { --titre: Newsreader, Georgia, serif; --largeur: 81rem; --rayon: 2px; }
+/* Journal web. Titres en Inter, seule police de la charte V3.6 (décision de l'éditeur du 12/12/2026). */
+:root { --titre: "Inter", Arial, system-ui, sans-serif; --largeur: 81rem; --rayon: 2px; }
 .signature { margin: 0; font-size: .88rem; font-weight: 530; line-height: 1.48; letter-spacing: -.012em; }
 .mon-dossier { gap: .6rem; }
 .mon-dossier[aria-current] { background: var(--trajectoire); }
