@@ -1,0 +1,90 @@
+/* Diagnostic interactif Facture Électronique 2027 (15/12/2026) : 100 % navigateur, sans cookie, sources officielles. */
+(function () {
+  var form = document.getElementById("diag-facture-form");
+  var zone = document.getElementById("diag-facture-resultat");
+  var contenu = document.getElementById("diag-facture-contenu");
+  var copie = document.getElementById("diag-facture-resume");
+  if (!form || !zone || !contenu) return;
+
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? el.value : "";
+  }
+
+  function construire() {
+    var taille = val("df-taille");
+    var tva = val("df-tva");
+    var clients = val("df-clients");
+    var pa = val("df-pa");
+    var siren = val("df-siren");
+
+    var actions = [];
+    var lignes = [];
+
+    var estPme = taille === "pme";
+    var echeanceEmission = estPme ? "1er septembre 2027" : "déjà en vigueur depuis le 1er septembre 2026";
+    lignes.push("Réception obligatoire : déjà en vigueur depuis le 1er septembre 2026 pour toutes les entreprises assujetties à la TVA.");
+    lignes.push("Émission électronique & 4 nouvelles mentions : " + echeanceEmission + ".");
+
+    if (pa === "non") {
+      actions.push("Choisir et raccorder rapidement une Plateforme Agréée (PA, ex-PDP) pour sécuriser votre canal de réception (obligatoire depuis le 1er septembre 2026) et préparer l’émission.");
+    } else if (pa === "encours") {
+      actions.push("Finaliser le raccordement à votre Plateforme Agréée et vérifier votre inscription dans l’annuaire central des entreprises.");
+    } else {
+      actions.push("Tester la réception et la validation d’une facture Factur-X sur votre Plateforme Agréée et préparer le basculement en émission.");
+    }
+
+    if (tva === "rsi") {
+      lignes.push("Régime TVA : le régime réel simplifié (RSI) est supprimé au 1er janvier 2027 (LF 2025, art. 38) — bascule au réel normal mensuel ou trimestriel.");
+      actions.push("Vérifier dès janvier 2027 votre nouvelle périodicité de déclaration CA3 dans votre espace impots.gouv.fr et la déclarer à votre Plateforme Agréée.");
+    } else if (tva === "mensuel") {
+      lignes.push("Rythme d’e-reporting (si concerné, réel normal mensuel) : données de transaction tous les 10 jours, données de paiement une fois par mois.");
+    } else if (tva === "trimestriel") {
+      lignes.push("Rythme d’e-reporting (si concerné, réel normal trimestriel) : données de transaction et de paiement une fois par mois.");
+    } else if (tva === "franchise") {
+      lignes.push("Franchise en base de TVA : vous restez soumis à la réforme (réception obligatoire depuis le 1er sept. 2026 ; émission au 1er sept. 2027 pour les PME/micro).");
+    }
+
+    if (clients === "b2c" || clients === "mixte") {
+      actions.push("Cartographier vos ventes aux particuliers (B2C) et clients étrangers : elles relèvent de l’e-reporting via votre Plateforme Agréée.");
+    } else {
+      actions.push("Vérifier si vous facturez des prestations de services soumises à l’e-reporting des données de paiement.");
+    }
+
+    if (siren !== "oui") {
+      actions.push("Fiabiliser votre base clients (numéro SIREN obligatoire sur chaque facture B2B, adresse de livraison si distincte, catégorie d’opération) avant l’échéance d’émission.");
+    }
+    actions.push("Garder une trace écrite de vos démarches de mise en conformité (amendes CGI art. 1737 : 50 € par facture non conforme, plafonnée à 15 000 €/an ; 500 € par défaut d’e-reporting).");
+
+    var html = "<h3>Votre calendrier applicable</h3><ul>" +
+      lignes.map(function (l) { return "<li>" + l + "</li>"; }).join("") +
+      "</ul><h3>Vos priorités d’action</h3><ol>" +
+      actions.map(function (a) { return "<li>" + a + "</li>"; }).join("") +
+      "</ol>";
+    contenu.innerHTML = html;
+
+    if (copie) {
+      copie.value = "Feuille de route Facture électronique 2027 (L’Expertise Augmentée)\n" +
+        lignes.map(function (l) { return "- " + l; }).join("\n") +
+        "\nPriorités :\n" +
+        actions.map(function (a, i) { return (i + 1) + ". " + a; }).join("\n") +
+        "\nSources officielles : CGI art. 289 bis & 1737, impots.gouv.fr, entreprendre.service-public.gouv.fr.\n" +
+        "Outil indicatif : https://expertise-augmentee.fr/reperes/diagnostic-facture-2027.html";
+    }
+    zone.hidden = false;
+    zone.focus();
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    construire();
+  });
+
+  var btnImprimer = document.getElementById("diag-facture-imprimer");
+  if (btnImprimer) {
+    btnImprimer.addEventListener("click", function () {
+      construire();
+      window.print();
+    });
+  }
+})();

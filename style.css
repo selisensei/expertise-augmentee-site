@@ -304,7 +304,6 @@ header.entete { border-bottom: 0; }
 a.logo img { width: 3.65rem; }
 nav.menu li:last-child a { color: var(--trajectoire); }
 main { border-top: 3px solid var(--nuit); padding-top: var(--space-m); overflow-wrap: anywhere; }
-main:not(:has(.journal)) { max-width: 68rem; }
 main:has(.publication) { max-width: 55rem; }
 main:has(.publication) .corps p { max-width: 66ch; }
 h1, h2, h3 { letter-spacing: -.035em; }
@@ -314,15 +313,11 @@ article.publication .corps { margin-block: 1.7rem; }
 article.publication .corps p { line-height: 1.74; }
 article.publication .annexe, main details:not(.menu-mobile) { border-block: 1px solid var(--brume); margin-block: 1.4rem; }
 main summary { min-height: 2.75rem; padding-block: .8rem; cursor: pointer; font-weight: 680; }
-main .kicker, .edition .carte.vedette p.kicker { font-size: .735rem; line-height: 1.4; font-weight: 780; letter-spacing: .075em; text-transform: uppercase; color: var(--trajectoire); margin: 0 0 .62rem; }
-main .note, .edition .carte.vedette .note { font-size: .84rem; line-height: 1.43; margin-top: .65rem; }
-.edition > *, .edition .vedette > *, .metiers > *, .services > * { min-width: 0; }
-.edition .carte.vedette { display: block; position: static; padding: 0; margin: 0; background: var(--blanc); }
-.edition .vedette h1 { font-size: clamp(2.2rem, 3.85vw, 3.45rem); line-height: 1.035; margin: 1rem 0 1.2rem; max-width: 23ch; letter-spacing: -.057em; }
-.edition .vedette .synthese { font-size: clamp(1rem, 1.22vw, 1.16rem); line-height: 1.58; max-width: 58ch; }
-.edition .suite { display: flex; flex-wrap: wrap; gap: .55rem 1.3rem; margin: 1.2rem 0 0; }
-.suite a, .metiers .vue a, .services a, .priorites > a { font-size: .96rem; font-weight: 680; text-decoration: none; }
-.suite a:hover, .metiers .vue a:hover, .services a:hover, .priorites > a:hover { text-decoration: underline; }
+main .kicker { font-size: .735rem; line-height: 1.4; font-weight: 780; letter-spacing: .075em; text-transform: uppercase; color: var(--trajectoire); margin: 0 0 .62rem; }
+main .note { font-size: .84rem; line-height: 1.43; margin-top: .65rem; }
+.metiers > * { min-width: 0; }
+.suite a, .metiers .vue a, .priorites > a { font-size: .96rem; font-weight: 680; text-decoration: none; }
+.suite a:hover, .metiers .vue a:hover, .priorites > a:hover { text-decoration: underline; }
 .serie { margin: .25rem auto 0; width: 100%; max-width: 29rem; }
 .serie figcaption { font-size: 1rem; font-weight: 720; line-height: 1.3; letter-spacing: -.025em; }
 .mesure { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin: .6rem 0; }
@@ -332,10 +327,9 @@ main .note, .edition .carte.vedette .note { font-size: .84rem; line-height: 1.43
 .serie text { font-size: 16px; font-weight: 720; fill: var(--nuit); }
 .serie circle { fill: var(--trajectoire); }
 .serie text.periode { font-size: 14px; font-weight: 520; }
-.breves div a { display: block; font-size: 1.03rem; line-height: 1.32; font-weight: 680; letter-spacing: -.022em; color: var(--nuit); text-decoration: none; }
-.breves div a:hover, .raccourcis a:hover { color: var(--trajectoire); text-decoration: underline; }
-.metiers, .services, .comparaison { display: grid; grid-template-columns: 1fr 2fr; gap: 4%; padding: 1.65rem 0 1.85rem; border-top: 3px solid var(--nuit); }
-.metiers h2, .services h2, .comparaison h2, .priorites h2 { margin: .25rem 0 .7rem; }
+.raccourcis a:hover { color: var(--trajectoire); text-decoration: underline; }
+.metiers, .comparaison { display: grid; grid-template-columns: 1fr 2fr; gap: 4%; padding: 1.65rem 0 1.85rem; border-top: 3px solid var(--nuit); }
+.metiers h2, .comparaison h2, .priorites h2 { margin: .25rem 0 .7rem; }
 .metiers h2 { font-size: clamp(1.9rem, 2.8vw, 2.5rem); max-width: 15ch; line-height: 1.08; }
 .choix-metier { display: flex; flex-wrap: wrap; column-gap: 1.4rem; border-bottom: 1px solid var(--brume); }
 .choix-metier button, .choix-metier button:hover { color: var(--nuit); background: var(--blanc); border: none; padding: .1rem 0 .52rem; margin-bottom: -1px; border-bottom: 3px solid transparent; border-radius: 0; font-size: .96rem; line-height: 1.35; font-weight: 640; }
@@ -343,13 +337,8 @@ main .note, .edition .carte.vedette .note { font-size: .84rem; line-height: 1.43
 .choix-metier:not([hidden]) + div .vue h3 { display: none; }
 .metiers .vue p { font-size: var(--step-0); font-weight: 540; margin: .85rem 0 .55rem; line-height: 1.45; }
 .metiers .vue a { display: inline-block; margin-right: 1.2rem; }
-.services { grid-template-columns: 2fr 1fr; border-top-width: 1px; border-bottom: 1px solid var(--brume); }
-.abonnement { border-left: 4px solid var(--trajectoire); padding-left: 1.35rem; align-self: center; }
-.abonnement p:not(.kicker) { font-size: 1rem; margin-bottom: .65rem; }
 .raccourcis { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(16rem,100%),1fr)); gap: 0 1.6rem; }
 .raccourcis a { display: flex; justify-content: space-between; gap: .6rem; font-weight: 640; font-size: 1rem; text-decoration: none; color: var(--nuit); border-top: 1px solid var(--brume); padding-block: .85rem; }
-.services .raccourcis a::after { content: "→"; color: var(--trajectoire); }
-.journal .reperes { font-size: .85rem; margin-top: 1rem; }
 .priorites { margin-block: 2rem; padding-top: 1rem; border-top: 3px solid var(--nuit); }
 .comparaison { grid-template-columns: 1fr 1fr; }
 .filtres { display: flex; gap: 1.25rem; align-items: end; flex-wrap: wrap; margin-bottom: 1rem; }
@@ -373,8 +362,8 @@ main .note, .edition .carte.vedette .note { font-size: .84rem; line-height: 1.43
   .metiers h2 { max-width: none; }
 }
 @media (max-width: 47rem) {
-  .metiers, .services, .comparaison, .chronologie li { display: block; }
-  .serie, .breves, .abonnement, .comparaison > div + div { margin-top: 1.3rem; }
+  .metiers, .comparaison, .chronologie li { display: block; }
+  .serie, .comparaison > div + div { margin-top: 1.3rem; }
   .choix-metier { gap: .45rem .8rem; margin-top: 1rem; }
   .choix-metier button { font-size: .87rem; }
   a.logo { max-width: calc(100% - 6.7rem); }
@@ -420,9 +409,6 @@ main .note, .edition .carte.vedette .note { font-size: .84rem; line-height: 1.43
   .metiers .choix-metier button:is(:hover,[aria-pressed=true]) { color: var(--blanc); border-color: var(--blanc); }
   .metiers :focus-visible { outline-color: var(--blanc); }
   .metiers .vue a { padding-block: .65rem; }
-  .edition .vedette .suite a:first-child { padding: .78rem 1.15rem; background: var(--trajectoire); color: var(--blanc); border-radius: var(--rayon); }
-  .edition .vedette .suite { align-items: center; }
-  .edition .vedette .suite a:first-child:hover { background: var(--nuit); }
   .archives > div:first-child { grid-column: 1/-1; }
   .archives .vedette { margin: 0; }
   .tri-archives { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; font-weight: 650; font-size: .94rem; }
@@ -529,7 +515,6 @@ body:has(.volet[open]) { overflow: hidden; }
 @media print { .preparation { display: none !important; } }
 
 /* Repérage dans les outils et accès directs sur petit écran */
-.express { display: none; }
 @media screen {
   .trouver-outil { margin: 1.7rem 0 2.2rem; background: var(--brume); padding: clamp(1rem, 3vw, 1.6rem); }
   .trouver-outil label { font-size: 1.15rem; display: block; margin-bottom: .65rem; font-weight: 720; }
@@ -541,17 +526,11 @@ body:has(.volet[open]) { overflow: hidden; }
   .preparation .exporter { background: var(--blanc); color: var(--nuit); border-color: var(--nuit); }
   .preparation .exporter:hover { background: var(--nuit); color: var(--blanc); }
   main .source-fiche a { text-underline-offset: .25em; }
-  .breves div a { line-height: 1.4; text-wrap: pretty; }
-  .breves div a:focus-visible, .breves div a:hover { color: var(--trajectoire); }
-  .carte.vedette h2, .journal h1, .publication h1 { text-wrap: balance; }
+  .carte.vedette h2, .publication h1 { text-wrap: balance; }
   .publication .corps p, .synthese { text-wrap: pretty; }
 }
 @media screen and (max-width: 44rem) {
-  .express { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .3rem; padding-block: .1rem; margin-block: -1.2rem 1.3rem; border-bottom: 1px solid var(--brume); }
-  .express a { display: inline-flex; min-height: 2.75rem; align-items: center; font-size: .9rem; font-weight: 670; text-decoration: none; }
   .trouver-outil button, .trouver-outil input { width: 100%; }
-  .edition .indicateur { margin-block: 1.2rem .5rem; }
-  .edition .indicateur .serie { margin-top: .75rem; }
   .preparation .copier, .preparation .exporter { width: 100%; justify-content: center; margin-right: 0; }
 }
 @media print { .trouver-outil { display: none !important; } }
@@ -575,9 +554,7 @@ nav.menu li:last-child a { gap: .35rem; }
 nav.menu li:last-child a::before { content: ""; width: 1.15rem; height: 1.15rem; background: currentColor; mask: url("illustrations/loupe.svg") center/contain no-repeat; }
 nav.menu a { min-height: 2.75rem; padding-block: .4rem; font-size: .96rem; font-weight: 610; }
 main { border: 0; padding-inline: 2rem; }
-main:not(:has(.journal)) { padding-top: 1.4rem; }
-main:has(.journal) { padding-top: 0; }
-main h1, .publication h1, .actualites h2, .journal h2, .carte h2, .carte h3, .carte-rubrique h2,
+main h1, .publication h1, .carte h2, .carte h3, .carte-rubrique h2,
 .choix-lettre h3, .chronologie h3, .mission h2, .publication .corps h2, .dossiers h2 {
   font-family: var(--titre); font-weight: 560; line-height: 1.08; letter-spacing: -.032em;
 }
@@ -599,24 +576,9 @@ main .avertissement { padding-block: .7rem; font-weight: 520; font-size: .92rem;
 main fieldset { border: 1px solid var(--signal); padding: clamp(.85rem,2vw,1.6rem); }
 main legend { letter-spacing: -.025em; }
 main .champ label { font-size: .98rem; }
-.date-edition, .ligne-titre { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: center; justify-content: space-between; }
-.date-edition { font-size: .83rem; font-weight: 580; padding: .8rem 0; border-bottom: 1px solid var(--brume); }
-.date-edition a, .ligne-titre a, .indicateur > a { font-size: .87rem; font-weight: 640; text-decoration: none; }
-.date-edition a:hover, .ligne-titre a:hover, .indicateur > a:hover { text-decoration: underline; }
-.edition { display: block; padding: 2.05rem 0; }
-.edition:has(.indicateur) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(16rem,1fr); gap: 2.6%; align-items: center; }
-.edition .carte.vedette:has(.gravure) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 4.5%; align-items: center; }
-
-.edition .carte.vedette img.gravure { display: block; width: 100%; max-width: none; border-radius: 0; }
-.edition .carte.vedette .manchette h1 { font-family: var(--titre); font-size: clamp(2.95rem, 4.42vw, 4rem); font-weight: 565; letter-spacing: -.043em; line-height: 1; margin: 1.1rem 0 .95rem; max-width: 21ch; text-wrap: balance; }
-.edition .carte.vedette .manchette p.kicker { font-size: .78rem; display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
-.manchette .kicker span { color: var(--nuit); border-left: 1px solid var(--signal); padding-left: .75rem; }
-.edition .vedette .synthese { line-height: 1.55; font-size: clamp(1.03rem,1.32vw,1.17rem); margin-bottom: 1rem; }
-.edition .vedette .suite a:first-child { padding: .75rem 1.05rem; font-size: .93rem; }
-.edition .vedette .suite { margin-top: .9rem; }
-.edition .carte.vedette .note { font-size: .8rem; }
-.manchette .note { margin-bottom: 0; }
-.edition .indicateur { border-left: 1px solid var(--signal); padding-left: 9%; }
+.ligne-titre { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: center; justify-content: space-between; }
+.ligne-titre a, .indicateur > a { font-size: .87rem; font-weight: 640; text-decoration: none; }
+.ligne-titre a:hover, .indicateur > a:hover { text-decoration: underline; }
 .indicateur h2 { font-size: 1.7rem; margin: 0; }
 .indicateur .choix-metier { gap: 0 .95rem; }
 .indicateur .choix-metier button { font-size: .795rem; font-weight: 580; }
@@ -626,22 +588,7 @@ main .champ label { font-size: .98rem; }
 .indicateur .serie text { font-size: 18px; }
 .indicateur .serie .periode { font-size: 16px; }
 .indicateur .serie .note { margin-block: .5rem; font-size: .825rem; }
-.actualites { border-top: 2px solid var(--nuit); }
 .ligne-titre { padding: 1.12rem 0 .7rem; }
-.journal .ligne-titre h2 { margin: 0; font-size: 2rem; }
-.breves { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0; margin: 0 0 2.1rem; border: 0; padding: 0; }
-.breves div { padding: .15rem 1.6rem .1rem; border: 0; display: flex; flex-direction: column; }
-.breves div + div { border-left: 1px solid var(--signal); }
-.breves div:first-child { padding-left: 0; }
-.breves div:last-child { padding-right: 0; }
-.breves div p.kicker { font-size: .73rem; margin: 0 0 .6rem; }
-.breves div a { font-family: var(--titre); font-size: clamp(1.4rem,2vw,1.83rem); line-height: 1.12; font-weight: 575; letter-spacing: -.022em; margin-bottom: .6rem; }
-.breves time { font-size: .81rem; font-weight: 500; margin-top: auto; }
-.journal .metiers h2 { font-size: clamp(1.85rem,3vw,2.7rem); font-weight: 500; }
-.journal .metiers .vue p { font-weight: 440; }
-.journal .metiers .choix-metier button { font-weight: 570; }
-.journal .metiers .choix-metier button[aria-pressed=true] { font-weight: 760; }
-.journal .metiers .vue a { text-decoration: underline; text-underline-offset: .35em; }
 main ul.outils { gap: .65rem 1.9rem; }
 main ul.outils a { border: 0; border-top: 1px solid var(--signal); border-radius: 0; padding: 1.05rem 0; gap: .55rem; font-size: 1rem; line-height: 1.52; }
 main ul.outils a:hover { transform: none; border-color: var(--trajectoire); }
@@ -665,8 +612,6 @@ main:has(#form-recherche) #champ-recherche { display: block; width: 100%; max-wi
   .signature { display: none; }
   .entete-interne > .mon-dossier { grid-column: 2; }
   details.menu-mobile[open] { grid-column: 1/-1; }
-  .edition:has(.indicateur) { grid-template-columns: 1fr; gap: 1.8rem; }
-  .edition .indicateur { display: grid; grid-template-columns: minmax(13rem,1fr) 2.4fr; border: none; border-top: 1px solid var(--signal); padding: 1.2rem 0 0; gap: 0 1.6rem; align-items: center; }
   .indicateur [aria-live] { grid-area: 1 / 2 / span 3; }
   .indicateur .serie { margin: 0; max-width: none; display: grid; grid-template-columns: minmax(9.7rem,1fr) 1.4fr; gap: 0 .8rem; align-items: center; }
   .indicateur .mesure { display: block; margin: .28rem 0; }
@@ -682,28 +627,15 @@ main:has(#form-recherche) #champ-recherche { display: block; width: 100%; max-wi
   a.logo img { width: 2.85rem; }
   a.logo .marque { font-size: clamp(1.32rem,4.4vw,2rem); letter-spacing: -.043em; line-height: .96; }
   details.menu-mobile summary { font-size: .92rem; padding-inline: .55rem; border-width: 1px; }
-  .journal .express { margin-block: 0; }
-  .date-edition { font-size: .77rem; border: none; padding-block: 1.15rem .65rem; }
-  .date-edition a { display: none; }
-  .edition:has(.indicateur) { display: flex; flex-direction: column; align-items: stretch; gap: .8rem; }
-  .journal .edition { padding: 0 0 1.4rem; }
-  .edition .carte.vedette .manchette h1 { font-size: clamp(2.37rem,8vw,3rem); max-width: 25ch; margin: .65rem 0; line-height: 1.04; }
-  .edition .carte.vedette img.gravure { margin-top: 1.3rem; width: 100%; max-height: 22rem; object-fit: cover; object-position: center 52%; }
-  .edition .indicateur { display: block; margin-top: .8rem; }
   .indicateur .serie { display: block; margin: .7rem 0 0; }
   .indicateur .choix-metier { justify-content: flex-start; }
-  .breves { display: block; margin-bottom: 1.3rem; }
-  .breves div, .breves div + div { border-left: 0; border-top: 1px solid var(--brume); padding: .95rem 0; }
-  .breves time { margin-top: 0; }
-  main:not(:has(.journal)) { padding-top: .85rem; }
   nav.ariane { margin-bottom: .6rem; }
   nav.ariane li[aria-current] { display: none; }
   .travail .gestion p.note { font-size: .88rem; }
   .dossiers > nav a { padding-inline: .35rem; }
 }
 @media print {
-  .signature, .date-edition a, .gravure, .express { display: none !important; }
-  .edition, .breves { display: block; }
+  .signature, .gravure { display: none !important; }
 }
 
 .intro-dossier { display: flex; justify-content: space-between; align-items: center; gap: 1.8rem; }
@@ -716,17 +648,10 @@ main details.commandes { margin: 0; border: 0; }
 .indicateur .mesure span { min-width: 5rem; }
 @media (max-width:49rem) { .indicateur .mesure { display: flex; } }
 .carte.vedette p.surtitre { font-size: .77rem; }
-.journal .metiers .vue a { text-decoration: none; }
-.journal .metiers .vue a:hover { text-decoration: underline; }
-.edition:not(:has(.indicateur)) .carte.vedette:has(.gravure) { grid-template-columns: minmax(0, 1.3fr) minmax(0,1fr); }
-.edition .manchette details.couverture { font-size: .9rem; margin-bottom: 0; }
-.edition .manchette .couverture img { width: 100%; max-width: 20rem; }
 @media (min-width: 49.01rem) {
   .commandes[open] summary { display: none; }
 }
 @media (max-width: 69rem) {
-  main:has(.journal) .date-edition { padding-top: .82rem; }
-  .page:has(.journal) .entete .signature { display: block; grid-row: 2; grid-column: 1/-1; border: 0; padding: 0; text-align: center; font-size: .84rem; }
   .entete .signature br { display: none; }
   .entete .signature span::before { content: " "; }
   .entete-interne { row-gap: .35rem; }
@@ -741,15 +666,6 @@ main details.commandes { margin: 0; border: 0; }
   .commandes summary { padding: .8rem .7rem; font-size: .84rem; }
   .travail .gestion { padding-top: 0; }
   .entete .signature span { display: none; }
-  .page:has(.journal) .entete .signature { text-align: left; font-size: .79rem; }
-  .edition .carte.vedette:has(.gravure) { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
-  .edition .carte.vedette:has(.gravure) .manchette { display: contents; }
-  .edition .carte.vedette .gravure { order: 2; }
-  .edition .carte.vedette img.gravure { margin: 0 0 1.1rem; max-height: 20rem; }
-  .manchette .synthese, .manchette .suite, .manchette .note, .manchette .couverture { order: 3; }
-  .edition .manchette p.synthese { margin-bottom: .12rem; }
-  .manchette .kicker { margin-bottom: 0; }
-  .date-edition { padding-bottom: .35rem; }
   .archives .carte.vedette img.gravure { width: 100%; max-width: 18rem; }
 }
 @media print {
@@ -871,3 +787,235 @@ main tr:target th, main tr:target td { background:var(--brume); }
   .table-defilante:not(:has(.lecture-table)) :is(td,th).nombre { white-space:nowrap; }
 }
 .lecture-table td.nombre { white-space:normal; }
+
+/* ==========================================================================
+   Accueil 2027 (12/12/2026). Direction : DESIGN.md. Une seule chose domine chaque écran,
+   les fonds alternent, chaque sujet montre la couverture de son carrousel, le mouvement reste sobre.
+   ========================================================================== */
+@view-transition { navigation: auto; }
+.accueil { display: grid; gap: clamp(2.6rem, 5vw, 4.5rem); }
+.accueil > * { min-width: 0; }
+.accueil .bande, .accueil .pouls, .accueil .chiffres, .accueil .metiers, .accueil .lettre-appel {
+  box-shadow: 0 0 0 100vmax var(--fond-bande); clip-path: inset(0 -100vmax); background: var(--fond-bande);
+}
+.accueil .ligne-titre { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+.accueil .ligne-titre h2 { margin: 0; font-size: clamp(1.7rem, 2.6vw, 2.35rem); font-weight: 760; letter-spacing: -.04em; line-height: 1.05; }
+.accueil .ligne-titre a { font-weight: 640; font-size: .95rem; text-decoration: none; white-space: nowrap; }
+.accueil .ligne-titre a:hover { text-decoration: underline; }
+.accueil .note { color: var(--nuit); font-size: .84rem; line-height: 1.45; margin: .9rem 0 0; }
+
+/* Bandeau du jour */
+.accueil .pouls { --fond-bande: var(--nuit); color: var(--blanc); display: flex; align-items: center; justify-content: space-between;
+  gap: .6rem 2rem; flex-wrap: wrap; padding-block: .8rem; margin-top: calc(-1 * var(--space-m)); font-size: .9rem; }
+.accueil .pouls p { margin: 0; display: flex; gap: .2rem 1rem; flex-wrap: wrap; align-items: baseline; }
+.accueil .pouls p b { font-weight: 720; letter-spacing: -.01em; }
+.accueil .pouls p span { color: var(--blanc); }
+.accueil .pouls-echeance { display: inline-flex; align-items: center; gap: .65rem; color: var(--blanc); text-decoration: none; line-height: 1.3; }
+.accueil .pouls-echeance b { background: var(--trajectoire); color: var(--blanc); padding: .2rem .55rem; border-radius: 999px; font-weight: 760; font-size: .82rem; white-space: nowrap; }
+.accueil .pouls-echeance:hover span { text-decoration: underline; }
+
+/* La une */
+.accueil .une { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; }
+.accueil .une .kicker { font-size: .78rem; font-weight: 780; letter-spacing: .08em; text-transform: uppercase; color: var(--trajectoire); margin: 0 0 1.1rem; }
+.accueil .une .kicker span { color: var(--nuit); border-left: 1px solid var(--signal); margin-left: .6rem; padding-left: .7rem; }
+.accueil .une h1 { font-size: clamp(2.5rem, 5.4vw, 4.7rem); font-weight: 800; line-height: .98; letter-spacing: -.052em; margin: 0 0 1.4rem; max-width: 15ch; text-wrap: balance; }
+.accueil .une h1 a { color: inherit; text-decoration: none; background: linear-gradient(var(--trajectoire), var(--trajectoire)) 0 100% / 0 .09em no-repeat; transition: background-size .35s ease; }
+.accueil .une h1 a:hover { background-size: 100% .09em; }
+.accueil .une .synthese { font-size: clamp(1.1rem, 1.5vw, 1.32rem); line-height: 1.5; max-width: 46ch; margin: 0 0 1.6rem; }
+.accueil .une .suite { display: flex; align-items: center; gap: .8rem 1.4rem; flex-wrap: wrap; margin: 0; }
+.accueil .une .suite a:not(.bouton) { font-weight: 620; }
+.accueil a.bouton { display: inline-flex; align-items: center; min-height: 3rem; padding: .7rem 1.35rem; background: var(--trajectoire); color: var(--blanc);
+  font-weight: 700; text-decoration: none; border-radius: var(--rayon); transition: background-color .18s ease, transform .18s ease; }
+.accueil a.bouton:hover { background: var(--nuit); transform: translateY(-1px); }
+.accueil .une-visuel { position: relative; display: block; justify-self: center; width: min(100%, 25rem); margin: 1.2rem 1.4rem 1.2rem 0; }
+.accueil .une-visuel::before, .accueil .une-visuel::after { content: ""; position: absolute; inset: 0; border-radius: 6px; transition: transform .35s ease; }
+.accueil .une-visuel::before { background: var(--trajectoire); transform: translate(1.4rem, 1.1rem) rotate(3deg); }
+.accueil .une-visuel::after { background: var(--brume); transform: translate(.7rem, .55rem) rotate(1.5deg); }
+.accueil .une-visuel img { position: relative; z-index: 1; display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--brume);
+  box-shadow: 0 18px 40px -22px var(--nuit); transition: transform .35s ease; }
+.accueil .une-visuel:hover img { transform: translate(-.25rem, -.35rem); }
+.accueil .une-visuel:hover::before { transform: translate(1.8rem, 1.4rem) rotate(4deg); }
+.accueil .une > .gravure { width: 100%; height: auto; }
+
+/* Le fil des analyses */
+.accueil .fil-cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 2.4vw, 2.2rem); }
+.accueil .fil-carte { position: relative; display: flex; flex-direction: column; gap: .95rem; }
+.accueil .fil-carte picture, .accueil .fil-carte > img { display: block; overflow: hidden; border-radius: 5px; border: 1px solid var(--brume); aspect-ratio: 4 / 3; background: var(--brume); }
+.accueil .fil-carte img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .45s ease; }
+.accueil .fil-carte:hover img { transform: scale(1.035); }
+.accueil .fil-carte .kicker { font-size: .72rem; font-weight: 760; letter-spacing: .075em; text-transform: uppercase; color: var(--trajectoire); margin: 0 0 .4rem; }
+.accueil .fil-carte h3 { margin: 0 0 .45rem; font-size: clamp(1.2rem, 1.7vw, 1.5rem); font-weight: 740; line-height: 1.14; letter-spacing: -.028em; }
+.accueil .fil-carte h3 a { color: var(--nuit); text-decoration: none; }
+.accueil .fil-carte h3 a::after { content: ""; position: absolute; inset: 0; }
+.accueil .fil-carte:hover h3 a { color: var(--trajectoire); }
+.accueil .fil-carte time { color: var(--nuit); font-size: .86rem; }
+
+/* Les chiffres */
+.accueil .chiffres { --fond-bande: var(--brume); padding-block: clamp(2.2rem, 4vw, 3.4rem); }
+.accueil .chiffres-grille { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.accueil .chiffres-grille > div:only-child { grid-column: 1 / -1; }
+.accueil .indicateur { background: var(--blanc); border-radius: 6px; padding: 1.4rem 1.5rem 1.2rem; }
+.accueil .indicateur h3 { margin: 0 0 .8rem; font-size: 1.05rem; font-weight: 720; letter-spacing: -.01em; }
+.accueil .indicateur > a { font-weight: 640; text-decoration: none; }
+.accueil .tuiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--signal); border: 1px solid var(--signal); border-radius: 6px; overflow: hidden; }
+.accueil .chiffres-grille > div:only-child .tuiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.accueil .tuile { display: flex; flex-direction: column; gap: .35rem; padding: 1.35rem 1.4rem 1.25rem; background: var(--blanc); color: var(--nuit); text-decoration: none; transition: background-color .18s ease; }
+.accueil .tuile b { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.accueil .tuile span { font-size: .92rem; line-height: 1.35; color: var(--nuit); }
+.accueil .tuile:hover { background: var(--nuit); color: var(--blanc); }
+.accueil .tuile:hover span { color: var(--blanc); }
+
+/* Par métier : bande nuit */
+.accueil .metiers { --fond-bande: var(--nuit); color: var(--blanc); padding-block: clamp(2.2rem, 4vw, 3.4rem); margin: 0; }
+.accueil .metiers h2 { font-size: clamp(1.9rem, 3.2vw, 2.9rem); font-weight: 780; letter-spacing: -.045em; line-height: 1.02; }
+
+/* Échéances */
+.accueil .echeances ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+.accueil .echeances li { display: flex; gap: .9rem; align-items: flex-start; border-top: 3px solid var(--nuit); padding-top: .9rem; }
+.accueil .echeances time { display: flex; flex-direction: column; align-items: center; min-width: 3.1rem; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--trajectoire); }
+.accueil .echeances time b { font-size: 1.9rem; line-height: 1; letter-spacing: -.04em; color: var(--nuit); }
+.accueil .echeances li div b { display: block; font-weight: 680; line-height: 1.25; }
+.accueil .echeances li div span { display: block; margin-top: .3rem; font-size: .84rem; color: var(--nuit); }
+
+/* La lettre */
+.accueil .lettre-appel { --fond-bande: var(--trajectoire); color: var(--blanc); display: flex; align-items: center; justify-content: space-between; gap: 1.2rem 2.5rem; flex-wrap: wrap; padding-block: clamp(1.8rem, 3.2vw, 2.6rem); }
+.accueil .lettre-appel h2 { margin: 0 0 .35rem; font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 780; letter-spacing: -.04em; line-height: 1.08; color: var(--blanc); }
+.accueil .lettre-appel p { margin: 0; max-width: 52ch; }
+.accueil .lettre-appel a.bouton { background: var(--blanc); color: var(--nuit); }
+.accueil .lettre-appel a.bouton:hover { background: var(--nuit); color: var(--blanc); }
+.accueil .reperes { margin: 0; font-size: .86rem; color: var(--nuit); }
+.accueil .reperes:empty { display: none; }
+
+@media (max-width: 44rem) {
+  .accueil .une { grid-template-columns: 1fr; }
+  .accueil .une-visuel { width: min(78%, 21rem); margin-inline: 0 1.4rem; justify-self: start; }
+}
+@media (max-width: 60rem) {
+  .accueil .fil-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .accueil .chiffres-grille { grid-template-columns: 1fr; }
+  .accueil .chiffres-grille > div:only-child .tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .accueil .echeances ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 36rem) {
+  .accueil .fil-cartes { grid-template-columns: 1fr; }
+  .accueil .fil-carte { flex-direction: row; align-items: flex-start; }
+  .accueil .fil-carte picture, .accueil .fil-carte > img { flex: 0 0 6.2rem; aspect-ratio: 1; }
+  .accueil .echeances ol { grid-template-columns: 1fr; }
+  .accueil .pouls { font-size: .84rem; }
+}
+
+/* Mouvement : seulement pour qui l'accepte, et sans rien cacher si le navigateur ne le gère pas. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ea-monte { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes ea-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .accueil .une-texte > * { animation: ea-monte .55s cubic-bezier(.2, .7, .2, 1) both; }
+  .accueil .une-texte > :nth-child(2) { animation-delay: .06s; }
+  .accueil .une-texte > :nth-child(3) { animation-delay: .12s; }
+  .accueil .une-texte > :nth-child(4) { animation-delay: .18s; }
+  .accueil .une-texte > :nth-child(5) { animation-delay: .24s; }
+  .accueil .une-visuel, .accueil .une > .gravure { animation: ea-monte .7s .1s cubic-bezier(.2, .7, .2, 1) both; }
+  .accueil .serie polyline { stroke-dasharray: 1; animation: ea-trace 1.3s .2s ease-out both; }
+  @supports (animation-timeline: view()) {
+    .accueil .fil-carte, .accueil .tuile, .accueil .echeances li {
+      animation: ea-monte linear both; animation-timeline: view(); animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* La une de l'accueil reste sur fond blanc : c'est la couverture du carrousel qui porte la couleur. */
+.accueil .une { background: none; color: var(--nuit); border-radius: 0; padding: 0; margin: 0; }
+.accueil .une h1 { color: var(--nuit); }
+
+/* ==========================================================================
+   Page d'analyse 2027 (12/12/2026) : couverture en grand, décision en tête, carrousel avant le texte.
+   ========================================================================== */
+main:has(.publication) { max-width: 72rem; }
+.publication .ouverture:has(.couverture) { grid-template-columns: minmax(0, 1fr) min(36%, 21rem); column-gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
+.publication .ouverture h1 { font-size: clamp(2.4rem, 4.9vw, 4.2rem); font-weight: 800; line-height: 1; letter-spacing: -.05em; max-width: 17ch; margin-block: 1.1rem 1.1rem; }
+.publication .ouverture .chapo { font-size: clamp(1.12rem, 1.5vw, 1.32rem); line-height: 1.5; max-width: 50ch; margin-bottom: 1rem; }
+.publication .couverture { position: relative; background: none; color: var(--nuit); margin: 1rem 1.3rem 1.6rem 0; }
+.publication .couverture::before { content: ""; position: absolute; inset: 0 0 2.75rem 0; background: var(--trajectoire); border-radius: 6px; transform: translate(1.2rem, 1rem) rotate(3deg); transition: transform .35s ease; }
+.publication .couverture picture, .publication .couverture > img { position: relative; display: block; }
+.publication .couverture img { border-radius: 6px; box-shadow: 0 18px 40px -22px var(--nuit); transition: transform .35s ease; }
+.publication .couverture span { position: relative; padding-inline: 0; font-weight: 700; }
+.publication .couverture:hover { background: none; }
+.publication .couverture:hover img { transform: translate(-.2rem, -.3rem); }
+.publication .couverture:hover::before { transform: translate(1.6rem, 1.3rem) rotate(4deg); }
+.publication .couverture:hover span { color: var(--trajectoire); }
+.publication .decider { background: var(--brume); border-left: 6px solid var(--trajectoire); padding: 1.5rem 1.8rem 1.6rem; max-width: none; margin: 1.8rem 0; border-radius: 0 6px 6px 0; }
+.publication .decider p { font: 640 clamp(1.35rem, 2vw, 1.75rem)/1.3 var(--titre); letter-spacing: -.022em; max-width: 46ch; }
+
+/* Le carrousel : une bande nuit qui se feuillette à l'horizontale. */
+.publication .planches { --fond-bande: var(--nuit); background: var(--nuit); color: var(--blanc); box-shadow: 0 0 0 100vmax var(--nuit); clip-path: inset(0 -100vmax);
+  border: 0; margin-block: 2.4rem; padding-block: 2rem 1.6rem; }
+.publication .planches h2 { color: var(--blanc); margin: 0 0 .3rem; font: 780 clamp(1.6rem, 2.6vw, 2.2rem)/1.08 var(--titre); letter-spacing: -.04em; }
+.publication .planches .note { color: var(--blanc); margin: 0 0 1.2rem; }
+.publication .planches .carrousel { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(19rem, 72%); gap: 1.2rem;
+  overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: .9rem; margin: 0; scrollbar-color: var(--signal) transparent; }
+.publication .planches figure { scroll-snap-align: start; }
+.publication .planches img { border: 0; border-radius: 6px; transition: transform .3s ease; }
+.publication .planches figure a:hover { outline: 0; }
+.publication .planches figure a:hover img { transform: translateY(-4px); }
+.publication .planches figcaption { color: var(--blanc); font-size: .82rem; margin-top: .5rem; }
+.publication .planches details { border-color: var(--signal); color: var(--blanc); margin-block: 1rem 0; }
+.publication .planches summary { color: var(--blanc); }
+.publication .planches :focus-visible { outline-color: var(--blanc); }
+
+.publication .corps { border-top: 0; padding-top: 0; }
+.publication .corps > p:first-child { font-size: clamp(1.2rem, 1.7vw, 1.42rem); font-weight: 600; line-height: 1.5; letter-spacing: -.012em; }
+.publication h2#donnees { font: 780 clamp(1.6rem, 2.6vw, 2.2rem)/1.08 var(--titre); letter-spacing: -.04em; margin: 2.6rem 0 1.2rem; }
+.publication ul.chiffres { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); gap: 1.4rem 1.8rem; max-width: none; }
+.publication ul.chiffres li { border-top: 3px solid var(--nuit); padding: .8rem 0 0; font-size: .93rem; line-height: 1.45; color: var(--nuit); }
+.publication ul.chiffres strong { font: 800 clamp(1.7rem, 2.4vw, 2.1rem)/1.05 var(--titre); letter-spacing: -.045em; color: var(--nuit); margin-bottom: .4rem; }
+@media (max-width: 47rem) {
+  .publication .ouverture:has(.couverture) { grid-template-columns: minmax(0, 1fr); }
+  .publication .couverture::before { display: none; }
+  .publication .planches .carrousel { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%; }
+}
+@media print { .publication .planches { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .publication .ouverture header > *, .publication .ouverture > .meta, .publication .ouverture > .note { animation: ea-monte .5s cubic-bezier(.2, .7, .2, 1) both; }
+  .publication .couverture { animation: ea-monte .7s .1s cubic-bezier(.2, .7, .2, 1) both; }
+  @supports (animation-timeline: view()) {
+    .publication ul.chiffres li { animation: ea-monte linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
+}
+
+/* Cartes des listes (analyses, rubriques, lettre) : la couverture réagit, le titre porte le poids. */
+.grille .carte h2, .grille .carte h3 { font-weight: 740; letter-spacing: -.03em; }
+.grille .carte { transition: transform .2s ease; }
+.grille .carte:hover { transform: translateY(-3px); }
+.grille .carte img { transition: transform .45s ease; }
+.grille .carte:hover img { transform: scale(1.03); }
+
+/* Cartes avec couverture : listes d'analyses, rubriques, lettre, « À lire ensuite ». */
+.grille .carte:not(.vedette) picture, .grille .carte:not(.vedette) > img { display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 5px; border: 1px solid var(--brume); margin-bottom: .9rem; }
+.grille .carte:not(.vedette) img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.lire-ensuite { border-top: 2px solid var(--nuit); margin-top: 2.6rem; padding-top: 1.2rem; }
+.lire-ensuite h2 { font: 780 clamp(1.6rem, 2.6vw, 2.2rem)/1.08 var(--titre); letter-spacing: -.04em; margin: 0 0 1.3rem; }
+.lire-ensuite .carte p:not(.surtitre), .lire-ensuite .carte .source { display: none; }
+@media print { .lire-ensuite { display: none; } }
+
+/* Bas de l'accueil : les outils puis une seule invitation à suivre le journal (plus d'annuaire de liens). */
+main:has(.accueil) .bibliotheque { margin-top: clamp(2.6rem, 5vw, 4.5rem); }
+main:has(.accueil) .bibliotheque h2, main:has(.accueil) .suite-edition h2 { font-size: clamp(1.7rem, 2.6vw, 2.35rem); font-weight: 760; letter-spacing: -.04em; line-height: 1.05; margin: 0 0 .6rem; }
+main:has(.accueil) ul.outils { margin-top: 1.4rem; }
+main:has(.accueil) ul.outils a { border-top: 3px solid var(--nuit); transition: border-color .18s ease; }
+main:has(.accueil) ul.outils a strong { font-weight: 720; letter-spacing: -.02em; }
+main:has(.accueil) .suite-edition { margin-top: clamp(2.6rem, 5vw, 4.5rem); border-top: 1px solid var(--signal); padding-top: 1.6rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem 2rem; align-items: center; }
+main:has(.accueil) .suite-edition h2 { grid-column: 1; margin: 0; }
+main:has(.accueil) .suite-edition p { grid-column: 1; margin: 0; }
+main:has(.accueil) .suite-edition p:has(.suivre) { grid-column: 2; grid-row: 1 / span 3; }
+.lire-ensuite { margin-bottom: 2rem; }
+@media (max-width: 40rem) {
+  main:has(.accueil) .suite-edition { grid-template-columns: 1fr; }
+  main:has(.accueil) .suite-edition p:has(.suivre) { grid-column: 1; grid-row: auto; margin-top: .6rem; }
+}
+
+/* Passeport de vérification, kit client et intégration cabinet (15/12/2026). */
+.passeport ul { margin-block: .6rem; padding-left: 1.2rem; }
+.passeport code, .integrer-cabinet code { font-size: .88rem; }
+.kit-client textarea, .integrer-cabinet textarea { width: 100%; font: 400 .9rem/1.45 var(--corps); color: var(--nuit); background: var(--brume); border: 1px solid var(--signal); border-radius: var(--rayon); padding: .75rem; margin-block: .6rem; }
+.kit-client button, .integrer-cabinet button { margin-bottom: .75rem; }
+html.mode-embed header.entete, html.mode-embed footer.pied, html.mode-embed .ariane, html.mode-embed .integrer-cabinet, html.mode-embed .saut { display: none; }
+html.mode-embed main { border-top: 0; padding-top: .75rem; }

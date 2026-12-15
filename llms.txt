@@ -1,0 +1,65 @@
+# L’Expertise Augmentée
+
+> Média B2B français pour les experts-comptables, avocats et directions financières (PME/ETI). Chaque chiffre publié est rattaché à une citation exacte d’une source officielle vérifiée (Légifrance, BOFiP, impots.gouv.fr, Service-Public, Urssaf, Banque de France, INSEE, CNIL, EUR-Lex).
+
+## Accès structurés et données ouvertes
+- [Registre JSON des constantes officielles](https://expertise-augmentee.fr/api/v1/constantes.json) : seuils TVA, taux légaux, indemnités et barèmes sourcés et datés.
+- [Calendrier fiscal et social 2027 complet (.ics)](https://expertise-augmentee.fr/reperes/calendrier-2027.ics) : échéances officielles prêtes à importer dans un agenda.
+- [Flux Atom des analyses](https://expertise-augmentee.fr/flux.xml)
+- [Méthode de vérification et transparence IA](https://expertise-augmentee.fr/methode.html)
+
+## Calculateurs gratuits (sans inscription, intégrables par les cabinets)
+- [Compte à rebours de la facture électronique](https://expertise-augmentee.fr/outils/facture-electronique.html)
+- [Pénalités de retard de paiement](https://expertise-augmentee.fr/outils/penalites-retard.html)
+- [Franchise en base de TVA](https://expertise-augmentee.fr/outils/franchise-tva.html)
+- [Indemnités kilométriques](https://expertise-augmentee.fr/outils/indemnites-kilometriques.html)
+- [Indemnité légale de licenciement](https://expertise-augmentee.fr/outils/indemnite-licenciement.html)
+- [Intérêts au taux légal](https://expertise-augmentee.fr/outils/interets-taux-legal.html)
+- [Simulateur d’impôt sur les sociétés](https://expertise-augmentee.fr/outils/impot-societes.html)
+- [Date limite de paiement](https://expertise-augmentee.fr/outils/delai-paiement.html)
+- [Plan d’amortissement](https://expertise-augmentee.fr/outils/amortissement.html)
+- [Taille de la société et commissaire aux comptes](https://expertise-augmentee.fr/outils/taille-entreprise.html)
+- [Jours ouvrés et jours ouvrables](https://expertise-augmentee.fr/outils/jours-ouvres.html)
+- [Convertisseur HT, TVA et TTC](https://expertise-augmentee.fr/outils/tva-ht-ttc.html)
+
+## Repères de référence
+- [Diagnostic interactif Facture électronique 2027](https://expertise-augmentee.fr/reperes/diagnostic-facture-2027.html)
+- [Ce qui change au 1er janvier 2027](https://expertise-augmentee.fr/reperes/changements-2027.html)
+- [Calendrier fiscal et social 2027](https://expertise-augmentee.fr/reperes/calendrier-fiscal-2027.html) (et pages mensuelles `calendrier-2027-01.html` à `12.html`)
+- [Facture électronique 2026-2027](https://expertise-augmentee.fr/reperes/facture-electronique.html)
+- [Taux et barèmes officiels](https://expertise-augmentee.fr/reperes/taux-baremes.html)
+- [Glossaire du chiffre et du droit](https://expertise-augmentee.fr/glossaire.html)
+
+## Constantes suivies (84 valeurs vérifiées)
+- `amort_coef_3_4` : 1.25 coefficient (vérifié le 2026-12-08)
+- `amort_coef_5_6` : 1.75 coefficient (vérifié le 2026-12-08)
+- `amort_coef_plus_6` : 2.25 coefficient (vérifié le 2026-12-08)
+- `bce_refi_2025_s1` : 3.15 % (vérifié le 2026-12-06)
+- `bce_refi_2025_s2` : 2.15 % (vérifié le 2026-12-06)
+- `bce_refi_2026_s1` : 2.15 % (vérifié le 2026-12-06)
+- `bce_refi_2026_s2` : 2.4 % (vérifié le 2026-12-06)
+- `bce_refi_dernier` : 2.65 % (vérifié le 2026-12-06)
+- `cac_seuil_bilan` : 5000000 € (vérifié le 2026-12-08)
+- `cac_seuil_ca` : 10000000 € (vérifié le 2026-12-08)
+- `cac_seuil_salaries` : 50 salariés (vérifié le 2026-12-08)
+- `delai_defaut_jours` : 30 jours (vérifié le 2026-12-08)
+- `delai_fdm_jours` : 45 jours (vérifié le 2026-12-08)
+- `delai_max_jours` : 60 jours (vérifié le 2026-12-08)
+- `delai_periodique_jours` : 45 jours (vérifié le 2026-12-08)
+- `dividendes_abattement_bareme` : 40 % (vérifié le 2026-12-12)
+- `dividendes_csg_deductible` : 6.8 % (vérifié le 2026-12-12)
+- `dividendes_tns_seuil_capital` : 10 % (vérifié le 2026-12-12)
+- `fe_emission_ge_eti` : 2026-09-01 date (vérifié le 2026-12-06)
+- `fe_emission_pme_micro` : 2027-09-01 date (vérifié le 2026-12-06)
+- `fe_ereporting_ge_eti` : 2026-09-01 date (vérifié le 2026-12-06)
+- `fe_ereporting_pme_micro` : 2027-09-01 date (vérifié le 2026-12-06)
+- `fe_reception_toutes` : 2026-09-01 date (vérifié le 2026-12-06)
+- `ferie_alsace_moselle` : 2 jours (vérifié le 2026-12-08)
+- `ferie_liste` : 11 jours (vérifié le 2026-12-08)
+
+## Dernières analyses publiées
+- [Avocats : avoir une adresse sécurisée ne suffit pas, il faut l'utiliser.](https://expertise-augmentee.fr/publications/20261215-adresse-electronique-securisee-le-cnb-adopte-une.html) (2026-12-15T13:31:50.353000+01:00 · Profession et déontologie)
+- [Un outil d'intelligence artificielle est déjà là chez la plupart des avocats.](https://expertise-augmentee.fr/publications/20261214-barometre-des-usages-de-lia-dans-la-profession-d.html) (2026-12-15T11:30:51.799000+01:00 · Profession et déontologie)
+- [Activité partielle : le délai court depuis le placement, parfois déjà écoulé.](https://expertise-augmentee.fr/publications/20261214-quelles-sont-les-mesures-pour-preserver-l-emploi.html) (2026-12-15T08:30:41.185000+01:00 · Social et paie)
+- [Faut-il revoir vos délais de recrutement ?](https://expertise-augmentee.fr/publications/20261211-au-troisi-me-trimestre-2026-le-taux-de-ch-mage-s.html) (2026-12-11T08:30:36.662000+01:00 · Conjoncture)
+- [Quelles données garder hors des outils d’IA ?](https://expertise-augmentee.fr/publications/20261206-les-r-sultats-du-barom-tre-2026-de-france-num-so.html) (2026-12-07T08:01:02.374000+01:00 · IA et transformation finance)

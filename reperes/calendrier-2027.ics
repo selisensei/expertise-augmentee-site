@@ -1,0 +1,792 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//L'Expertise Augmentee//Calendrier fiscal et social 2027//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Calendrier fiscal et social 2027 — L’Expertise Augmentée
+X-WR-TIMEZONE:Europe/Paris
+BEGIN:VEVENT
+UID:ea-20270101-853bcab6d2b6@expertise-augmentee.fr
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Fin du régime simplifié de TVA (RSI)
+DESCRIPTION:Le régime réel simplifié de TVA est supprimé au 1er janvier
+  2027 (loi de finances pour 2025\, article 38). Bascule automatique au ré
+ el normal mensuel ou trimestriel.\nSource officielle : https://www.impots.
+ gouv.fr/actualite/le-regime-simplifie-dimposition-la-tva-est-supprime-comp
+ ter-du-1er-janvier-2027\nL’IA rédige\, les sources officielles font foi
+ .
+CATEGORIES:TVA
+URL:https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la
+ -tva-est-supprime-compter-du-1er-janvier-2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270105-ca9213d0af2b@expertise-augmentee.fr
+DTSTAMP:20270105T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:DSN · échéance habituelle du 5 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270115-0b2a8c144641@expertise-augmentee.fr
+DTSTAMP:20270115T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Période à vérifier · Taxes annuelles sur les véhicules de tour
+ isme (CO₂ et ancienneté) : annexe 3310 A\, pour les…
+DESCRIPTION:Taxes annuelles sur les véhicules de tourisme (CO₂ et ancien
+ neté) : annexe 3310 A\, pour les redevables au réel normal de TVA (Éch
+ éance : Entre le 15 et le 25 janvier). Date provisoire\, à vérifier sur
+  votre espace professionnel.\nSource officielle : https://www.impots.gouv.
+ fr/professionnel/calendrier-fiscal/2027-01\nL’IA rédige\, les sources o
+ fficielles font foi.
+CATEGORIES:TVA
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-01
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270115-a745b923d1bf@expertise-augmentee.fr
+DTSTAMP:20270115T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Taxe sur les salaires : déclaration annuelle de liquidation 2026 (
+ n° 2502)
+DESCRIPTION:Taxe sur les salaires : déclaration annuelle de liquidation 20
+ 26 (n° 2502) (Échéance : 15 janvier).\nSource officielle : https://www.
+ impots.gouv.fr/professionnel/calendrier-fiscal/2027-01\nL’IA rédige\, l
+ es sources officielles font foi.
+CATEGORIES:Fiscalité
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-01
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270115-bc5779a7d090@expertise-augmentee.fr
+DTSTAMP:20270115T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:DSN · échéance habituelle du 15 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270205-f30b555f0e4d@expertise-augmentee.fr
+DTSTAMP:20270205T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:DSN · échéance habituelle du 5 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270215-8f1af097d289@expertise-augmentee.fr
+DTSTAMP:20270215T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:DSN · échéance habituelle du 15 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270215-9067f7c1b245@expertise-augmentee.fr
+DTSTAMP:20270215T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Solde de l’IS si l’exercice est clos le 31 octobre 2026 (relev
+ é n° 2572)
+DESCRIPTION:Solde de l’IS si l’exercice est clos le 31 octobre 2026 (re
+ levé n° 2572) (Échéance : 15 février).\nSource officielle : https://w
+ ww.impots.gouv.fr/professionnel/calendrier-fiscal/2027-02\nL’IA rédige\
+ , les sources officielles font foi.
+CATEGORIES:IS
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-02
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270305-8ec89ac5a2c9@expertise-augmentee.fr
+DTSTAMP:20270305T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:DSN · échéance habituelle du 5 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270315-5afb346d3f93@expertise-augmentee.fr
+DTSTAMP:20270315T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:DSN · échéance habituelle du 15 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270315-b9fd63c0dd77@expertise-augmentee.fr
+DTSTAMP:20270315T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:1er acompte d’IS et de la contribution sociale de 3\,3 % (relevé
+  n° 2571)
+DESCRIPTION:1er acompte d’IS et de la contribution sociale de 3\,3 % (rel
+ evé n° 2571) (Échéance : 15 mars).\nSource officielle : https://www.im
+ pots.gouv.fr/professionnel/calendrier-fiscal/2027-03\nL’IA rédige\, les
+  sources officielles font foi.
+CATEGORIES:IS
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-03
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270405-0498ed1bca24@expertise-augmentee.fr
+DTSTAMP:20270405T000000Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270406
+SUMMARY:DSN · échéance habituelle du 5 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270415-43440e3e8156@expertise-augmentee.fr
+DTSTAMP:20270415T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Taxe sur les salaires de mars ou du 1er trimestre (relevé n° 2501
+ )
+DESCRIPTION:Taxe sur les salaires de mars ou du 1er trimestre (relevé n° 
+ 2501) (Échéance : 15 avril).\nSource officielle : https://www.impots.gou
+ v.fr/professionnel/calendrier-fiscal/2027-04\nL’IA rédige\, les sources
+  officielles font foi.
+CATEGORIES:Fiscalité
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-04
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270415-57c792aeb9b9@expertise-augmentee.fr
+DTSTAMP:20270415T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:DSN · échéance habituelle du 15 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270415-82b0b51e9863@expertise-augmentee.fr
+DTSTAMP:20270415T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Période à vérifier · TVA du 1er trimestre 2027 pour les entrepr
+ ises au réel normal trimestriel
+DESCRIPTION:TVA du 1er trimestre 2027 pour les entreprises au réel normal 
+ trimestriel (Échéance : Entre le 15 et le 26 avril). Date provisoire\, 
+ à vérifier sur votre espace professionnel.\nSource officielle : https://
+ www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-04\nL’IA rédige
+ \, les sources officielles font foi.
+CATEGORIES:TVA
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-04
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270501-eed5c268a17b@expertise-augmentee.fr
+DTSTAMP:20270501T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Période à vérifier · DAS2 : déclaration des honoraires\, commi
+ ssions et vacations versés en 2026
+DESCRIPTION:DAS2 : déclaration des honoraires\, commissions et vacations v
+ ersés en 2026. Principe : avant le 1er mai\, ou dans les 90 jours de la c
+ lôture (Échéance : Début mai\, à confirmer). Date provisoire\, à vé
+ rifier sur votre espace professionnel.\nSource officielle : https://www.im
+ pots.gouv.fr/qui-sont-les-tiers-declarants-quels-revenus-et-comment-les-de
+ clarer\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:Fiscalité
+URL:https://www.impots.gouv.fr/qui-sont-les-tiers-declarants-quels-revenus-
+ et-comment-les-declarer
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270504-10aac0c061ee@expertise-augmentee.fr
+DTSTAMP:20270504T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:CVAE : déclaration de liquidation n° 1329-DEF et paiement du sold
+ e 2026
+DESCRIPTION:CVAE : déclaration de liquidation n° 1329-DEF et paiement du 
+ solde 2026 (Échéance : 2e jour ouvré après le 1er mai\, soit le 4 mai)
+ .\nSource officielle : https://www.impots.gouv.fr/sites/default/files/form
+ ulaires/1329-def/2026/1329-def_5417.pdf\nL’IA rédige\, les sources offi
+ cielles font foi.
+CATEGORIES:CVAE
+URL:https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/202
+ 6/1329-def_5417.pdf
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270504-813aa5214cea@expertise-augmentee.fr
+DTSTAMP:20270504T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:Déclaration de résultats n° 2065 et ses annexes (la liasse fisca
+ le) pour l’exercice clos le 31…
+DESCRIPTION:Déclaration de résultats n° 2065 et ses annexes (la liasse f
+ iscale) pour l’exercice clos le 31 décembre 2026. Même date pour les e
+ ntrepreneurs individuels (BIC\, BNC\, BA) et les SCI (n° 2072) (Échéanc
+ e : 4 mai\, avec 15 jours de plus en ligne).\nSource officielle : https://
+ www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-05\nL’IA rédige
+ \, les sources officielles font foi.
+CATEGORIES:Liasse fiscale
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-05
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270504-94bd67327eef@expertise-augmentee.fr
+DTSTAMP:20270504T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:Dernière déclaration annuelle de TVA CA12 (n° 3517-S) pour l’e
+ xercice clos le 31 décembre…
+DESCRIPTION:Dernière déclaration annuelle de TVA CA12 (n° 3517-S) pour l
+ ’exercice clos le 31 décembre 2026\, avec les taxes sur les véhicules 
+ de tourisme des redevables au régime simplifié (Échéance : 4 mai au pl
+ us tard).\nSource officielle : https://www.impots.gouv.fr/actualite/le-reg
+ ime-simplifie-dimposition-la-tva-est-supprime-compter-du-1er-janvier-2027\
+ nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:TVA
+URL:https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la
+ -tva-est-supprime-compter-du-1er-janvier-2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270505-ffc19dc4ffc0@expertise-augmentee.fr
+DTSTAMP:20270505T000000Z
+DTSTART;VALUE=DATE:20270505
+DTEND;VALUE=DATE:20270506
+SUMMARY:DSN · échéance habituelle du 5 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270515-6ebdf062ac02@expertise-augmentee.fr
+DTSTAMP:20270518T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:DSN · échéance habituelle du 15 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270518-427b9eaba31e@expertise-augmentee.fr
+DTSTAMP:20270518T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:Solde de l’IS et de la contribution de 3\,3 % (relevé n° 2572) 
+ pour les exercices clos le 31…
+DESCRIPTION:Solde de l’IS et de la contribution de 3\,3 % (relevé n° 25
+ 72) pour les exercices clos le 31 décembre 2026 ou le 31 janvier 2027 (É
+ chéance : 18 mai).\nSource officielle : https://www.impots.gouv.fr/profes
+ sionnel/calendrier-fiscal/2027-05\nL’IA rédige\, les sources officielle
+ s font foi.
+CATEGORIES:IS
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-05
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270605-ecea3719774a@expertise-augmentee.fr
+DTSTAMP:20270607T000000Z
+DTSTART;VALUE=DATE:20270607
+DTEND;VALUE=DATE:20270608
+SUMMARY:DSN · échéance habituelle du 5 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270615-09db38ffe69c@expertise-augmentee.fr
+DTSTAMP:20270615T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:DSN · échéance habituelle du 15 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270615-9ca8bca006fc@expertise-augmentee.fr
+DTSTAMP:20270615T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:2e acompte d’IS et de la contribution de 3\,3 % (relevé n° 2571
+ )
+DESCRIPTION:2e acompte d’IS et de la contribution de 3\,3 % (relevé n° 
+ 2571) (Échéance : 15 juin).\nSource officielle : https://www.impots.gouv
+ .fr/professionnel/calendrier-fiscal/2027-06\nL’IA rédige\, les sources 
+ officielles font foi.
+CATEGORIES:IS
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-06
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270615-d061f1aec007@expertise-augmentee.fr
+DTSTAMP:20270615T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:1er acompte de CVAE (50 %)\, si la CVAE de l’année précédente 
+ dépasse 1 500 €
+DESCRIPTION:1er acompte de CVAE (50 %)\, si la CVAE de l’année précéde
+ nte dépasse 1 500 € (Échéance : 15 juin au plus tard).\nSource offici
+ elle : https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def
+ /2026/1329-def_5417.pdf\nL’IA rédige\, les sources officielles font foi
+ .
+CATEGORIES:CVAE
+URL:https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/202
+ 6/1329-def_5417.pdf
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270615-defb557f59c6@expertise-augmentee.fr
+DTSTAMP:20270615T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:Période à vérifier · Acompte de CFE (50 % de la CFE de l’ann
+ ée précédente)\, si votre CFE dépasse 3 000 €
+DESCRIPTION:Acompte de CFE (50 % de la CFE de l’année précédente)\, si
+  votre CFE dépasse 3 000 €. En 2026\, il était dû entre le 26 mai et 
+ le 16 juin (Échéance : Mi-juin\, date 2027 à confirmer). Date provisoir
+ e\, à vérifier sur votre espace professionnel.\nSource officielle : http
+ s://entreprendre.service-public.gouv.fr/vosdroits/F23547\nL’IA rédige\,
+  les sources officielles font foi.
+CATEGORIES:CFE
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F23547
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270705-223ce81a1355@expertise-augmentee.fr
+DTSTAMP:20270705T000000Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+SUMMARY:DSN · échéance habituelle du 5 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270715-2813a59fd4ec@expertise-augmentee.fr
+DTSTAMP:20270715T000000Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270716
+SUMMARY:Période à vérifier · TVA du 2e trimestre pour les entreprises a
+ u réel normal trimestriel
+DESCRIPTION:TVA du 2e trimestre pour les entreprises au réel normal trimes
+ triel (Échéance : Entre le 15 et le 26 juillet). Date provisoire\, à v
+ érifier sur votre espace professionnel.\nSource officielle : https://www.
+ impots.gouv.fr/professionnel/calendrier-fiscal/2027-07\nL’IA rédige\, l
+ es sources officielles font foi.
+CATEGORIES:TVA
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-07
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270715-cc821e136333@expertise-augmentee.fr
+DTSTAMP:20270715T000000Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270716
+SUMMARY:DSN · échéance habituelle du 15 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270805-9700dfdcfa12@expertise-augmentee.fr
+DTSTAMP:20270805T000000Z
+DTSTART;VALUE=DATE:20270805
+DTEND;VALUE=DATE:20270806
+SUMMARY:DSN · échéance habituelle du 5 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270815-7afbc6249c33@expertise-augmentee.fr
+DTSTAMP:20270816T000000Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+SUMMARY:DSN · échéance habituelle du 15 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270816-124534325d1c@expertise-augmentee.fr
+DTSTAMP:20270816T000000Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+SUMMARY:Taxe sur les salaires de juillet
+DESCRIPTION:Vérifier la date applicable à votre établissement.\nSource o
+ fficielle : https://www.impots.gouv.fr/professionnel/calendrier-fiscal/202
+ 7-08\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:Fiscalité
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-08
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270901-e243b02308e0@expertise-augmentee.fr
+DTSTAMP:20270901T000000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:Facture électronique : les PME et micro-entreprises doivent émett
+ re leurs factures…
+DESCRIPTION:Facture électronique : les PME et micro-entreprises doivent é
+ mettre leurs factures électroniques et transmettre leurs données (e-repo
+ rting) (Échéance : 1er septembre).\nSource officielle : https://entrepre
+ ndre.service-public.gouv.fr/actualites/A18953\nL’IA rédige\, les source
+ s officielles font foi.
+CATEGORIES:Facture électronique
+URL:https://entreprendre.service-public.gouv.fr/actualites/A18953
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270905-6e9c606a1484@expertise-augmentee.fr
+DTSTAMP:20270906T000000Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270907
+SUMMARY:DSN · échéance habituelle du 5 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270915-1a34b5acd064@expertise-augmentee.fr
+DTSTAMP:20270915T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:2e acompte de CVAE (50 %)\, si la CVAE de l’année précédente d
+ épasse 1 500 €
+DESCRIPTION:2e acompte de CVAE (50 %)\, si la CVAE de l’année précéden
+ te dépasse 1 500 € (Échéance : 15 septembre au plus tard).\nSource of
+ ficielle : https://www.impots.gouv.fr/sites/default/files/formulaires/1329
+ -def/2026/1329-def_5417.pdf\nL’IA rédige\, les sources officielles font
+  foi.
+CATEGORIES:CVAE
+URL:https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/202
+ 6/1329-def_5417.pdf
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270915-a63c7ff86961@expertise-augmentee.fr
+DTSTAMP:20270915T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:3e acompte d’IS et de la contribution de 3\,3 % (relevé n° 2571
+ )
+DESCRIPTION:3e acompte d’IS et de la contribution de 3\,3 % (relevé n° 
+ 2571) (Échéance : 15 septembre).\nSource officielle : https://www.impots
+ .gouv.fr/professionnel/calendrier-fiscal/2027-09\nL’IA rédige\, les sou
+ rces officielles font foi.
+CATEGORIES:IS
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-09
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270915-ac87ec17bffb@expertise-augmentee.fr
+DTSTAMP:20270915T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:DSN · échéance habituelle du 15 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20271005-f100bb37e88c@expertise-augmentee.fr
+DTSTAMP:20271005T000000Z
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271006
+SUMMARY:DSN · échéance habituelle du 5 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20271015-215efe7457d3@expertise-augmentee.fr
+DTSTAMP:20271015T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Période à vérifier · TVA du 3e trimestre pour les entreprises a
+ u réel normal trimestriel
+DESCRIPTION:TVA du 3e trimestre pour les entreprises au réel normal trimes
+ triel (Échéance : Entre le 15 et le 25 octobre). Date provisoire\, à v
+ érifier sur votre espace professionnel.\nSource officielle : https://www.
+ impots.gouv.fr/professionnel/calendrier-fiscal/2027-10\nL’IA rédige\, l
+ es sources officielles font foi.
+CATEGORIES:TVA
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-10
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20271015-234369b93e52@expertise-augmentee.fr
+DTSTAMP:20271015T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Taxe sur les salaires de septembre ou du 3e trimestre (relevé n° 
+ 2501)
+DESCRIPTION:Taxe sur les salaires de septembre ou du 3e trimestre (relevé 
+ n° 2501) (Échéance : 15 octobre).\nSource officielle : https://www.impo
+ ts.gouv.fr/professionnel/calendrier-fiscal/2027-10\nL’IA rédige\, les s
+ ources officielles font foi.
+CATEGORIES:Fiscalité
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-10
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20271015-307bd70fd2d8@expertise-augmentee.fr
+DTSTAMP:20271015T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:DSN · échéance habituelle du 15 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20271105-0ce256551509@expertise-augmentee.fr
+DTSTAMP:20271105T000000Z
+DTSTART;VALUE=DATE:20271105
+DTEND;VALUE=DATE:20271106
+SUMMARY:DSN · échéance habituelle du 5 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20271115-24ddedd34159@expertise-augmentee.fr
+DTSTAMP:20271115T000000Z
+DTSTART;VALUE=DATE:20271115
+DTEND;VALUE=DATE:20271116
+SUMMARY:DSN · échéance habituelle du 15 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20271115-8da0aa8574df@expertise-augmentee.fr
+DTSTAMP:20271115T000000Z
+DTSTART;VALUE=DATE:20271115
+DTEND;VALUE=DATE:20271116
+SUMMARY:Solde de l’IS si l’exercice est clos le 31 juillet 2027 (relev
+ é n° 2572)
+DESCRIPTION:Solde de l’IS si l’exercice est clos le 31 juillet 2027 (re
+ levé n° 2572) (Échéance : 15 novembre).\nSource officielle : https://w
+ ww.impots.gouv.fr/professionnel/calendrier-fiscal/2027-11\nL’IA rédige\
+ , les sources officielles font foi.
+CATEGORIES:IS
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-11
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20271205-91615a56372c@expertise-augmentee.fr
+DTSTAMP:20271206T000000Z
+DTSTART;VALUE=DATE:20271206
+DTEND;VALUE=DATE:20271207
+SUMMARY:DSN · échéance habituelle du 5 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20271215-1f042ba4c4fa@expertise-augmentee.fr
+DTSTAMP:20271215T000000Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:4e acompte d’IS et de la contribution de 3\,3 % (relevé n° 2571
+ )
+DESCRIPTION:4e acompte d’IS et de la contribution de 3\,3 % (relevé n° 
+ 2571) (Échéance : 15 décembre).\nSource officielle : https://www.impots
+ .gouv.fr/professionnel/calendrier-fiscal/2027-12\nL’IA rédige\, les sou
+ rces officielles font foi.
+CATEGORIES:IS
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-12
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20271215-765f5fe230f2@expertise-augmentee.fr
+DTSTAMP:20271215T000000Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:CFE : paiement du solde\, ou de la totalité si elle ne dépasse pa
+ s 3 000 €
+DESCRIPTION:CFE : paiement du solde\, ou de la totalité si elle ne dépass
+ e pas 3 000 €. L’avis est seulement en ligne\, dans votre espace profe
+ ssionnel (Échéance : 15 décembre).\nSource officielle : https://entrepr
+ endre.service-public.gouv.fr/vosdroits/F23547\nL’IA rédige\, les source
+ s officielles font foi.
+CATEGORIES:CFE
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F23547
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20271215-d0ff3cbd72f6@expertise-augmentee.fr
+DTSTAMP:20271215T000000Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:DSN · échéance habituelle du 15 à vérifier
+DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
+ de votre établissement. Le paiement peut relever d’une autre échéance
+ .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
+ ts/F34059\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:DSN
+URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
