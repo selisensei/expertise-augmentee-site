@@ -257,7 +257,7 @@ footer.pied .discret { color: var(--signal); font-size: var(--step-m1); border-t
   main { padding: 0; max-width: none; }
   a { color: #000; }
   main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
-  aside, .source-officielle, ul.chiffres li, .resultat { break-inside: avoid; }
+  aside, .source-officielle, ul.chiffres li, .paire, .gestes li, .graphique, .resultat { break-inside: avoid; }
 }
 
 /* --- Ressources (8/12/2026) : check-lists des fiches pratiques, glossaire, impression --- */
@@ -693,9 +693,6 @@ main:has(.publication) { max-width: 67rem; }
 .publication .decider p { font:520 clamp(1.48rem,2.1vw,1.9rem)/1.28 var(--titre); letter-spacing:-.014em; }
 .publication .corps { border-top:1px solid var(--brume); padding-top:1.3rem; }
 .publication .corps > p:first-child { font-weight:630; }
-.publication ul.chiffres { display:block; max-width:50rem; }
-.publication ul.chiffres li { background:none; padding:1rem 0; border-top:1px solid var(--brume); font-size:1rem; max-width:none; }
-.publication ul.chiffres strong { font:600 1.65rem/1.2 var(--titre); color:var(--trajectoire); font-variant-numeric:tabular-nums; }
 .publication .planches { border-top:2px solid var(--nuit); margin-top:2rem; }
 .planches h2 { margin:.9rem 0 .4rem; font:560 2rem/1.18 var(--titre); }
 .planches .carrousel { grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr)); gap:1rem; }
@@ -838,17 +835,47 @@ main tr:target th, main tr:target td { background:var(--brume); }
 .accueil .une > .gravure { width: 100%; height: auto; }
 
 /* Le fil des analyses */
-.accueil .fil-cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 2.4vw, 2.2rem); }
-.accueil .fil-carte { position: relative; display: flex; flex-direction: column; gap: .95rem; }
-.accueil .fil-carte picture, .accueil .fil-carte > img { display: block; overflow: hidden; border-radius: 5px; border: 1px solid var(--brume); aspect-ratio: 4 / 3; background: var(--brume); }
-.accueil .fil-carte img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .45s ease; }
-.accueil .fil-carte:hover img { transform: scale(1.035); }
-.accueil .fil-carte .kicker { font-size: .72rem; font-weight: 760; letter-spacing: .075em; text-transform: uppercase; color: var(--trajectoire); margin: 0 0 .4rem; }
-.accueil .fil-carte h3 { margin: 0 0 .45rem; font-size: clamp(1.2rem, 1.7vw, 1.5rem); font-weight: 740; line-height: 1.14; letter-spacing: -.028em; }
-.accueil .fil-carte h3 a { color: var(--nuit); text-decoration: none; }
-.accueil .fil-carte h3 a::after { content: ""; position: absolute; inset: 0; }
-.accueil .fil-carte:hover h3 a { color: var(--trajectoire); }
-.accueil .fil-carte time { color: var(--nuit); font-size: .86rem; }
+
+/* Les analyses : une ligne par analyse, avec ce qu'elle fait décider (13/12/2026) */
+.accueil .fil-lignes { list-style: none; margin: 0; padding: 0; }
+.accueil .fil-lignes li { max-width: none; margin: 0; display: grid; grid-template-columns: 9rem minmax(0, 1fr) 13rem; gap: .3rem 1.5rem; align-items: baseline; padding: 1.15rem 0; border-top: 1px solid var(--signal); }
+.accueil .fil-lignes li:last-child { border-bottom: 1px solid var(--signal); }
+.accueil .fil-lignes li > div { grid-column: 2; }
+.accueil .fil-lignes time, .accueil .fil-lignes .rubrique { margin: 0; font-size: .86rem; font-weight: 600; }
+.accueil .fil-lignes .rubrique { text-align: right; }
+.accueil .fil-lignes h3 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.65rem); font-weight: 760; line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+.accueil .fil-lignes h3 a { color: var(--nuit); text-decoration: none; }
+.accueil .fil-lignes h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.accueil .fil-lignes div p { margin: .4rem 0 0; max-width: 40rem; }
+
+/* Ce que la veille a relevé : quatre nombres de la chaîne, puis le fil des documents examinés (13/12/2026) */
+.accueil .veille { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: start; }
+.accueil .veille h2 { margin: 0; font-size: clamp(1.7rem, 2.6vw, 2.35rem); font-weight: 760; letter-spacing: -.04em; line-height: 1.05; text-wrap: balance; }
+.accueil .veille .chapo { margin: .8rem 0 0; max-width: 36rem; }
+.accueil .entonnoir { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 1.1rem; }
+.accueil .entonnoir li { max-width: none; margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .1rem 1rem; align-items: baseline; }
+.accueil .entonnoir b { font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; min-width: 2.4ch; }
+.accueil .entonnoir .quoi { font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
+.accueil .entonnoir .comment { grid-column: 2; font-size: .92rem; line-height: 1.4; }
+.accueil .entonnoir .barre { grid-column: 1 / -1; display: block; width: 100%; height: .6rem; margin-top: .4rem; fill: var(--nuit); }
+.accueil .entonnoir .barre .fond { fill: var(--brume); }
+.accueil .entonnoir li:last-child .barre { fill: var(--trajectoire); }
+.accueil .veille .tri-fil { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .9rem; }
+.accueil .veille .tri-fil[hidden] { display: none; }
+.accueil .veille .tri-fil button { background: var(--blanc); color: var(--nuit); border: 1.5px solid var(--nuit); border-radius: var(--rayon); padding: 0 1rem; font-weight: 650; font-size: .95rem; cursor: pointer; transition: background-color .15s ease-out, color .15s ease-out; }
+.accueil .veille .tri-fil button[aria-pressed="true"], .accueil .veille .tri-fil button:hover { background: var(--nuit); color: var(--blanc); }
+.accueil .fil-veille { list-style: none; margin: 0; padding: 0; }
+.accueil .fil-veille li { max-width: none; margin: 0; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0 1rem; padding: .95rem 0; border-top: 1px solid var(--signal); }
+.accueil .fil-veille li:last-child { border-bottom: 1px solid var(--signal); }
+.accueil .fil-veille li[hidden] { display: none; }
+.accueil .fil-veille p { margin: 0; font-size: .86rem; }
+.accueil .fil-veille .verdict { font-weight: 750; }
+.accueil .fil-veille [data-verdict="retenu"] .verdict { color: var(--trajectoire); }
+.accueil .fil-veille h3 { margin: .15rem 0 0; font-size: 1.08rem; line-height: 1.3; font-weight: 700; letter-spacing: -.012em; text-wrap: pretty; }
+.accueil .fil-veille [data-verdict="ecarte"] h3 { font-weight: 500; }
+.accueil .fil-veille h3 a { color: var(--nuit); text-decoration: none; }
+.accueil .fil-veille h3 a:hover { text-decoration: underline; }
+.accueil .fil-etat:empty { display: none; }
 
 /* Les chiffres */
 .accueil .chiffres { --fond-bande: var(--brume); padding-block: clamp(2.2rem, 4vw, 3.4rem); }
@@ -876,6 +903,7 @@ main tr:target th, main tr:target td { background:var(--brume); }
 .accueil .echeances time b { font-size: 1.9rem; line-height: 1; letter-spacing: -.04em; color: var(--nuit); }
 .accueil .echeances li div b { display: block; font-weight: 680; line-height: 1.25; }
 .accueil .echeances li div span { display: block; margin-top: .3rem; font-size: .84rem; color: var(--nuit); }
+.accueil .echeances li div span .reste { display: inline; margin: 0; font-weight: 700; }
 
 /* La lettre */
 .accueil .lettre-appel { --fond-bande: var(--trajectoire); color: var(--blanc); display: flex; align-items: center; justify-content: space-between; gap: 1.2rem 2.5rem; flex-wrap: wrap; padding-block: clamp(1.8rem, 3.2vw, 2.6rem); }
@@ -891,15 +919,16 @@ main tr:target th, main tr:target td { background:var(--brume); }
   .accueil .une-visuel { width: min(78%, 21rem); margin-inline: 0 1.4rem; justify-self: start; }
 }
 @media (max-width: 60rem) {
-  .accueil .fil-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .accueil .veille { grid-template-columns: 1fr; }
+  .accueil .fil-lignes li { grid-template-columns: minmax(0, 1fr); }
+  .accueil .fil-lignes li > div { grid-column: 1; }
+  .accueil .fil-lignes .rubrique { text-align: left; }
   .accueil .chiffres-grille { grid-template-columns: 1fr; }
   .accueil .chiffres-grille > div:only-child .tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .accueil .echeances ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 36rem) {
-  .accueil .fil-cartes { grid-template-columns: 1fr; }
-  .accueil .fil-carte { flex-direction: row; align-items: flex-start; }
-  .accueil .fil-carte picture, .accueil .fil-carte > img { flex: 0 0 6.2rem; aspect-ratio: 1; }
+  .accueil .fil-veille li { grid-template-columns: minmax(0, 1fr); }
   .accueil .echeances ol { grid-template-columns: 1fr; }
   .accueil .pouls { font-size: .84rem; }
 }
@@ -916,7 +945,7 @@ main tr:target th, main tr:target td { background:var(--brume); }
   .accueil .une-visuel, .accueil .une > .gravure { animation: ea-monte .7s .1s cubic-bezier(.2, .7, .2, 1) both; }
   .accueil .serie polyline { stroke-dasharray: 1; animation: ea-trace 1.3s .2s ease-out both; }
   @supports (animation-timeline: view()) {
-    .accueil .fil-carte, .accueil .tuile, .accueil .echeances li {
+    .accueil .tuile, .accueil .echeances li {
       animation: ea-monte linear both; animation-timeline: view(); animation-range: entry 0% entry 55%;
     }
   }
@@ -925,6 +954,20 @@ main tr:target th, main tr:target td { background:var(--brume); }
 /* La une de l'accueil reste sur fond blanc : c'est la couverture du carrousel qui porte la couleur. */
 .accueil .une { background: none; color: var(--nuit); border-radius: 0; padding: 0; margin: 0; }
 .accueil .une h1 { color: var(--nuit); }
+
+/* La une avec graphique (13/12/2026) : bande nuit, le graphique de l'analyse à la place de la couverture.
+   Sur nuit, la barre clé est blanche et les autres en signal : trajectoire n'y a pas assez de contraste. */
+.accueil .une.une-chiffre { background: var(--nuit); color: var(--blanc); box-shadow: 0 0 0 100vmax var(--nuit); clip-path: inset(0 -100vmax); padding-block: clamp(2rem, 5vw, 3.6rem); align-items: end; }
+.accueil .pouls + .une-chiffre { margin-top: calc(-1 * clamp(2.6rem, 5vw, 4.5rem)); }
+.accueil .une-chiffre h1, .accueil .une-chiffre .kicker, .accueil .une-chiffre .kicker span, .accueil .une-chiffre .note, .accueil .une-chiffre a:not(.bouton) { color: var(--blanc); }
+.accueil .une-chiffre h1 a { background-image: linear-gradient(var(--blanc), var(--blanc)); }
+.accueil .une-chiffre a.bouton { background: var(--blanc); color: var(--nuit); }
+.accueil .une-chiffre a.bouton:hover { background: var(--brume); color: var(--nuit); }
+.accueil .une-chiffre :focus-visible { outline-color: var(--blanc); }
+.accueil .une-chiffre .graphique { border-top: 1px solid var(--signal); }
+.accueil .une-chiffre .graphique .barre { fill: var(--signal); }
+.accueil .une-chiffre .graphique .barre .fond { fill: var(--nuit); stroke: var(--signal); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.accueil .une-chiffre .graphique .cle .barre { fill: var(--blanc); }
 
 /* ==========================================================================
    Page d'analyse 2027 (12/12/2026) : couverture en grand, décision en tête, carrousel avant le texte.
@@ -963,10 +1006,6 @@ main:has(.publication) { max-width: 72rem; }
 
 .publication .corps { border-top: 0; padding-top: 0; }
 .publication .corps > p:first-child { font-size: clamp(1.2rem, 1.7vw, 1.42rem); font-weight: 600; line-height: 1.5; letter-spacing: -.012em; }
-.publication h2#donnees { font: 780 clamp(1.6rem, 2.6vw, 2.2rem)/1.08 var(--titre); letter-spacing: -.04em; margin: 2.6rem 0 1.2rem; }
-.publication ul.chiffres { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); gap: 1.4rem 1.8rem; max-width: none; }
-.publication ul.chiffres li { border-top: 3px solid var(--nuit); padding: .8rem 0 0; font-size: .93rem; line-height: 1.45; color: var(--nuit); }
-.publication ul.chiffres strong { font: 800 clamp(1.7rem, 2.4vw, 2.1rem)/1.05 var(--titre); letter-spacing: -.045em; color: var(--nuit); margin-bottom: .4rem; }
 @media (max-width: 47rem) {
   .publication .ouverture:has(.couverture) { grid-template-columns: minmax(0, 1fr); }
   .publication .couverture::before { display: none; }
@@ -977,7 +1016,6 @@ main:has(.publication) { max-width: 72rem; }
   .publication .ouverture header > *, .publication .ouverture > .meta, .publication .ouverture > .note { animation: ea-monte .5s cubic-bezier(.2, .7, .2, 1) both; }
   .publication .couverture { animation: ea-monte .7s .1s cubic-bezier(.2, .7, .2, 1) both; }
   @supports (animation-timeline: view()) {
-    .publication ul.chiffres li { animation: ea-monte linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
   }
 }
 
@@ -1019,3 +1057,100 @@ main:has(.accueil) .suite-edition p:has(.suivre) { grid-column: 2; grid-row: 1 /
 .kit-client button, .integrer-cabinet button { margin-bottom: .75rem; }
 html.mode-embed header.entete, html.mode-embed footer.pied, html.mode-embed .ariane, html.mode-embed .integrer-cabinet, html.mode-embed .saut { display: none; }
 html.mode-embed main { border-top: 0; padding-top: .75rem; }
+
+/* ==========================================================================
+   Page d'analyse augmentée (13/12/2026) : test cliquable, gestes à cocher, source annotée.
+   Les trois blocs sortent de publication.json (pages `tree` et `action`, citations des affirmations).
+   ========================================================================== */
+.publication .test-concerne { background: var(--nuit); color: var(--blanc); padding: clamp(1.3rem, 3.2vw, 2.4rem); margin: 1.8rem 0; }
+.test-concerne h2 { color: var(--blanc); margin: 0 0 1.1rem; font: 780 clamp(1.5rem, 2.6vw, 2.1rem)/1.1 var(--titre); letter-spacing: -.035em; max-width: 26ch; text-wrap: balance; }
+.test-concerne ol { list-style: none; padding: 0; margin: 0; }
+.test-concerne li { max-width: none; border-top: 1px solid var(--signal); padding: .9rem 0; }
+.test-concerne p { margin: 0; max-width: 52ch; }
+.test-concerne .question { font-size: var(--step-1); font-weight: 700; line-height: 1.3; letter-spacing: -.012em; }
+.test-concerne .oui { margin-top: .35rem; }
+.test-concerne .sinon { border-top: 1px solid var(--signal); padding-top: .9rem; }
+.test-concerne .parcours { border-top: 1px solid var(--signal); padding-top: 1rem; min-height: 11rem; }
+.test-concerne .rang { font-size: .88rem; font-weight: 600; margin-bottom: .4rem; }
+.test-concerne .verdict { font: 760 clamp(1.35rem, 2.6vw, 1.9rem)/1.2 var(--titre); letter-spacing: -.028em; text-wrap: balance; }
+.test-concerne .reponses { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
+.test-concerne button { min-width: 5.5rem; background: none; color: var(--blanc); border: 2px solid var(--blanc); font-weight: 700; transition: background-color .15s ease-out, color .15s ease-out; }
+.test-concerne button.discret { border-color: transparent; text-decoration: underline; text-underline-offset: .25em; padding-inline: .4rem; }
+.test-concerne :focus-visible { outline-color: var(--blanc); }
+.test-concerne .question:focus, .test-concerne .verdict:focus, .test-concerne ol:focus { outline: 0; }
+@media (hover: hover) { .test-concerne button:not(.discret):hover { background: var(--blanc); color: var(--nuit); } }
+
+/* Graphiques tirés du carrousel : la valeur est écrite à côté de chaque marque, la marque clé porte la couleur d'action. */
+.publication .en-chiffres { margin: 2.4rem 0; }
+.en-chiffres h2 { font: 780 clamp(1.6rem, 2.6vw, 2.2rem)/1.08 var(--titre); letter-spacing: -.04em; margin: 0 0 1.2rem; }
+.en-chiffres .figures { display: grid; gap: 2rem clamp(2rem, 5vw, 4rem); grid-template-columns: minmax(0, 1fr); }
+.en-chiffres .note { margin: 1.4rem 0 0; font-size: .92rem; }
+.graphique { margin: 0; border-top: 3px solid var(--nuit); padding-top: .9rem; }
+.graphique h3 { margin: 0 0 1.1rem; font-size: var(--step-1); line-height: 1.25; letter-spacing: -.015em; max-width: 30ch; text-wrap: balance; }
+.graphique figcaption { margin-top: .9rem; font-size: .92rem; line-height: 1.45; max-width: 46ch; }
+.graphique .barres { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.graphique .barres li { max-width: none; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1rem; align-items: end; }
+.graphique .barres .nom { line-height: 1.3; }
+.graphique .barres .val { font-weight: 800; font-size: var(--step-1); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.graphique .barre { grid-column: 1 / -1; display: block; width: 100%; height: .6rem; fill: var(--nuit); }
+.graphique .barre .fond { fill: var(--brume); }
+.graphique .cle .barre { fill: var(--trajectoire); }
+.graphique .pentes { display: block; width: 100%; max-width: 24rem; height: auto; fill: var(--nuit); font-size: 13px; }
+.graphique .pentes line { stroke: var(--nuit); stroke-width: 2; }
+.graphique .pentes .axe { stroke: var(--brume); stroke-width: 1; }
+.graphique .pentes circle { stroke: var(--blanc); stroke-width: 2; }
+.graphique .pentes .cle line { stroke: var(--trajectoire); stroke-width: 3; }
+.graphique .pentes .cle circle { fill: var(--trajectoire); }
+.graphique .pentes .val { font-weight: 800; font-size: 15px; }
+.graphique .pentes .tete { font-weight: 600; }
+.graphique .frise { list-style: none; padding: 0; margin: 0; }
+.graphique .frise li { max-width: none; margin: 0; position: relative; padding: 0 0 1.3rem 1.9rem; border-left: 2px solid var(--signal); margin-left: .45rem; display: grid; gap: .15rem; }
+.graphique .frise li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.graphique .frise li::before { content: ""; position: absolute; left: -.5rem; top: .2rem; width: .9rem; height: .9rem; border-radius: 50%; background: var(--blanc); border: 2px solid var(--nuit); }
+.graphique .frise .passe::before { background: var(--nuit); }
+.graphique .frise .maintenant::before { background: var(--trajectoire); border-color: var(--trajectoire); box-shadow: 0 0 0 4px var(--brume); }
+.graphique .frise .quand { font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.graphique .frise b { font-size: var(--step-0); }
+@media (min-width: 48rem) { .en-chiffres .figures:has(.graphique + .graphique) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.publication .gestes { margin: 2.4rem 0; max-width: 46rem; }
+.gestes h2, .source-annotee h2 { font: 780 clamp(1.6rem, 2.6vw, 2.2rem)/1.08 var(--titre); letter-spacing: -.04em; margin: 0 0 .6rem; text-wrap: balance; }
+.gestes .avance { margin: 0 0 .6rem; font-size: .95rem; font-weight: 600; }
+.gestes ul { list-style: none; padding: 0; margin: 0; }
+.gestes li { max-width: none; border-top: 1px solid var(--signal); }
+.gestes li:last-child { border-bottom: 1px solid var(--signal); }
+.gestes label { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: .9rem; align-items: start; padding: 1rem 0; margin: 0; font-weight: 400; cursor: pointer; }
+.gestes input { appearance: none; -webkit-appearance: none; width: 1.75rem; height: 1.75rem; margin: .1rem 0 0; border: 2px solid var(--nuit); border-radius: var(--rayon); background: var(--blanc); display: grid; place-items: center; cursor: pointer; }
+.gestes input::after { content: ""; width: .85rem; height: .5rem; border-left: 3px solid var(--blanc); border-bottom: 3px solid var(--blanc); transform: translateY(-.1rem) rotate(-45deg) scale(0); transition: transform .15s ease-out; }
+.gestes input:checked { background: var(--trajectoire); border-color: var(--trajectoire); }
+.gestes input:checked::after { transform: translateY(-.1rem) rotate(-45deg) scale(1); }
+.gestes label b { display: block; font-size: var(--step-1); line-height: 1.3; font-weight: 700; letter-spacing: -.012em; }
+.gestes input:checked + span b { text-decoration: line-through; text-decoration-color: var(--signal); text-decoration-thickness: 2px; }
+.gestes .reserve { background: var(--brume); padding: .9rem 1.1rem; margin: 1.2rem 0 0; max-width: none; }
+@media (hover: hover) { .gestes label:hover input:not(:checked) { background: var(--brume); } }
+
+.publication .source-annotee { background: var(--brume); box-shadow: 0 0 0 100vmax var(--brume); clip-path: inset(0 -100vmax); padding-block: clamp(2rem, 4.5vw, 3.6rem); margin-block: 2.6rem; }
+.source-annotee .note { margin: 0 0 1.4rem; }
+.source-annotee .paires { display: grid; gap: 1rem; }
+.source-annotee .paire { display: grid; grid-template-columns: minmax(0, 1fr); }
+.source-annotee blockquote { margin: 0; background: var(--blanc); border-left: 4px solid var(--nuit); padding: 1.1rem 1.2rem; }
+.source-annotee blockquote p { margin: 0; max-width: none; line-height: 1.55; }
+.source-annotee blockquote footer { margin-top: .6rem; font-size: .88rem; }
+.source-annotee mark { background: none; color: inherit; font-weight: 700; box-shadow: inset 0 -.55em 0 var(--brume); }
+.source-annotee .lecture { background: var(--nuit); color: var(--blanc); padding: 1.1rem 1.2rem; }
+.source-annotee .lecture strong { display: block; font: 800 clamp(1.5rem, 2.4vw, 1.9rem)/1.05 var(--titre); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.source-annotee .lecture p { margin: .45rem 0 0; max-width: none; line-height: 1.5; }
+.source-annotee .hors-source { list-style: none; padding: 0; margin: 1.4rem 0 0; }
+.source-annotee .hors-source li { max-width: none; border-top: 1px solid var(--signal); padding: .7rem 0; }
+.source-annotee .hors-source li:last-child { margin-bottom: 0; }
+@media (min-width: 48rem) {
+  .source-annotee .paire { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .source-annotee blockquote, .source-annotee .lecture { padding: 1.4rem 1.5rem; }
+}
+@media print {
+  .publication .source-annotee { box-shadow: none; clip-path: none; background: none; }
+  .source-annotee .lecture, .publication .test-concerne { background: none; color: var(--nuit); border: 1px solid var(--nuit); }
+  .test-concerne h2 { color: var(--nuit); }
+  .test-concerne .parcours { display: none; }
+  .test-concerne ol[hidden], .test-concerne .sinon[hidden] { display: block; }
+}

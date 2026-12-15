@@ -63,7 +63,52 @@
         var v = c(k);
         return "<li><strong>" + echapper(v.libelle) + "</strong>" + NBSP + ": " + valeurTexte(k) + ". " + citation(k) + "</li>";
       }).join("");
+      afficherVerification(cles);
     }
+  }
+  function aujourdhui() {
+    var d = new Date();
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function dateCourte(iso) { var p = iso.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  /* Ce que la page dit de ses valeurs : la vérification la plus ancienne et, pour chaque série datée dans donnees.json
+     (valable_du, valable_jusqu_au), sa période la plus récente. Au-delà de cette période, la page le dit. */
+  function verification(cles, jour) {
+    var verifie = null, series = {};
+    cles.forEach(function (k) {
+      var v = c(k);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(v.verifie_le || "") && (!verifie || v.verifie_le < verifie)) { verifie = v.verifie_le; }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v.valable_jusqu_au || "")) { return; }
+      var serie = k.replace(/_\d{4}(_.*)?$/, "");
+      if (!series[serie] || v.valable_jusqu_au > c(series[serie]).valable_jusqu_au) { series[serie] = k; }
+    });
+    var periodes = Object.keys(series).sort().map(function (s) {
+      var v = c(series[s]);
+      return { cle: series[s], libelle: v.libelle, fin: v.valable_jusqu_au, depassee: jour > v.valable_jusqu_au };
+    });
+    return { verifie_le: verifie, periodes: periodes, depassee: periodes.some(function (p) { return p.depassee; }) };
+  }
+  function texteVerification(r) {
+    var h = r.verifie_le ? "<p class=\"aide\">Valeurs vérifiées le " + dateTexte(r.verifie_le) + ".</p>" : "";
+    r.periodes.forEach(function (p) {
+      if (p.depassee) {
+        h += "<p class=\"alerte\" role=\"alert\"><strong>Valeur peut-être dépassée" + NBSP + ":</strong> " + echapper(p.libelle) +
+          ", valable jusqu’au " + dateCourte(p.fin) + ". La valeur suivante n’est pas encore dans les données de cet outil" + NBSP +
+          ": pour une date postérieure au " + dateCourte(p.fin) + ", ne vous fiez pas au résultat et vérifiez la valeur en vigueur sur la source officielle.</p>";
+      } else {
+        h += "<p class=\"aide\">" + echapper(p.libelle) + NBSP + ": valable jusqu’au " + dateCourte(p.fin) + ".</p>";
+      }
+    });
+    return h;
+  }
+  function afficherVerification(cles) {
+    var zone = document.getElementById("verification");
+    if (!zone) { return; }
+    var r = verification(cles, aujourdhui());
+    zone.innerHTML = texteVerification(r);
+    var contenu = document.getElementById("resultat-contenu");
+    /* Période dépassée : l'avertissement passe avant le résultat. */
+    if (r.depassee && contenu && contenu.parentNode === zone.parentNode) { zone.parentNode.insertBefore(zone, contenu); }
   }
   function tauxParSemestre(prefixe) {
     var refs = {};
@@ -78,6 +123,6 @@
     });
     return refs;
   }
-  window.EA = { tauxParSemestre: tauxParSemestre, c: c, nombre: nombre, euros: euros, eurosEntiers: eurosEntiers, pct: pct, dateIso: dateIso, dateTexte: dateTexte, echapper: echapper, citation: citation, valeurTexte: valeurTexte, remplir: remplir };
+  window.EA = { tauxParSemestre: tauxParSemestre, c: c, nombre: nombre, euros: euros, eurosEntiers: eurosEntiers, pct: pct, dateIso: dateIso, dateTexte: dateTexte, echapper: echapper, citation: citation, valeurTexte: valeurTexte, remplir: remplir, verification: verification, texteVerification: texteVerification };
   document.addEventListener("DOMContentLoaded", remplir);
 })();

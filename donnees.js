@@ -13,7 +13,9 @@ window.EA_DONNEES = {
       "precision": "Taux des opérations principales de refinancement, en vigueur depuis le 18 décembre 2024.",
       "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
       "source_titre": "BCE, Key ECB interest rates",
-      "verifie_le": "2026-12-06"
+      "verifie_le": "2026-12-06",
+      "valable_du": "2025-01-01",
+      "valable_jusqu_au": "2025-06-30"
     },
     "bce_refi_2025_s2": {
       "libelle": "Taux de refinancement BCE en vigueur au 1er juillet 2025 (référence du 2e semestre 2025)",
@@ -22,7 +24,9 @@ window.EA_DONNEES = {
       "precision": "En vigueur depuis le 11 juin 2025.",
       "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
       "source_titre": "BCE, Key ECB interest rates",
-      "verifie_le": "2026-12-06"
+      "verifie_le": "2026-12-06",
+      "valable_du": "2025-07-01",
+      "valable_jusqu_au": "2025-12-31"
     },
     "bce_refi_2026_s1": {
       "libelle": "Taux de refinancement BCE en vigueur au 1er janvier 2026 (référence du 1er semestre 2026)",
@@ -31,7 +35,9 @@ window.EA_DONNEES = {
       "precision": "Taux de pénalités correspondant : 12,15 %.",
       "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23211",
       "source_titre": "Entreprendre.Service-Public, Délais de paiement entre professionnels et pénalités de retard",
-      "verifie_le": "2026-12-06"
+      "verifie_le": "2026-12-06",
+      "valable_du": "2026-01-01",
+      "valable_jusqu_au": "2026-06-30"
     },
     "bce_refi_2026_s2": {
       "libelle": "Taux de refinancement BCE en vigueur au 1er juillet 2026 (référence du 2e semestre 2026)",
@@ -40,7 +46,9 @@ window.EA_DONNEES = {
       "precision": "En vigueur depuis le 17 juin 2026. Taux de pénalités correspondant : 12,40 %.",
       "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23211",
       "source_titre": "Entreprendre.Service-Public, Délais de paiement entre professionnels et pénalités de retard",
-      "verifie_le": "2026-12-06"
+      "verifie_le": "2026-12-06",
+      "valable_du": "2026-07-01",
+      "valable_jusqu_au": "2026-12-31"
     },
     "bce_refi_dernier": {
       "libelle": "Dernier taux de refinancement BCE publié",
@@ -74,7 +82,9 @@ window.EA_DONNEES = {
       "unite": "%",
       "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
       "source_titre": "Service-Public, Taux de l’intérêt légal",
-      "verifie_le": "2026-12-06"
+      "verifie_le": "2026-12-06",
+      "valable_du": "2026-01-01",
+      "valable_jusqu_au": "2026-06-30"
     },
     "taux_legal_pro_2026_s2": {
       "libelle": "Taux de l’intérêt légal, 2e semestre 2026, créancier professionnel (« autres cas »)",
@@ -83,7 +93,9 @@ window.EA_DONNEES = {
       "precision": "Plancher d’un taux contractuel : 3 × 2,75 % = 8,25 %.",
       "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
       "source_titre": "Service-Public, Taux de l’intérêt légal",
-      "verifie_le": "2026-12-06"
+      "verifie_le": "2026-12-06",
+      "valable_du": "2026-07-01",
+      "valable_jusqu_au": "2026-12-31"
     },
     "indemnite_forfaitaire": {
       "libelle": "Indemnité forfaitaire pour frais de recouvrement, par facture payée en retard",
@@ -136,7 +148,9 @@ window.EA_DONNEES = {
       "unite": "",
       "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F21746",
       "source_titre": "Entreprendre.Service-Public, Franchise en base de TVA",
-      "verifie_le": "2026-12-06"
+      "verifie_le": "2026-12-06",
+      "valable_du": "2026-01-01",
+      "valable_jusqu_au": "2026-12-31"
     },
     "fe_reception_toutes": {
       "libelle": "Facture électronique : obligation de réception pour toutes les entreprises",
@@ -185,7 +199,9 @@ window.EA_DONNEES = {
       "unite": "%",
       "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
       "source_titre": "Service-Public, Taux de l’intérêt légal",
-      "verifie_le": "2026-12-08"
+      "verifie_le": "2026-12-08",
+      "valable_du": "2024-01-01",
+      "valable_jusqu_au": "2024-06-30"
     },
     "taux_legal_part_2024_s2": {
       "libelle": "Taux de l’intérêt légal, 2e semestre 2024, créancier particulier (personne physique n’agissant pas pour des besoins professionnels)",
@@ -193,7 +209,9 @@ window.EA_DONNEES = {
       "unite": "%",
       "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
       "source_titre": "Service-Public, Taux de l’intérêt légal",
-      "verifie_le": "2026-12-08"
+      "verifie_le": "2026-12-08",
+      "valable_du": "2024-07-01",
+      "valable_jusqu_au": "2024-12-31"
     },
     "taux_legal_part_2025_s1": {
       "libelle": "Taux de l’intérêt légal, 1er semestre 2025, créancier particulier (personne physique n’agissant pas pour des besoins professionnels)",
@@ -201,7 +219,9 @@ window.EA_DONNEES = {
       "unite": "%",
       "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
       "source_titre": "Service-Public, Taux de l’intérêt légal",
-      "verifie_le": "2026-12-08"
+      "verifie_le": "2026-12-08",
+      "valable_du": "2025-01-01",
+      "valable_jusqu_au": "2025-06-30"
     },
     "taux_legal_part_2025_s2": {
       "libelle": "Taux de l’intérêt légal, 2e semestre 2025, créancier particulier (personne physique n’agissant pas pour des besoins professionnels)",
@@ -209,7 +229,9 @@ window.EA_DONNEES = {
       "unite": "%",
       "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
       "source_titre": "Service-Public, Taux de l’intérêt légal",
-      "verifie_le": "2026-12-08"
+      "verifie_le": "2026-12-08",
+      "valable_du": "2025-07-01",
+      "valable_jusqu_au": "2025-12-31"
     },
     "taux_legal_part_2026_s1": {
       "libelle": "Taux de l’intérêt légal, 1er semestre 2026, créancier particulier (personne physique n’agissant pas pour des besoins professionnels)",
@@ -217,7 +239,9 @@ window.EA_DONNEES = {
       "unite": "%",
       "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
       "source_titre": "Service-Public, Taux de l’intérêt légal",
-      "verifie_le": "2026-12-08"
+      "verifie_le": "2026-12-08",
+      "valable_du": "2026-01-01",
+      "valable_jusqu_au": "2026-06-30"
     },
     "taux_legal_part_2026_s2": {
       "libelle": "Taux de l’intérêt légal, 2e semestre 2026, créancier particulier (personne physique n’agissant pas pour des besoins professionnels)",
@@ -225,7 +249,9 @@ window.EA_DONNEES = {
       "unite": "%",
       "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
       "source_titre": "Service-Public, Taux de l’intérêt légal",
-      "verifie_le": "2026-12-08"
+      "verifie_le": "2026-12-08",
+      "valable_du": "2026-07-01",
+      "valable_jusqu_au": "2026-12-31"
     },
     "taux_legal_pro_2024_s1": {
       "libelle": "Taux de l’intérêt légal, 1er semestre 2024, créancier professionnel (« autres cas »)",
@@ -233,7 +259,9 @@ window.EA_DONNEES = {
       "unite": "%",
       "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
       "source_titre": "Service-Public, Taux de l’intérêt légal",
-      "verifie_le": "2026-12-08"
+      "verifie_le": "2026-12-08",
+      "valable_du": "2024-01-01",
+      "valable_jusqu_au": "2024-06-30"
     },
     "taux_legal_pro_2024_s2": {
       "libelle": "Taux de l’intérêt légal, 2e semestre 2024, créancier professionnel (« autres cas »)",
@@ -241,7 +269,9 @@ window.EA_DONNEES = {
       "unite": "%",
       "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
       "source_titre": "Service-Public, Taux de l’intérêt légal",
-      "verifie_le": "2026-12-08"
+      "verifie_le": "2026-12-08",
+      "valable_du": "2024-07-01",
+      "valable_jusqu_au": "2024-12-31"
     },
     "taux_legal_pro_2025_s1": {
       "libelle": "Taux de l’intérêt légal, 1er semestre 2025, créancier professionnel (« autres cas »)",
@@ -249,7 +279,9 @@ window.EA_DONNEES = {
       "unite": "%",
       "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
       "source_titre": "Service-Public, Taux de l’intérêt légal",
-      "verifie_le": "2026-12-08"
+      "verifie_le": "2026-12-08",
+      "valable_du": "2025-01-01",
+      "valable_jusqu_au": "2025-06-30"
     },
     "taux_legal_pro_2025_s2": {
       "libelle": "Taux de l’intérêt légal, 2e semestre 2025, créancier professionnel (« autres cas »)",
@@ -257,7 +289,9 @@ window.EA_DONNEES = {
       "unite": "%",
       "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
       "source_titre": "Service-Public, Taux de l’intérêt légal",
-      "verifie_le": "2026-12-08"
+      "verifie_le": "2026-12-08",
+      "valable_du": "2025-07-01",
+      "valable_jusqu_au": "2025-12-31"
     },
     "taux_legal_majoration_points": {
       "libelle": "Majoration du taux de l’intérêt légal deux mois après une décision de justice exécutoire",
@@ -918,6 +952,74 @@ window.EA_DONNEES = {
       "source_titre": "Service Public, rupture conventionnelle",
       "verifie_le": "2026-12-12",
       "texte": "15 jours ouvrables"
+    },
+    "ai_act_interdictions_date": {
+      "libelle": "AI Act : entrée en application des pratiques d’IA interdites (article 5)",
+      "valeur": "2025-02-02",
+      "unite": "date",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "source_titre": "EUR-Lex, Règlement (UE) 2024/1689 sur l’intelligence artificielle, articles 5 et 113",
+      "verifie_le": "2026-12-11"
+    },
+    "ai_act_formation_date": {
+      "libelle": "AI Act : obligation de maîtrise de l’IA du personnel (article 4)",
+      "valeur": "2025-02-02",
+      "unite": "date",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "source_titre": "EUR-Lex, Règlement (UE) 2024/1689 sur l’intelligence artificielle, articles 4 et 113",
+      "verifie_le": "2026-12-11"
+    },
+    "ai_act_art50_date": {
+      "libelle": "AI Act : entrée en application des obligations de transparence (article 50)",
+      "valeur": "2026-08-02",
+      "unite": "date",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "source_titre": "EUR-Lex, Règlement (UE) 2024/1689 sur l’intelligence artificielle, articles 50 et 113",
+      "verifie_le": "2026-12-11"
+    },
+    "csrd_seuil_bilan": {
+      "libelle": "CSRD : seuil de total du bilan d’une grande entreprise",
+      "valeur": 25000000,
+      "unite": "€",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049216666",
+      "source_titre": "Légifrance, Code de commerce, article D230-1 (décret n° 2024-152 du 28 février 2024)",
+      "verifie_le": "2026-12-11"
+    },
+    "csrd_seuil_ca": {
+      "libelle": "CSRD : seuil de chiffre d’affaires net d’une grande entreprise",
+      "valeur": 50000000,
+      "unite": "€",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049216666",
+      "source_titre": "Légifrance, Code de commerce, article D230-1 (décret n° 2024-152 du 28 février 2024)",
+      "verifie_le": "2026-12-11"
+    },
+    "csrd_seuil_salaries": {
+      "libelle": "CSRD : seuil d’effectif moyen d’une grande entreprise",
+      "valeur": 250,
+      "unite": "salariés",
+      "texte": "250 salariés",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049216666",
+      "source_titre": "Légifrance, Code de commerce, article D230-1 (décret n° 2024-152 du 28 février 2024)",
+      "verifie_le": "2026-12-11"
+    },
+    "csrd_seuil_eip_salaries": {
+      "libelle": "CSRD : seuil d’effectif des grandes entreprises cotées de la vague 1",
+      "valeur": 500,
+      "unite": "salariés",
+      "texte": "500 salariés",
+      "source_url": "https://eur-lex.europa.eu/eli/dir/2022/2464/oj/fra",
+      "source_titre": "EUR-Lex, Directive (UE) 2022/2464 (CSRD)",
+      "verifie_le": "2026-12-11"
+    },
+    "csrd_omnibus_salaries": {
+      "libelle": "CSRD : seuil d’effectif proposé dans le paquet de simplification européen Omnibus",
+      "valeur": 1000,
+      "unite": "salariés",
+      "texte": "1 000 salariés",
+      "precision": "Proposition européenne de relèvement du champ direct CSRD et de recours à la norme volontaire VSME en dessous.",
+      "source_url": "https://eur-lex.europa.eu/eli/dir/2025/794/oj/fra",
+      "source_titre": "EUR-Lex, Directive (UE) 2025/794 (report Omnibus « Stop-the-Clock »)",
+      "verifie_le": "2026-12-11"
     }
   }
 };
