@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://expertise-augmentee.fr/a-propos.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/api/index.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/baremes/index.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/comparateur/index.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/confidentialite.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/contact.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/dossiers/controles-risques.html</loc></url>
@@ -20,6 +22,7 @@
 <url><loc>https://expertise-augmentee.fr/fiches/recouvrement-impayes.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/glossaire.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/</loc><lastmod>2026-12-15T13:31:50.353000+01:00</lastmod></url>
+<url><loc>https://expertise-augmentee.fr/integrer/index.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/lettre/2026-S50.html</loc><lastmod>2026-12-11T08:30:36.662000+01:00</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/lettre/2026-S51.html</loc><lastmod>2026-12-15T13:31:50.353000+01:00</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/lettre/index.html</loc><lastmod>2026-12-15T13:31:50.353000+01:00</lastmod></url>
@@ -52,6 +55,7 @@
 <url><loc>https://expertise-augmentee.fr/outils/seuils-sociaux.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/taille-entreprise.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/tva-ht-ttc.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/partenariats/index.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/pour/avocat.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/pour/direction-financiere.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/pour/expert-comptable.html</loc></url>

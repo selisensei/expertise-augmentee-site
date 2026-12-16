@@ -82,14 +82,50 @@
     var slug = base.replace(/\.html?$/i, "").replace(/[^a-z0-9_-]+/gi, "-").replace(/^-+|-+$/g, "");
     return (slug || "calcul") + "-expertise-augmentee.csv";
   }
+  function estModeEmbed(search, hash) {
+    var s = String(search || "");
+    var h = String(hash || "");
+    return /(?:^\?|&)embed=1(?:&|$)/i.test(s) || /^#embed(?:$|&|=1)/i.test(h);
+  }
+  function formaterEnteteCabinet(cabinet, dossier, dateFr) {
+    var cab = String(cabinet || "").replace(/\s+/g, " ").trim().slice(0, 90);
+    var dos = String(dossier || "").replace(/\s+/g, " ").trim().slice(0, 70);
+    var d = String(dateFr || "");
+    var base = "L’Expertise Augmentée · Calcul indicatif du " + d;
+    if (!cab && !dos) { return base; }
+    var morceaux = [];
+    if (cab) { morceaux.push("Préparé par " + cab); }
+    if (dos) { morceaux.push("Dossier " + dos); }
+    return morceaux.join(" · ") + " — Barèmes vérifiés " + base;
+  }
   var api = {
     echapperCsv: echapperCsv,
     extraireTableauxCsv: extraireTableauxCsv,
-    nomFichierCsv: nomFichierCsv
+    nomFichierCsv: nomFichierCsv,
+    estModeEmbed: estModeEmbed,
+    formaterEnteteCabinet: formaterEnteteCabinet
   };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof window !== "undefined") { window.EA_JUSTIFICATIF = api; }
   if (typeof document === "undefined") { return; }
+  if (typeof window !== "undefined" && document.body && estModeEmbed(window.location.search, window.location.hash)) {
+    document.body.classList.add("mode-embed");
+    var mainEl = document.querySelector("main");
+    if (mainEl && !document.querySelector(".bandeau-embed")) {
+      var bandeau = document.createElement("aside");
+      bandeau.className = "bandeau-embed";
+      bandeau.setAttribute("aria-label", "Source du calculateur");
+      var span = document.createElement("span");
+      span.textContent = "Calculateur gratuit · Barèmes officiels vérifiés par ";
+      var lien = document.createElement("a");
+      lien.href = "https://expertise-augmentee.fr" + (window.location.pathname || "/outils/index.html");
+      lien.target = "_blank";
+      lien.rel = "noopener";
+      lien.textContent = "L’Expertise Augmentée ↗";
+      bandeau.append(span, lien);
+      mainEl.appendChild(bandeau);
+    }
+  }
   var form = document.getElementById("formulaire");
   var result = document.getElementById("resultat");
   var details = document.getElementById("resultat-contenu");
@@ -111,7 +147,33 @@
   csvBtn.className = "secondaire";
   csvBtn.textContent = "Exporter en CSV (Excel)";
   csvBtn.hidden = true;
-  actions.append(print, share, csvBtn);
+  var perso = document.createElement("details");
+  perso.className = "perso-cabinet";
+  var persoSum = document.createElement("summary");
+  persoSum.textContent = "Personnaliser l’en-tête PDF (nom du cabinet / dossier)";
+  var persoGrid = document.createElement("div");
+  persoGrid.className = "perso-cabinet-grille";
+  var lblCab = document.createElement("label");
+  lblCab.textContent = "Nom du cabinet ou de l’entreprise (facultatif)";
+  var inpCab = document.createElement("input");
+  inpCab.type = "text";
+  inpCab.maxLength = 90;
+  inpCab.placeholder = "Ex. Cabinet Martin & Associés";
+  inpCab.autocomplete = "organization";
+  lblCab.appendChild(inpCab);
+  var lblDos = document.createElement("label");
+  lblDos.textContent = "Référence client ou dossier (facultatif)";
+  var inpDos = document.createElement("input");
+  inpDos.type = "text";
+  inpDos.maxLength = 70;
+  inpDos.placeholder = "Ex. SAS Exemple — Clôture 2026";
+  lblDos.appendChild(inpDos);
+  var persoNote = document.createElement("p");
+  persoNote.className = "note";
+  persoNote.textContent = "Mention imprimée sur la fiche justificative uniquement. Rien n’est enregistré ni envoyé.";
+  persoGrid.append(lblCab, lblDos);
+  perso.append(persoSum, persoGrid, persoNote);
+  actions.append(print, share, csvBtn, perso);
   result.after(actions, paper);
   function node(tag, value) {
     var el = document.createElement(tag);
@@ -206,7 +268,8 @@
     actions.hidden = false;
     csvBtn.hidden = details.querySelectorAll("table").length === 0;
     var now = new Date().toLocaleDateString("fr-FR");
-    paper.replaceChildren(node("p","L’Expertise Augmentée · Calcul indicatif du "+now),
+    var entete = formaterEnteteCabinet(inpCab.value, inpDos.value, now);
+    paper.replaceChildren(node("p", entete),
       node("h2",document.querySelector("main h1").textContent), node("h3","Hypothèses saisies"));
     var list = document.createElement("ul");
     Array.from(form.elements).forEach(function (field) {
@@ -235,6 +298,8 @@
     }
     paper.append(node("p","Calcul effectué dans le navigateur. Les taux saisis restent à vérifier auprès de la source officielle."));
   }
+  inpCab.addEventListener("input", ready);
+  inpDos.addEventListener("input", ready);
   form.addEventListener("input", clear);
   form.addEventListener("change", function () { if (!initial) { clear(); } });
   form.addEventListener("reset", clear);

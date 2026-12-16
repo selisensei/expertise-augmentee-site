@@ -1791,3 +1791,108 @@ section[aria-labelledby^="api-"] button[data-copier-cible]:hover {
 .banniere-rubrique img {
   display: block; width: 100%; height: auto; border: 1px solid var(--brume); border-radius: var(--rayon);
 }
+
+/* Plan V5 : en-tête cabinet PDF, mode embed, barèmes, comparateur & intégration */
+.perso-cabinet {
+  flex: 1 1 100%; margin-top: .55rem; padding: .65rem .9rem;
+  border: 1px solid var(--signal); border-radius: var(--rayon); background: var(--brume);
+}
+.perso-cabinet summary { cursor: pointer; font-weight: 650; color: var(--nuit); font-size: .92rem; }
+.perso-cabinet-grille {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .75rem; margin-top: .75rem;
+}
+.perso-cabinet-grille label { display: flex; flex-direction: column; gap: .3rem; font-size: .88rem; color: var(--nuit); font-weight: 600; }
+.perso-cabinet-grille input {
+  padding: .45rem .6rem; border: 1px solid var(--signal); border-radius: var(--rayon);
+  background: var(--blanc); color: var(--nuit); font: inherit;
+}
+body.mode-embed header.entete,
+body.mode-embed footer.pied,
+body.mode-embed .encart-lettre,
+body.mode-embed .outils-lies,
+body.mode-embed .fil-ariane,
+body.mode-embed .parcours-facture { display: none; }
+body.mode-embed main { max-width: 58rem; padding-top: 1.2rem; padding-bottom: 1.4rem; }
+.bandeau-embed {
+  margin-top: 1.5rem; padding: .7rem 1rem; border-top: 2px solid var(--trajectoire);
+  background: var(--brume); color: var(--nuit); font-size: .88rem;
+  display: flex; flex-wrap: wrap; gap: .35rem; align-items: center;
+}
+.bandeau-embed a { color: var(--trajectoire); font-weight: 700; }
+
+/* Tableau de bord Barèmes & Indices */
+.baremes-barre {
+  display: flex; flex-wrap: wrap; gap: .75rem; align-items: center;
+  margin: 1.4rem 0 1.2rem; padding: 1rem 1.15rem; background: var(--brume); border-radius: var(--rayon);
+}
+.baremes-barre input[type="search"] {
+  flex: 1 1 16rem; min-height: 2.75rem; padding: .45rem .75rem;
+  border: 2px solid var(--nuit); border-radius: var(--rayon); background: var(--blanc); color: var(--nuit); font: inherit;
+}
+.baremes-filtres { display: flex; flex-wrap: wrap; gap: .45rem; }
+.baremes-filtres button {
+  min-height: 2.5rem; padding: .35rem .85rem; border: 2px solid var(--nuit); border-radius: var(--rayon);
+  background: var(--blanc); color: var(--nuit); font-weight: 700; cursor: pointer;
+}
+.baremes-filtres button[aria-pressed="true"] { background: var(--nuit); color: var(--blanc); }
+.baremes-famille { margin: 1.9rem 0; }
+.baremes-famille[hidden] { display: none; }
+.baremes-table { width: 100%; border-collapse: collapse; margin-top: .75rem; }
+.baremes-table th, .baremes-table td {
+  padding: .6rem .75rem; border-bottom: 1px solid var(--brume); text-align: left; vertical-align: top; color: var(--nuit);
+}
+.baremes-table th { background: var(--brume); font-weight: 720; }
+.baremes-table td.val { font-weight: 760; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.baremes-table tr[hidden] { display: none; }
+
+/* Comparateur factuel PA/PDP & Outils IA */
+.comp-modes { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0 1.4rem; }
+.comp-modes button {
+  min-height: 2.75rem; padding: .5rem 1.05rem; border: 2px solid var(--nuit); border-radius: var(--rayon);
+  background: var(--blanc); color: var(--nuit); font-weight: 700; cursor: pointer;
+}
+.comp-modes button[aria-pressed="true"] { background: var(--nuit); color: var(--blanc); }
+.comp-candidats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .8rem; margin: 1rem 0 1.4rem;
+}
+.comp-candidats label { display: flex; flex-direction: column; gap: .3rem; font-weight: 650; color: var(--nuit); font-size: .9rem; }
+.comp-candidats input {
+  padding: .45rem .65rem; border: 1px solid var(--signal); border-radius: var(--rayon);
+  background: var(--blanc); color: var(--nuit); font: inherit;
+}
+.comp-table select {
+  width: 100%; min-height: 2.25rem; padding: .25rem .4rem;
+  border: 1px solid var(--signal); border-radius: var(--rayon); background: var(--blanc); color: var(--nuit); font: inherit;
+}
+.comp-synthese {
+  margin-top: 1.5rem; padding: 1.2rem 1.4rem; background: var(--brume);
+  border-left: 5px solid var(--trajectoire); border-radius: 0 var(--rayon) var(--rayon) 0;
+}
+.comp-scores {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .8rem; margin: .8rem 0 1rem;
+}
+.comp-score-carte {
+  background: var(--blanc); border: 1px solid var(--signal); border-radius: var(--rayon); padding: .85rem 1rem;
+}
+.comp-score-carte strong { display: block; font-size: 1.55rem; color: var(--trajectoire); font-variant-numeric: tabular-nums; }
+
+/* Page Intégrer un outil (iframe) */
+.integrer-config {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem;
+  padding: 1.15rem 1.3rem; background: var(--brume); border-radius: var(--rayon); margin: 1.2rem 0;
+}
+.integrer-config label { display: flex; flex-direction: column; gap: .35rem; font-weight: 680; color: var(--nuit); }
+.integrer-config select, .integrer-config input {
+  min-height: 2.6rem; padding: .4rem .65rem; border: 1px solid var(--signal); border-radius: var(--rayon);
+  background: var(--blanc); color: var(--nuit); font: inherit;
+}
+.integrer-code textarea {
+  width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: .85rem; padding: .75rem;
+  border: 1px solid var(--signal); border-radius: var(--rayon); background: var(--brume); color: var(--nuit);
+}
+.integrer-apercu iframe {
+  width: 100%; border: 2px solid var(--brume); border-radius: var(--rayon); background: var(--blanc); margin-top: .75rem;
+}
+@media print {
+  .baremes-barre, .comp-modes, .actions-calcul, .bandeau-embed { display: none; }
+}
