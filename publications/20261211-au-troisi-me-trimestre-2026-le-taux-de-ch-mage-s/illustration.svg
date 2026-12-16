@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="#022150">
+<title>Évolution trimestrielle du taux de chômage</title>
+<defs>
+ <pattern id="trame" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#035cf0"/></pattern>
+ <pattern id="hachures" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0V5" stroke="#022150" stroke-width="1.2"/></pattern>
+ <pattern id="fenetres" width="14" height="22" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="8" height="13" fill="#022150"/></pattern>
+ <pattern id="lames" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h3v6H0z" fill="#fff"/></pattern>
+</defs>
+<!-- Fond brume et ciel sérigraphique -->
+<path d="M0 0H960V540H0Z" fill="#e3e9f2"/>
+<path d="M0 0H960V360H0Z" fill="url(#trame)" opacity=".36"/>
+<!-- Disque solaire géométrique en arrière-plan -->
+<circle cx="718" cy="148" r="102" fill="#fff"/>
+<circle cx="718" cy="148" r="102" fill="url(#trame)" opacity=".55"/>
+<!-- Horizon d'immeubles d'affaires lointains (#92a2b6) -->
+<path d="M0 330h62V178h54v48h34V128h68v94h40v-58h58v82h34V104h74v136h38v-72h64v98h36V142h78v110h42v-88h62v74h48V154h66v120h48V196h54v134z" fill="#92a2b6" opacity=".55"/>
+<!-- Tours d'affaires en hachures diagonales et aplats -->
+<g>
+ <!-- Tour gauche -->
+ <path d="M44 148h88v218H44z" fill="#fff" stroke="#022150" stroke-width="2.4"/>
+ <path d="M52 162h72v192H52z" fill="url(#fenetres)" opacity=".8"/>
+ <path d="M132 148l34 16v202h-34z" fill="#022150"/>
+ <path d="M132 148l34 16v202h-34z" fill="url(#lames)" opacity=".28"/>
+ <!-- Tour centre-gauche en hachures -->
+ <path d="M214 96h94v270h-94z" fill="#e3e9f2" stroke="#022150" stroke-width="2.4"/>
+ <path d="M214 96h94v270h-94z" fill="url(#hachures)" opacity=".65"/>
+ <path d="M308 96l38 20v250h-38z" fill="#022150"/>
+ <!-- Tour centre-droite -->
+ <path d="M442 124h106v242H442z" fill="#fff" stroke="#022150" stroke-width="2.4"/>
+ <path d="M452 138h86v214h-86z" fill="url(#fenetres)" opacity=".75"/>
+ <path d="M548 124l40 20v222h-40z" fill="#022150"/>
+ <path d="M548 124l40 20v222h-40z" fill="url(#lames)" opacity=".25"/>
+ <!-- Tour droite haute en hachures -->
+ <path d="M776 74h98v292h-98z" fill="#fff" stroke="#022150" stroke-width="2.4"/>
+ <path d="M776 74h98v292h-98z" fill="url(#hachures)" opacity=".55"/>
+ <path d="M874 74l40 22v270h-40z" fill="#022150"/>
+</g>
+<!-- Panneau graphique trimestriel au premier plan -->
+<g transform="translate(56 206)">
+ <!-- Ombre hachurée du panneau -->
+ <rect x="14" y="16" width="848" height="278" fill="url(#hachures)"/>
+ <!-- Cadre blanc -->
+ <rect width="848" height="278" fill="#fff" stroke="#022150" stroke-width="3"/>
+ <!-- Bandes trimestrielles alternées (T1..T8) -->
+ <path d="M106 0h106v242H106zm212 0h106v242H318zm212 0h106v242H530zm212 0h106v242H742z" fill="#e3e9f2" opacity=".7"/>
+ <!-- Grille trimestrielle verticale et horizontale -->
+ <g stroke="#92a2b6" stroke-width="1.6">
+  <path d="M106 0v242M212 0v242M318 0v242M424 0v242M530 0v242M636 0v242M742 0v242"/>
+  <path d="M0 48H848M0 96H848M0 144H848M0 192H848"/>
+ </g>
+ <!-- Axe inférieur -->
+ <path d="M0 242H848" stroke="#022150" stroke-width="3"/>
+ <!-- Aire hachurée sous la courbe statistique -->
+ <path d="M44 196L158 172L264 184L372 142L478 152L584 108L690 54L796 86V242H44Z" fill="url(#hachures)" opacity=".45"/>
+ <path d="M584 108L690 54L796 86V242H584Z" fill="url(#trame)" opacity=".55"/>
+ <!-- Ligne de rappel verticale du point culminant -->
+ <path d="M690 0V242" stroke="#035cf0" stroke-width="2.4" stroke-dasharray="6 5"/>
+ <!-- Grande courbe statistique brisée -->
+ <path d="M44 196L158 172L264 184L372 142L478 152L584 108L690 54L796 86" fill="none" stroke="#022150" stroke-width="6" stroke-linejoin="miter"/>
+ <path d="M478 152L584 108L690 54L796 86" fill="none" stroke="#035cf0" stroke-width="6" stroke-linejoin="miter"/>
+ <!-- Repères de points trimestriels -->
+ <g stroke="#022150" stroke-width="2.8" fill="#fff">
+  <circle cx="44" cy="196" r="7"/>
+  <circle cx="158" cy="172" r="7"/>
+  <circle cx="264" cy="184" r="7"/>
+  <circle cx="372" cy="142" r="7"/>
+  <circle cx="478" cy="152" r="7"/>
+  <circle cx="584" cy="108" r="8" fill="#035cf0"/>
+  <circle cx="796" cy="86" r="8" fill="#022150"/>
+ </g>
+ <!-- Point culminant en bleu trajectoire (T3 2026) -->
+ <circle cx="690" cy="54" r="24" fill="#035cf0" opacity=".22"/>
+ <circle cx="690" cy="54" r="15" fill="#035cf0" stroke="#022150" stroke-width="3"/>
+ <circle cx="690" cy="54" r="5" fill="#fff"/>
+ <!-- Graduations géométriques en pied d'axe (sans chiffres) -->
+ <g fill="#022150">
+  <rect x="34" y="255" width="22" height="7"/>
+  <rect x="148" y="255" width="22" height="7"/>
+  <rect x="254" y="255" width="22" height="7"/>
+  <rect x="362" y="255" width="22" height="7"/>
+  <rect x="468" y="255" width="22" height="7"/>
+  <rect x="574" y="255" width="22" height="7"/>
+  <rect x="676" y="253" width="28" height="11" fill="#035cf0"/>
+  <rect x="786" y="255" width="22" height="7"/>
+ </g>
+</g>
+<path d="M24 24H936V516H24Z" fill="none" stroke="#022150" stroke-width="2" opacity=".35"/>
+</svg>

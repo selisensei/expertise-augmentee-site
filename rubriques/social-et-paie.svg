@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="#022150">
+<title>Social et paie</title>
+<defs>
+ <pattern id="trame" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#035cf0"/></pattern>
+ <pattern id="hachures" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0V5" stroke="#022150" stroke-width="1.2"/></pattern>
+ <pattern id="grille" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#92a2b6" stroke-width="1"/></pattern>
+</defs>
+<!-- Fond brume et grille -->
+<path d="M0 0H960V540H0Z" fill="#e3e9f2"/>
+<path d="M0 0H960V540H0Z" fill="url(#grille)" opacity=".45"/>
+<!-- Bande diagonale bleu trajectoire en arrière-plan -->
+<path d="M0 240L520 540H0Z" fill="#035cf0"/>
+<path d="M0 326L370 540H0Z" fill="url(#hachures)" opacity=".35"/>
+<!-- Disque trame de points en haut à droite -->
+<circle cx="744" cy="170" r="146" fill="url(#trame)"/>
+<!-- CADRAN HORAIRE DE TEMPS DE TRAVAIL (gauche) -->
+<g transform="translate(184 224)">
+ <circle cx="14" cy="16" r="118" fill="url(#hachures)"/>
+ <circle cx="0" cy="0" r="118" fill="#022150"/>
+ <circle cx="0" cy="0" r="104" fill="#fff" stroke="#022150" stroke-width="2.6"/>
+ <!-- Secteur horaire légal en bleu trajectoire -->
+ <path d="M0 0V-96A96 96 0 1 1-74 61Z" fill="#e3e9f2"/>
+ <path d="M0 0V-96A96 96 0 0 1 92-28Z" fill="#035cf0"/>
+ <!-- Graduations horaires -->
+ <g stroke="#022150" stroke-width="3">
+  <path d="M0-96v14M96 0H82M0 96V82M-96 0h14"/>
+  <path d="M48-83l-7 12M83-48l-12 7M83 48l-12-7M48 83l-7-12M-48 83l7-12M-83 48l12-7M-83-48l12 7M-48-83l7 12" stroke-width="2"/>
+ </g>
+ <!-- Aiguilles -->
+ <path d="M0 0V-68M0 0L64-20" stroke="#022150" stroke-width="5.5"/>
+ <circle cx="0" cy="0" r="11" fill="#035cf0" stroke="#022150" stroke-width="3"/>
+</g>
+<!-- BULLETIN DE PAIE STRUCTURÉ EN BANDES NETTES (centre) -->
+<g transform="translate(344 52) rotate(-2)">
+ <rect x="18" y="20" width="320" height="430" fill="url(#hachures)"/>
+ <rect x="8" y="10" width="320" height="430" fill="#022150"/>
+ <rect width="320" height="430" fill="#fff" stroke="#022150" stroke-width="3"/>
+ <!-- En-tête employeur / salarié -->
+ <rect width="320" height="64" fill="#022150"/>
+ <rect x="22" y="18" width="124" height="10" fill="#fff"/>
+ <rect x="22" y="36" width="84" height="7" fill="#92a2b6"/>
+ <rect x="218" y="18" width="80" height="28" fill="#035cf0"/>
+ <!-- Bande 1 : Brut -->
+ <rect x="22" y="84" width="276" height="46" fill="#e3e9f2" stroke="#022150" stroke-width="2"/>
+ <rect x="34" y="98" width="118" height="8" fill="#022150"/>
+ <rect x="34" y="112" width="76" height="6" fill="#92a2b6"/>
+ <rect x="214" y="98" width="68" height="16" fill="#022150"/>
+ <!-- Bande 2 : Cotisations sociales (lignes structurées) -->
+ <g stroke="#92a2b6" stroke-width="1.6">
+  <path d="M22 152H298M22 178H298M22 204H298M22 230H298M22 256H298M22 282H298"/>
+  <path d="M188 144V294M244 144V294"/>
+ </g>
+ <g fill="#022150">
+  <rect x="28" y="159" width="114" height="8"/>
+  <rect x="28" y="185" width="136" height="8"/>
+  <rect x="28" y="211" width="98" height="8"/>
+  <rect x="28" y="237" width="126" height="8"/>
+  <rect x="28" y="263" width="108" height="8"/>
+ </g>
+ <g fill="#92a2b6">
+  <rect x="198" y="159" width="36" height="8"/>
+  <rect x="198" y="185" width="36" height="8"/>
+  <rect x="198" y="211" width="36" height="8"/>
+  <rect x="198" y="237" width="36" height="8"/>
+  <rect x="198" y="263" width="36" height="8"/>
+ </g>
+ <g fill="#035cf0">
+  <rect x="254" y="159" width="38" height="8"/>
+  <rect x="254" y="211" width="38" height="8"/>
+  <rect x="254" y="263" width="38" height="8"/>
+ </g>
+ <!-- Bande 3 : Net social / Net à payer en bleu trajectoire -->
+ <rect x="22" y="310" width="276" height="52" fill="#035cf0" stroke="#022150" stroke-width="2.6"/>
+ <rect x="36" y="326" width="110" height="10" fill="#fff"/>
+ <rect x="36" y="342" width="70" height="6" fill="#e3e9f2"/>
+ <rect x="206" y="324" width="76" height="22" fill="#fff"/>
+ <!-- Pied de bulletin -->
+ <path d="M22 384H298" stroke="#022150" stroke-width="2"/>
+ <rect x="22" y="398" width="90" height="10" fill="#92a2b6"/>
+ <rect x="128" y="398" width="84" height="10" fill="#e3e9f2" stroke="#022150" stroke-width="1.6"/>
+ <rect x="226" y="398" width="72" height="10" fill="#022150"/>
+</g>
+<!-- CURSEUR DE SEUIL SALARIAL (droite) -->
+<g transform="translate(718 96)">
+ <!-- Panneau de jauge verticale -->
+ <rect x="12" y="14" width="174" height="352" fill="url(#hachures)"/>
+ <rect width="174" height="352" fill="#fff" stroke="#022150" stroke-width="3"/>
+ <!-- Échelle verticale graduée -->
+ <rect x="34" y="34" width="22" height="284" fill="#e3e9f2" stroke="#022150" stroke-width="2.2"/>
+ <rect x="34" y="164" width="22" height="154" fill="#035cf0"/>
+ <!-- Graduations -->
+ <g stroke="#022150" stroke-width="2.2">
+  <path d="M64 44h36M64 84h24M64 124h36M64 164h48M64 204h24M64 244h36M64 284h24M64 316h36"/>
+ </g>
+ <!-- Ligne de seuil horizontal -->
+ <path d="M14 164H160" stroke="#035cf0" stroke-width="3" stroke-dasharray="6 4"/>
+ <!-- Curseur géométrique de seuil -->
+ <path d="M64 164l24-18h66v36H88z" fill="#022150"/>
+ <path d="M92 156h48v16H92z" fill="#035cf0"/>
+ <circle cx="45" cy="164" r="9" fill="#fff" stroke="#022150" stroke-width="3"/>
+ <!-- Barres de paliers à droite -->
+ <rect x="116" y="54" width="38" height="10" fill="#92a2b6"/>
+ <rect x="116" y="118" width="38" height="10" fill="#92a2b6"/>
+ <rect x="116" y="238" width="38" height="10" fill="#022150"/>
+ <rect x="116" y="308" width="38" height="10" fill="#022150"/>
+</g>
+<path d="M24 24H936V516H24Z" fill="none" stroke="#022150" stroke-width="2" opacity=".35"/>
+</svg>

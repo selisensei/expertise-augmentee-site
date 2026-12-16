@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="#022150">
+<title>Baromètre des usages de l’IA dans la profession d’avocat</title>
+<defs>
+ <pattern id="trame" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#035cf0"/></pattern>
+ <pattern id="hachures" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0V5" stroke="#022150" stroke-width="1.2"/></pattern>
+ <pattern id="grille" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#92a2b6" stroke-width="1"/></pattern>
+</defs>
+<!-- Fond brume et grille éditoriale -->
+<path d="M0 0H960V540H0Z" fill="#e3e9f2"/>
+<path d="M0 0H960V540H0Z" fill="url(#grille)" opacity=".55"/>
+<path d="M0 374H960V540H0Z" fill="#fff"/>
+<path d="M0 374H960" stroke="#022150" stroke-width="2.6"/>
+<!-- Disque cobalt sérigraphique au centre -->
+<circle cx="476" cy="236" r="168" fill="url(#trame)"/>
+<circle cx="236" cy="216" r="126" fill="#035cf0"/>
+<circle cx="236" cy="216" r="126" fill="url(#hachures)" opacity=".22"/>
+<!-- Balance de justice géométrique en équilibre (gauche) -->
+<g transform="translate(88 76)">
+ <!-- Ombre hachurée au sol -->
+ <path d="M62 346h174l28 24H36z" fill="url(#hachures)"/>
+ <!-- Socle architectural -->
+ <path d="M74 334h148v18H74z" fill="#022150"/>
+ <path d="M94 316h108v18H94z" fill="#fff" stroke="#022150" stroke-width="2.6"/>
+ <path d="M138 78h20v238h-20z" fill="#022150"/>
+ <path d="M144 86h5v224h-5z" fill="#fff"/>
+ <!-- Couronne et fléau parfaitement horizontal -->
+ <circle cx="148" cy="72" r="20" fill="#fff" stroke="#022150" stroke-width="3"/>
+ <circle cx="148" cy="72" r="9" fill="#035cf0"/>
+ <path d="M24 72H272" stroke="#022150" stroke-width="7"/>
+ <path d="M24 72H272" stroke="#fff" stroke-width="1.6"/>
+ <circle cx="24" cy="72" r="7" fill="#035cf0" stroke="#022150" stroke-width="2.4"/>
+ <circle cx="272" cy="72" r="7" fill="#035cf0" stroke="#022150" stroke-width="2.4"/>
+ <!-- Plateau gauche -->
+ <path d="M24 79L-12 204M24 79L60 204M24 79V204" stroke="#022150" stroke-width="2.2"/>
+ <path d="M-24 204h96c-4 24-22 38-48 38s-44-14-48-38z" fill="#fff" stroke="#022150" stroke-width="2.8"/>
+ <path d="M-12 204h72c-4 14-18 24-36 24s-32-10-36-24z" fill="url(#hachures)" opacity=".45"/>
+ <!-- Bloc de droit sur le plateau gauche -->
+ <rect x="4" y="176" width="40" height="28" fill="#022150"/>
+ <path d="M10 183h28M10 190h20" stroke="#fff" stroke-width="2"/>
+ <!-- Plateau droit -->
+ <path d="M272 79L236 204M272 79L308 204M272 79V204" stroke="#022150" stroke-width="2.2"/>
+ <path d="M224 204h96c-4 24-22 38-48 38s-44-14-48-38z" fill="#fff" stroke="#022150" stroke-width="2.8"/>
+ <path d="M236 204h72c-4 14-18 24-36 24s-32-10-36-24z" fill="url(#hachures)" opacity=".45"/>
+ <!-- Cube analytique sur le plateau droit -->
+ <rect x="252" y="176" width="40" height="28" fill="#035cf0" stroke="#022150" stroke-width="2.4"/>
+ <circle cx="272" cy="190" r="6" fill="#fff"/>
+</g>
+<!-- Terminal ouvert au centre-bas -->
+<g transform="translate(362 290)">
+ <path d="M18 156L194 114l90 42-176 46z" fill="url(#hachures)"/>
+ <!-- Base clavier isométrique -->
+ <path d="M8 134L170 98l88 40-162 40z" fill="#e3e9f2" stroke="#022150" stroke-width="2.8"/>
+ <path d="M8 134v12l88 44v-12z" fill="#022150"/>
+ <path d="M96 178v12l162-40v-12z" fill="#92a2b6" stroke="#022150" stroke-width="2.4"/>
+ <!-- Rangées de touches -->
+ <path d="M44 134l98-22m-80 30l98-22m-80 30l98-22" stroke="#022150" stroke-width="3" stroke-dasharray="10 6"/>
+ <!-- Écran incliné -->
+ <path d="M10 134L44 10l154-24-28 112z" fill="#022150"/>
+ <path d="M22 124L52 20l134-21-24 98z" fill="#fff" stroke="#022150" stroke-width="2"/>
+ <!-- Lignes structurées à l'écran -->
+ <path d="M56 36l96-14m-102 32l84-12m-90 30l96-14m-102 32l68-10" stroke="#035cf0" stroke-width="4"/>
+ <circle cx="152" cy="76" r="10" fill="#035cf0"/>
+</g>
+<!-- Faisceau ordonné de lignes reliant le terminal au dossier annoté -->
+<g fill="none">
+ <path d="M538 302L626 144" stroke="#035cf0" stroke-width="2.8"/>
+ <path d="M542 316L628 188" stroke="#022150" stroke-width="2.4"/>
+ <path d="M546 330L630 232" stroke="#035cf0" stroke-width="2.8"/>
+ <path d="M550 344L632 276" stroke="#022150" stroke-width="2.4"/>
+ <path d="M554 358L634 320" stroke="#92a2b6" stroke-width="2.2"/>
+</g>
+<!-- Nœuds de contrôle humain sur le faisceau -->
+<g>
+ <circle cx="584" cy="220" r="6" fill="#fff" stroke="#022150" stroke-width="2.4"/>
+ <circle cx="590" cy="252" r="6" fill="#035cf0" stroke="#022150" stroke-width="2.4"/>
+ <circle cx="596" cy="284" r="6" fill="#fff" stroke="#022150" stroke-width="2.4"/>
+ <circle cx="602" cy="316" r="6" fill="#035cf0" stroke="#022150" stroke-width="2.4"/>
+</g>
+<!-- Dossier annoté et coché (relecture humaine, droite) -->
+<g transform="translate(632 58) rotate(3)">
+ <rect x="18" y="20" width="248" height="398" fill="url(#hachures)"/>
+ <rect x="8" y="10" width="248" height="398" fill="#022150"/>
+ <rect width="248" height="398" fill="#fff" stroke="#022150" stroke-width="3"/>
+ <!-- En-tête du dossier -->
+ <path d="M0 0h248v58H0z" fill="#022150"/>
+ <path d="M22 22h110v8H22zm0 16h74v5H22z" fill="#fff"/>
+ <rect x="192" y="16" width="34" height="26" fill="#035cf0"/>
+ <!-- Paragraphes annotés et surlignés -->
+ <path d="M24 84h154v8H24zm0 18h196v5H24zm0 14h184v5H24zm0 14h136v5H24z" fill="#92a2b6"/>
+ <rect x="20" y="152" width="164" height="24" fill="#e3e9f2"/>
+ <path d="M20 152v24" stroke="#035cf0" stroke-width="5"/>
+ <path d="M32 162h134v6H32z" fill="#022150"/>
+ <path d="M24 196h196v5H24zm0 15h172v5H24zm0 15h188v5H24z" fill="#92a2b6"/>
+ <!-- Crochet d'annotation marge droite -->
+ <path d="M214 152h10v78h-10" fill="none" stroke="#035cf0" stroke-width="3"/>
+ <!-- Tableau de vérification -->
+ <rect x="24" y="252" width="200" height="72" fill="#e3e9f2" stroke="#022150" stroke-width="2"/>
+ <path d="M24 276H224M24 300H224M148 252v72" stroke="#92a2b6" stroke-width="1.8"/>
+ <path d="M168 264l6 6 12-13m-18 31l6 6 12-13m-18 31l6 6 12-13" fill="none" stroke="#035cf0" stroke-width="3.2"/>
+ <!-- Signature + tampon de relecture humaine -->
+ <path d="M26 364q24-32 18 2t26-20 16 14 32-8" fill="none" stroke="#022150" stroke-width="3"/>
+ <path d="M24 374h104" stroke="#92a2b6" stroke-width="2"/>
+ <circle cx="192" cy="356" r="34" fill="#035cf0" stroke="#022150" stroke-width="2.8"/>
+ <path d="M175 356l11 12 24-26" fill="none" stroke="#fff" stroke-width="6"/>
+</g>
+<path d="M24 24H936V516H24Z" fill="none" stroke="#022150" stroke-width="2" opacity=".35"/>
+</svg>

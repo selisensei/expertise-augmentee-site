@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="#022150">
+<title>Conjoncture</title>
+<defs>
+ <pattern id="trame" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#035cf0"/></pattern>
+ <pattern id="hachures" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0V5" stroke="#022150" stroke-width="1.2"/></pattern>
+ <pattern id="fenetres" width="14" height="20" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="8" height="12" fill="#022150"/></pattern>
+ <pattern id="lames" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h3v6H0z" fill="#fff"/></pattern>
+</defs>
+<!-- Fond brume et trame céleste -->
+<path d="M0 0H960V540H0Z" fill="#e3e9f2"/>
+<path d="M0 0H960V380H0Z" fill="url(#trame)" opacity=".38"/>
+<!-- Grand cercle cobalt d'horizon -->
+<circle cx="332" cy="212" r="158" fill="#035cf0"/>
+<circle cx="332" cy="212" r="158" fill="url(#hachures)" opacity=".2"/>
+<!-- SKYLINE ÉCONOMIQUE EN PLANS SUPERPOSÉS -->
+<!-- Plan 1 : silhouette lointaine (#92a2b6) -->
+<path d="M0 374V226h48v-54h64v82h34V142h78v116h38v-68h62v96h42V118h84v152h36v-84h68v112h44V156h76v108h48v-74h68v94h48V182h66v192H0z" fill="#92a2b6" opacity=".62"/>
+<!-- Plan 2 : immeubles médians blancs à fenêtres -->
+<g>
+ <rect x="64" y="196" width="84" height="194" fill="#fff" stroke="#022150" stroke-width="2.6"/>
+ <rect x="74" y="210" width="64" height="168" fill="url(#fenetres)" opacity=".75"/>
+ <path d="M148 196l32 16v178h-32z" fill="#022150"/>
+
+ <rect x="252" y="138" width="96" height="252" fill="#fff" stroke="#022150" stroke-width="2.6"/>
+ <rect x="262" y="152" width="76" height="226" fill="url(#fenetres)" opacity=".75"/>
+ <path d="M348 138l36 18v234h-36z" fill="#022150"/>
+ <path d="M348 138l36 18v234h-36z" fill="url(#lames)" opacity=".25"/>
+
+ <rect x="488" y="168" width="92" height="222" fill="#fff" stroke="#022150" stroke-width="2.6"/>
+ <rect x="488" y="168" width="92" height="222" fill="url(#hachures)" opacity=".4"/>
+ <path d="M580 168l34 18v204h-34z" fill="#022150"/>
+
+ <rect x="744" y="114" width="96" height="276" fill="#fff" stroke="#022150" stroke-width="2.6"/>
+ <rect x="754" y="128" width="76" height="248" fill="url(#fenetres)" opacity=".75"/>
+ <path d="M840 114l38 20v256h-38z" fill="#022150"/>
+</g>
+<!-- Plan 3 : socle urbain de premier plan -->
+<path d="M0 374H960V540H0Z" fill="#022150"/>
+<path d="M0 374H960V416H0Z" fill="url(#lames)" opacity=".24"/>
+<!-- Grille macroéconomique superposée -->
+<g stroke="#fff" stroke-width="1.4" opacity=".28">
+ <path d="M48 416H640M48 454H640M48 492H640"/>
+ <path d="M128 374V516M248 374V516M368 374V516M488 374V516M608 374V516"/>
+</g>
+<!-- COURBES MACROÉCONOMIQUES SUPERPOSÉES -->
+<g>
+ <!-- Aire hachurée entre les deux courbes -->
+ <path d="M48 346L164 316L278 334L394 252L512 276L632 192L752 214L880 124V374H48Z" fill="url(#hachures)" opacity=".28"/>
+ <!-- Courbe de tendance de fond (blanc + bleu nuit) -->
+ <path d="M48 360L164 344L278 352L394 310L512 318L632 274L752 282L880 232" fill="none" stroke="#fff" stroke-width="7"/>
+ <path d="M48 360L164 344L278 352L394 310L512 318L632 274L752 282L880 232" fill="none" stroke="#92a2b6" stroke-width="3.6"/>
+ <!-- Courbe conjoncturelle majeure en bleu trajectoire -->
+ <path d="M48 346L164 316L278 334L394 252L512 276L632 192L752 214L880 124" fill="none" stroke="#fff" stroke-width="11"/>
+ <path d="M48 346L164 316L278 334L394 252L512 276L632 192L752 214L880 124" fill="none" stroke="#035cf0" stroke-width="6.5"/>
+ <!-- Points jalons -->
+ <circle cx="164" cy="316" r="8" fill="#fff" stroke="#022150" stroke-width="3"/>
+ <circle cx="394" cy="252" r="9" fill="#035cf0" stroke="#022150" stroke-width="3"/>
+ <circle cx="632" cy="192" r="10" fill="#035cf0" stroke="#022150" stroke-width="3"/>
+ <circle cx="880" cy="124" r="13" fill="#022150" stroke="#fff" stroke-width="3.4"/>
+</g>
+<!-- Barres d'indices conjoncturels en bas à gauche -->
+<g transform="translate(64 402)">
+ <rect x="0" y="54" width="32" height="44" fill="#92a2b6"/>
+ <rect x="46" y="42" width="32" height="56" fill="#fff"/>
+ <rect x="92" y="48" width="32" height="50" fill="#92a2b6"/>
+ <rect x="138" y="24" width="32" height="74" fill="#035cf0"/>
+ <rect x="184" y="34" width="32" height="64" fill="#fff"/>
+ <rect x="230" y="12" width="32" height="86" fill="#035cf0"/>
+ <rect x="276" y="26" width="32" height="72" fill="#e3e9f2"/>
+ <rect x="322" y="4" width="32" height="94" fill="#035cf0"/>
+</g>
+<!-- BOUSSOLE D'ORIENTATION MACROÉCONOMIQUE (droite-bas) -->
+<g transform="translate(768 386)">
+ <circle cx="12" cy="14" r="112" fill="url(#hachures)"/>
+ <circle cx="0" cy="0" r="112" fill="#022150" stroke="#fff" stroke-width="3.2"/>
+ <circle cx="0" cy="0" r="96" fill="#fff" stroke="#022150" stroke-width="2.6"/>
+ <circle cx="0" cy="0" r="76" fill="none" stroke="#92a2b6" stroke-width="1.8" stroke-dasharray="5 5"/>
+ <!-- Rose des vents géométrique -->
+ <path d="M0-88L14-14L88 0L14 14L0 88L-14 14L-88 0L-14-14Z" fill="#e3e9f2" stroke="#022150" stroke-width="2.2"/>
+ <!-- Repères cardinaux -->
+ <path d="M0-96v14M96 0H82M0 96V82M-96 0h14" stroke="#022150" stroke-width="3.6"/>
+ <!-- Aiguille d'orientation Nord-Est en bleu trajectoire -->
+ <g transform="rotate(36)">
+  <path d="M0-78L16 0L0 18L-16 0Z" fill="#035cf0" stroke="#022150" stroke-width="2.4"/>
+  <path d="M0 78L16 0L0-18L-16 0Z" fill="#022150"/>
+  <circle cx="0" cy="0" r="11" fill="#fff" stroke="#022150" stroke-width="3"/>
+  <circle cx="0" cy="0" r="4" fill="#035cf0"/>
+ </g>
+</g>
+<path d="M24 24H936V516H24Z" fill="none" stroke="#022150" stroke-width="2" opacity=".35"/>
+</svg>

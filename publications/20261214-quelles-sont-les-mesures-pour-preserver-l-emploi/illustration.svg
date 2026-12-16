@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="#022150">
+<title>Mesures pour préserver l’emploi et l’activité</title>
+<defs>
+ <pattern id="trame" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#035cf0"/></pattern>
+ <pattern id="hachures" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0V5" stroke="#022150" stroke-width="1.2"/></pattern>
+ <pattern id="verre" width="28" height="36" patternUnits="userSpaceOnUse"><path d="M0 0H28V36H0Z" fill="#fff"/><path d="M0 0H22L0 32Z" fill="#e3e9f2"/></pattern>
+</defs>
+<!-- Fond brume + trame supérieure -->
+<path d="M0 0H960V540H0Z" fill="#e3e9f2"/>
+<path d="M0 0H960V388H0Z" fill="url(#trame)" opacity=".4"/>
+<!-- Sol architectural -->
+<path d="M0 388H960V540H0Z" fill="#fff"/>
+<path d="M0 388H960" stroke="#022150" stroke-width="2.6"/>
+<!-- Skyline secondaire d'ateliers en arrière-plan -->
+<path d="M0 388V282l46-32v32l46-32v32l46-32v138H0zm800 0V268h44v-28h56v42h60v106H800z" fill="#92a2b6" opacity=".55"/>
+<!-- Ombre portée de l'atelier isométrique -->
+<path d="M62 426L334 342l214 66-260 88z" fill="url(#hachures)"/>
+<!-- Façade d'atelier / commerce en perspective isométrique (gauche) -->
+<g transform="translate(68 118)">
+ <!-- Mur latéral droit (ombre) -->
+ <path d="M312 108l136-44v196l-136 48z" fill="#022150"/>
+ <path d="M324 114l112-36v168l-112 40z" fill="url(#trame)" opacity=".65"/>
+ <!-- Toiture atelier en dents de scie isométrique -->
+ <path d="M24 128L128 36l68 38-98 86z" fill="#035cf0" stroke="#022150" stroke-width="2.6"/>
+ <path d="M128 36l136-44 68 38-136 44z" fill="#fff" stroke="#022150" stroke-width="2.6"/>
+ <path d="M196 74l136-44 58 34-136 44z" fill="#e3e9f2" stroke="#022150" stroke-width="2.6"/>
+ <path d="M196 74l58 34-58 20z" fill="#022150"/>
+ <!-- Façade principale claire -->
+ <path d="M24 128l288-20v200L24 274z" fill="#fff" stroke="#022150" stroke-width="3"/>
+ <!-- Bandeau enseigne bleu nuit -->
+ <path d="M24 128l288-20v38L24 166z" fill="#022150"/>
+ <path d="M46 144l140-10v10L46 154z" fill="#fff"/>
+ <path d="M204 133l86-6v10l-86 6z" fill="#035cf0"/>
+ <!-- Store rayé bleu trajectoire / blanc -->
+ <path d="M40 165l164-11 16 28-168 12z" fill="#035cf0" stroke="#022150" stroke-width="2.4"/>
+ <path d="M68 163l14 28m26-31l14 28m26-31l14 28m26-31l14 28" stroke="#fff" stroke-width="8"/>
+ <!-- Vitrine d'atelier avec reflets -->
+ <path d="M48 194l158-11v86L48 260z" fill="url(#verre)" stroke="#022150" stroke-width="2.8"/>
+ <path d="M127 188v77" stroke="#022150" stroke-width="2.4"/>
+ <path d="M64 236h46v18H64zm78-10h48v24h-48z" fill="#92a2b6"/>
+ <!-- Porte d'atelier -->
+ <path d="M226 178l66-5v124l-66 4z" fill="#022150"/>
+ <path d="M236 188l46-4v54l-46 3z" fill="#e3e9f2"/>
+ <circle cx="276" cy="252" r="4" fill="#035cf0"/>
+</g>
+<!-- Grand cadran de délai (secteur 30 jours en bleu trajectoire, droite) -->
+<g transform="translate(692 224)">
+ <!-- Ombre hachurée du cadran -->
+ <circle cx="16" cy="18" r="146" fill="url(#hachures)"/>
+ <!-- Couronne extérieure -->
+ <circle cx="0" cy="0" r="146" fill="#022150"/>
+ <circle cx="0" cy="0" r="132" fill="#fff" stroke="#022150" stroke-width="2.6"/>
+ <!-- Secteur 30 jours (arc de 120 degrés en bleu trajectoire) -->
+ <path d="M0 0V-122A122 122 0 0 1 105.6 61Z" fill="#035cf0"/>
+ <path d="M0 0V-122A122 122 0 0 1 105.6 61Z" fill="url(#hachures)" opacity=".2"/>
+ <!-- Anneaux de graduation -->
+ <circle cx="0" cy="0" r="96" fill="none" stroke="#92a2b6" stroke-width="1.8" stroke-dasharray="5 5"/>
+ <circle cx="0" cy="0" r="122" fill="none" stroke="#022150" stroke-width="2.4"/>
+ <!-- 12 repères horaires / jalons -->
+ <g stroke="#022150" stroke-width="3.2">
+  <path d="M0-122v16M122 0h-16M0 122v-16M-122 0h16"/>
+  <path d="M61-105.6l-8 13.8M105.6-61l-13.8 8M105.6 61l-13.8-8M61 105.6l-8-13.8M-61 105.6l8-13.8M-105.6 61l13.8-8M-105.6-61l13.8 8M-61-105.6l8 13.8" stroke-width="2.2"/>
+ </g>
+ <!-- Aiguilles du délai -->
+ <path d="M0 0V-92" stroke="#022150" stroke-width="6"/>
+ <path d="M0 0L84 48" stroke="#fff" stroke-width="6"/>
+ <path d="M0 0L84 48" stroke="#022150" stroke-width="3"/>
+ <circle cx="0" cy="0" r="14" fill="#022150"/>
+ <circle cx="0" cy="0" r="6" fill="#fff"/>
+ <!-- Couronne mécanique de chronomètre en haut -->
+ <rect x="-18" y="-168" width="36" height="24" rx="4" fill="#022150"/>
+ <rect x="-26" y="-176" width="52" height="12" rx="4" fill="#035cf0" stroke="#022150" stroke-width="2.4"/>
+</g>
+<!-- Levier architectural de maintien d'activité (bas-centre vers droite) -->
+<g transform="translate(382 372)">
+ <path d="M126 112l44-68 44 68z" fill="url(#hachures)"/>
+ <!-- Point d'appui (fulcrum) -->
+ <path d="M114 104l44-68 44 68z" fill="#022150"/>
+ <path d="M132 96l26-40 26 40z" fill="#035cf0"/>
+ <!-- Barre de levier inclinée soutenant l'atelier -->
+ <path d="M-24 68L386-12l8 22L-16 90z" fill="#022150"/>
+ <path d="M-12 72L374-4l4 10L-8 82z" fill="#fff"/>
+ <!-- Poignée ergonomique cobalt -->
+ <rect x="358" y="-26" width="68" height="28" rx="14" transform="rotate(-11 392 -12)" fill="#035cf0" stroke="#022150" stroke-width="2.8"/>
+ <circle cx="158" cy="36" r="12" fill="#fff" stroke="#022150" stroke-width="3.2"/>
+ <circle cx="158" cy="36" r="4.5" fill="#035cf0"/>
+ <!-- Flèche de maintien vers le haut -->
+ <path d="M22 14V-36m-14 14L22-36l14 14" fill="none" stroke="#035cf0" stroke-width="5"/>
+</g>
+<path d="M24 24H936V516H24Z" fill="none" stroke="#022150" stroke-width="2" opacity=".35"/>
+</svg>

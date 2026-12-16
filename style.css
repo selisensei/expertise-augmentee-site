@@ -1064,7 +1064,7 @@ main:has(.accueil) .suite-edition p:has(.suivre) { grid-column: 2; grid-row: 1 /
 .quiz-bilan { background: var(--nuit); color: var(--blanc); padding: 1.4rem 1.6rem; margin-block: 1.6rem; }
 .quiz-bilan h2, .quiz-bilan p { color: var(--blanc); }
 .quiz-bilan button { background: var(--blanc); color: var(--nuit); border: 2px solid var(--blanc); }
-html.mode-embed header.entete, html.mode-embed footer.pied, html.mode-embed .ariane, html.mode-embed .integrer-cabinet, html.mode-embed .saut { display: none; }
+html.mode-embed header.entete, html.mode-embed footer.pied, html.mode-embed .ariane, html.mode-embed .integrer-cabinet, html.mode-embed .outils-lies, html.mode-embed .encart-lettre, html.mode-embed .parcours-facture, html.mode-embed .saut { display: none; }
 html.mode-embed main { border-top: 0; padding-top: .75rem; }
 
 /* ==========================================================================
@@ -1403,9 +1403,226 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 }
 @media print {
   .entete, .pied, .plan-article, .rail-article, .barre-outils-article, .planches,
-  .lire-ensuite, .kit-client, .bloc, .retour-lecture, .progression-lecture, .filtres-rubriques { display: none !important; }
+  .lire-ensuite, .kit-client, .bloc, .retour-lecture, .progression-lecture, .filtres-rubriques,
+  .outils-lies, .parcours-facture, .encart-lettre, .form-lettre, .ea-palette-fond, .ea-palette-bouton, .ouvrir-palette { display: none !important; }
   .article-grille { display: block; }
-  .photo-une picture { max-height: 14rem; }
+  .photo-une picture, .photo-une > img { max-height: 14rem; }
   .synthese-article, .encart-reserve, .encart-pratique, .encart-question, .photo-une { break-inside: avoid; }
   .synthese-article, .encart-reserve, .encart-pratique, .encart-question { border: 1px solid var(--nuit); background: none; }
+}
+
+/* ==========================================================================
+   V3.6 Gravures SVG 16:9, Palette Ctrl+K, Parcours Facture, Maillage & Lettre
+   Palette stricte V3.6 : nuit, trajectoire, signal, brume, blanc.
+   ========================================================================== */
+
+/* Gravures serigraphie SVG (ratio 16:9, bordure nette brume, fond brume) */
+.photo-une > img {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  object-fit: cover; object-position: center; border-radius: 8px;
+  border: 1px solid var(--brume); background: var(--brume);
+}
+.banniere-rubrique > img {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  object-fit: cover; object-position: center; border-radius: 8px;
+  border: 1px solid var(--brume); background: var(--brume);
+}
+.grille .carte:not(.vedette) img.carte-photo {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  object-fit: cover; object-position: center; border-radius: 6px;
+  border: 1px solid var(--brume); background: var(--brume); margin-bottom: .9rem;
+}
+.carte.vedette img.carte-photo {
+  display: block; width: 100%; max-width: 26rem; height: auto; aspect-ratio: 16 / 9;
+  object-fit: cover; object-position: center; border-radius: 6px;
+  border: 1px solid var(--brume); background: var(--brume);
+}
+@media (min-width: 52rem) {
+  .carte.vedette:has(.carte-photo) { grid-template-columns: 24rem minmax(0, 1fr); align-items: center; }
+}
+.accueil .une-visuel:has(img[src$="illustration.svg"]) { width: min(100%, 34rem); }
+.accueil .une-visuel img[src$="illustration.svg"] {
+  width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+  border: 1px solid var(--brume); background: var(--brume);
+}
+.accueil .fil-photo img[src$="illustration.svg"] {
+  width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+  background: var(--brume);
+}
+
+/* Parcours Facture electronique 4 etapes */
+.parcours-facture {
+  margin: 1rem 0 1.6rem; padding: .75rem .9rem;
+  background: var(--brume); border: 1px solid var(--signal); border-radius: 6px;
+}
+.parcours-facture ol {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem;
+}
+.parcours-facture li { margin: 0; max-width: none; }
+.parcours-facture a {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 2.75rem; padding: .45rem .65rem; border-radius: var(--rayon);
+  background: var(--blanc); color: var(--nuit); border: 1.5px solid var(--signal);
+  font-size: .88rem; font-weight: 660; text-decoration: none; line-height: 1.25;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.parcours-facture a:hover { background: var(--nuit); color: var(--blanc); border-color: var(--nuit); }
+.parcours-facture a[aria-current="page"] {
+  background: var(--trajectoire); color: var(--blanc); border-color: var(--trajectoire);
+}
+@media (max-width: 48rem) {
+  .parcours-facture ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 28rem) {
+  .parcours-facture ol { grid-template-columns: 1fr; }
+}
+
+/* Maillage automatique « Poursuivre le dossier » sur les 21 outils */
+.outils-lies {
+  margin: 2rem 0 1.5rem; padding: 1.25rem 1.4rem;
+  background: var(--brume); border-left: 4px solid var(--trajectoire); border-radius: 0 6px 6px 0;
+}
+.outils-lies h2 { margin: 0 0 .85rem; font-size: var(--step-1); letter-spacing: -.02em; color: var(--nuit); }
+.outils-lies ul {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem;
+}
+.outils-lies li { margin: 0; max-width: none; }
+.outils-lies a {
+  display: flex; align-items: center; min-height: 2.75rem; padding: .55rem .85rem;
+  background: var(--blanc); color: var(--nuit); border: 1px solid var(--signal); border-radius: var(--rayon);
+  font-size: .92rem; font-weight: 640; text-decoration: none;
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+.outils-lies a:hover { border-color: var(--trajectoire); background: var(--nuit); color: var(--blanc); }
+@media (max-width: 42rem) {
+  .outils-lies ul { grid-template-columns: 1fr; }
+}
+
+/* Mini-formulaire newsletter Buttondown natif (accueil, articles, outils) */
+.encart-lettre {
+  margin: 2rem 0; padding: clamp(1.2rem, 3vw, 1.8rem);
+  background: var(--brume); color: var(--nuit);
+  border-left: 5px solid var(--trajectoire); border-radius: 0 8px 8px 0;
+}
+.form-lettre {
+  margin: 0; display: grid; gap: 1rem 2rem; align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+}
+.form-lettre-entete h2 { margin: 0 0 .35rem; font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.15; letter-spacing: -.03em; }
+.form-lettre-entete p { margin: 0; max-width: 46ch; }
+.form-lettre-corps { display: grid; gap: .45rem; }
+.form-lettre label { margin: 0; font-size: .88rem; font-weight: 680; }
+.form-lettre-ligne { display: flex; flex-wrap: wrap; gap: .55rem; align-items: stretch; }
+.form-lettre-ligne input[type="email"] {
+  flex: 1 1 14rem; min-width: 0; min-height: 2.75rem; padding: .55rem .85rem;
+  background: var(--blanc); color: var(--nuit); border: 2px solid var(--nuit); border-radius: var(--rayon);
+  font: inherit;
+}
+.form-lettre-ligne button.bouton {
+  flex: 0 0 auto; min-height: 2.75rem; padding: .55rem 1.2rem;
+  background: var(--trajectoire); color: var(--blanc); border: 2px solid var(--trajectoire);
+  border-radius: var(--rayon); font-weight: 700; cursor: pointer;
+}
+.form-lettre-ligne button.bouton:hover { background: var(--nuit); color: var(--blanc); border-color: var(--nuit); }
+.form-lettre .note { margin: 0; font-size: .82rem; color: var(--nuit); }
+.form-lettre-lien { margin: .15rem 0 0; font-size: .88rem; font-weight: 640; }
+.form-lettre-lien a { color: var(--nuit); }
+
+.accueil .lettre-appel .form-lettre { width: 100%; }
+.accueil .lettre-appel .form-lettre-entete h2,
+.accueil .lettre-appel .form-lettre-entete p,
+.accueil .lettre-appel .form-lettre label,
+.accueil .lettre-appel .form-lettre .note,
+.accueil .lettre-appel .form-lettre-lien a { color: var(--blanc); }
+.accueil .lettre-appel .form-lettre-ligne input[type="email"] { border-color: var(--blanc); }
+.accueil .lettre-appel .form-lettre-ligne button.bouton {
+  background: var(--nuit); color: var(--blanc); border-color: var(--nuit);
+}
+.accueil .lettre-appel .form-lettre-ligne button.bouton:hover {
+  background: var(--blanc); color: var(--nuit); border-color: var(--blanc);
+}
+@media (max-width: 52rem) {
+  .form-lettre { grid-template-columns: 1fr; }
+}
+
+/* Palette de recherche rapide (Ctrl+K / /) */
+.ea-palette-bouton, .ouvrir-palette {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem;
+  padding: .35rem .75rem; border-radius: var(--rayon);
+  background: var(--brume); color: var(--nuit); border: 1.5px solid var(--signal);
+  font-size: .88rem; font-weight: 640; cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.ea-palette-bouton:hover, .ouvrir-palette:hover {
+  background: var(--nuit); color: var(--blanc); border-color: var(--nuit);
+}
+.ea-palette-bouton kbd, .ouvrir-palette kbd {
+  font: 700 .74rem/1 var(--corps); padding: .2rem .4rem; border-radius: 3px;
+  background: var(--blanc); color: var(--nuit); border: 1px solid var(--signal);
+}
+.ea-palette-fond[hidden] { display: none; }
+.ea-palette-fond {
+  position: fixed; inset: 0; z-index: 90; display: grid; place-items: start center;
+  padding: clamp(2rem, 8vh, 5rem) 1rem 1.5rem;
+  background: color-mix(in srgb, var(--nuit) 72%, transparent);
+}
+.ea-palette {
+  width: min(100%, 40rem); max-height: 80vh; display: flex; flex-direction: column;
+  background: var(--blanc); color: var(--nuit);
+  border: 2px solid var(--nuit); border-radius: 8px; overflow: hidden;
+  box-shadow: 0 24px 60px -16px var(--nuit);
+}
+.ea-palette-entete {
+  display: flex; align-items: center; gap: .5rem; padding: .75rem .9rem;
+  border-bottom: 1px solid var(--brume); background: var(--blanc);
+}
+.ea-palette-champ {
+  flex: 1 1 auto; min-width: 0; min-height: 2.75rem; padding: .45rem .75rem;
+  background: var(--brume); color: var(--nuit); border: 1.5px solid var(--signal); border-radius: var(--rayon);
+  font: 500 1rem/1.3 var(--corps);
+}
+.ea-palette-champ:focus-visible { outline: 3px solid var(--trajectoire); outline-offset: 1px; border-color: var(--trajectoire); }
+.ea-palette-fermer {
+  flex: 0 0 auto; min-height: 2.75rem; padding: .4rem .85rem;
+  background: var(--blanc); color: var(--nuit); border: 1.5px solid var(--nuit); border-radius: var(--rayon);
+  font-size: .88rem; font-weight: 660; cursor: pointer;
+}
+.ea-palette-fermer:hover { background: var(--nuit); color: var(--blanc); }
+.ea-palette-statut {
+  margin: 0; padding: .45rem 1rem; font-size: .82rem; font-weight: 620;
+  background: var(--brume); color: var(--nuit); border-bottom: 1px solid var(--signal);
+}
+.ea-palette-liste {
+  list-style: none; margin: 0; padding: .35rem 0; overflow-y: auto; flex: 1 1 auto;
+}
+.ea-palette-item { margin: 0; max-width: none; }
+.ea-palette-item a {
+  display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .75rem; align-items: start;
+  padding: .65rem 1rem; text-decoration: none; color: var(--nuit); background: var(--blanc);
+}
+.ea-palette-item.actif a, .ea-palette-item a:hover, .ea-palette-item a:focus-visible {
+  background: var(--brume); color: var(--nuit);
+}
+.ea-palette-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .2rem .5rem; border-radius: 4px; font-size: .74rem; font-weight: 740;
+  text-transform: uppercase; letter-spacing: .04em;
+  background: var(--nuit); color: var(--blanc);
+}
+.ea-palette-badge[data-type="outil"] { background: var(--trajectoire); color: var(--blanc); }
+.ea-palette-corps { display: grid; gap: .15rem; min-width: 0; }
+.ea-palette-titre { font-weight: 700; font-size: .96rem; line-height: 1.3; color: var(--nuit); }
+.ea-palette-resume { font-size: .84rem; line-height: 1.4; color: var(--nuit); }
+.ea-palette-aide {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem;
+  padding: .6rem 1rem; border-top: 1px solid var(--signal);
+  background: var(--brume); color: var(--nuit); font-size: .8rem;
+}
+.ea-palette-aide a { font-weight: 700; color: var(--trajectoire); }
+@media (max-width: 48rem) {
+  .ea-palette-bouton kbd, .ouvrir-palette kbd { display: none; }
+  .ea-palette-item a { grid-template-columns: 1fr; gap: .3rem; }
+  .ea-palette-badge { justify-self: start; }
 }

@@ -1,6 +1,95 @@
 /* Fiche de calcul. Ne recopier que les données du calcul rendu, jamais les champs masqués. */
 (function () {
   "use strict";
+  function echapperCsv(valeur) {
+    var s = String(valeur == null ? "" : valeur)
+      .replace(/[\u00a0\u202f]/g, " ")
+      .replace(/\r\n|\r|\n/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (/[;"\r\n]/.test(s)) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+  function texteCellule(cell) {
+    if (!cell) { return ""; }
+    if (typeof cell.cloneNode === "function" && typeof cell.querySelectorAll === "function") {
+      var copie = cell.cloneNode(true);
+      var caches = copie.querySelectorAll('.colonne[aria-hidden="true"]');
+      for (var i = 0; i < caches.length; i += 1) {
+        if (caches[i].parentNode) { caches[i].parentNode.removeChild(caches[i]); }
+      }
+      return copie.textContent || "";
+    }
+    return cell.textContent || "";
+  }
+  function cellulesDeLigne(row) {
+    if (!row) { return []; }
+    if (row.cells && row.cells.length) { return Array.prototype.slice.call(row.cells); }
+    if (typeof row.querySelectorAll === "function") {
+      return Array.prototype.slice.call(row.querySelectorAll("th,td"));
+    }
+    return [];
+  }
+  function lignesTableau(table) {
+    var sections = [];
+    if (table.tHead && table.tHead.rows) { sections.push(table.tHead); }
+    if (table.tBodies && table.tBodies.length) {
+      for (var b = 0; b < table.tBodies.length; b += 1) { sections.push(table.tBodies[b]); }
+    }
+    if (table.tFoot && table.tFoot.rows) { sections.push(table.tFoot); }
+    var rows = [];
+    if (sections.length) {
+      sections.forEach(function (sec) {
+        if (sec && sec.rows) {
+          for (var r = 0; r < sec.rows.length; r += 1) { rows.push(sec.rows[r]); }
+        }
+      });
+    } else if (table.rows && table.rows.length) {
+      rows = Array.prototype.slice.call(table.rows);
+    } else if (typeof table.querySelectorAll === "function") {
+      rows = Array.prototype.slice.call(table.querySelectorAll("tr"));
+    }
+    return rows.map(function (row) {
+      return cellulesDeLigne(row).map(function (cell) { return echapperCsv(texteCellule(cell)); }).join(";");
+    }).filter(function (ligne) { return ligne.length > 0; });
+  }
+  function extraireTableauxCsv(conteneur) {
+    if (!conteneur) { return ""; }
+    var tables = Array.isArray(conteneur)
+      ? conteneur
+      : (typeof conteneur.querySelectorAll === "function" ? Array.prototype.slice.call(conteneur.querySelectorAll("table")) : []);
+    var blocs = [];
+    tables.forEach(function (table) {
+      var lignes = lignesTableau(table);
+      if (!lignes.length) { return; }
+      var titre = table.caption && table.caption.textContent ? table.caption.textContent.trim() : "";
+      blocs.push({ titre: titre, lignes: lignes });
+    });
+    if (!blocs.length) { return ""; }
+    var sortie = [];
+    blocs.forEach(function (bloc, idx) {
+      if (idx > 0) { sortie.push(""); }
+      if (blocs.length > 1 && bloc.titre) { sortie.push(echapperCsv(bloc.titre)); }
+      bloc.lignes.forEach(function (l) { sortie.push(l); });
+    });
+    return "\uFEFF" + sortie.join("\r\n") + "\r\n";
+  }
+  function nomFichierCsv(pathname) {
+    var chemin = String(pathname || "");
+    var base = chemin.split("/").pop() || "calcul";
+    var slug = base.replace(/\.html?$/i, "").replace(/[^a-z0-9_-]+/gi, "-").replace(/^-+|-+$/g, "");
+    return (slug || "calcul") + "-expertise-augmentee.csv";
+  }
+  var api = {
+    echapperCsv: echapperCsv,
+    extraireTableauxCsv: extraireTableauxCsv,
+    nomFichierCsv: nomFichierCsv
+  };
+  if (typeof module !== "undefined" && module.exports) { module.exports = api; }
+  if (typeof window !== "undefined") { window.EA_JUSTIFICATIF = api; }
+  if (typeof document === "undefined") { return; }
   var form = document.getElementById("formulaire");
   var result = document.getElementById("resultat");
   var details = document.getElementById("resultat-contenu");
@@ -17,7 +106,12 @@
   share.type = "button";
   share.className = "secondaire";
   share.textContent = "Copier le lien de cette simulation";
-  actions.append(print, share);
+  var csvBtn = document.createElement("button");
+  csvBtn.type = "button";
+  csvBtn.className = "secondaire";
+  csvBtn.textContent = "Exporter en CSV (Excel)";
+  csvBtn.hidden = true;
+  actions.append(print, share, csvBtn);
   result.after(actions, paper);
   function node(tag, value) {
     var el = document.createElement(tag);
@@ -99,15 +193,18 @@
   }
   function clear() {
     actions.hidden = true;
+    csvBtn.hidden = true;
     paper.replaceChildren();
     if (!initial) { result.hidden = true; }
   }
   function ready() {
     if (result.hidden || !details.textContent.trim() || details.querySelector('[role="alert"]')) {
       actions.hidden = true;
+      csvBtn.hidden = true;
       return;
     }
     actions.hidden = false;
+    csvBtn.hidden = details.querySelectorAll("table").length === 0;
     var now = new Date().toLocaleDateString("fr-FR");
     paper.replaceChildren(node("p","L’Expertise Augmentée · Calcul indicatif du "+now),
       node("h2",document.querySelector("main h1").textContent), node("h3","Hypothèses saisies"));
@@ -154,6 +251,19 @@
       try { window.history.replaceState(null, "", "#s=" + q); } catch (_e) {}
     }
     copyText(url, share);
+  });
+  csvBtn.addEventListener("click", function () {
+    var csv = extraireTableauxCsv(details);
+    if (!csv) { return; }
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = nomFichierCsv(window.location && window.location.pathname);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   });
   window.addEventListener("afterprint", function () { document.body.classList.remove("impression-calcul"); });
   if (document.readyState === "loading") {
