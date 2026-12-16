@@ -31,8 +31,9 @@
   --space-xl: clamp(3.1875rem, 3.0341rem + 0.6818vw, 3.5625rem);
   --space-2xl: clamp(4.2500rem, 4.0455rem + 0.9091vw, 4.7500rem);
   --mesure: 68ch;
-  --largeur: 72rem;
-  --rayon: 6px;
+  --titre: "Inter", Arial, system-ui, sans-serif;
+  --largeur: 81rem;
+  --rayon: 2px;
 }
 
 /* --- Normalisation (extrait de modern-normalize v3.0.1, MIT) --- */
@@ -298,7 +299,7 @@ dl.glossaire dt:target { color: var(--trajectoire); }
 }
 
 /* Édition presse. Les outils gardent la largeur de lecture de leur formulaire. */
-:root { --largeur: 80rem; --rayon: 3px; }
+/* Rythme éditorial (jetons unifiés dans le :root unique en tête de feuille). */
 header.entete { border-bottom: 0; }
 .entete-interne { padding-block: 1.15rem; }
 a.logo img { width: 3.65rem; }
@@ -536,7 +537,7 @@ body:has(.volet[open]) { overflow: hidden; }
 @media print { .trouver-outil { display: none !important; } }
 
 /* Journal web. Titres en Inter, seule police de la charte V3.6 (décision de l'éditeur du 12/12/2026). */
-:root { --titre: "Inter", Arial, system-ui, sans-serif; --largeur: 81rem; --rayon: 2px; }
+/* Accentuation typographique Inter (jetons unifiés dans le :root unique en tête de feuille). */
 .signature { margin: 0; font-size: .88rem; font-weight: 530; line-height: 1.48; letter-spacing: -.012em; }
 .mon-dossier { gap: .6rem; }
 .mon-dossier[aria-current] { background: var(--trajectoire); }
@@ -1747,4 +1748,46 @@ section[aria-labelledby^="api-"] button[data-copier-cible]:hover {
 }
 .bilan-conformite .imprimer-bilan:hover {
   background: var(--nuit); color: var(--blanc); border-color: var(--nuit);
+}
+
+/* Studio partage cabinet (3 formats copiables) */
+.studio-cabinet .studio-formats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: .9rem;
+}
+.studio-cabinet .studio-bloc {
+  background: var(--blanc); border: 1px solid var(--signal); border-radius: var(--rayon); padding: .85rem;
+}
+.studio-cabinet .studio-bloc h3 { margin: 0 0 .5rem; font-size: .95rem; color: var(--nuit); }
+.studio-cabinet .studio-bloc textarea {
+  width: 100%; font-family: inherit; font-size: .88rem; padding: .5rem;
+  border: 1px solid var(--signal); border-radius: var(--rayon); color: var(--nuit); background: var(--brume);
+}
+
+/* Lecture par métier & comparatif Avant / Après (Lot 3) */
+.lecture-metier, .comparatif-avant-apres { margin: 2rem 0; }
+.onglets-metier { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 1rem; }
+.onglets-metier[hidden] { display: none; }
+.onglets-metier button {
+  min-height: 2.75rem; padding: .45rem 1rem; border: 2px solid var(--nuit); border-radius: var(--rayon);
+  background: var(--blanc); color: var(--nuit); font-weight: 700; cursor: pointer;
+}
+.onglets-metier button[aria-pressed="true"] { background: var(--nuit); color: var(--blanc); }
+.panneau-metier {
+  padding: 1.15rem 1.35rem; background: var(--brume); border-left: 4px solid var(--trajectoire);
+  border-radius: 0 var(--rayon) var(--rayon) 0; margin-bottom: .75rem;
+}
+.panneau-metier[hidden] { display: none; }
+.panneau-metier h3 { margin: 0 0 .45rem; font-size: 1.02rem; color: var(--nuit); }
+.panneau-metier p { margin: 0; color: var(--nuit); }
+.intertitre-analyse { margin: 1.8rem 0 .65rem; font-size: 1.25rem; color: var(--nuit); }
+
+/* Rubriques vivantes & 4 dossiers transverses 2027 */
+.rubrique-outils, .rubrique-constantes, .rubrique-fiches, .rubrique-echeances, .rubrique-veille {
+  margin: 2.2rem 0;
+}
+.rubrique-veille {
+  padding: 1.25rem 1.45rem; background: var(--brume); border-left: 4px solid var(--trajectoire);
+}
+.banniere-rubrique img {
+  display: block; width: 100%; height: auto; border: 1px solid var(--brume); border-radius: var(--rayon);
 }

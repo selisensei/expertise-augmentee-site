@@ -1,113 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="#022150">
-<title>IA et transformation finance</title>
-<defs>
- <pattern id="trame" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#035cf0"/></pattern>
- <pattern id="hachures" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0V5" stroke="#022150" stroke-width="1.2"/></pattern>
- <pattern id="grille" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#92a2b6" stroke-width="1"/></pattern>
-</defs>
-<!-- Fond brume et grille analytique -->
-<path d="M0 0H960V540H0Z" fill="#e3e9f2"/>
-<path d="M0 0H960V540H0Z" fill="url(#grille)" opacity=".5"/>
-<!-- Disque tramé derrière le réseau géométrique -->
-<circle cx="216" cy="268" r="168" fill="url(#trame)"/>
-<circle cx="216" cy="268" r="168" fill="none" stroke="#92a2b6" stroke-width="2" stroke-dasharray="6 6"/>
-<!-- RÉSEAU GÉOMÉTRIQUE DE NŒUDS ORDONNÉS (gauche) -->
-<g>
- <!-- Arêtes ordonnées couche 1 -> couche 2 -> couche 3 -->
- <g stroke="#022150" stroke-width="2.2" opacity=".75">
-  <path d="M98 154L214 114M98 154L214 218M98 154L214 322"/>
-  <path d="M98 268L214 114M98 268L214 218M98 268L214 322M98 268L214 426"/>
-  <path d="M98 382L214 218M98 382L214 322M98 382L214 426"/>
-  <path d="M214 114L334 186M214 218L334 186M214 218L334 270M214 322L334 270M214 322L334 354M214 426L334 354"/>
- </g>
- <!-- Trajets actifs en bleu trajectoire -->
- <g stroke="#035cf0" stroke-width="4" fill="none">
-  <path d="M98 268L214 218L334 186L426 186"/>
-  <path d="M98 154L214 218L334 270L426 270"/>
-  <path d="M98 382L214 322L334 354L426 354"/>
- </g>
- <!-- Couche 1 -->
- <circle cx="98" cy="154" r="16" fill="#fff" stroke="#022150" stroke-width="3"/>
- <circle cx="98" cy="268" r="20" fill="#035cf0" stroke="#022150" stroke-width="3"/>
- <circle cx="98" cy="268" r="7" fill="#fff"/>
- <circle cx="98" cy="382" r="16" fill="#fff" stroke="#022150" stroke-width="3"/>
- <!-- Couche 2 -->
- <rect x="198" y="98" width="32" height="32" fill="#e3e9f2" stroke="#022150" stroke-width="2.8"/>
- <rect x="196" y="200" width="36" height="36" fill="#022150"/>
- <rect x="206" y="210" width="16" height="16" fill="#035cf0"/>
- <rect x="196" y="304" width="36" height="36" fill="#fff" stroke="#022150" stroke-width="3"/>
- <circle cx="214" cy="322" r="8" fill="#035cf0"/>
- <rect x="198" y="410" width="32" height="32" fill="#e3e9f2" stroke="#022150" stroke-width="2.8"/>
- <!-- Couche 3 (entrée du filtre) -->
- <circle cx="334" cy="186" r="14" fill="#035cf0" stroke="#022150" stroke-width="3"/>
- <circle cx="334" cy="270" r="14" fill="#022150" stroke="#fff" stroke-width="2.6"/>
- <circle cx="334" cy="354" r="14" fill="#035cf0" stroke="#022150" stroke-width="3"/>
-</g>
-<!-- FILTRE DE CONTRÔLE VERTICAL (centre) -->
-<g transform="translate(422 72)">
- <rect x="12" y="14" width="68" height="396" fill="url(#hachures)"/>
- <rect width="68" height="396" fill="#022150"/>
- <rect x="10" y="12" width="48" height="372" fill="#fff"/>
- <!-- Fentes de contrôle / validation -->
- <rect x="18" y="42" width="32" height="18" fill="#e3e9f2" stroke="#022150" stroke-width="2"/>
- <rect x="18" y="102" width="32" height="24" fill="#035cf0"/>
- <rect x="18" y="186" width="32" height="24" fill="#022150"/>
- <rect x="18" y="270" width="32" height="24" fill="#035cf0"/>
- <rect x="18" y="336" width="32" height="18" fill="#e3e9f2" stroke="#022150" stroke-width="2"/>
- <!-- Coche centrale de gouvernance -->
- <circle cx="34" cy="198" r="24" fill="#035cf0" stroke="#022150" stroke-width="3"/>
- <path d="M23 198l7 8 15-16" fill="none" stroke="#fff" stroke-width="4.5"/>
-</g>
-<!-- Flux validés sortant du filtre vers le tableau financier -->
-<g stroke="#035cf0" stroke-width="4" fill="none">
- <path d="M490 186H556m-12-9l12 9-12 9"/>
- <path d="M490 270H556m-12-9l12 9-12 9"/>
- <path d="M490 354H556m-12-9l12 9-12 9"/>
-</g>
-<!-- GRAND TABLEAU FINANCIER (droite) -->
-<g transform="translate(562 66)">
- <rect x="16" y="18" width="340" height="408" fill="url(#hachures)"/>
- <rect x="7" y="9" width="340" height="408" fill="#022150"/>
- <rect width="340" height="408" fill="#fff" stroke="#022150" stroke-width="3"/>
- <!-- En-tête du tableau de pilotage -->
- <rect width="340" height="56" fill="#022150"/>
- <rect x="22" y="18" width="142" height="10" fill="#fff"/>
- <rect x="22" y="34" width="90" height="6" fill="#92a2b6"/>
- <rect x="242" y="16" width="76" height="24" fill="#035cf0"/>
- <!-- Trois cartes KPI supérieures -->
- <rect x="22" y="76" width="90" height="58" fill="#e3e9f2" stroke="#022150" stroke-width="2"/>
- <rect x="32" y="88" width="44" height="8" fill="#92a2b6"/>
- <rect x="32" y="104" width="66" height="16" fill="#022150"/>
-
- <rect x="125" y="76" width="90" height="58" fill="#035cf0" stroke="#022150" stroke-width="2"/>
- <rect x="135" y="88" width="44" height="8" fill="#e3e9f2"/>
- <rect x="135" y="104" width="66" height="16" fill="#fff"/>
-
- <rect x="228" y="76" width="90" height="58" fill="#e3e9f2" stroke="#022150" stroke-width="2"/>
- <rect x="238" y="88" width="44" height="8" fill="#92a2b6"/>
- <rect x="238" y="104" width="66" height="16" fill="#022150"/>
- <!-- Graphique en barres et courbe de prévision -->
- <rect x="22" y="152" width="296" height="132" fill="#e3e9f2" stroke="#022150" stroke-width="2"/>
- <path d="M22 196H318M22 240H318" stroke="#92a2b6" stroke-width="1.4"/>
- <rect x="44" y="232" width="28" height="52" fill="#92a2b6"/>
- <rect x="88" y="214" width="28" height="70" fill="#022150"/>
- <rect x="132" y="224" width="28" height="60" fill="#92a2b6"/>
- <rect x="176" y="192" width="28" height="92" fill="#022150"/>
- <rect x="220" y="176" width="28" height="108" fill="#035cf0"/>
- <rect x="264" y="164" width="28" height="120" fill="#035cf0"/>
- <path d="M58 224L102 204L146 212L190 182L234 166L278 158" fill="none" stroke="#fff" stroke-width="6"/>
- <path d="M58 224L102 204L146 212L190 182L234 166L278 158" fill="none" stroke="#022150" stroke-width="3.2"/>
- <!-- Table analytique structurée en bas -->
- <g stroke="#92a2b6" stroke-width="1.6">
-  <path d="M22 308H318M22 334H318M22 360H318M22 386H318"/>
-  <path d="M196 300V392M260 300V392"/>
- </g>
- <rect x="28" y="316" width="124" height="10" fill="#022150"/>
- <rect x="28" y="342" width="144" height="10" fill="#92a2b6"/>
- <rect x="28" y="368" width="112" height="10" fill="#022150"/>
- <rect x="270" y="316" width="40" height="10" fill="#035cf0"/>
- <rect x="270" y="342" width="40" height="10" fill="#022150"/>
- <rect x="270" y="368" width="40" height="10" fill="#035cf0"/>
-</g>
-<path d="M24 24H936V516H24Z" fill="none" stroke="#022150" stroke-width="2" opacity=".35"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img">
+<title>Rubrique IA et transformation finance — L’Expertise Augmentée</title>
+<rect width="960" height="400" fill="#022150"/>
+<g stroke="#92A2B6" stroke-width="1" opacity="0.18"><line x1="56" y1="0" x2="56" y2="400"/><line x1="690" y1="0" x2="690" y2="250"/><line x1="56" y1="88" x2="912" y2="88"/></g>
+<circle cx="696" cy="24" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="740" cy="24" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="762" cy="24" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="784" cy="24" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="828" cy="24" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="872" cy="24" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="894" cy="24" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="916" cy="24" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="718" cy="46" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="740" cy="46" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="762" cy="46" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="806" cy="46" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="850" cy="46" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="872" cy="46" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="894" cy="46" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="696" cy="68" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="718" cy="68" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="740" cy="68" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="784" cy="68" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="828" cy="68" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="850" cy="68" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="872" cy="68" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="916" cy="68" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="696" cy="90" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="718" cy="90" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="762" cy="90" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="806" cy="90" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="828" cy="90" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="850" cy="90" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="894" cy="90" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="696" cy="112" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="740" cy="112" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="784" cy="112" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="806" cy="112" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="828" cy="112" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="872" cy="112" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="916" cy="112" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="718" cy="134" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="762" cy="134" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="784" cy="134" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="806" cy="134" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="850" cy="134" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="894" cy="134" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="916" cy="134" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="696" cy="156" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="740" cy="156" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="762" cy="156" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="784" cy="156" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="828" cy="156" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="872" cy="156" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="894" cy="156" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="916" cy="156" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="718" cy="178" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="740" cy="178" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="762" cy="178" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="806" cy="178" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="850" cy="178" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="872" cy="178" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="894" cy="178" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="696" cy="200" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="718" cy="200" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="740" cy="200" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="784" cy="200" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="828" cy="200" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="850" cy="200" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="872" cy="200" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="916" cy="200" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="696" cy="222" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="718" cy="222" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="762" cy="222" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="806" cy="222" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="828" cy="222" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="850" cy="222" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="894" cy="222" r="2.1" fill="#035CF0" opacity="0.52"/>
+<path d="M 764 48 A 176 176 0 0 0 940 224" fill="none" stroke="#035CF0" stroke-width="2" opacity="0.72"/><path d="M 817 48 A 123 123 0 0 0 940 171" fill="none" stroke="#92A2B6" stroke-width="1" opacity="0.48"/>
+<rect x="0" y="0" width="12" height="400" fill="#035CF0"/>
+<rect x="12" y="0" width="3" height="400" fill="#FFFFFF"/>
+<rect x="56" y="32" width="104" height="28" rx="2" fill="#035CF0"/><text x="70" y="50.5" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.1" fill="#FFFFFF">RUBRIQUE</text>
+<rect x="174" y="32" width="320" height="28" rx="2" fill="#E3E9F2"/><text x="187" y="50.5" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="0.6" fill="#022150">ÉCHÉANCE · {&#x27;date&#x27;: datetime.date(2027…</text>
+<text x="912" y="50" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#92A2B6">L’Expertise Augmentée</text>
+<text x="56" y="114.0" font-family="Inter, system-ui, sans-serif" font-size="42" font-weight="800" fill="#FFFFFF">IA et transformation finance</text>
+<text x="56" y="148.0" font-family="Inter, system-ui, sans-serif" font-size="17.5" font-weight="400" fill="#E3E9F2">Que change l&#x27;IA dans les métiers du chiffre et du droit, et qu&#x27;ai-je le droit</text>
+<text x="56" y="172.0" font-family="Inter, system-ui, sans-serif" font-size="17.5" font-weight="400" fill="#E3E9F2">d&#x27;en faire ?</text>
+<rect x="56.0" y="258" width="202.0" height="108" rx="3" fill="#E3E9F2" stroke="#035CF0" stroke-width="1.4"/><rect x="56.0" y="258" width="202.0" height="5" fill="#035CF0"/>
+<text x="74.0" y="312" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#022150">4</text>
+<text x="74.0" y="336" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#022150">calculateurs</text>
+<rect x="274.0" y="258" width="202.0" height="108" rx="3" fill="#022150" stroke="#92A2B6" stroke-width="1.4"/><rect x="274.0" y="258" width="202.0" height="5" fill="#035CF0"/>
+<text x="292.0" y="312" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">3</text>
+<text x="292.0" y="336" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#E3E9F2">fiches</text>
+<rect x="492.0" y="258" width="202.0" height="108" rx="3" fill="#022150" stroke="#92A2B6" stroke-width="1.4"/><rect x="492.0" y="258" width="202.0" height="5" fill="#035CF0"/>
+<text x="510.0" y="312" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">5</text>
+<text x="510.0" y="336" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#E3E9F2">constantes vérifiées</text>
+<rect x="710.0" y="258" width="202.0" height="108" rx="3" fill="#022150" stroke="#92A2B6" stroke-width="1.4"/><rect x="710.0" y="258" width="202.0" height="5" fill="#035CF0"/>
+<text x="728.0" y="312" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">1</text>
+<text x="728.0" y="336" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#E3E9F2">analyse</text>
 </svg>

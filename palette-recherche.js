@@ -3,7 +3,9 @@
   "use strict";
 
   var BADGES = {
+    constante: "Chiffre officiel",
     outil: "Outil",
+    dossier: "Dossier 2027",
     publication: "Analyse",
     fiche: "Fiche",
     repere: "Repère",
@@ -55,7 +57,9 @@
 
   function marquerScore(item, requete, jetons) {
     if (!jetons.length) {
+      if (item.type === "constante") { return 5; }
       if (item.type === "outil") { return 4; }
+      if (item.type === "dossier") { return 3.5; }
       if (item.type === "repere") { return 3; }
       if (item.type === "fiche") { return 2; }
       return 1;

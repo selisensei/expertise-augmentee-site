@@ -4,6 +4,11 @@
 <url><loc>https://expertise-augmentee.fr/api/index.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/confidentialite.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/contact.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/dossiers/controles-risques.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/dossiers/dirigeant-remuneration.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/dossiers/ia-au-cabinet.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/dossiers/index.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/dossiers/reformes-2027.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/fiches/cloture-annuelle.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/fiches/controle-fiscal-fec.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/fiches/controle-urssaf-paie.html</loc></url>
@@ -27,6 +32,7 @@
 <url><loc>https://expertise-augmentee.fr/outils/diagnostic-csrd.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/diagnostic-facture-electronique.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/facture-electronique.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/outils/feuille-de-route-2027.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/franchise-tva.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/generateur-clause-ia.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/impot-revenu.html</loc></url>
@@ -81,10 +87,16 @@
 <url><loc>https://expertise-augmentee.fr/reperes/quiz-veille.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/reperes/radar.html</loc><lastmod>2026-12-15T13:31:50.353000+01:00</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/reperes/taux-baremes.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/rubriques/comptabilite.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/rubriques/conformite-et-obligations.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/rubriques/conjoncture.html</loc><lastmod>2026-12-11T08:30:36.662000+01:00</lastmod></url>
+<url><loc>https://expertise-augmentee.fr/rubriques/durabilite.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/rubriques/financement.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/rubriques/fiscalite.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/rubriques/ia-et-transformation-finance.html</loc><lastmod>2026-12-07T08:01:02.374000+01:00</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/rubriques/index.html</loc><lastmod>2026-12-15T13:31:50.353000+01:00</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/rubriques/profession-et-deontologie.html</loc><lastmod>2026-12-15T13:31:50.353000+01:00</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/rubriques/social-et-paie.html</loc><lastmod>2026-12-15T08:30:41.185000+01:00</lastmod></url>
+<url><loc>https://expertise-augmentee.fr/rubriques/tresorerie.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/suivre.html</loc></url>
 </urlset>

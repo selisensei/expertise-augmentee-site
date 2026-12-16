@@ -79,4 +79,27 @@
     });
     dire();
   }
+
+  /* Onglets interactifs « Lecture par métier » (DOM pur, repli statique complet sans script). */
+  const blocMetier = document.querySelector(".lecture-metier");
+  const barreMetier = blocMetier && blocMetier.querySelector(".onglets-metier");
+  if (blocMetier && barreMetier) {
+    const boutonsM = Array.from(barreMetier.querySelectorAll("button[data-onglet-metier]"));
+    const panneauxM = Array.from(blocMetier.querySelectorAll("[data-panneau-metier]"));
+    if (boutonsM.length && panneauxM.length) {
+      const activer = function (cle) {
+        boutonsM.forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-onglet-metier") === cle ? "true" : "false");
+        });
+        panneauxM.forEach(function (p) {
+          p.hidden = p.getAttribute("data-panneau-metier") !== cle;
+        });
+      };
+      barreMetier.hidden = false;
+      boutonsM.forEach(function (b) {
+        b.addEventListener("click", function () { activer(b.getAttribute("data-onglet-metier")); });
+      });
+      activer(boutonsM[0].getAttribute("data-onglet-metier"));
+    }
+  }
 })();

@@ -1,106 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="#022150">
-<title>Adresse électronique sécurisée des avocats</title>
-<defs>
- <pattern id="trame" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#035cf0"/></pattern>
- <pattern id="hachures" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0V5" stroke="#022150" stroke-width="1.2"/></pattern>
- <pattern id="pierre" width="32" height="18" patternUnits="userSpaceOnUse"><path d="M0 0H32V18H0Z" fill="none" stroke="#92a2b6" stroke-width="1.1"/></pattern>
- <g id="pilier-base">
-  <path d="M0 16L48 0l48 16-48 16z" fill="#fff" stroke="#022150" stroke-width="2.4"/>
-  <path d="M0 16v130l48 16V32z" fill="#e3e9f2" stroke="#022150" stroke-width="2.4"/>
-  <path d="M48 32v130l48-16V16z" fill="#022150"/>
-  <path d="M54 36v118l36-12V24z" fill="url(#trame)"/>
- </g>
-</defs>
-<!-- Fond brume et trame sérigraphique -->
-<path d="M0 0H960V540H0Z" fill="#e3e9f2"/>
-<path d="M0 0H960V540H0Z" fill="url(#trame)" opacity=".38"/>
-<!-- Bandeau architectural de fond -->
-<path d="M0 0H390V540H0Z" fill="#fff"/>
-<path d="M0 0H390V540H0Z" fill="url(#pierre)" opacity=".45"/>
-<path d="M390 0V540" stroke="#022150" stroke-width="2.6"/>
-<!-- Fenêtre parisienne cintrée stylisée (Palais de Justice) -->
-<g transform="translate(52 44)">
- <path d="M18 456V150a124 124 0 0 1 248 0v306z" fill="url(#hachures)" opacity=".45"/>
- <path d="M0 456V140a124 124 0 0 1 248 0v316z" fill="#022150"/>
- <path d="M16 446V142a108 108 0 0 1 216 0v304z" fill="#e3e9f2"/>
- <path d="M16 142a108 108 0 0 1 216 0H16z" fill="#035cf0"/>
- <path d="M16 142a108 108 0 0 1 216 0H16z" fill="url(#hachures)" opacity=".28"/>
- <!-- Meneaux et croisillons -->
- <path d="M124 34V446M16 142H232M16 238H232M16 334H232" stroke="#022150" stroke-width="3"/>
- <path d="M124 142L50 66M124 142L198 66" stroke="#fff" stroke-width="2.2"/>
- <path d="M28 156h84v68H28zm108 0h84v68h-84zm-108 96h84v68H28zm108 0h84v68h-84z" fill="#fff"/>
- <path d="M28 156h62L28 224zm108 0h62l-62 68zm-108 96h62l-62 68zm108 0h62l-62 68z" fill="#e3e9f2"/>
- <!-- Garde-corps géométrique -->
- <path d="M0 374H248v74H0z" fill="#022150"/>
- <path d="M16 386H232M16 436H232" stroke="#fff" stroke-width="2.4"/>
- <path d="M36 386v50m30-50v50m30-50v50m30-50v50m30-50v50m30-50v50m30-50v50" stroke="#92a2b6" stroke-width="2.4"/>
- <circle cx="124" cy="411" r="14" fill="#035cf0" stroke="#fff" stroke-width="2.4"/>
-</g>
-<!-- Disque cobalt d'ancrage -->
-<circle cx="628" cy="212" r="158" fill="#035cf0"/>
-<circle cx="628" cy="212" r="158" fill="url(#hachures)" opacity=".22"/>
-<circle cx="628" cy="212" r="184" fill="none" stroke="#92a2b6" stroke-width="2" stroke-dasharray="7 7"/>
-<!-- Plinthe de réception des trois piliers de sécurité -->
-<path d="M412 436L676 348l244 80-264 92z" fill="url(#hachures)" opacity=".65"/>
-<path d="M430 422L676 340l230 74-246 84z" fill="#fff" stroke="#022150" stroke-width="2.4"/>
-<path d="M430 422L676 340l230 74-246 84z" fill="url(#trame)" opacity=".5"/>
-<!-- Enveloppe isométrique scellée au centre -->
-<g transform="translate(274 114)">
- <!-- Ombre portée hachurée -->
- <path d="M30 226L334 112l158 78-304 118z" fill="url(#hachures)"/>
- <!-- Corps de l'enveloppe -->
- <path d="M10 190L314 76l160 80-304 116z" fill="#fff" stroke="#022150" stroke-width="3"/>
- <path d="M10 190v20l160 82v-20z" fill="#022150"/>
- <path d="M170 272v20l304-116v-20z" fill="#92a2b6" stroke="#022150" stroke-width="2.4"/>
- <!-- Plis internes -->
- <path d="M10 190L248 164L474 156" fill="none" stroke="#92a2b6" stroke-width="2"/>
- <path d="M170 272L248 164" stroke="#92a2b6" stroke-width="2"/>
- <!-- Rabat supérieur fermé -->
- <path d="M10 190L314 76l-58 124z" fill="#e3e9f2" stroke="#022150" stroke-width="2.6"/>
- <path d="M314 76l160 80-218 44z" fill="#fff" stroke="#022150" stroke-width="2.6"/>
- <!-- Lignes d'adresse stylisées -->
- <path d="M316 146l84-32m-74 44l62-24m-52 36l44-17" stroke="#92a2b6" stroke-width="3"/>
- <!-- Cachet d'avocat en cire cobalt + rubans -->
- <path d="M242 192l-26 52 22-8 14 18 16-54z" fill="#022150"/>
- <path d="M266 192l26 48-20-6-12 18-12-52z" fill="#035cf0"/>
- <circle cx="256" cy="186" r="34" fill="#022150"/>
- <circle cx="254" cy="183" r="32" fill="#035cf0" stroke="#022150" stroke-width="2.6"/>
- <circle cx="254" cy="183" r="23" fill="none" stroke="#fff" stroke-width="2.2"/>
- <!-- Balance stylisée dans le cachet -->
- <path d="M254 167v30m-14-20h28m-14 20h-10 20" stroke="#fff" stroke-width="2.4" fill="none"/>
- <path d="M240 177l-6 11h12zm28 0l-6 11h12z" fill="#fff"/>
-</g>
-<!-- Trois piliers géométriques de sécurité (Verrou / Bouclier / Clé) -->
-<!-- Pilier 1 : Verrou -->
-<g transform="translate(506 286)">
- <use href="#pilier-base"/>
- <g transform="translate(48 -28)">
-  <path d="M-12 0v-14a12 12 0 0 1 24 0V0" fill="none" stroke="#022150" stroke-width="5"/>
-  <rect x="-20" y="-2" width="40" height="32" rx="4" fill="#035cf0" stroke="#022150" stroke-width="2.6"/>
-  <circle cx="0" cy="11" r="4.5" fill="#fff"/>
-  <path d="M0 14v9" stroke="#fff" stroke-width="3"/>
- </g>
-</g>
-<!-- Pilier 2 : Bouclier (plus haut) -->
-<g transform="translate(632 238)">
- <path d="M0 16L48 0l48 16-48 16z" fill="#fff" stroke="#022150" stroke-width="2.4"/>
- <path d="M0 16v178l48 16V32z" fill="#fff" stroke="#022150" stroke-width="2.4"/>
- <path d="M48 32v178l48-16V16z" fill="#035cf0" stroke="#022150" stroke-width="2.4"/>
- <path d="M54 36v164l36-12V24z" fill="url(#hachures)" opacity=".35"/>
- <g transform="translate(48 -36)">
-  <path d="M0-24L24-14v20c0 16-10 27-24 33C-14 33-24 22-24 6v-20z" fill="#022150" stroke="#fff" stroke-width="2.4"/>
-  <path d="M-10 4l7 8 15-16" fill="none" stroke="#fff" stroke-width="4"/>
- </g>
-</g>
-<!-- Pilier 3 : Clé -->
-<g transform="translate(758 298)">
- <use href="#pilier-base"/>
- <g transform="translate(48 -24)">
-  <circle cx="-12" cy="6" r="14" fill="#fff" stroke="#022150" stroke-width="3.6"/>
-  <circle cx="-12" cy="6" r="5" fill="#035cf0"/>
-  <path d="M2 6h30m-10 0v11m8-11v8" stroke="#022150" stroke-width="4.2" fill="none"/>
- </g>
-</g>
-<!-- Filet architectural de cadrage -->
-<path d="M24 24H936V516H24Z" fill="none" stroke="#022150" stroke-width="2" opacity=".35"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img">
+<title>Avocats : avoir une adresse sécurisée ne suffit pas, il faut l&#x27;utiliser. — Profession et déontologie</title>
+<rect width="960" height="540" fill="#022150"/>
+<g stroke="#92A2B6" stroke-width="1" opacity="0.18"><line x1="56" y1="0" x2="56" y2="540"/><line x1="604" y1="0" x2="604" y2="462"/><line x1="56" y1="88" x2="912" y2="88"/></g>
+<circle cx="612" cy="30" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="656" cy="30" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="678" cy="30" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="700" cy="30" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="744" cy="30" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="788" cy="30" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="810" cy="30" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="832" cy="30" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="876" cy="30" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="920" cy="30" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="634" cy="52" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="656" cy="52" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="678" cy="52" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="722" cy="52" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="766" cy="52" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="788" cy="52" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="810" cy="52" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="854" cy="52" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="898" cy="52" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="920" cy="52" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="612" cy="74" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="634" cy="74" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="656" cy="74" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="700" cy="74" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="744" cy="74" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="766" cy="74" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="788" cy="74" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="832" cy="74" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="876" cy="74" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="898" cy="74" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="920" cy="74" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="612" cy="96" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="634" cy="96" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="678" cy="96" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="722" cy="96" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="744" cy="96" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="766" cy="96" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="810" cy="96" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="854" cy="96" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="876" cy="96" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="898" cy="96" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="612" cy="118" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="656" cy="118" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="700" cy="118" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="722" cy="118" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="744" cy="118" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="788" cy="118" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="832" cy="118" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="854" cy="118" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="876" cy="118" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="920" cy="118" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="634" cy="140" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="678" cy="140" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="700" cy="140" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="722" cy="140" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="766" cy="140" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="810" cy="140" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="832" cy="140" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="854" cy="140" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="898" cy="140" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="612" cy="162" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="656" cy="162" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="678" cy="162" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="700" cy="162" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="744" cy="162" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="788" cy="162" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="810" cy="162" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="832" cy="162" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="876" cy="162" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="920" cy="162" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="634" cy="184" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="656" cy="184" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="678" cy="184" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="722" cy="184" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="766" cy="184" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="788" cy="184" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="810" cy="184" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="854" cy="184" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="898" cy="184" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="920" cy="184" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="612" cy="206" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="634" cy="206" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="656" cy="206" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="700" cy="206" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="744" cy="206" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="766" cy="206" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="788" cy="206" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="832" cy="206" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="876" cy="206" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="898" cy="206" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="920" cy="206" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="612" cy="228" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="634" cy="228" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="678" cy="228" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="722" cy="228" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="744" cy="228" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="766" cy="228" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="810" cy="228" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="854" cy="228" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="876" cy="228" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="898" cy="228" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="612" cy="250" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="656" cy="250" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="700" cy="250" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="722" cy="250" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="744" cy="250" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="788" cy="250" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="832" cy="250" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="854" cy="250" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="876" cy="250" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="920" cy="250" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="634" cy="272" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="678" cy="272" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="700" cy="272" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="722" cy="272" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="766" cy="272" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="810" cy="272" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="832" cy="272" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="854" cy="272" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="898" cy="272" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="612" cy="294" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="656" cy="294" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="678" cy="294" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="700" cy="294" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="744" cy="294" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="788" cy="294" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="810" cy="294" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="832" cy="294" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="876" cy="294" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="920" cy="294" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="634" cy="316" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="656" cy="316" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="678" cy="316" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="722" cy="316" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="766" cy="316" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="788" cy="316" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="810" cy="316" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="854" cy="316" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="898" cy="316" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="920" cy="316" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="612" cy="338" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="634" cy="338" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="656" cy="338" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="700" cy="338" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="744" cy="338" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="766" cy="338" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="788" cy="338" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="832" cy="338" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="876" cy="338" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="898" cy="338" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="920" cy="338" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="612" cy="360" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="634" cy="360" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="678" cy="360" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="722" cy="360" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="744" cy="360" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="766" cy="360" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="810" cy="360" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="854" cy="360" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="876" cy="360" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="898" cy="360" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="612" cy="382" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="656" cy="382" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="700" cy="382" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="722" cy="382" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="744" cy="382" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="788" cy="382" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="832" cy="382" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="854" cy="382" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="876" cy="382" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="920" cy="382" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="634" cy="404" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="678" cy="404" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="700" cy="404" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="722" cy="404" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="766" cy="404" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="810" cy="404" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="832" cy="404" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="854" cy="404" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="898" cy="404" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="612" cy="426" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="656" cy="426" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="678" cy="426" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="700" cy="426" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="744" cy="426" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="788" cy="426" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="810" cy="426" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="832" cy="426" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="876" cy="426" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="920" cy="426" r="1.2" fill="#92A2B6" opacity="0.30"/>
+<path d="M 720 48 A 220 220 0 0 0 940 268" fill="none" stroke="#035CF0" stroke-width="2" opacity="0.72"/><path d="M 786 48 A 154 154 0 0 0 940 202" fill="none" stroke="#92A2B6" stroke-width="1" opacity="0.48"/>
+<rect x="0" y="0" width="12" height="540" fill="#035CF0"/>
+<rect x="12" y="0" width="3" height="540" fill="#FFFFFF"/>
+<rect x="56" y="38" width="268" height="30" rx="2" fill="#035CF0"/><text x="70" y="57.5" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.9" fill="#FFFFFF">PROFESSION ET DÉONTOLOGIE</text>
+<text x="340" y="58" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#92A2B6">15 décembre 2026</text>
+<rect x="56" y="108" width="60" height="4" fill="#035CF0"/>
+<text x="56" y="146.0" font-family="Inter, system-ui, sans-serif" font-size="38" font-weight="800" fill="#FFFFFF">Avocats : avoir une</text>
+<text x="56" y="193.1" font-family="Inter, system-ui, sans-serif" font-size="38" font-weight="800" fill="#FFFFFF">adresse sécurisée ne suffit</text>
+<text x="56" y="240.2" font-family="Inter, system-ui, sans-serif" font-size="38" font-weight="800" fill="#FFFFFF">pas, il faut l&#x27;utiliser.</text>
+<rect x="628" y="132" width="292" height="268" rx="3" fill="#035CF0"/><rect x="620" y="124" width="292" height="268" rx="3" fill="#E3E9F2" stroke="#035CF0" stroke-width="2"/><rect x="620" y="124" width="292" height="10" fill="#035CF0"/><text x="642" y="158" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#022150">REPÈRE CLÉ</text><line x1="642" y1="170" x2="890" y2="170" stroke="#92A2B6" stroke-width="1.5"/>
+<text x="642" y="208.0" font-family="Inter, system-ui, sans-serif" font-size="54" font-weight="800" fill="#022150">8 déc.</text>
+<text x="642" y="268.5" font-family="Inter, system-ui, sans-serif" font-size="54" font-weight="800" fill="#022150">2026</text>
+<text x="642" y="296.5" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#022150">Annonce du CNB : Adoption de la</text>
+<text x="642" y="315.5" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#022150">modification d…</text>
+<rect x="642" y="374" width="56" height="4" fill="#035CF0"/>
+<line x1="56" y1="462" x2="912" y2="462" stroke="#92A2B6" stroke-width="1.5"/><rect x="56" y="488" width="11" height="11" fill="#035CF0"/><text x="78" y="499" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">L’Expertise Augmentée</text>
+<text x="912" y="499" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" fill="#E3E9F2">Source : Conseil national des barreaux</text>
 </svg>

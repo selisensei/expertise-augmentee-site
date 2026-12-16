@@ -1,99 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="#022150">
-<title>Tri et sécurisation des données avant l’usage de l’IA</title>
-<defs>
- <pattern id="trame" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#035cf0"/></pattern>
- <pattern id="hachures" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0V5" stroke="#022150" stroke-width="1.2"/></pattern>
- <pattern id="grille" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#92a2b6" stroke-width="1"/></pattern>
-</defs>
-<!-- Fond brume et trame -->
-<path d="M0 0H960V540H0Z" fill="#e3e9f2"/>
-<path d="M0 0H960V540H0Z" fill="url(#grille)" opacity=".45"/>
-<path d="M0 398H960V540H0Z" fill="#fff"/>
-<path d="M0 398H960" stroke="#022150" stroke-width="2.6"/>
-<!-- Disque cobalt sérigraphique derrière le sas -->
-<circle cx="482" cy="242" r="154" fill="url(#trame)"/>
-<circle cx="482" cy="242" r="126" fill="none" stroke="#035cf0" stroke-width="2.4" stroke-dasharray="8 6"/>
-<!-- COFFRE ARCHITECTURAL BLINDÉ (gauche) -->
-<g transform="translate(56 106)">
- <!-- Ombre hachurée -->
- <path d="M28 312l196-54 114 48-204 60z" fill="url(#hachures)"/>
- <!-- Dessus du coffre -->
- <path d="M24 44L142 0l168 54-124 46z" fill="#fff" stroke="#022150" stroke-width="3"/>
- <path d="M44 46L142 10l136 44-96 36z" fill="#e3e9f2"/>
- <!-- Flanc gauche profond -->
- <path d="M24 44v248l162 56V100z" fill="#022150"/>
- <path d="M36 62v220l138 48V110z" fill="url(#hachures)" opacity=".45"/>
- <!-- Porte blindée frontale -->
- <path d="M186 100l124-46v246l-124 48z" fill="#e3e9f2" stroke="#022150" stroke-width="3"/>
- <path d="M198 112l100-37v218l-100 39z" fill="#fff" stroke="#022150" stroke-width="2.6"/>
- <!-- Gonds et pênes massifs -->
- <rect x="176" y="132" width="16" height="32" rx="3" fill="#035cf0" stroke="#022150" stroke-width="2.2"/>
- <rect x="176" y="252" width="16" height="32" rx="3" fill="#035cf0" stroke="#022150" stroke-width="2.2"/>
- <!-- Roue de combinaison blindée -->
- <g transform="translate(248 202) skewY(-20)">
-  <circle cx="0" cy="0" r="38" fill="#022150"/>
-  <circle cx="0" cy="0" r="28" fill="#035cf0" stroke="#fff" stroke-width="2.4"/>
-  <path d="M0-28v56M-28 0h56M-20-20l40 40M20-20l-40 40" stroke="#fff" stroke-width="3.2"/>
-  <circle cx="0" cy="0" r="10" fill="#022150" stroke="#fff" stroke-width="2.4"/>
- </g>
- <!-- Dossiers sensibles verrouillés au sommet du coffre -->
- <g transform="translate(106 16)">
-  <path d="M0 18L44 2l34 14-44 16z" fill="#035cf0" stroke="#022150" stroke-width="2"/>
-  <path d="M14 8L58-8l34 14-44 16z" fill="#fff" stroke="#022150" stroke-width="2"/>
- </g>
-</g>
-<!-- SAS FILTRÉ DE TRI DES DONNÉES (centre) -->
-<g transform="translate(382 152)">
- <!-- Conduit entrant (depuis le coffre) -->
- <path d="M-20 82h66v48h-66z" fill="#022150"/>
- <path d="M-20 96h66m-66 20h66" stroke="#92a2b6" stroke-width="2"/>
- <!-- Chambre du sas -->
- <rect x="46" y="22" width="152" height="176" fill="#fff" stroke="#022150" stroke-width="3"/>
- <rect x="46" y="22" width="152" height="30" fill="#022150"/>
- <rect x="60" y="32" width="44" height="10" fill="#035cf0"/>
- <rect x="114" y="32" width="70" height="10" fill="#fff"/>
- <!-- Lames de filtrage verticales -->
- <path d="M98 52v146M122 52v146M146 52v146" stroke="#022150" stroke-width="3.2"/>
- <path d="M98 76v18m0 26v22m24-56v24m0 32v20m24-64v18m0 32v24" stroke="#035cf0" stroke-width="5"/>
- <!-- Données sensibles retenues (bloquées à gauche du filtre) -->
- <rect x="58" y="84" width="24" height="20" fill="#022150"/>
- <path d="M64 90l12 8m0-8l-12 8" stroke="#fff" stroke-width="2.2"/>
- <rect x="58" y="138" width="24" height="20" fill="#022150"/>
- <path d="M64 144l12 8m0-8l-12 8" stroke="#fff" stroke-width="2.2"/>
- <!-- Données propres anonymisées passant vers la droite -->
- <rect x="160" y="92" width="24" height="20" fill="#035cf0" stroke="#022150" stroke-width="2"/>
- <rect x="160" y="128" width="24" height="20" fill="#e3e9f2" stroke="#022150" stroke-width="2"/>
- <!-- Conduit sortant vers le poste de travail -->
- <path d="M198 86h78v44h-78z" fill="#035cf0" stroke="#022150" stroke-width="2.6"/>
- <path d="M214 108h46m-12-10l12 10-12 10" fill="none" stroke="#fff" stroke-width="3.6"/>
- <!-- Ombre sous le sas -->
- <path d="M56 198h154l22 24H78z" fill="url(#hachures)"/>
-</g>
-<!-- POSTE DE TRAVAIL MODERNE (droite) -->
-<g transform="translate(652 132)">
- <!-- Ombre bureau -->
- <path d="M16 286l210-44 48 36-214 48z" fill="url(#hachures)"/>
- <!-- Plateau de bureau isométrique -->
- <path d="M0 248l214-44 58 34-214 48z" fill="#fff" stroke="#022150" stroke-width="3"/>
- <path d="M0 248v14l58 36v-12z" fill="#022150"/>
- <path d="M58 286v12l214-48v-12z" fill="#92a2b6" stroke="#022150" stroke-width="2.2"/>
- <!-- Pieds du poste -->
- <path d="M26 276v56m196-96v62" stroke="#022150" stroke-width="6"/>
- <!-- Moniteur moderne incliné -->
- <path d="M116 218v32m-24 2l52-10" stroke="#022150" stroke-width="5"/>
- <path d="M40 58l176-36v158L40 218z" fill="#022150"/>
- <path d="M52 68l152-31v134L52 203z" fill="#fff"/>
- <!-- Interface propre de l'outil IA sur l'écran -->
- <path d="M64 82l128-26v24L64 106z" fill="#e3e9f2"/>
- <path d="M72 90l58-12v8L72 98z" fill="#035cf0"/>
- <path d="M64 120l58-12v58L64 178z" fill="#035cf0"/>
- <path d="M132 106l60-12v58l-60 12z" fill="#e3e9f2" stroke="#022150" stroke-width="1.8"/>
- <path d="M142 120l40-8m-40 16l34-7m-34 16l40-8" stroke="#022150" stroke-width="2.6"/>
- <!-- Badge de conformité en haut à droite de l'écran -->
- <circle cx="212" cy="40" r="28" fill="#035cf0" stroke="#022150" stroke-width="2.8"/>
- <path d="M198 40l9 10 19-21" fill="none" stroke="#fff" stroke-width="5"/>
- <!-- Clavier minimaliste -->
- <path d="M84 246l98-20 20 12-98 20z" fill="#e3e9f2" stroke="#022150" stroke-width="2.2"/>
-</g>
-<path d="M24 24H936V516H24Z" fill="none" stroke="#022150" stroke-width="2" opacity=".35"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img">
+<title>Quelles données garder hors des outils d’IA ? — IA et transformation finance</title>
+<rect width="960" height="540" fill="#022150"/>
+<g stroke="#92A2B6" stroke-width="1" opacity="0.18"><line x1="56" y1="0" x2="56" y2="540"/><line x1="604" y1="0" x2="604" y2="462"/><line x1="56" y1="88" x2="912" y2="88"/></g>
+<circle cx="612" cy="30" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="656" cy="30" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="678" cy="30" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="700" cy="30" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="744" cy="30" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="788" cy="30" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="810" cy="30" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="832" cy="30" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="876" cy="30" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="920" cy="30" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="634" cy="52" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="656" cy="52" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="678" cy="52" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="722" cy="52" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="766" cy="52" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="788" cy="52" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="810" cy="52" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="854" cy="52" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="898" cy="52" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="920" cy="52" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="612" cy="74" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="634" cy="74" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="656" cy="74" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="700" cy="74" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="744" cy="74" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="766" cy="74" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="788" cy="74" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="832" cy="74" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="876" cy="74" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="898" cy="74" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="920" cy="74" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="612" cy="96" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="634" cy="96" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="678" cy="96" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="722" cy="96" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="744" cy="96" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="766" cy="96" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="810" cy="96" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="854" cy="96" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="876" cy="96" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="898" cy="96" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="612" cy="118" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="656" cy="118" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="700" cy="118" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="722" cy="118" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="744" cy="118" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="788" cy="118" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="832" cy="118" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="854" cy="118" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="876" cy="118" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="920" cy="118" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="634" cy="140" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="678" cy="140" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="700" cy="140" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="722" cy="140" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="766" cy="140" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="810" cy="140" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="832" cy="140" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="854" cy="140" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="898" cy="140" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="612" cy="162" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="656" cy="162" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="678" cy="162" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="700" cy="162" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="744" cy="162" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="788" cy="162" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="810" cy="162" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="832" cy="162" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="876" cy="162" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="920" cy="162" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="634" cy="184" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="656" cy="184" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="678" cy="184" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="722" cy="184" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="766" cy="184" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="788" cy="184" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="810" cy="184" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="854" cy="184" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="898" cy="184" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="920" cy="184" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="612" cy="206" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="634" cy="206" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="656" cy="206" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="700" cy="206" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="744" cy="206" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="766" cy="206" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="788" cy="206" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="832" cy="206" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="876" cy="206" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="898" cy="206" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="920" cy="206" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="612" cy="228" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="634" cy="228" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="678" cy="228" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="722" cy="228" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="744" cy="228" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="766" cy="228" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="810" cy="228" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="854" cy="228" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="876" cy="228" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="898" cy="228" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="612" cy="250" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="656" cy="250" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="700" cy="250" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="722" cy="250" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="744" cy="250" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="788" cy="250" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="832" cy="250" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="854" cy="250" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="876" cy="250" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="920" cy="250" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="634" cy="272" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="678" cy="272" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="700" cy="272" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="722" cy="272" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="766" cy="272" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="810" cy="272" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="832" cy="272" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="854" cy="272" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="898" cy="272" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="612" cy="294" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="656" cy="294" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="678" cy="294" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="700" cy="294" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="744" cy="294" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="788" cy="294" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="810" cy="294" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="832" cy="294" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="876" cy="294" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="920" cy="294" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="634" cy="316" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="656" cy="316" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="678" cy="316" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="722" cy="316" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="766" cy="316" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="788" cy="316" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="810" cy="316" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="854" cy="316" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="898" cy="316" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="920" cy="316" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="612" cy="338" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="634" cy="338" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="656" cy="338" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="700" cy="338" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="744" cy="338" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="766" cy="338" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="788" cy="338" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="832" cy="338" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="876" cy="338" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="898" cy="338" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="920" cy="338" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="612" cy="360" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="634" cy="360" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="678" cy="360" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="722" cy="360" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="744" cy="360" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="766" cy="360" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="810" cy="360" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="854" cy="360" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="876" cy="360" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="898" cy="360" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="612" cy="382" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="656" cy="382" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="700" cy="382" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="722" cy="382" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="744" cy="382" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="788" cy="382" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="832" cy="382" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="854" cy="382" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="876" cy="382" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="920" cy="382" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="634" cy="404" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="678" cy="404" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="700" cy="404" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="722" cy="404" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="766" cy="404" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="810" cy="404" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="832" cy="404" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="854" cy="404" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="898" cy="404" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="612" cy="426" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="656" cy="426" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="678" cy="426" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="700" cy="426" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="744" cy="426" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="788" cy="426" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="810" cy="426" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="832" cy="426" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="876" cy="426" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="920" cy="426" r="1.2" fill="#92A2B6" opacity="0.30"/>
+<path d="M 720 48 A 220 220 0 0 0 940 268" fill="none" stroke="#035CF0" stroke-width="2" opacity="0.72"/><path d="M 786 48 A 154 154 0 0 0 940 202" fill="none" stroke="#92A2B6" stroke-width="1" opacity="0.48"/>
+<rect x="0" y="0" width="12" height="540" fill="#035CF0"/>
+<rect x="12" y="0" width="3" height="540" fill="#FFFFFF"/>
+<rect x="56" y="38" width="291" height="30" rx="2" fill="#035CF0"/><text x="70" y="57.5" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.9" fill="#FFFFFF">IA ET TRANSFORMATION FINANCE</text>
+<text x="363" y="58" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#92A2B6">7 décembre 2026</text>
+<rect x="56" y="108" width="60" height="4" fill="#035CF0"/>
+<text x="56" y="158.0" font-family="Inter, system-ui, sans-serif" font-size="38" font-weight="800" fill="#FFFFFF">Quelles données garder</text>
+<text x="56" y="205.1" font-family="Inter, system-ui, sans-serif" font-size="38" font-weight="800" fill="#FFFFFF">hors des outils d’IA ?</text>
+<rect x="628" y="132" width="292" height="268" rx="3" fill="#035CF0"/><rect x="620" y="124" width="292" height="268" rx="3" fill="#E3E9F2" stroke="#035CF0" stroke-width="2"/><rect x="620" y="124" width="292" height="10" fill="#035CF0"/><text x="642" y="158" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#022150">REPÈRE CLÉ</text><line x1="642" y1="170" x2="890" y2="170" stroke="#92A2B6" stroke-width="1.5"/>
+<text x="642" y="220.0" font-family="Inter, system-ui, sans-serif" font-size="54" font-weight="800" fill="#022150">40 %</text>
+<text x="642" y="248.0" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#022150">Après : Selon le sondage de 2026,</text>
+<text x="642" y="267.0" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#022150">des TPE-PME …</text>
+<rect x="642" y="374" width="56" height="4" fill="#035CF0"/>
+<line x1="56" y1="462" x2="912" y2="462" stroke="#92A2B6" stroke-width="1.5"/><rect x="56" y="488" width="11" height="11" fill="#035CF0"/><text x="78" y="499" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">L’Expertise Augmentée</text>
+<text x="912" y="499" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" fill="#E3E9F2">Source : Service Public Entreprendre</text>
 </svg>

@@ -37,6 +37,7 @@
 - [Simulateur Micro-entreprise vs Régime réel](https://expertise-augmentee.fr/outils/micro-vs-reel.html)
 - [Calculateur Seuil de rentabilité, Point mort et BFR](https://expertise-augmentee.fr/outils/seuil-rentabilite-bfr.html)
 - [Simulateur de plus-value sur cession de titres](https://expertise-augmentee.fr/outils/cession-titres-plus-value.html)
+- [Feuille de route 2027 en 60 secondes](https://expertise-augmentee.fr/outils/feuille-de-route-2027.html)
 
 ## Repères de référence
 - [Diagnostic interactif Facture électronique 2027](https://expertise-augmentee.fr/reperes/diagnostic-facture-2027.html)
@@ -45,6 +46,13 @@
 - [Facture électronique 2026-2027](https://expertise-augmentee.fr/reperes/facture-electronique.html)
 - [Taux et barèmes officiels](https://expertise-augmentee.fr/reperes/taux-baremes.html)
 - [Glossaire du chiffre et du droit](https://expertise-augmentee.fr/glossaire.html)
+
+## Dossiers transverses 2027
+- [Tous les dossiers 2027](https://expertise-augmentee.fr/dossiers/index.html)
+- [Réformes 2027 : Facture électronique, TVA, AI Act et CSRD](https://expertise-augmentee.fr/dossiers/reformes-2027.html)
+- [Dirigeant, Rémunération, Fiscalité et Cession](https://expertise-augmentee.fr/dossiers/dirigeant-remuneration.html)
+- [Contrôles Fiscal, Urssaf, Seuils sociaux et Impayés](https://expertise-augmentee.fr/dossiers/controles-risques.html)
+- [IA au Cabinet : Conformité AI Act, Clause IA et Déontologie](https://expertise-augmentee.fr/dossiers/ia-au-cabinet.html)
 
 ## Constantes suivies (127 valeurs vérifiées)
 - `ai_act_art50_date` : 2026-08-02 date (vérifié le 2026-12-11)

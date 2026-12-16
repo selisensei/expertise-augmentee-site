@@ -1,91 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="#022150">
-<title>Conjoncture</title>
-<defs>
- <pattern id="trame" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#035cf0"/></pattern>
- <pattern id="hachures" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0V5" stroke="#022150" stroke-width="1.2"/></pattern>
- <pattern id="fenetres" width="14" height="20" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="8" height="12" fill="#022150"/></pattern>
- <pattern id="lames" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h3v6H0z" fill="#fff"/></pattern>
-</defs>
-<!-- Fond brume et trame céleste -->
-<path d="M0 0H960V540H0Z" fill="#e3e9f2"/>
-<path d="M0 0H960V380H0Z" fill="url(#trame)" opacity=".38"/>
-<!-- Grand cercle cobalt d'horizon -->
-<circle cx="332" cy="212" r="158" fill="#035cf0"/>
-<circle cx="332" cy="212" r="158" fill="url(#hachures)" opacity=".2"/>
-<!-- SKYLINE ÉCONOMIQUE EN PLANS SUPERPOSÉS -->
-<!-- Plan 1 : silhouette lointaine (#92a2b6) -->
-<path d="M0 374V226h48v-54h64v82h34V142h78v116h38v-68h62v96h42V118h84v152h36v-84h68v112h44V156h76v108h48v-74h68v94h48V182h66v192H0z" fill="#92a2b6" opacity=".62"/>
-<!-- Plan 2 : immeubles médians blancs à fenêtres -->
-<g>
- <rect x="64" y="196" width="84" height="194" fill="#fff" stroke="#022150" stroke-width="2.6"/>
- <rect x="74" y="210" width="64" height="168" fill="url(#fenetres)" opacity=".75"/>
- <path d="M148 196l32 16v178h-32z" fill="#022150"/>
-
- <rect x="252" y="138" width="96" height="252" fill="#fff" stroke="#022150" stroke-width="2.6"/>
- <rect x="262" y="152" width="76" height="226" fill="url(#fenetres)" opacity=".75"/>
- <path d="M348 138l36 18v234h-36z" fill="#022150"/>
- <path d="M348 138l36 18v234h-36z" fill="url(#lames)" opacity=".25"/>
-
- <rect x="488" y="168" width="92" height="222" fill="#fff" stroke="#022150" stroke-width="2.6"/>
- <rect x="488" y="168" width="92" height="222" fill="url(#hachures)" opacity=".4"/>
- <path d="M580 168l34 18v204h-34z" fill="#022150"/>
-
- <rect x="744" y="114" width="96" height="276" fill="#fff" stroke="#022150" stroke-width="2.6"/>
- <rect x="754" y="128" width="76" height="248" fill="url(#fenetres)" opacity=".75"/>
- <path d="M840 114l38 20v256h-38z" fill="#022150"/>
-</g>
-<!-- Plan 3 : socle urbain de premier plan -->
-<path d="M0 374H960V540H0Z" fill="#022150"/>
-<path d="M0 374H960V416H0Z" fill="url(#lames)" opacity=".24"/>
-<!-- Grille macroéconomique superposée -->
-<g stroke="#fff" stroke-width="1.4" opacity=".28">
- <path d="M48 416H640M48 454H640M48 492H640"/>
- <path d="M128 374V516M248 374V516M368 374V516M488 374V516M608 374V516"/>
-</g>
-<!-- COURBES MACROÉCONOMIQUES SUPERPOSÉES -->
-<g>
- <!-- Aire hachurée entre les deux courbes -->
- <path d="M48 346L164 316L278 334L394 252L512 276L632 192L752 214L880 124V374H48Z" fill="url(#hachures)" opacity=".28"/>
- <!-- Courbe de tendance de fond (blanc + bleu nuit) -->
- <path d="M48 360L164 344L278 352L394 310L512 318L632 274L752 282L880 232" fill="none" stroke="#fff" stroke-width="7"/>
- <path d="M48 360L164 344L278 352L394 310L512 318L632 274L752 282L880 232" fill="none" stroke="#92a2b6" stroke-width="3.6"/>
- <!-- Courbe conjoncturelle majeure en bleu trajectoire -->
- <path d="M48 346L164 316L278 334L394 252L512 276L632 192L752 214L880 124" fill="none" stroke="#fff" stroke-width="11"/>
- <path d="M48 346L164 316L278 334L394 252L512 276L632 192L752 214L880 124" fill="none" stroke="#035cf0" stroke-width="6.5"/>
- <!-- Points jalons -->
- <circle cx="164" cy="316" r="8" fill="#fff" stroke="#022150" stroke-width="3"/>
- <circle cx="394" cy="252" r="9" fill="#035cf0" stroke="#022150" stroke-width="3"/>
- <circle cx="632" cy="192" r="10" fill="#035cf0" stroke="#022150" stroke-width="3"/>
- <circle cx="880" cy="124" r="13" fill="#022150" stroke="#fff" stroke-width="3.4"/>
-</g>
-<!-- Barres d'indices conjoncturels en bas à gauche -->
-<g transform="translate(64 402)">
- <rect x="0" y="54" width="32" height="44" fill="#92a2b6"/>
- <rect x="46" y="42" width="32" height="56" fill="#fff"/>
- <rect x="92" y="48" width="32" height="50" fill="#92a2b6"/>
- <rect x="138" y="24" width="32" height="74" fill="#035cf0"/>
- <rect x="184" y="34" width="32" height="64" fill="#fff"/>
- <rect x="230" y="12" width="32" height="86" fill="#035cf0"/>
- <rect x="276" y="26" width="32" height="72" fill="#e3e9f2"/>
- <rect x="322" y="4" width="32" height="94" fill="#035cf0"/>
-</g>
-<!-- BOUSSOLE D'ORIENTATION MACROÉCONOMIQUE (droite-bas) -->
-<g transform="translate(768 386)">
- <circle cx="12" cy="14" r="112" fill="url(#hachures)"/>
- <circle cx="0" cy="0" r="112" fill="#022150" stroke="#fff" stroke-width="3.2"/>
- <circle cx="0" cy="0" r="96" fill="#fff" stroke="#022150" stroke-width="2.6"/>
- <circle cx="0" cy="0" r="76" fill="none" stroke="#92a2b6" stroke-width="1.8" stroke-dasharray="5 5"/>
- <!-- Rose des vents géométrique -->
- <path d="M0-88L14-14L88 0L14 14L0 88L-14 14L-88 0L-14-14Z" fill="#e3e9f2" stroke="#022150" stroke-width="2.2"/>
- <!-- Repères cardinaux -->
- <path d="M0-96v14M96 0H82M0 96V82M-96 0h14" stroke="#022150" stroke-width="3.6"/>
- <!-- Aiguille d'orientation Nord-Est en bleu trajectoire -->
- <g transform="rotate(36)">
-  <path d="M0-78L16 0L0 18L-16 0Z" fill="#035cf0" stroke="#022150" stroke-width="2.4"/>
-  <path d="M0 78L16 0L0-18L-16 0Z" fill="#022150"/>
-  <circle cx="0" cy="0" r="11" fill="#fff" stroke="#022150" stroke-width="3"/>
-  <circle cx="0" cy="0" r="4" fill="#035cf0"/>
- </g>
-</g>
-<path d="M24 24H936V516H24Z" fill="none" stroke="#022150" stroke-width="2" opacity=".35"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img">
+<title>Rubrique Conjoncture — L’Expertise Augmentée</title>
+<rect width="960" height="400" fill="#022150"/>
+<g stroke="#92A2B6" stroke-width="1" opacity="0.18"><line x1="56" y1="0" x2="56" y2="400"/><line x1="690" y1="0" x2="690" y2="250"/><line x1="56" y1="88" x2="912" y2="88"/></g>
+<circle cx="696" cy="24" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="740" cy="24" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="762" cy="24" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="784" cy="24" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="828" cy="24" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="872" cy="24" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="894" cy="24" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="916" cy="24" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="718" cy="46" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="740" cy="46" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="762" cy="46" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="806" cy="46" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="850" cy="46" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="872" cy="46" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="894" cy="46" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="696" cy="68" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="718" cy="68" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="740" cy="68" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="784" cy="68" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="828" cy="68" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="850" cy="68" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="872" cy="68" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="916" cy="68" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="696" cy="90" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="718" cy="90" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="762" cy="90" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="806" cy="90" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="828" cy="90" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="850" cy="90" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="894" cy="90" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="696" cy="112" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="740" cy="112" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="784" cy="112" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="806" cy="112" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="828" cy="112" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="872" cy="112" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="916" cy="112" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="718" cy="134" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="762" cy="134" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="784" cy="134" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="806" cy="134" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="850" cy="134" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="894" cy="134" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="916" cy="134" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="696" cy="156" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="740" cy="156" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="762" cy="156" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="784" cy="156" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="828" cy="156" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="872" cy="156" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="894" cy="156" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="916" cy="156" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="718" cy="178" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="740" cy="178" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="762" cy="178" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="806" cy="178" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="850" cy="178" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="872" cy="178" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="894" cy="178" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="696" cy="200" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="718" cy="200" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="740" cy="200" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="784" cy="200" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="828" cy="200" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="850" cy="200" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="872" cy="200" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="916" cy="200" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="696" cy="222" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="718" cy="222" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="762" cy="222" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="806" cy="222" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="828" cy="222" r="2.1" fill="#035CF0" opacity="0.52"/><circle cx="850" cy="222" r="1.2" fill="#92A2B6" opacity="0.30"/><circle cx="894" cy="222" r="2.1" fill="#035CF0" opacity="0.52"/>
+<path d="M 764 48 A 176 176 0 0 0 940 224" fill="none" stroke="#035CF0" stroke-width="2" opacity="0.72"/><path d="M 817 48 A 123 123 0 0 0 940 171" fill="none" stroke="#92A2B6" stroke-width="1" opacity="0.48"/>
+<rect x="0" y="0" width="12" height="400" fill="#035CF0"/>
+<rect x="12" y="0" width="3" height="400" fill="#FFFFFF"/>
+<rect x="56" y="32" width="104" height="28" rx="2" fill="#035CF0"/><text x="70" y="50.5" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.1" fill="#FFFFFF">RUBRIQUE</text>
+<rect x="174" y="32" width="320" height="28" rx="2" fill="#E3E9F2"/><text x="187" y="50.5" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="0.6" fill="#022150">ÉCHÉANCE · {&#x27;date&#x27;: datetime.date(2027…</text>
+<text x="912" y="50" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#92A2B6">L’Expertise Augmentée</text>
+<text x="56" y="114.0" font-family="Inter, system-ui, sans-serif" font-size="42" font-weight="800" fill="#FFFFFF">Conjoncture</text>
+<text x="56" y="148.0" font-family="Inter, system-ui, sans-serif" font-size="17.5" font-weight="400" fill="#E3E9F2">Dans quel environnement est-ce que je décide ?</text>
+<rect x="56.0" y="258" width="202.0" height="108" rx="3" fill="#E3E9F2" stroke="#035CF0" stroke-width="1.4"/><rect x="56.0" y="258" width="202.0" height="5" fill="#035CF0"/>
+<text x="74.0" y="312" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#022150">4</text>
+<text x="74.0" y="336" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#022150">calculateurs</text>
+<rect x="274.0" y="258" width="202.0" height="108" rx="3" fill="#022150" stroke="#92A2B6" stroke-width="1.4"/><rect x="274.0" y="258" width="202.0" height="5" fill="#035CF0"/>
+<text x="292.0" y="312" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">2</text>
+<text x="292.0" y="336" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#E3E9F2">fiches</text>
+<rect x="492.0" y="258" width="202.0" height="108" rx="3" fill="#022150" stroke="#92A2B6" stroke-width="1.4"/><rect x="492.0" y="258" width="202.0" height="5" fill="#035CF0"/>
+<text x="510.0" y="312" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">5</text>
+<text x="510.0" y="336" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#E3E9F2">constantes vérifiées</text>
+<rect x="710.0" y="258" width="202.0" height="108" rx="3" fill="#022150" stroke="#92A2B6" stroke-width="1.4"/><rect x="710.0" y="258" width="202.0" height="5" fill="#035CF0"/>
+<text x="728.0" y="312" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">1</text>
+<text x="728.0" y="336" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#E3E9F2">analyse</text>
 </svg>
