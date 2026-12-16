@@ -1268,13 +1268,144 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 @media (min-width: 52rem) {
   .carte.vedette:has(picture.carte-photo) { grid-template-columns: 24rem minmax(0, 1fr); align-items: center; }
 }
+
+/* ==========================================================================
+   Phase 2 : Une 16:9, vignettes fil, bannière rubrique, rail 2 colonnes,
+   barre d'actions, encart question et filtres rubriques (16/12/2026).
+   Charte V3.6 stricte : nuit, trajectoire, signal, brume, blanc.
+   ========================================================================== */
+
+/* Photo 16:9 à la Une et vignettes 16:9 dans le fil des analyses */
+.accueil .une-visuel:has(img[src$="photo.jpg"]) { width: min(100%, 34rem); }
+.accueil .une-visuel:has(img[src$="photo.jpg"]) picture { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; }
+.accueil .une-visuel:has(img[src$="photo.jpg"]) img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.accueil .fil-lignes li:has(.fil-photo) { grid-template-columns: 9rem minmax(0, 1fr) 11rem 160px; align-items: center; }
+.accueil .fil-photo { display: block; width: 160px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; border: 1px solid var(--brume); background: var(--brume); }
+.accueil .fil-photo picture, .accueil .fil-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.accueil .fil-photo img { transition: transform .35s ease; }
+.accueil .fil-photo:hover img { transform: scale(1.04); }
+
+/* Bannière 16:9 des pages Rubriques */
+.banniere-rubrique { margin: 1.2rem 0 2rem; max-width: 60rem; }
+.banniere-rubrique picture { display: block; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 8px; border: 1px solid var(--brume); background: var(--brume); }
+.banniere-rubrique img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+/* Encart question finale dans le corps d'article */
+.encart-question {
+  background: var(--blanc); border: 2px solid var(--trajectoire); border-radius: 6px;
+  padding: 1rem 1.25rem; margin: 1.5rem 0; max-width: 45rem;
+}
+.encart-question .encart-titre { color: var(--trajectoire); }
+.encart-question p:last-child { margin-bottom: 0; font-weight: 620; }
+
+/* Barre d'actions rapides d'article */
+.barre-outils-article {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .55rem;
+  margin: 1.2rem 0 1.4rem; padding: .75rem 0; border-bottom: 1px solid var(--brume);
+}
+.barre-outils-article .action-rapide, .rail-actions .action-rapide {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-height: 2.75rem; padding: .45rem .95rem; border-radius: var(--rayon);
+  font-size: .9rem; font-weight: 640; line-height: 1.25; text-decoration: none;
+  background: var(--blanc); color: var(--nuit); border: 1.5px solid var(--nuit);
+  cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.barre-outils-article .action-rapide:hover, .rail-actions .action-rapide:hover {
+  background: var(--nuit); color: var(--blanc); border-color: var(--nuit);
+}
+.barre-outils-article .action-outil {
+  background: var(--brume); color: var(--nuit); border-color: var(--trajectoire);
+}
+.barre-outils-article .action-outil:hover {
+  background: var(--trajectoire); color: var(--blanc); border-color: var(--trajectoire);
+}
+
+/* Mise en page 2 colonnes fluide des articles sur grand écran (>= 1080 px) */
+.article-grille { display: block; }
+.article-flux { min-width: 0; }
+.rail-article { min-width: 0; }
+.rail-article .rail-bloc { display: none; }
+.rail-titre {
+  font-size: .74rem; font-weight: 760; text-transform: uppercase; letter-spacing: .075em;
+  color: var(--trajectoire); margin: 0 0 .45rem;
+}
+.rail-decider {
+  background: var(--brume); color: var(--nuit); border-left: 3px solid var(--trajectoire);
+  border-radius: 0 6px 6px 0; padding: .9rem 1rem;
+}
+.rail-decider p:last-child { margin: 0; font-size: .92rem; line-height: 1.45; font-weight: 600; }
+.rail-outil {
+  background: var(--blanc); color: var(--nuit); border: 1px solid var(--signal);
+  border-radius: 6px; padding: .9rem 1rem;
+}
+.rail-outil a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .92rem; font-weight: 680; text-decoration: none; }
+.rail-outil a:hover { text-decoration: underline; }
+.rail-actions {
+  border-top: 1px solid var(--brume); padding-top: .9rem;
+  display: grid; gap: .5rem;
+}
+.rail-actions .action-rapide { width: 100%; justify-content: flex-start; font-size: .88rem; }
+
+@media (min-width: 67.5rem) {
+  main:has(.publication) { max-width: 76rem; }
+  .article-grille {
+    display: grid; grid-template-columns: minmax(0, 1fr) 18.5rem;
+    gap: clamp(2rem, 3.5vw, 3.2rem); align-items: start;
+  }
+  .article-grille > .article-flux { grid-column: 1; grid-row: 1; }
+  .article-grille > .rail-article {
+    grid-column: 2; grid-row: 1; position: sticky; top: 1.5rem;
+    display: grid; gap: 1rem; margin-top: 1.6rem;
+  }
+  .rail-article .rail-bloc { display: block; }
+  .rail-article .rail-actions { display: grid; }
+  .rail-article .plan-article {
+    flex-direction: column; flex-wrap: nowrap; gap: 0;
+    margin: 0; padding: .2rem 0 .2rem .95rem; border: 0; border-left: 2px solid var(--brume);
+  }
+  .rail-article .plan-article a {
+    font-size: .88rem; padding-block: .25rem; color: var(--nuit);
+  }
+  .rail-article .plan-article a:hover { color: var(--trajectoire); }
+}
+
+/* Filtre instantané par rubrique sur /publications/index.html */
+.filtres-rubriques {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+  margin: 1.1rem 0 1.4rem;
+}
+.filtres-rubriques button {
+  background: var(--blanc); color: var(--nuit); border: 1.5px solid var(--nuit);
+  border-radius: 999px; padding: .35rem .95rem; font-size: .9rem; font-weight: 640; min-height: 2.75rem;
+}
+.filtres-rubriques button:hover {
+  background: var(--brume); color: var(--nuit); border-color: var(--trajectoire);
+}
+.filtres-rubriques button[aria-pressed="true"] {
+  background: var(--nuit); color: var(--blanc); border-color: var(--nuit);
+}
+.filtres-rubriques .filtres-compteur {
+  margin: 0 0 0 auto; font-size: .9rem; font-weight: 600; color: var(--nuit);
+}
+
+@media (max-width: 60rem) {
+  .accueil .fil-lignes li:has(.fil-photo) { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .accueil .fil-photo { width: 100%; max-width: 22rem; margin-top: .45rem; }
+}
 @media (max-width: 47rem) {
-  .photo-une picture { border-radius: 6px; }
+  .photo-une picture, .banniere-rubrique picture { border-radius: 6px; }
   .synthese-article { padding: 1rem 1.1rem; }
   .reperes-cles { gap: .45rem 1rem; }
-  .encart-reserve, .encart-pratique { padding: .85rem 1rem; }
+  .encart-reserve, .encart-pratique, .encart-question { padding: .85rem 1rem; }
+  .barre-outils-article { gap: .45rem; }
+  .barre-outils-article .action-rapide { font-size: .86rem; padding: .4rem .75rem; }
+  .filtres-rubriques .filtres-compteur { width: 100%; margin: .25rem 0 0; }
 }
 @media print {
-  .progression-lecture { display: none !important; }
-  .synthese-article, .encart-reserve, .encart-pratique { break-inside: avoid; border: 1px solid var(--nuit); background: none; }
+  .entete, .pied, .plan-article, .rail-article, .barre-outils-article, .planches,
+  .lire-ensuite, .kit-client, .bloc, .retour-lecture, .progression-lecture, .filtres-rubriques { display: none !important; }
+  .article-grille { display: block; }
+  .photo-une picture { max-height: 14rem; }
+  .synthese-article, .encart-reserve, .encart-pratique, .encart-question, .photo-une { break-inside: avoid; }
+  .synthese-article, .encart-reserve, .encart-pratique, .encart-question { border: 1px solid var(--nuit); background: none; }
 }

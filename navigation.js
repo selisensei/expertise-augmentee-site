@@ -77,7 +77,7 @@
     filtrerOutils();
   }
   const archives = document.querySelector(".archives");
-  if (archives) {
+  if (archives && !document.querySelector(".filtres-rubriques")) {
     const cartes = Array.from(archives.children);
     const rubriques = new Set(cartes.map(c => c.dataset.rubrique));
     const label = element("label", "Rubrique ");
