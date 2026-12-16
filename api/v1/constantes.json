@@ -1019,6 +1019,142 @@
       "source_url": "https://eur-lex.europa.eu/eli/dir/2025/794/oj/fra",
       "source_titre": "EUR-Lex, Directive (UE) 2025/794 (report Omnibus « Stop-the-Clock »)",
       "verifie_le": "2026-12-11"
+    },
+    "ir_tranche_1_max": {
+      "libelle": "Impôt sur le revenu 2026 (revenus 2025) : plafond de la tranche à 0 %",
+      "valeur": 11600,
+      "unite": "€",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1419",
+      "source_titre": "Service-Public, Barème de l’impôt sur le revenu 2026 (revenus 2025)",
+      "verifie_le": "2026-12-16"
+    },
+    "ir_tranche_2_max": {
+      "libelle": "Impôt sur le revenu 2026 : plafond de la tranche à 11 %",
+      "valeur": 29579,
+      "unite": "€",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1419",
+      "source_titre": "Service-Public, Barème de l’impôt sur le revenu 2026 (revenus 2025)",
+      "verifie_le": "2026-12-16"
+    },
+    "ir_tranche_3_max": {
+      "libelle": "Impôt sur le revenu 2026 : plafond de la tranche à 30 %",
+      "valeur": 84577,
+      "unite": "€",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1419",
+      "source_titre": "Service-Public, Barème de l’impôt sur le revenu 2026 (revenus 2025)",
+      "verifie_le": "2026-12-16"
+    },
+    "ir_tranche_4_max": {
+      "libelle": "Impôt sur le revenu 2026 : plafond de la tranche à 41 % (45 % au-delà)",
+      "valeur": 181917,
+      "unite": "€",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1419",
+      "source_titre": "Service-Public, Barème de l’impôt sur le revenu 2026 (revenus 2025)",
+      "verifie_le": "2026-12-16"
+    },
+    "ir_abattement_10_min": {
+      "libelle": "Impôt sur le revenu 2026 : minimum de la déduction forfaitaire de 10 % sur les salaires",
+      "valeur": 509,
+      "unite": "€",
+      "source_url": "https://www.impots.gouv.fr/particulier/questions/comment-sont-pris-en-compte-mes-frais-professionnels",
+      "source_titre": "DGFiP, Frais professionnels et déduction forfaitaire de 10 %",
+      "verifie_le": "2026-12-16"
+    },
+    "ir_abattement_10_max": {
+      "libelle": "Impôt sur le revenu 2026 : plafond de la déduction forfaitaire de 10 % sur les salaires",
+      "valeur": 14555,
+      "unite": "€",
+      "source_url": "https://www.impots.gouv.fr/particulier/questions/comment-sont-pris-en-compte-mes-frais-professionnels",
+      "source_titre": "DGFiP, Frais professionnels et déduction forfaitaire de 10 %",
+      "verifie_le": "2026-12-16"
+    },
+    "ir_decote_seul": {
+      "libelle": "Impôt sur le revenu 2026 : forfait de décote (personne seule)",
+      "valeur": 897,
+      "unite": "€",
+      "source_url": "https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mon-impot-sur-le-revenu/comment-calculer-votre-impot-dapres-le-bareme-de-limpot-sur-le-revenu",
+      "source_titre": "Économie.gouv.fr, Barème et décote de l’impôt sur le revenu 2026",
+      "verifie_le": "2026-12-16"
+    },
+    "ir_decote_couple": {
+      "libelle": "Impôt sur le revenu 2026 : forfait de décote (couple soumis à imposition commune)",
+      "valeur": 1483,
+      "unite": "€",
+      "source_url": "https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mon-impot-sur-le-revenu/comment-calculer-votre-impot-dapres-le-bareme-de-limpot-sur-le-revenu",
+      "source_titre": "Économie.gouv.fr, Barème et décote de l’impôt sur le revenu 2026",
+      "verifie_le": "2026-12-16"
+    },
+    "ir_decote_taux": {
+      "libelle": "Impôt sur le revenu : taux appliqué à l’impôt brut dans la formule de décote",
+      "valeur": 45.25,
+      "unite": "%",
+      "source_url": "https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mon-impot-sur-le-revenu/comment-calculer-votre-impot-dapres-le-bareme-de-limpot-sur-le-revenu",
+      "source_titre": "Économie.gouv.fr, Barème et décote de l’impôt sur le revenu 2026",
+      "verifie_le": "2026-12-16"
+    },
+    "ir_plafond_demi_part": {
+      "libelle": "Impôt sur le revenu 2026 : plafonnement du quotient familial par demi-part supplémentaire",
+      "valeur": 1807,
+      "unite": "€",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1419",
+      "source_titre": "Service-Public, Quotient familial et barème 2026",
+      "verifie_le": "2026-12-16"
+    },
+    "smic_horaire_brut": {
+      "libelle": "Smic horaire brut (en vigueur depuis le 1er décembre 2026)",
+      "valeur": 12.51,
+      "unite": "€",
+      "source_url": "https://entreprendre.service-public.gouv.fr/actualites/A16528",
+      "source_titre": "Entreprendre.Service-Public, Smic au 1er décembre 2026 (décret n° 2026-1082)",
+      "verifie_le": "2026-12-08"
+    },
+    "smic_mensuel_brut": {
+      "libelle": "Smic mensuel brut pour 35 heures hebdomadaires (151,67 h)",
+      "valeur": 1897.35,
+      "unite": "€",
+      "source_url": "https://entreprendre.service-public.gouv.fr/actualites/A16528",
+      "source_titre": "Entreprendre.Service-Public, Smic au 1er décembre 2026 (décret n° 2026-1082)",
+      "verifie_le": "2026-12-08"
+    },
+    "pass_2027_annuel": {
+      "libelle": "Plafond annuel de la Sécurité sociale 2027 (PASS)",
+      "valeur": 48900,
+      "unite": "€",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A15386",
+      "source_titre": "Service-Public, Plafond de la Sécurité sociale 2027 (arrêté du 18 novembre 2026)",
+      "verifie_le": "2026-12-08"
+    },
+    "csg_crds_non_deductible": {
+      "libelle": "CSG non déductible (2,4 %) + CRDS (0,5 %) sur 98,25 % du salaire brut (jusqu’à 4 PASS)",
+      "valeur": 2.9,
+      "unite": "%",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2971",
+      "source_titre": "Service-Public, CSG et CRDS sur les revenus d’activité",
+      "verifie_le": "2026-12-16"
+    },
+    "tva_fin_rsi_date": {
+      "libelle": "Suppression du régime réel simplifié de TVA (RSI)",
+      "valeur": "2027-01-01",
+      "unite": "date",
+      "source_url": "https://www.impots.gouv.fr/professionnel/questions/suppression-du-regime-simplifie-de-tva-au-1er-janvier-2027",
+      "source_titre": "DGFiP, Suppression du régime simplifié de TVA au 1er janvier 2027",
+      "verifie_le": "2026-12-16"
+    },
+    "tva_ca3_trimestriel_seuil_n1": {
+      "libelle": "TVA 2027 : plafond de CA HT N-1 pour déclarer en CA3 trimestrielle (mensuelle au-delà)",
+      "valeur": 1000000,
+      "unite": "€",
+      "source_url": "https://www.impots.gouv.fr/professionnel/questions/suppression-du-regime-simplifie-de-tva-au-1er-janvier-2027",
+      "source_titre": "DGFiP, Suppression du régime simplifié de TVA au 1er janvier 2027",
+      "verifie_le": "2026-12-16"
+    },
+    "tva_ca3_trimestriel_seuil_n": {
+      "libelle": "TVA 2027 : plafond majoré de CA HT de l’année en cours pour la CA3 trimestrielle",
+      "valeur": 1100000,
+      "unite": "€",
+      "source_url": "https://www.impots.gouv.fr/professionnel/questions/suppression-du-regime-simplifie-de-tva-au-1er-janvier-2027",
+      "source_titre": "DGFiP, Suppression du régime simplifié de TVA au 1er janvier 2027",
+      "verifie_le": "2026-12-16"
     }
   }
 }

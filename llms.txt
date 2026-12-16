@@ -29,6 +29,9 @@
 - [Diagnostic AI Act et gouvernance IA en cabinet](https://expertise-augmentee.fr/outils/diagnostic-ai-act.html)
 - [Diagnostic CSRD et norme volontaire PME (VSME)](https://expertise-augmentee.fr/outils/diagnostic-csrd.html)
 - [Générateur de Clause IA et Charte interne pour cabinets](https://expertise-augmentee.fr/outils/generateur-clause-ia.html)
+- [Calculatrice Salaire Brut, Net, Coût Employeur et Impôt](https://expertise-augmentee.fr/outils/salaire-brut-net-employeur.html)
+- [Simulateur d’impôt sur le revenu 2026](https://expertise-augmentee.fr/outils/impot-revenu.html)
+- [Régime de TVA 2027 et fin du régime simplifié (RSI)](https://expertise-augmentee.fr/outils/regime-tva-2027.html)
 
 ## Repères de référence
 - [Diagnostic interactif Facture électronique 2027](https://expertise-augmentee.fr/reperes/diagnostic-facture-2027.html)
@@ -38,7 +41,7 @@
 - [Taux et barèmes officiels](https://expertise-augmentee.fr/reperes/taux-baremes.html)
 - [Glossaire du chiffre et du droit](https://expertise-augmentee.fr/glossaire.html)
 
-## Constantes suivies (92 valeurs vérifiées)
+## Constantes suivies (109 valeurs vérifiées)
 - `ai_act_art50_date` : 2026-08-02 date (vérifié le 2026-12-11)
 - `ai_act_formation_date` : 2025-02-02 date (vérifié le 2026-12-11)
 - `ai_act_interdictions_date` : 2025-02-02 date (vérifié le 2026-12-11)
@@ -53,6 +56,7 @@
 - `cac_seuil_bilan` : 5000000 € (vérifié le 2026-12-08)
 - `cac_seuil_ca` : 10000000 € (vérifié le 2026-12-08)
 - `cac_seuil_salaries` : 50 salariés (vérifié le 2026-12-08)
+- `csg_crds_non_deductible` : 2.9 % (vérifié le 2026-12-16)
 - `csrd_omnibus_salaries` : 1000 salariés (vérifié le 2026-12-11)
 - `csrd_seuil_bilan` : 25000000 € (vérifié le 2026-12-11)
 - `csrd_seuil_ca` : 50000000 € (vérifié le 2026-12-11)
@@ -63,7 +67,6 @@
 - `delai_max_jours` : 60 jours (vérifié le 2026-12-08)
 - `delai_periodique_jours` : 45 jours (vérifié le 2026-12-08)
 - `dividendes_abattement_bareme` : 40 % (vérifié le 2026-12-12)
-- `dividendes_csg_deductible` : 6.8 % (vérifié le 2026-12-12)
 
 ## Dernières analyses publiées
 - [Avocats : avoir une adresse sécurisée ne suffit pas, il faut l'utiliser.](https://expertise-augmentee.fr/publications/20261215-adresse-electronique-securisee-le-cnb-adopte-une.html) (2026-12-15T13:31:50.353000+01:00 · Profession et déontologie)
