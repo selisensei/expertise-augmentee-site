@@ -1163,3 +1163,118 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
   .test-concerne .parcours { display: none; }
   .test-concerne ol[hidden], .test-concerne .sinon[hidden] { display: block; }
 }
+
+/* ==========================================================================
+   Structure éditoriale des articles et photos 16:9 (16/12/2026).
+   Palette stricte V3.6 : nuit, trajectoire, signal, brume, blanc, police Inter.
+   ========================================================================== */
+.progression-lecture { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--brume); z-index: 40; pointer-events: none; }
+.progression-lecture span { display: block; width: 100%; height: 100%; background: var(--trajectoire); transform-origin: left center; transform: scaleX(0); }
+
+.publication .ouverture.ouverture-article { display: block; margin-bottom: 1.4rem; }
+.publication .ouverture-article header .pastille-rubrique {
+  display: inline-flex; align-items: center; padding: .28rem .8rem; border-radius: 999px;
+  background: var(--brume); color: var(--trajectoire); font-size: .78rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .07em; margin: 0 0 .9rem;
+}
+.publication .ouverture-article header .pastille-rubrique a { color: inherit; text-decoration: none; }
+.publication .ouverture-article header .pastille-rubrique a:hover { text-decoration: underline; }
+.publication .ouverture-article h1 {
+  font-size: clamp(2rem, 4.3vw, 3.45rem); font-weight: 800; line-height: 1.07; letter-spacing: -.042em;
+  max-width: 24ch; margin: 0 0 .95rem;
+}
+.publication .ouverture-article .chapo {
+  font-size: clamp(1.1rem, 1.55vw, 1.34rem); line-height: 1.52; max-width: 62ch; margin: 0 0 1.1rem;
+}
+.bandeau-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.3rem;
+  padding: .75rem 0; border-top: 1px solid var(--brume); border-bottom: 1px solid var(--brume);
+  font-size: .88rem; color: var(--nuit);
+}
+.publication .ouverture-article .bandeau-meta p { margin: 0; max-width: none; font-size: .88rem; line-height: 1.45; }
+.bandeau-meta .meta-preuve { font-weight: 600; }
+.bandeau-meta .meta-ia { color: var(--nuit); }
+
+.photo-une { margin: 1.5rem 0 0; }
+.photo-une picture {
+  display: block; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 8px;
+  border: 1px solid var(--brume); background: var(--brume);
+}
+.photo-une img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.photo-une figcaption { margin-top: .55rem; font-size: .84rem; line-height: 1.45; color: var(--nuit); }
+
+.synthese-article {
+  background: var(--brume); border-left: 5px solid var(--trajectoire); border-radius: 0 8px 8px 0;
+  padding: clamp(1.2rem, 3vw, 1.85rem); margin: 1.6rem 0 2.2rem;
+}
+.synthese-article > .kicker { margin: 0 0 .5rem; }
+.publication .synthese-article .decider { background: none; border: 0; padding: 0; margin: .35rem 0 0; border-radius: 0; }
+.publication .synthese-article .decider h2 {
+  font-size: .82rem; color: var(--trajectoire); text-transform: uppercase; letter-spacing: .07em; margin: 0 0 .35rem;
+}
+.publication .synthese-article .decider p {
+  font: 640 clamp(1.2rem, 1.8vw, 1.5rem)/1.36 var(--titre); letter-spacing: -.018em; max-width: 58ch; margin: 0;
+}
+.reperes-cles {
+  list-style: none; padding: .95rem 0 0; margin: 1.1rem 0 0; border-top: 1px solid var(--signal);
+  display: flex; flex-wrap: wrap; gap: .5rem 1.8rem; max-width: none; font-size: .9rem;
+}
+.reperes-cles li { margin: 0; max-width: none; }
+.reperes-cles a { color: var(--nuit); font-weight: 660; }
+
+.analyse-corps { margin: 2rem 0 2.4rem; }
+.analyse-corps > h2.kicker { margin: 0 0 .85rem; }
+.publication .analyse-corps .corps { margin-block: 0; max-width: 45rem; }
+.publication .analyse-corps .corps > p:first-child { font-size: clamp(1.07rem, 1.45vw, 1.23rem); font-weight: 400; line-height: 1.74; letter-spacing: 0; }
+.publication .analyse-corps .corps p.lead {
+  font-size: clamp(1.18rem, 1.65vw, 1.38rem); font-weight: 600; line-height: 1.55; letter-spacing: -.012em; margin-bottom: 1.25rem;
+}
+.encart-reserve {
+  background: var(--brume); border-left: 4px solid var(--nuit); border-radius: 0 6px 6px 0;
+  padding: 1rem 1.25rem; margin: 1.4rem 0; max-width: 45rem;
+}
+.encart-pratique {
+  background: var(--blanc); border: 1px solid var(--signal); border-left: 4px solid var(--trajectoire); border-radius: 0 6px 6px 0;
+  padding: 1rem 1.25rem; margin: 1.4rem 0; max-width: 45rem;
+}
+.encart-titre {
+  font-size: .78rem; font-weight: 760; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--trajectoire); margin: 0 0 .45rem;
+}
+.encart-reserve .encart-titre { color: var(--nuit); }
+.encart-reserve p:last-child, .encart-pratique p:last-child,
+.encart-reserve ul:last-child, .encart-pratique ul:last-child { margin-bottom: 0; }
+
+.action-cabinet { border-top: 2px solid var(--nuit); padding-top: 1.4rem; margin: 2.4rem 0; }
+.action-cabinet > .kicker { margin: 0 0 .9rem; }
+.action-cabinet .test-concerne { margin-top: 0; }
+.action-cabinet .outil-carte {
+  background: var(--brume); border-radius: 6px; padding: 1.1rem 1.35rem; margin: 1.4rem 0 0; max-width: 46rem;
+}
+.action-cabinet .outil-carte h2 { font-size: var(--step-1); margin: 0 0 .45rem; }
+.action-cabinet .outil-carte .outil-lie { margin: 0; }
+.action-cabinet .outil-carte .outil-lie a { color: var(--nuit); font-weight: 700; }
+.action-cabinet .renvois-action { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.1rem; }
+.action-cabinet .renvois-action p { margin: 0; }
+
+/* Cartes 16:9 avec photo éditoriale */
+.grille .carte:not(.vedette) picture.carte-photo { aspect-ratio: 16 / 9; border-radius: 6px; }
+.grille .carte:not(.vedette) picture.carte-photo img { object-fit: cover; object-position: center; }
+.carte.vedette picture.carte-photo {
+  display: block; max-width: 26rem; aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: 6px; border: 1px solid var(--brume);
+}
+.carte.vedette picture.carte-photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center; }
+@media (min-width: 52rem) {
+  .carte.vedette:has(picture.carte-photo) { grid-template-columns: 24rem minmax(0, 1fr); align-items: center; }
+}
+@media (max-width: 47rem) {
+  .photo-une picture { border-radius: 6px; }
+  .synthese-article { padding: 1rem 1.1rem; }
+  .reperes-cles { gap: .45rem 1rem; }
+  .encart-reserve, .encart-pratique { padding: .85rem 1rem; }
+}
+@media print {
+  .progression-lecture { display: none !important; }
+  .synthese-article, .encart-reserve, .encart-pratique { break-inside: avoid; border: 1px solid var(--nuit); background: none; }
+}

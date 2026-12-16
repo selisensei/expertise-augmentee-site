@@ -1,18 +1,43 @@
-/* Lecture à la demande. Seules les voix locales déclarées par le navigateur sont éligibles. */
+/* Barre de progression de lecture et lecture audio locale à la demande.
+   DOM pur, zéro stockage, zéro réseau ; seules les voix locales du navigateur sont éligibles. */
 (function () {
   "use strict";
   var article = document.querySelector("article.publication");
+  if (!article) { return; }
+
+  /* Barre de progression discrète en haut de l'écran pendant la lecture de l'article. */
+  var barre = document.createElement("div");
+  var curseur = document.createElement("span");
+  barre.className = "progression-lecture";
+  barre.setAttribute("aria-hidden", "true");
+  barre.appendChild(curseur);
+  if (document.body.firstChild) {
+    document.body.insertBefore(barre, document.body.firstChild);
+  } else {
+    document.body.appendChild(barre);
+  }
+  function majProgression() {
+    var rect = article.getBoundingClientRect();
+    var total = article.offsetHeight - window.innerHeight;
+    var ratio = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+    curseur.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+  }
+  window.addEventListener("scroll", majProgression, { passive: true });
+  window.addEventListener("resize", majProgression, { passive: true });
+  majProgression();
+
   var synth = window.speechSynthesis;
-  if (!article || !synth || !window.SpeechSynthesisUtterance) { return; }
+  if (!synth || !window.SpeechSynthesisUtterance) { return; }
   var controls = document.createElement("div"), play = document.createElement("button");
   var note = document.createElement("span");
   controls.className = "ecoute";
   note.setAttribute("role", "status");
   play.type = "button";
   play.textContent = "Écouter l’article";
-  controls.append(play,note);
+  controls.append(play, note);
   controls.hidden = true;
-  article.querySelector("header").after(controls);
+  var header = article.querySelector("header");
+  if (header) { header.after(controls); }
   var voice, active;
   function detect() {
     voice = synth.getVoices().find(function (v) { return v.localService && /^fr([-_]|$)/i.test(v.lang); });
