@@ -1055,6 +1055,15 @@ main:has(.accueil) .suite-edition p:has(.suivre) { grid-column: 2; grid-row: 1 /
 .passeport code, .integrer-cabinet code { font-size: .88rem; }
 .kit-client textarea, .integrer-cabinet textarea { width: 100%; font: 400 .9rem/1.45 var(--corps); color: var(--nuit); background: var(--brume); border: 1px solid var(--signal); border-radius: var(--rayon); padding: .75rem; margin-block: .6rem; }
 .kit-client button, .integrer-cabinet button { margin-bottom: .75rem; }
+.actions-calcul { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-block: 1rem; }
+.actions-calcul button.secondaire { background: var(--blanc); color: var(--nuit); border: 2px solid var(--nuit); }
+@media (hover: hover) { .actions-calcul button.secondaire:hover { background: var(--brume); } }
+.quiz-carte { border-top: 2px solid var(--nuit); padding-block: 1.2rem; margin-block: 1rem; }
+.quiz-carte .quiz-boutons { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: .8rem; }
+.quiz-carte .quiz-reponse { background: var(--brume); border-left: 4px solid var(--trajectoire); padding: .9rem 1.1rem; margin-top: .8rem; }
+.quiz-bilan { background: var(--nuit); color: var(--blanc); padding: 1.4rem 1.6rem; margin-block: 1.6rem; }
+.quiz-bilan h2, .quiz-bilan p { color: var(--blanc); }
+.quiz-bilan button { background: var(--blanc); color: var(--nuit); border: 2px solid var(--blanc); }
 html.mode-embed header.entete, html.mode-embed footer.pied, html.mode-embed .ariane, html.mode-embed .integrer-cabinet, html.mode-embed .saut { display: none; }
 html.mode-embed main { border-top: 0; padding-top: .75rem; }
 

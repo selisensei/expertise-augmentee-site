@@ -62,6 +62,26 @@
     };
   }
 
+  function courrierMiseEnDemeure(p, r) {
+    var deb = p.debut ? p.debut.split("-").reverse().join("/") : "[date de départ]";
+    var fin = p.fin ? p.fin.split("-").reverse().join("/") : "[date d’arrêté]";
+    var detail = r.lignes.map(function (g) {
+      return "- " + libelleSemestre(g.semestre) + " (" + g.jours + " j) : taux légal " + EA.pct(g.taux) + " -> " + EA.euros(g.montant);
+    }).join("\n");
+    return [
+      "Objet : Décompte des intérêts au taux légal et mise en demeure — dossier [RÉFÉRENCE]",
+      "",
+      "Madame, Monsieur,",
+      "",
+      "En application de l’article 1231-6 du Code civil et de l’article L313-2 du Code monétaire et financier, la somme principale de " + EA.euros(p.montant) + " porte intérêts au taux légal du " + deb + " au " + fin + " (" + r.jours + " jour" + (r.jours > 1 ? "s" : "") + ") selon le décompte suivant :",
+      detail,
+      "",
+      "Total des intérêts arrêtés au " + fin + " : " + EA.euros(r.interets) + ", portant la créance totale à " + EA.euros(p.montant + r.interets) + " (hors éventuelle majoration de 5 points après décision exécutoire).",
+      "",
+      "Modèle indicatif généré localement sur expertise-augmentee.fr (à vérifier selon la qualité du créancier et le titre)."
+    ].join("\n");
+  }
+
   function rendre(r, p) {
     var zone = document.getElementById("resultat-contenu"), h = "";
     if (r.erreur) { h = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>"; }
@@ -78,6 +98,23 @@
       r.alertes.forEach(function (a) { h += "<p class=\"alerte\">" + a + "</p>"; });
     }
     zone.innerHTML = h;
+    if (!r.erreur && r.jours > 0 && p) {
+      var det = document.createElement("details");
+      det.className = "kit-client";
+      var sum = document.createElement("summary");
+      sum.textContent = "Générer le décompte de mise en demeure pré-rempli";
+      var ta = document.createElement("textarea");
+      ta.id = "courrier-interets";
+      ta.rows = 11;
+      ta.setAttribute("aria-label", "Décompte de mise en demeure pré-rempli");
+      ta.value = courrierMiseEnDemeure(p, r);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-copier-cible", "courrier-interets");
+      btn.textContent = "Copier le décompte";
+      det.append(sum, ta, btn);
+      zone.appendChild(det);
+    }
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();
@@ -91,5 +128,5 @@
       rendre(calculer(p), p);
     });
   });
-  window.EA_INTERETS = { calculer: calculer };
+  window.EA_INTERETS = { calculer: calculer, courrierMiseEnDemeure: courrierMiseEnDemeure };
 })();

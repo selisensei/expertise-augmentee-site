@@ -89,7 +89,32 @@
     };
   }
 
-  function rendre(r) {
+  function courrierRelance(p, r) {
+    var ech = p.echeance ? p.echeance.split("-").reverse().join("/") : "[date d’échéance]";
+    var pay = p.paiement ? p.paiement.split("-").reverse().join("/") : "[date du jour]";
+    var detailTaux = r.lignes.map(function (g) {
+      return "- " + libelleSemestre(g.semestre) + " (" + g.jours + " j) : taux annuel " + EA.pct(g.taux) + " -> " + EA.euros(g.montant);
+    }).join("\n");
+    return [
+      "Objet : Mise en demeure de régler une facture impayée — facture n° [RÉFÉRENCE]",
+      "",
+      "Madame, Monsieur,",
+      "",
+      "Sauf erreur ou omission, la facture n° [RÉFÉRENCE] d’un montant de " + EA.euros(p.montant) + ", arrivée à échéance le " + ech + ", demeure impayée à la date du " + pay + " (soit " + r.jours + " jour" + (r.jours > 1 ? "s" : "") + " de retard).",
+      "",
+      "Conformément aux articles L441-10 et D441-5 du Code de commerce, ce retard entraîne de plein droit, sans qu’un rappel soit nécessaire :",
+      detailTaux,
+      "- Indemnité forfaitaire pour frais de recouvrement : " + EA.euros(r.indemnite) + " (non soumise à la TVA).",
+      "",
+      "Total des pénalités et indemnité exigibles à ce jour : " + EA.euros(r.total) + " (en sus du principal de " + EA.euros(p.montant) + ", soit " + EA.euros(p.montant + r.total) + " au total).",
+      "",
+      "À défaut de règlement sous 8 jours à compter de la réception de la présente, le dossier sera transmis pour recouvrement contentieux.",
+      "",
+      "Modèle indicatif généré localement sur expertise-augmentee.fr (à adapter à vos conditions générales de vente)."
+    ].join("\n");
+  }
+
+  function rendre(r, p) {
     var zone = document.getElementById("resultat-contenu"), h = "";
     if (r.erreur) { h = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>"; }
     else if (r.jours === 0) { h = "<p>Aucun retard" + NNBSP + ": le paiement est intervenu au plus tard à l’échéance.</p>"; }
@@ -106,6 +131,23 @@
       r.alertes.forEach(function (a) { h += "<p class=\"alerte\">" + a + "</p>"; });
     }
     zone.innerHTML = h;
+    if (!r.erreur && r.jours > 0 && p) {
+      var det = document.createElement("details");
+      det.className = "kit-client";
+      var sum = document.createElement("summary");
+      sum.textContent = "Générer le modèle de relance / mise en demeure pré-rempli";
+      var ta = document.createElement("textarea");
+      ta.id = "courrier-penalites";
+      ta.rows = 12;
+      ta.setAttribute("aria-label", "Modèle de mise en demeure pré-rempli");
+      ta.value = courrierRelance(p, r);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-copier-cible", "courrier-penalites");
+      btn.textContent = "Copier le courrier";
+      det.append(sum, ta, btn);
+      zone.appendChild(det);
+    }
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();
@@ -124,8 +166,8 @@
       e.preventDefault();
       var p = lireParametres();
       if (p.mode === "contrat" && !(p.tauxContrat >= 0)) { rendre({ erreur: "Indiquez le taux prévu au contrat." }); return; }
-      rendre(calculer(p));
+      rendre(calculer(p), p);
     });
   });
-  window.EA_PENALITES = { calculer: calculer };
+  window.EA_PENALITES = { calculer: calculer, courrierRelance: courrierRelance };
 })();

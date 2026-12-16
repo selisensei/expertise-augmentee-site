@@ -1,0 +1,133 @@
+(function () {
+  "use strict";
+  var EA = window.EA;
+
+  function dateConstante(cle, repli) {
+    try {
+      var d = window.EA_DONNEES;
+      if (d && d.constantes && d.constantes[cle]) { return d.constantes[cle].valeur; }
+    } catch (_e) {}
+    return repli;
+  }
+
+  var CADRES = {
+    ec: {
+      titreClause: "Clause « Recours encadré à l’intelligence artificielle » (Lettre de mission — Expertise comptable)",
+      support: "la présente lettre de mission",
+      secret: "le secret professionnel régi par l’ordonnance n° 45-2138 du 19 septembre 1945 et le code de déontologie des professionnels de l’expertise comptable",
+      responsabilite: "L’expert-comptable demeure seul responsable des travaux, déclarations et conseils délivrés au client."
+    },
+    avocat: {
+      titreClause: "Clause « Assistance par outils d’intelligence artificielle » (Convention d’honoraires — Avocat)",
+      support: "la présente convention d’honoraires",
+      secret: "le secret professionnel absolu prévu par l’article 66-5 de la loi n° 71-1130 du 31 décembre 1971 et le Règlement intérieur national (RIN)",
+      responsabilite: "L’avocat conserve l’entière maîtrise intellectuelle, la vérification des références jurisprudentielles et la responsabilité déontologique des actes et consultations."
+    },
+    daf: {
+      titreClause: "Annexe contractuelle « Gouvernance IA et sécurité des données financières » (Direction financière)",
+      support: "le présent contrat de prestation",
+      secret: "la confidentialité stricte des données comptables, fiscales, bancaires et de paie ainsi que le RGPD (règlement UE 2016/679)",
+      responsabilite: "Toute sortie produite avec assistance IA fait l’objet d’une revue humaine documentée par la direction financière avant validation comptable ou réglementaire."
+    }
+  };
+
+  function generer(p) {
+    var cadre = CADRES[p.metier] || CADRES.ec;
+    var dForm = EA ? EA.dateTexte(dateConstante("ai_act_formation_date", "2025-02-02")) : "2 février 2025";
+    var dInterdit = EA ? EA.dateTexte(dateConstante("ai_act_interdictions_date", "2025-02-02")) : "2 février 2025";
+    var dArt50 = EA ? EA.dateTexte(dateConstante("ai_act_art50_date", "2026-08-02")) : "2 août 2026";
+
+    var blocDonnees = {
+      anonymise: "Aucune donnée nominative, aucun numéro SIREN, NIR ou élément permettant d’identifier le client ou ses salariés n’est saisi dans un système d’IA sans anonymisation préalable complète.",
+      dpa: "Lorsque des pièces ou données de dossier sont traitées, le recours est strictement limité à des outils professionnels couverts par un contrat de sous-traitance RGPD (article 28) garantissant contractuellement l’absence de réutilisation et de réentraînement des modèles sur les données confiées.",
+      local: "Les traitements assistés par IA sont exécutés exclusivement sur une infrastructure locale ou un environnement cloud souverain dédié, sans transfert vers des services grand public."
+    }[p.donnees] || "";
+
+    var blocHeb = p.hebergement === "ue"
+      ? "Les données traitées par les outils habilités sont hébergées exclusivement au sein de l’Union européenne."
+      : "Les données sont hébergées au sein de l’Union européenne ou, à défaut, encadrées par les clauses contractuelles types (CCT) de la Commission européenne et une évaluation de transfert.";
+
+    var blocTransp = p.transparence === "mention"
+      ? "Conformément aux obligations de transparence issues de l’article 50 du règlement (UE) 2024/1689 (en vigueur depuis le " + dArt50 + "), toute synthèse ou note préparée avec assistance IA porte une mention explicite d’usage d’IA après relecture humaine."
+      : "Tous les livrables remis au client font l’objet d’une révision humaine systématique et d’une responsabilité professionnelle complète ; sur simple demande, le client est informé des catégories d’outils d’assistance utilisés (article 50 du règlement (UE) 2024/1689, en vigueur depuis le " + dArt50 + ").";
+
+    var clause = [
+      cadre.titreClause,
+      "",
+      "1. Périmètre d’usage — Dans le cadre de l’exécution de " + cadre.support + ", le cabinet / l’entreprise peut recourir à des outils d’assistance fondés sur l’intelligence artificielle (recherche documentaire, structuration de synthèses, contrôles de cohérence, pré-classement de pièces), à l’exclusion de toute décision automatisée sans contrôle humain.",
+      "",
+      "2. Secret professionnel et protection des données — L’utilisation de ces outils respecte " + cadre.secret + ". " + blocDonnees + " " + blocHeb,
+      "",
+      "3. Supervision humaine et transparence — " + cadre.responsabilite + " " + blocTransp,
+      "",
+      "4. Maîtrise de l’IA — Conformément à l’article 4 du règlement (UE) 2024/1689 (en vigueur depuis le " + dForm + "), les collaborateurs habilités sont formés aux limites, risques d’erreur factuelle et règles de vérification propres aux systèmes d’IA.",
+      "",
+      "Texte indicatif généré localement sur expertise-augmentee.fr — à relire et adapter avant signature."
+    ].join("\n");
+
+    var charte = [
+      "TRAME DE CHARTE INTERNE D’USAGE DE L’IA",
+      "",
+      "1. Outils autorisés : seuls les outils validés par la direction et inscrits au registre interne des usages IA peuvent être utilisés. Tout compte personnel ou service grand public gratuit est interdit pour les dossiers.",
+      "2. Pratiques prohibées (AI Act art. 5, en vigueur depuis le " + dInterdit + ") : toute reconnaissance des émotions au travail, notation sociale ou catégorisation biométrique sensible est strictement interdite.",
+      "3. Règle sur les données : " + blocDonnees + " " + blocHeb,
+      "4. Contrôle humain obligatoire : aucune citation légale, référence jurisprudentielle, montant ou date généré par une IA ne peut être repris sans vérification directe dans la source officielle (Légifrance, BOFiP, Urssaf, pièce comptable).",
+      "5. Formation et traçabilité (AI Act art. 4, en vigueur depuis le " + dForm + ") : chaque utilisateur suit la session annuelle de sensibilisation (limites, biais, confidentialité) et signale immédiatement tout incident de saisie au référent IA / DPO.",
+      "",
+      "Trame indicative générée localement sur expertise-augmentee.fr — à adapter à votre organisation."
+    ].join("\n");
+
+    return { titreClause: cadre.titreClause, clause: clause, charte: charte };
+  }
+
+  function lireParametres() {
+    return {
+      metier: document.getElementById("metier").value,
+      donnees: document.getElementById("donnees").value,
+      hebergement: document.getElementById("hebergement").value,
+      transparence: document.getElementById("transparence").value
+    };
+  }
+
+  function rendre(r) {
+    var zone = document.getElementById("resultat-contenu");
+    zone.replaceChildren();
+
+    function bloc(titre, id, texte, labelBtn) {
+      var wrap = document.createElement("div");
+      wrap.className = "kit-client";
+      var h3 = document.createElement("h3");
+      h3.textContent = titre;
+      var ta = document.createElement("textarea");
+      ta.id = id;
+      ta.rows = 12;
+      ta.setAttribute("aria-label", titre);
+      ta.value = texte;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-copier-cible", id);
+      btn.textContent = labelBtn;
+      wrap.append(h3, ta, btn);
+      return wrap;
+    }
+
+    zone.append(
+      bloc(r.titreClause, "clause-ia-texte", r.clause, "Copier la clause"),
+      bloc("Trame de charte interne collaborateurs", "charte-ia-texte", r.charte, "Copier la charte interne")
+    );
+    var res = document.getElementById("resultat");
+    res.hidden = false;
+    res.focus();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var form = document.getElementById("formulaire");
+    if (!form) { return; }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      rendre(generer(lireParametres()));
+    });
+  });
+
+  window.EA_CLAUSE_IA = { generer: generer };
+})();
