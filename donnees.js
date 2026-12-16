@@ -1,8 +1,8 @@
 // Généré depuis donnees.json : ne pas modifier à la main.
 window.EA_DONNEES = {
   "meta": {
-    "verifie_le": "2026-12-08",
-    "verifie_le_texte": "8 décembre 2026",
+    "verifie_le": "2026-12-16",
+    "verifie_le_texte": "16 décembre 2026",
     "note": "Source unique des constantes du site. Après modification, régénérer donnees.js (voir LISEZMOI.md)."
   },
   "constantes": {
