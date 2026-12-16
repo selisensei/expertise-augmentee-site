@@ -1156,6 +1156,162 @@ window.EA_DONNEES = {
       "source_url": "https://www.impots.gouv.fr/professionnel/questions/suppression-du-regime-simplifie-de-tva-au-1er-janvier-2027",
       "source_titre": "DGFiP, Suppression du régime simplifié de TVA au 1er janvier 2027",
       "verifie_le": "2026-12-16"
+    },
+    "seuil_social_11": {
+      "libelle": "Seuil d’effectif social : mise en place du CSE et forfait social sur la prévoyance",
+      "valeur": 11,
+      "unite": "salariés",
+      "texte": "11 salariés",
+      "precision": "Effectif moyen annuel apprécié selon l’article L130-1 du Code de la sécurité sociale ; le CSE est mis en place si le seuil de 11 salariés est atteint pendant 12 mois consécutifs.",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F24332",
+      "source_titre": "Entreprendre.Service-Public, Franchissement des seuils d’effectif",
+      "verifie_le": "2026-12-16"
+    },
+    "seuil_social_20": {
+      "libelle": "Seuil d’effectif social : obligation d’emploi des travailleurs handicapés (OETH 6 %)",
+      "valeur": 20,
+      "unite": "salariés",
+      "texte": "20 salariés",
+      "precision": "Soumis à la règle de neutralisation de 5 années civiles consécutives (article L130-1 du Code de la sécurité sociale).",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F24332",
+      "source_titre": "Entreprendre.Service-Public, Franchissement des seuils d’effectif",
+      "verifie_le": "2026-12-16"
+    },
+    "seuil_social_50": {
+      "libelle": "Seuil d’effectif social : FNAL 0,50 %, PEEC, règlement intérieur, BDESE et index égalité F/H",
+      "valeur": 50,
+      "unite": "salariés",
+      "texte": "50 salariés",
+      "precision": "Déclenche les attributions étendues du CSE, la participation aux résultats, la PEEC (Action Logement), le FNAL à 0,50 %, le règlement intérieur et l’index égalité professionnelle.",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F24332",
+      "source_titre": "Entreprendre.Service-Public, Franchissement des seuils d’effectif",
+      "verifie_le": "2026-12-16"
+    },
+    "seuil_social_250": {
+      "libelle": "Seuil d’effectif social : référent harcèlement, bilan GES et seuil grande entreprise",
+      "valeur": 250,
+      "unite": "salariés",
+      "texte": "250 salariés",
+      "precision": "Seuil de grande entreprise au sens de l’article D230-1 du Code de commerce (combiné au bilan et au chiffre d’affaires) et d’obligations RH et extra-financières renforcées.",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F24332",
+      "source_titre": "Entreprendre.Service-Public, Franchissement des seuils d’effectif",
+      "verifie_le": "2026-12-16"
+    },
+    "seuil_social_gel_annees": {
+      "libelle": "Règle de neutralisation des seuils d’effectif (gel PACTE)",
+      "valeur": 5,
+      "unite": "ans",
+      "texte": "5 années civiles consécutives",
+      "precision": "Le franchissement à la hausse d’un seuil d’effectif n’est pris en compte que lorsqu’il est atteint ou dépassé pendant 5 années civiles consécutives (article L130-1, II du Code de la sécurité sociale).",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038589919",
+      "source_titre": "Légifrance, Code de la sécurité sociale, article L130-1",
+      "verifie_le": "2026-12-16"
+    },
+    "micro_plafond_ventes": {
+      "libelle": "Micro-entreprise : plafond annuel de chiffre d’affaires HT (ventes de marchandises et hébergement)",
+      "valeur": 188700,
+      "unite": "€",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F32353",
+      "source_titre": "Entreprendre.Service-Public, Régime fiscal de la micro-entreprise",
+      "verifie_le": "2026-12-16"
+    },
+    "micro_plafond_services": {
+      "libelle": "Micro-entreprise : plafond annuel de chiffre d’affaires HT (prestations de services BIC et BNC)",
+      "valeur": 77700,
+      "unite": "€",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F32353",
+      "source_titre": "Entreprendre.Service-Public, Régime fiscal de la micro-entreprise",
+      "verifie_le": "2026-12-16"
+    },
+    "micro_abattement_ventes": {
+      "libelle": "Micro-BIC ventes de marchandises : abattement forfaitaire pour frais professionnels",
+      "valeur": 71,
+      "unite": "%",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F32353",
+      "source_titre": "Entreprendre.Service-Public, Régime fiscal de la micro-entreprise",
+      "verifie_le": "2026-12-16"
+    },
+    "micro_abattement_services": {
+      "libelle": "Micro-BIC prestations de services : abattement forfaitaire pour frais professionnels",
+      "valeur": 50,
+      "unite": "%",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F32353",
+      "source_titre": "Entreprendre.Service-Public, Régime fiscal de la micro-entreprise",
+      "verifie_le": "2026-12-16"
+    },
+    "micro_abattement_bnc": {
+      "libelle": "Micro-BNC (professions libérales) : abattement forfaitaire pour frais professionnels",
+      "valeur": 34,
+      "unite": "%",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F32353",
+      "source_titre": "Entreprendre.Service-Public, Régime fiscal de la micro-entreprise",
+      "verifie_le": "2026-12-16"
+    },
+    "micro_abattement_min": {
+      "libelle": "Micro-entreprise : montant minimum de l’abattement forfaitaire annuel",
+      "valeur": 305,
+      "unite": "€",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F32353",
+      "source_titre": "Entreprendre.Service-Public, Régime fiscal de la micro-entreprise",
+      "verifie_le": "2026-12-16"
+    },
+    "micro_vl_ventes": {
+      "libelle": "Versement libératoire de l’impôt sur le revenu : taux pour les ventes de marchandises (BIC)",
+      "valeur": 1,
+      "unite": "%",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23267",
+      "source_titre": "Entreprendre.Service-Public, Versement libératoire de l’impôt sur le revenu",
+      "verifie_le": "2026-12-16"
+    },
+    "micro_vl_services": {
+      "libelle": "Versement libératoire de l’impôt sur le revenu : taux pour les prestations de services (BIC)",
+      "valeur": 1.7,
+      "unite": "%",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23267",
+      "source_titre": "Entreprendre.Service-Public, Versement libératoire de l’impôt sur le revenu",
+      "verifie_le": "2026-12-16"
+    },
+    "micro_vl_bnc": {
+      "libelle": "Versement libératoire de l’impôt sur le revenu : taux pour les activités libérales (BNC)",
+      "valeur": 2.2,
+      "unite": "%",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23267",
+      "source_titre": "Entreprendre.Service-Public, Versement libératoire de l’impôt sur le revenu",
+      "verifie_le": "2026-12-16"
+    },
+    "cession_abattement_retraite": {
+      "libelle": "Cession de titres par un dirigeant partant à la retraite : abattement fixe (article 150-0 D ter du CGI)",
+      "valeur": 500000,
+      "unite": "€",
+      "precision": "Applicable sous conditions au gain net soumis à l’impôt sur le revenu (au PFU comme au barème progressif), hors prélèvements sociaux.",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049022634",
+      "source_titre": "Légifrance, Code général des impôts, article 150-0 D ter",
+      "verifie_le": "2026-12-16"
+    },
+    "cession_abattement_2_ans": {
+      "libelle": "Plus-value mobilière au barème progressif (titres acquis avant 2018) : abattement de droit commun entre 2 et 8 ans",
+      "valeur": 50,
+      "unite": "%",
+      "source_url": "https://www.impots.gouv.fr/particulier/les-cessions-mobilieres",
+      "source_titre": "DGFiP, Imposition des plus-values de cessions mobilières",
+      "verifie_le": "2026-12-16"
+    },
+    "cession_abattement_8_ans": {
+      "libelle": "Plus-value mobilière au barème progressif (titres acquis avant 2018) : abattement de droit commun à partir de 8 ans",
+      "valeur": 65,
+      "unite": "%",
+      "source_url": "https://www.impots.gouv.fr/particulier/les-cessions-mobilieres",
+      "source_titre": "DGFiP, Imposition des plus-values de cessions mobilières",
+      "verifie_le": "2026-12-16"
+    },
+    "cession_abattement_pme_8_ans": {
+      "libelle": "Plus-value mobilière au barème progressif (titres de PME de moins de 10 ans acquis avant 2018) : abattement renforcé à partir de 8 ans",
+      "valeur": 85,
+      "unite": "%",
+      "precision": "50 % entre 1 et 4 ans, 65 % entre 4 et 8 ans, 85 % à partir de 8 ans (article 150-0 D, 1 quater du CGI). Non cumulable avec l’abattement fixe de 500 000 €.",
+      "source_url": "https://www.impots.gouv.fr/particulier/les-cessions-mobilieres",
+      "source_titre": "DGFiP, Imposition des plus-values de cessions mobilières",
+      "verifie_le": "2026-12-16"
     }
   }
 };

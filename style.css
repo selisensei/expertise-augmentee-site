@@ -1404,11 +1404,12 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 @media print {
   .entete, .pied, .plan-article, .rail-article, .barre-outils-article, .planches,
   .lire-ensuite, .kit-client, .bloc, .retour-lecture, .progression-lecture, .filtres-rubriques,
-  .outils-lies, .parcours-facture, .encart-lettre, .form-lettre, .ea-palette-fond, .ea-palette-bouton, .ouvrir-palette { display: none !important; }
+  .outils-lies, .parcours-facture, .encart-lettre, .form-lettre, .ea-palette-fond, .ea-palette-bouton, .ouvrir-palette,
+  .glossaire-filtre, .bilan-conformite button, .imprimer-bilan, section[aria-labelledby^="api-"] button { display: none !important; }
   .article-grille { display: block; }
   .photo-une picture, .photo-une > img { max-height: 14rem; }
-  .synthese-article, .encart-reserve, .encart-pratique, .encart-question, .photo-une { break-inside: avoid; }
-  .synthese-article, .encart-reserve, .encart-pratique, .encart-question { border: 1px solid var(--nuit); background: none; }
+  .synthese-article, .encart-reserve, .encart-pratique, .encart-question, .photo-une, .bilan-conformite { break-inside: avoid; }
+  .synthese-article, .encart-reserve, .encart-pratique, .encart-question, .bilan-conformite { border: 1px solid var(--nuit); background: none; }
 }
 
 /* ==========================================================================
@@ -1478,7 +1479,7 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
   .parcours-facture ol { grid-template-columns: 1fr; }
 }
 
-/* Maillage automatique « Poursuivre le dossier » sur les 21 outils */
+/* Maillage automatique « Poursuivre le dossier » sur les 25 outils */
 .outils-lies {
   margin: 2rem 0 1.5rem; padding: 1.25rem 1.4rem;
   background: var(--brume); border-left: 4px solid var(--trajectoire); border-radius: 0 6px 6px 0;
@@ -1625,4 +1626,125 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
   .ea-palette-bouton kbd, .ouvrir-palette kbd { display: none; }
   .ea-palette-item a { grid-template-columns: 1fr; gap: .3rem; }
   .ea-palette-badge { justify-self: start; }
+}
+
+/* ==========================================================================
+   V3.6 Lot 4 : Filtre glossaire (81 termes), Portail Open Data (/api/) et
+   Bilan de conformité multi-parcours (reperes/dossiers.html).
+   Palette stricte V3.6 : nuit, trajectoire, signal, brume, blanc.
+   ========================================================================== */
+
+/* Barre de filtrage instantané du glossaire */
+.glossaire-filtre[hidden] { display: none; }
+.glossaire-filtre {
+  margin: 1.3rem 0 1.5rem; padding: 1.1rem 1.25rem;
+  background: var(--brume); color: var(--nuit);
+  border: 1px solid var(--signal); border-left: 4px solid var(--trajectoire);
+  border-radius: 0 6px 6px 0;
+}
+.glossaire-filtre-champ {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem;
+}
+.glossaire-filtre-champ label {
+  margin: 0; font-size: .92rem; font-weight: 700; color: var(--nuit);
+}
+.glossaire-filtre-champ input[type="search"] {
+  flex: 1 1 16rem; min-width: 0; min-height: 2.75rem; padding: .45rem .85rem;
+  background: var(--blanc); color: var(--nuit);
+  border: 2px solid var(--nuit); border-radius: var(--rayon); font: inherit;
+}
+.glossaire-filtre-champ input[type="search"]:focus-visible {
+  outline: 3px solid var(--trajectoire); outline-offset: 1px; border-color: var(--trajectoire);
+}
+.glossaire-filtre-champ button {
+  min-height: 2.75rem; padding: .4rem .95rem;
+  background: var(--blanc); color: var(--nuit);
+  border: 1.5px solid var(--nuit); border-radius: var(--rayon);
+  font-size: .9rem; font-weight: 660; cursor: pointer;
+}
+.glossaire-filtre-champ button:hover { background: var(--nuit); color: var(--blanc); }
+.glossaire-initiales {
+  display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .85rem;
+}
+.glossaire-initiales button {
+  min-height: 2.75rem; min-width: 2.75rem; padding: .3rem .65rem;
+  background: var(--blanc); color: var(--nuit);
+  border: 1.5px solid var(--signal); border-radius: var(--rayon);
+  font-size: .88rem; font-weight: 680; cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.glossaire-initiales button:hover {
+  background: var(--blanc); color: var(--trajectoire); border-color: var(--trajectoire);
+}
+.glossaire-initiales button[aria-pressed="true"] {
+  background: var(--nuit); color: var(--blanc); border-color: var(--nuit);
+}
+.glossaire-compteur {
+  margin: .8rem 0 0; font-size: .9rem; font-weight: 640; color: var(--nuit);
+}
+dl.glossaire dt[hidden], dl.glossaire dd[hidden], h2[data-lettre][hidden], dl.glossaire[hidden] {
+  display: none;
+}
+
+/* Portail Open Data (/api/index.html) */
+section[aria-labelledby^="api-"] {
+  margin: 1.8rem 0; padding: 1.25rem 1.45rem;
+  background: var(--blanc); color: var(--nuit);
+  border: 1px solid var(--signal); border-left: 4px solid var(--trajectoire);
+  border-radius: 0 6px 6px 0;
+}
+section[aria-labelledby^="api-"] h2 { margin-top: 0; }
+section[aria-labelledby^="api-"] pre {
+  margin: .85rem 0; padding: .9rem 1.1rem;
+  background: var(--nuit); color: var(--blanc);
+  border-radius: var(--rayon); overflow-x: auto;
+  font-size: .88rem; line-height: 1.5;
+}
+section[aria-labelledby^="api-"] pre code {
+  background: transparent; color: var(--blanc); padding: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+section[aria-labelledby^="api-"] button[data-copier-cible] {
+  min-height: 2.75rem; padding: .45rem 1rem;
+  background: var(--trajectoire); color: var(--blanc);
+  border: 2px solid var(--trajectoire); border-radius: var(--rayon);
+  font-weight: 700; cursor: pointer;
+}
+section[aria-labelledby^="api-"] button[data-copier-cible]:hover {
+  background: var(--nuit); color: var(--blanc); border-color: var(--nuit);
+}
+
+/* Bilan de conformité multi-parcours (reperes/dossiers.html) */
+.bilan-conformite[hidden] { display: none; }
+.bilan-conformite {
+  margin-top: 1.8rem; padding: 1.35rem 1.55rem;
+  background: var(--brume); color: var(--nuit);
+  border-left: 5px solid var(--trajectoire); border-radius: 0 6px 6px 0;
+}
+.bilan-conformite h2 { margin: .25rem 0 .6rem; color: var(--nuit); }
+.bilan-conformite .bilan-synthese {
+  margin: 0 0 .6rem; font-size: 1.05rem; font-weight: 720; color: var(--nuit);
+}
+.bilan-conformite progress {
+  display: block; width: 100%; height: .75rem; margin: 0 0 1rem;
+  accent-color: var(--trajectoire);
+}
+.bilan-conformite .bilan-details {
+  list-style: none; margin: 0 0 1.1rem; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .55rem .9rem;
+}
+.bilan-conformite .bilan-details li {
+  margin: 0; max-width: none; padding: .55rem .8rem;
+  background: var(--blanc); color: var(--nuit);
+  border: 1px solid var(--signal); border-radius: var(--rayon);
+  font-size: .9rem;
+}
+.bilan-conformite .imprimer-bilan {
+  min-height: 2.75rem; padding: .5rem 1.15rem;
+  background: var(--trajectoire); color: var(--blanc);
+  border: 2px solid var(--trajectoire); border-radius: var(--rayon);
+  font-weight: 700; cursor: pointer;
+}
+.bilan-conformite .imprimer-bilan:hover {
+  background: var(--nuit); color: var(--blanc); border-color: var(--nuit);
 }

@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const up = document.currentScript.dataset.racine;
-  const lots = 0;
+  const lots = 1;
   function element(tag, texte) {
     const e = document.createElement(tag);
     if (texte) e.textContent = texte;

@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://expertise-augmentee.fr/a-propos.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/api/index.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/confidentialite.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/contact.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/fiches/cloture-annuelle.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/fiches/controle-fiscal-fec.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/fiches/controle-urssaf-paie.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/fiches/facture-electronique-guide-2026-2027.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/fiches/fin-rsi-tva-2027.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/fiches/ia-au-cabinet.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/fiches/index.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/fiches/modeles-cabinet.html</loc></url>
@@ -16,6 +21,7 @@
 <url><loc>https://expertise-augmentee.fr/mentions-legales.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/methode.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/amortissement.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/outils/cession-titres-plus-value.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/delai-paiement.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/diagnostic-ai-act.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/diagnostic-csrd.html</loc></url>
@@ -30,11 +36,14 @@
 <url><loc>https://expertise-augmentee.fr/outils/index.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/interets-taux-legal.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/jours-ouvres.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/outils/micro-vs-reel.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/penalites-retard.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/regime-tva-2027.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/remuneration-dividendes.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/rupture-conventionnelle.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/salaire-brut-net-employeur.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/outils/seuil-rentabilite-bfr.html</loc></url>
+<url><loc>https://expertise-augmentee.fr/outils/seuils-sociaux.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/taille-entreprise.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/outils/tva-ht-ttc.html</loc></url>
 <url><loc>https://expertise-augmentee.fr/pour/avocat.html</loc></url>
