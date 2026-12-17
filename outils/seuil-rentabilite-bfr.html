@@ -42,6 +42,7 @@
 </header>
 <script defer src="../navigation.js" data-racine="../"></script>
 <script defer src="../palette-recherche.js" data-racine="../"></script>
+<script defer src="../motion.js"></script>
 <main id="contenu">
 <nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../index.html">Accueil</a></li><li><a href="index.html">Outils</a></li><li aria-current="page">Seuil de rentabilité &amp; BFR</li></ol></nav>
   <p class="surtitre">Outil gratuit · Pilotage financier &amp; trésorerie</p>
@@ -49,7 +50,9 @@
   <p class="chapo">Pilotez la rentabilité et le besoin en fonds de roulement d’une entreprise&#8239;: taux de marge sur coûts variables, seuil de rentabilité, point mort, marge de sécurité, BFR en jours de CA et stress-test de trésorerie (+15 jours de retard client).</p>
   <p class="avertissement">Outil indicatif, la source officielle fait foi. Aucune donnée saisie ne quitte votre navigateur.</p>
 
-  <form id="formulaire" novalidate>
+  <div class="atelier-simulateur" data-outil="seuil-rentabilite-bfr">
+  <div class="atelier-col-saisie">
+<form id="formulaire" novalidate>
     <fieldset>
       <legend>Structure d’exploitation (exercice 12 mois)</legend>
       <div class="champ">
@@ -102,12 +105,16 @@
     </fieldset>
     <button type="submit">Calculer seuil de rentabilité et BFR</button>
   </form>
-
-  <section id="resultat" class="resultat" hidden aria-live="polite" tabindex="-1">
+  </div>
+  <div class="atelier-col-resultat">
+<div class="atelier-attente"><p class="kicker">Atelier de calcul local</p><p><strong>Ajustez les paramètres ou choisissez un scénario type.</strong></p><p class="note">Résultat instantané, formules vérifiées sur sources officielles, aucune donnée transmise.</p></div>
+<section id="resultat" class="resultat" hidden aria-live="polite" tabindex="-1">
     <h2>Synthèse rentabilité et besoin en fonds de roulement</h2>
     <div id="resultat-contenu"></div>
     <div id="verification"></div>
   </section>
+  </div>
+</div>
 
   <section aria-labelledby="titre-faq">
     <h2 id="titre-faq">Questions fréquentes</h2>
@@ -121,22 +128,10 @@
     <p>En vertu de l’article L.441-10 du Code de commerce, le délai convenu entre professionnels ne peut pas dépasser 60 jours à compter de la date d’émission de la facture, ou 45 jours fin de mois si le contrat le prévoit. À défaut d’accord, le délai est de 30 jours.</p>
   </section>
 
-  <section class="voisins" aria-labelledby="titre-voisins">
-    <h2 id="titre-voisins">Outils liés</h2>
-    <ul>
-      <li><a href="delai-paiement.html">Date limite de paiement</a>&#8239;: calculer l’échéance légale exacte d’une facture B2B.</li>
-      <li><a href="penalites-retard.html">Pénalités de retard de paiement</a>&#8239;: taux BCE + 10 points et indemnité forfaitaire de 40&nbsp;€.</li>
-      <li><a href="impot-societes.html">Simulateur d’impôt sur les sociétés</a>&#8239;: estimer l’IS sur le résultat dégagé au-delà du seuil.</li>
-    </ul>
-    <p><a href="index.html">Tous les outils</a></p>
-  </section>
-
   <section class="sources" aria-labelledby="titre-sources">
     <h2 id="titre-sources">Sources, vérifiées le 8&nbsp;décembre 2026</h2>
     <ul id="liste-sources" data-cles="delai_max_jours delai_fdm_jours delai_defaut_jours tva_taux_normal tva_taux_intermediaire tva_taux_reduit"></ul>
   </section>
-  <details class="integrer-cabinet" id="integrer-cabinet"><summary>Intégrer ce calculateur sur le site de votre cabinet (gratuit)</summary><p class="note">Gratuit, sans cookie, valeurs officielles mises à jour automatiquement.</p><textarea id="code-embed-outil" rows="4" readonly aria-label="Code iframe à copier">&lt;iframe src=&quot;https://expertise-augmentee.fr/outils/seuil-rentabilite-bfr.html?embed=1&quot; title=&quot;seuil-rentabilite-bfr — L’Expertise Augmentée&quot; width=&quot;100%&quot; height=&quot;680&quot; style=&quot;border:1px solid #E3E9F2;border-radius:4px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
-&lt;p&gt;&lt;small&gt;Valeurs officielles vérifiées par &lt;a href=&quot;https://expertise-augmentee.fr/outils/seuil-rentabilite-bfr.html&quot;&gt;L’Expertise Augmentée&lt;/a&gt;.&lt;/small&gt;&lt;/p&gt;</textarea><button type="button" data-copier-cible="code-embed-outil">Copier le code d’intégration</button></details>
   <section class="outils-lies" aria-labelledby="titre-outils-lies">
     <h2 id="titre-outils-lies">Poursuivre le dossier</h2>
     <ul>
@@ -146,6 +141,8 @@
     <li><a href="../fiches/recouvrement-impayes.html">Fiche pratique : Recouvrer une facture impayée →</a></li>
     </ul>
   </section>
+  <details class="integrer-cabinet" id="integrer-cabinet"><summary>Intégrer ce calculateur sur le site de votre cabinet (gratuit, sans cookie)</summary><p class="note">Valeurs officielles mises à jour automatiquement · <a href="../integrer/index.html">Configurer la hauteur et voir l’aperçu →</a></p><textarea id="code-embed-outil" rows="3" readonly aria-label="Code iframe à copier">&lt;iframe src=&quot;https://expertise-augmentee.fr/outils/seuil-rentabilite-bfr.html?embed=1&quot; title=&quot;seuil-rentabilite-bfr — L’Expertise Augmentée&quot; width=&quot;100%&quot; height=&quot;680&quot; style=&quot;border:1px solid #E3E9F2;border-radius:4px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;small&gt;Valeurs officielles vérifiées par &lt;a href=&quot;https://expertise-augmentee.fr/outils/seuil-rentabilite-bfr.html&quot;&gt;L’Expertise Augmentée&lt;/a&gt;.&lt;/small&gt;&lt;/p&gt;</textarea><button type="button" data-copier-cible="code-embed-outil">Copier le code HTML</button></details>
   <section class="encart-lettre" aria-label="Inscription à la lettre"><form class="form-lettre" action="https://buttondown.com/api/emails/embed-subscribe/expertise-augmentee" method="post" target="_blank" rel="noopener"><div class="form-lettre-entete"><h2>Suivez les évolutions de barèmes chaque dimanche</h2><p>Mises à jour de taux, échéances 2027 et décisions sourcées dans votre boîte mail.</p></div><div class="form-lettre-corps"><label for="email-lettre-outil">Votre adresse professionnelle</label><div class="form-lettre-ligne"><input id="email-lettre-outil" type="email" name="email" required placeholder="prenom.nom@cabinet.fr" autocomplete="email"><button type="submit" class="bouton">Recevoir la lettre</button></div><p class="note">Chaque dimanche matin · gratuit, sans cookie, désinscription en un clic.</p><p class="form-lettre-lien"><a href="../lettre/index.html">Lire les éditions parues</a></p></div></form></section>
 </main>
 <footer class="pied">
@@ -164,5 +161,5 @@
 <script src="../commun.js"></script>
 <script src="../justificatif.js"></script>
 <script src="seuil-rentabilite-bfr.js"></script>
-<script defer src="../partage-cabinet.js"></script></body>
+<script defer src="../atelier-simulateur.js"></script><script defer src="../partage-cabinet.js"></script></body>
 </html>

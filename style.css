@@ -34,6 +34,10 @@
   --titre: "Inter", Arial, system-ui, sans-serif;
   --largeur: 81rem;
   --rayon: 2px;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-rapide: 180ms;
+  --dur-moyen: 320ms;
+  --dur-lent: 480ms;
 }
 
 /* --- Normalisation (extrait de modern-normalize v3.0.1, MIT) --- */
@@ -825,14 +829,14 @@ main tr:target th, main tr:target td { background:var(--brume); }
 .accueil a.bouton { display: inline-flex; align-items: center; min-height: 3rem; padding: .7rem 1.35rem; background: var(--trajectoire); color: var(--blanc);
   font-weight: 700; text-decoration: none; border-radius: var(--rayon); transition: background-color .18s ease, transform .18s ease; }
 .accueil a.bouton:hover { background: var(--nuit); transform: translateY(-1px); }
-.accueil .une-visuel { position: relative; display: block; justify-self: center; width: min(100%, 25rem); margin: 1.2rem 1.4rem 1.2rem 0; }
-.accueil .une-visuel::before, .accueil .une-visuel::after { content: ""; position: absolute; inset: 0; border-radius: 6px; transition: transform .35s ease; }
-.accueil .une-visuel::before { background: var(--trajectoire); transform: translate(1.4rem, 1.1rem) rotate(3deg); }
-.accueil .une-visuel::after { background: var(--brume); transform: translate(.7rem, .55rem) rotate(1.5deg); }
-.accueil .une-visuel img { position: relative; z-index: 1; display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--brume);
-  box-shadow: 0 18px 40px -22px var(--nuit); transition: transform .35s ease; }
-.accueil .une-visuel:hover img { transform: translate(-.25rem, -.35rem); }
-.accueil .une-visuel:hover::before { transform: translate(1.8rem, 1.4rem) rotate(4deg); }
+.accueil .une-visuel { position: relative; display: block; justify-self: center; width: min(100%, 25rem); margin: 1.2rem 1.1rem 1.2rem 0; }
+.accueil .une-visuel::before, .accueil .une-visuel::after { content: ""; position: absolute; inset: 0; border-radius: 4px; transition: transform var(--dur-moyen) var(--ease-editorial); }
+.accueil .une-visuel::before { background: var(--trajectoire); transform: translate(.85rem, .85rem); }
+.accueil .une-visuel::after { background: var(--brume); transform: translate(.42rem, .42rem); }
+.accueil .une-visuel img { position: relative; z-index: 1; display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--brume);
+  transition: transform var(--dur-moyen) var(--ease-editorial); }
+.accueil .une-visuel:hover img { transform: translate(-.15rem, -.2rem); }
+.accueil .une-visuel:hover::before { transform: translate(1.05rem, 1.05rem); }
 .accueil .une > .gravure { width: 100%; height: auto; }
 
 /* Le fil des analyses */
@@ -978,13 +982,13 @@ main:has(.publication) { max-width: 72rem; }
 .publication .ouverture h1 { font-size: clamp(2.4rem, 4.9vw, 4.2rem); font-weight: 800; line-height: 1; letter-spacing: -.05em; max-width: 17ch; margin-block: 1.1rem 1.1rem; }
 .publication .ouverture .chapo { font-size: clamp(1.12rem, 1.5vw, 1.32rem); line-height: 1.5; max-width: 50ch; margin-bottom: 1rem; }
 .publication .couverture { position: relative; background: none; color: var(--nuit); margin: 1rem 1.3rem 1.6rem 0; }
-.publication .couverture::before { content: ""; position: absolute; inset: 0 0 2.75rem 0; background: var(--trajectoire); border-radius: 6px; transform: translate(1.2rem, 1rem) rotate(3deg); transition: transform .35s ease; }
+.publication .couverture::before { content: ""; position: absolute; inset: 0 0 2.75rem 0; background: var(--trajectoire); border-radius: 4px; transform: translate(.75rem, .75rem); transition: transform var(--dur-moyen) var(--ease-editorial); }
 .publication .couverture picture, .publication .couverture > img { position: relative; display: block; }
-.publication .couverture img { border-radius: 6px; box-shadow: 0 18px 40px -22px var(--nuit); transition: transform .35s ease; }
+.publication .couverture img { border-radius: 4px; transition: transform var(--dur-moyen) var(--ease-editorial); }
 .publication .couverture span { position: relative; padding-inline: 0; font-weight: 700; }
 .publication .couverture:hover { background: none; }
-.publication .couverture:hover img { transform: translate(-.2rem, -.3rem); }
-.publication .couverture:hover::before { transform: translate(1.6rem, 1.3rem) rotate(4deg); }
+.publication .couverture:hover img { transform: translate(-.15rem, -.2rem); }
+.publication .couverture:hover::before { transform: translate(1rem, 1rem); }
 .publication .couverture:hover span { color: var(--trajectoire); }
 .publication .decider { background: var(--brume); border-left: 6px solid var(--trajectoire); padding: 1.5rem 1.8rem 1.6rem; max-width: none; margin: 1.8rem 0; border-radius: 0 6px 6px 0; }
 .publication .decider p { font: 640 clamp(1.35rem, 2vw, 1.75rem)/1.3 var(--titre); letter-spacing: -.022em; max-width: 46ch; }
@@ -1022,10 +1026,10 @@ main:has(.publication) { max-width: 72rem; }
 
 /* Cartes des listes (analyses, rubriques, lettre) : la couverture réagit, le titre porte le poids. */
 .grille .carte h2, .grille .carte h3 { font-weight: 740; letter-spacing: -.03em; }
-.grille .carte { transition: transform .2s ease; }
-.grille .carte:hover { transform: translateY(-3px); }
-.grille .carte img { transition: transform .45s ease; }
-.grille .carte:hover img { transform: scale(1.03); }
+.grille .carte { transition: transform var(--dur-rapide) var(--ease-editorial), border-color var(--dur-rapide) var(--ease-editorial); }
+.grille .carte:hover { transform: translateY(-2px); border-color: var(--trajectoire); }
+.grille .carte img { transition: opacity var(--dur-moyen) var(--ease-editorial); }
+.grille .carte:hover img { opacity: .94; }
 
 /* Cartes avec couverture : listes d'analyses, rubriques, lettre, « À lire ensuite ». */
 .grille .carte:not(.vedette) picture, .grille .carte:not(.vedette) > img { display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 5px; border: 1px solid var(--brume); margin-bottom: .9rem; }
@@ -1894,5 +1898,162 @@ body.mode-embed main { max-width: 58rem; padding-top: 1.2rem; padding-bottom: 1.
   width: 100%; border: 2px solid var(--brume); border-radius: var(--rayon); background: var(--blanc); margin-top: .75rem;
 }
 @media print {
-  .baremes-barre, .comp-modes, .actions-calcul, .bandeau-embed { display: none; }
+  .baremes-barre, .comp-modes, .actions-calcul, .bandeau-embed, .barre-progression, .atelier-scenarios, .atelier-attente, .orientateur-ia { display: none; }
 }
+
+/* ==========================================================================
+   Plan V7 : Atelier Simulateurs 2 colonnes, Orientateur IA & Motion Éditorial
+   ========================================================================== */
+.barre-progression {
+  position: fixed; inset-block-start: 0; inset-inline: 0; height: 2px; z-index: 40;
+  background: var(--trajectoire); transform-origin: left center;
+  transform: scaleX(var(--ea-prog, 0)); pointer-events: none;
+}
+
+/* Révélation chorégraphiée (progressive : 100 % visible sans JS) */
+html.ea-motion-pret .ea-reveler {
+  opacity: 0; transform: translateY(10px);
+}
+html.ea-motion-pret .ea-reveler.ea-visible {
+  opacity: 1; transform: none;
+  transition: opacity var(--dur-lent) var(--ease-editorial) var(--ea-delai, 0ms),
+              transform var(--dur-lent) var(--ease-editorial) var(--ea-delai, 0ms);
+}
+
+/* Atelier Simulateurs unifié (2 colonnes desktop, sticky à droite) */
+.atelier-simulateur {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.2vw, 2.75rem); align-items: start;
+  margin-block: 1.6rem 2.6rem; padding-top: 1.5rem; border-top: 2px solid var(--nuit);
+}
+.atelier-col-saisie, .atelier-col-resultat { min-width: 0; }
+.atelier-col-saisie form#formulaire {
+  margin: 0; max-width: none; padding: 1.35rem 1.45rem;
+  background: var(--brume); border-radius: var(--rayon); border-top: 3px solid var(--nuit);
+}
+.atelier-col-saisie form#formulaire fieldset {
+  border: 0; padding: 0; margin: 0 0 1rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: .95rem 1.1rem;
+}
+.atelier-col-saisie form#formulaire legend {
+  grid-column: 1 / -1; width: 100%; font-size: .82rem; font-weight: 760;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--trajectoire);
+  margin: 0 0 .35rem; padding-bottom: .45rem; border-bottom: 1px solid var(--signal);
+}
+.atelier-col-saisie form#formulaire .champ { margin: 0; min-width: 0; }
+.atelier-col-saisie form#formulaire fieldset > label { grid-column: 1 / -1; }
+.atelier-col-saisie form#formulaire button[type="submit"] {
+  width: 100%; min-height: 2.85rem; font-weight: 720; letter-spacing: -.01em;
+  transition: background-color var(--dur-rapide) var(--ease-editorial), transform var(--dur-rapide) var(--ease-editorial);
+}
+.atelier-col-saisie form#formulaire button[type="submit"]:active { transform: translateY(1px); }
+
+/* Scénarios types cabinet en 1 clic */
+.atelier-scenarios {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .45rem;
+  margin: 0 0 1.15rem; padding-bottom: .9rem; border-bottom: 1px solid var(--signal);
+}
+.atelier-scenarios-titre {
+  font-size: .75rem; font-weight: 780; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--nuit); margin-right: .35rem;
+}
+.atelier-puce {
+  min-height: 2.75rem; padding: .35rem .8rem; border: 1px solid var(--nuit); border-radius: var(--rayon);
+  background: var(--blanc); color: var(--nuit); font-size: .86rem; font-weight: 640; cursor: pointer;
+  transition: background-color var(--dur-rapide) var(--ease-editorial), color var(--dur-rapide) var(--ease-editorial), border-color var(--dur-rapide) var(--ease-editorial);
+}
+.atelier-puce:hover, .atelier-puce[aria-pressed="true"] {
+  background: var(--nuit); color: var(--blanc); border-color: var(--nuit);
+}
+
+/* Colonne résultat sticky + état d'attente éditorial */
+.atelier-col-resultat { position: sticky; top: 1.25rem; }
+.atelier-attente {
+  padding: 1.65rem 1.5rem; border: 1px solid var(--signal); border-left: 4px solid var(--trajectoire);
+  border-radius: 0 var(--rayon) var(--rayon) 0; background: var(--blanc); color: var(--nuit);
+}
+.atelier-attente[hidden] { display: none; }
+.atelier-col-resultat .resultat {
+  margin-top: 0; border-top: 3px solid var(--trajectoire); background: var(--blanc);
+  border-right: 1px solid var(--brume); border-bottom: 1px solid var(--brume); border-left: 1px solid var(--brume);
+  padding: 1.35rem 1.45rem;
+}
+@keyframes ea-resultat-entree {
+  from { opacity: .55; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.atelier-col-resultat .resultat.atelier-maj {
+  animation: ea-resultat-entree var(--dur-moyen) var(--ease-editorial) both;
+}
+.atelier-col-resultat .actions-calcul {
+  margin-top: .9rem; display: flex; flex-wrap: wrap; gap: .55rem;
+}
+@media (max-width: 62rem) {
+  .atelier-simulateur { grid-template-columns: 1fr; }
+  .atelier-col-resultat { position: static; }
+}
+
+/* FAQ accordéon éditorial minimaliste */
+section.faq-accordeon-pret h3.faq-question {
+  margin: 0; border-top: 1px solid var(--brume);
+}
+section.faq-accordeon-pret .faq-declencheur {
+  width: 100%; min-height: 2.9rem; padding: .85rem 0; border: 0; background: transparent;
+  color: var(--nuit); text-align: left; font: inherit; font-weight: 680; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  transition: color var(--dur-rapide) var(--ease-editorial);
+}
+section.faq-accordeon-pret .faq-declencheur:hover { color: var(--trajectoire); background: transparent; }
+section.faq-accordeon-pret .faq-signe {
+  flex: none; font-size: 1.2rem; font-weight: 700; color: var(--trajectoire); line-height: 1;
+}
+section.faq-accordeon-pret .faq-reponse {
+  margin: 0 0 1.05rem; padding-right: 1.5rem; color: var(--nuit);
+  animation: ea-resultat-entree var(--dur-rapide) var(--ease-editorial) both;
+}
+section.faq-accordeon-pret .faq-reponse[hidden] { display: none; }
+
+/* Bloc intégration discret (fin du bloc massif en bas de chaque outil) */
+details.integrer-cabinet {
+  border-top: 1px solid var(--brume); border-bottom: 1px solid var(--brume);
+  padding: .35rem 0 .85rem; margin-block: 1.8rem;
+}
+details.integrer-cabinet summary {
+  font-size: .92rem; font-weight: 640; color: var(--nuit);
+}
+details.integrer-cabinet textarea {
+  width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: .82rem;
+  padding: .6rem; margin: .5rem 0; border: 1px solid var(--signal); background: var(--brume); color: var(--nuit);
+}
+
+/* Orientateur IA par situation sur outils/index.html */
+.trouver-outil:has(+ .orientateur-ia) { display: none; }
+.orientateur-ia {
+  margin: 1.6rem 0 2.2rem; padding: 1.45rem 1.6rem;
+  background: var(--brume); border-left: 4px solid var(--trajectoire);
+  border-radius: 0 var(--rayon) var(--rayon) 0;
+}
+.orientateur-ia h2 { margin: .15rem 0 .9rem; font-size: var(--step-2); color: var(--nuit); }
+.orientateur-champ { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: .9rem; }
+.orientateur-champ input[type="search"] {
+  flex: 1 1 18rem; min-height: 2.85rem; padding: .5rem .85rem;
+  border: 2px solid var(--nuit); border-radius: var(--rayon); background: var(--blanc); color: var(--nuit); font: inherit;
+}
+.orientateur-puces { display: flex; flex-wrap: wrap; gap: .45rem; }
+.orientateur-resultat { margin-top: 1.2rem; padding-top: 1.1rem; border-top: 1px solid var(--signal); }
+.orientateur-resultat[hidden] { display: none; }
+.orientateur-titre-res { font-weight: 740; color: var(--nuit); margin: 0 0 .85rem; }
+.orientateur-trio {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .85rem;
+}
+.orientateur-carte {
+  display: flex; flex-direction: column; gap: .3rem; padding: 1rem 1.1rem;
+  background: var(--blanc); color: var(--nuit); text-decoration: none;
+  border: 1px solid var(--signal); border-top: 3px solid var(--trajectoire); border-radius: var(--rayon);
+  transition: transform var(--dur-rapide) var(--ease-editorial), border-color var(--dur-rapide) var(--ease-editorial);
+}
+.orientateur-carte:hover { transform: translateY(-2px); border-color: var(--nuit); }
+.orientateur-etape {
+  font-size: .74rem; font-weight: 780; text-transform: uppercase; letter-spacing: .06em; color: var(--trajectoire);
+}
+.orientateur-carte strong { font-size: .98rem; line-height: 1.3; color: var(--nuit); }

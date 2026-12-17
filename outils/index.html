@@ -37,6 +37,7 @@
 </header>
 <script defer src="../navigation.js" data-racine="../"></script>
 <script defer src="../palette-recherche.js" data-racine="../"></script>
+<script defer src="../motion.js"></script>
 <main id="contenu">
 <nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../index.html">Accueil</a></li><li aria-current="page">Outils</li></ol></nav>
   <p class="surtitre">Outils gratuits</p>
@@ -49,6 +50,17 @@
     <div><input id="nom-outil" type="search" autocomplete="off" placeholder="Ex. TVA, retard, amortissement" maxlength="80">
     <button type="button">Tout afficher</button></div><p role="status"></p>
   </div>
+    <section class="orientateur-ia" aria-labelledby="titre-orientateur">
+    <p class="kicker">Orientation par situation · Graphe métier vérifié</p>
+    <h2 id="titre-orientateur">Trouvez le bon parcours en une phrase</h2>
+    <div class="orientateur-champ">
+      <label class="sr-only" for="orient-requete">Décrivez votre situation ou question client</label>
+      <input id="orient-requete" type="search" autocomplete="off" maxlength="120" placeholder="Ex. « Un client dépasse 50 salariés », « SASU ou dividendes », « retard facture »…">
+      <button type="button" id="orient-effacer" class="secondaire" hidden>Réinitialiser</button>
+    </div>
+    <div class="orientateur-puces" role="group" aria-label="Situations fréquentes"><button type="button" class="atelier-puce" data-orient-exemple="embauche salaire cadre">Chiffrer une embauche</button><button type="button" class="atelier-puce" data-orient-exemple="dividendes sasu eurl">Salaire ou dividendes</button><button type="button" class="atelier-puce" data-orient-exemple="facture electronique pdp">Facture électronique</button><button type="button" class="atelier-puce" data-orient-exemple="fin rsi tva 2027">Fin du RSI TVA 2027</button><button type="button" class="atelier-puce" data-orient-exemple="50 salaries seuil social">Franchir 50 salariés</button><button type="button" class="atelier-puce" data-orient-exemple="ia secret professionnel">Encadrer l’IA au cabinet</button></div>
+    <div id="orient-resultat" class="orientateur-resultat" aria-live="polite" hidden></div>
+  </section>
   <h2 id="facturation">Facturation, paiement et trésorerie</h2>
   <ul class="outils">
     <li><a href="penalites-retard.html"><strong>Pénalités de retard de paiement</strong>Pénalités et indemnité de 40&nbsp;€ d’une facture payée en retard.</a></li>
@@ -103,5 +115,5 @@
 </div>
 </footer>
 </div>
-</body>
+<script defer src="../graphe-orientation.js"></script><script defer src="../orientation-ia.js"></script></body>
 </html>
