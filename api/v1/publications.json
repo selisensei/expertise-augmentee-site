@@ -3,8 +3,27 @@
   "editeur": "L’Expertise Augmentée",
   "domaine": "expertise-augmentee.fr",
   "mention_ia": "[IA] L'IA rédige, les sources officielles font foi. Relisez la source avant de décider.",
-  "nombre": 5,
+  "nombre": 6,
   "publications": [
+    {
+      "id": "20261217-les-micro-entrepreneurs-ne-peuvent-pas-payer-lur",
+      "url": "https://expertise-augmentee.fr/publications/20261217-les-micro-entrepreneurs-ne-peuvent-pas-payer-lur.html",
+      "date": "2026-12-17T08:30:29.252000+01:00",
+      "rubrique": "Social et paie",
+      "titre": "À partir de 1 000 €, un micro-entrepreneur ne règle plus l'Urssaf par carte bancaire.",
+      "accroche": "Pour régler une cotisation ou une dette de 1 000 € ou plus, la carte bancaire ne passe plus. Pour les micro-entrepreneurs (auto-entrepreneurs), la règle vaut depuis le 9 décembre 2026.",
+      "decision": "Passer les paiements de cotisations ou dettes de 1 000 € ou plus par le virement sécurisé PIS depuis votre espace personnel, et non par carte bancaire.",
+      "chiffres_sources": 4,
+      "sources": [
+        {
+          "editeur": "Service Public Entreprendre",
+          "titre": "Les micro-entrepreneurs ne peuvent pas payer l’Urssaf par carte bancaire au-delà de 1 000 euros",
+          "date": "2026-12-15",
+          "url": "https://entreprendre.service-public.gouv.fr/actualites/A19190?xtor=RSS-112",
+          "sha256": "7ee0bf34fb0e42e8"
+        }
+      ]
+    },
     {
       "id": "20261215-adresse-electronique-securisee-le-cnb-adopte-une",
       "url": "https://expertise-augmentee.fr/publications/20261215-adresse-electronique-securisee-le-cnb-adopte-une.html",
