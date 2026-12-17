@@ -67,6 +67,19 @@
     "taille-entreprise": [
       { label: "Petite · 25 sal.", valeurs: { bilan: "1800000", ca: "3200000", salaries: "25" } },
       { label: "Moyenne · 85 sal.", valeurs: { bilan: "11000000", ca: "19000000", salaries: "85" } }
+    ],
+    "revision-loyer-commercial": [
+      { label: "Boutique · 24 k€ (ILC)", valeurs: { indice_type: "ILC", loyer: "24000", indice_base: "131.67", indice_nouveau: "137.71" } },
+      { label: "Bureaux · 60 k€ (ILAT)", valeurs: { indice_type: "ILAT", loyer: "60000", indice_base: "130.00", indice_nouveau: "136.50" } }
+    ],
+    "comparateur-statut-dirigeant": [
+      { label: "Consultant · 60 k€", valeurs: { activite: "bnc", ca_ht: "60000", charges: "8000", parts: "1" } },
+      { label: "Indépendant · 95 k€", valeurs: { activite: "bnc", ca_ht: "95000", charges: "18000", parts: "1" } },
+      { label: "Commerce · 150 k€", valeurs: { activite: "ventes", ca_ht: "150000", charges: "85000", parts: "2" } }
+    ],
+    "controleur-mentions-facture": [
+      { label: "TPE · 120 factures/an", valeurs: { montant_facture: "1500", nb_factures: "120" } },
+      { label: "PME · 1 200 factures/an", valeurs: { montant_facture: "4200", nb_factures: "1200" } }
     ]
   };
 

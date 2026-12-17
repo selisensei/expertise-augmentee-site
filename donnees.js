@@ -1,8 +1,8 @@
 // Généré depuis donnees.json : ne pas modifier à la main.
 window.EA_DONNEES = {
   "meta": {
-    "verifie_le": "2026-12-16",
-    "verifie_le_texte": "16 décembre 2026",
+    "verifie_le": "2026-12-17",
+    "verifie_le_texte": "17 décembre 2026",
     "note": "Source unique des constantes du site. Après modification, régénérer donnees.js (voir LISEZMOI.md)."
   },
   "constantes": {
@@ -1312,6 +1312,87 @@ window.EA_DONNEES = {
       "source_url": "https://www.impots.gouv.fr/particulier/les-cessions-mobilieres",
       "source_titre": "DGFiP, Imposition des plus-values de cessions mobilières",
       "verifie_le": "2026-12-16"
+    },
+    "loyer_commercial_plafond_pinel_pct": {
+      "libelle": "Bail commercial : lissage annuel maximal en cas de déplafonnement du loyer (loi Pinel)",
+      "valeur": 10,
+      "unite": "%",
+      "precision": "La variation de loyer qui découle d’un déplafonnement ne peut conduire à des augmentations supérieures, pour une année, à 10 % du loyer acquitté au cours de l’année précédente (art. L.145-34 C. com.).",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029109356",
+      "source_titre": "Légifrance, Code de commerce, article L.145-34",
+      "verifie_le": "2026-12-17"
+    },
+    "loyer_commercial_revision_triennale_ans": {
+      "libelle": "Bail commercial : périodicité légale minimale de la révision triennale du loyer",
+      "valeur": 3,
+      "unite": "ans",
+      "precision": "La demande de révision légale ne peut être formée que trois ans au moins après la date d’entrée en jouissance ou après le point de départ du bail renouvelé (art. L.145-38 C. com.).",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029109359",
+      "source_titre": "Légifrance, Code de commerce, article L.145-38",
+      "verifie_le": "2026-12-17"
+    },
+    "loyer_commercial_seuil_variation_l145_39": {
+      "libelle": "Bail commercial avec clause d’échelle mobile : seuil de variation déclenchant la révision judiciaire",
+      "valeur": 25,
+      "unite": "%",
+      "precision": "Lorsque le loyer se trouve augmenté ou diminué de plus d’un quart par rapport au prix précédemment fixé, la révision peut être demandée (art. L.145-39 C. com.).",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029109362",
+      "source_titre": "Légifrance, Code de commerce, article L.145-39",
+      "verifie_le": "2026-12-17"
+    },
+    "acre_taux_exoneration_micro": {
+      "libelle": "ACRE en micro-entreprise : réduction des cotisations sociales jusqu’à la fin du 3e trimestre civil suivant le début d’activité",
+      "valeur": 50,
+      "unite": "%",
+      "precision": "Exonération de 50 % des cotisations sociales pour les créateurs ou repreneurs éligibles (art. L.131-6-4 CSS).",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23282",
+      "source_titre": "Entreprendre.Service-Public, Aide à la création ou à la reprise d’une entreprise (Acre)",
+      "verifie_le": "2026-12-17"
+    },
+    "statut_tns_cotisations_taux_indicatif": {
+      "libelle": "Gérant majoritaire EURL/SARL (TNS) : taux indicatif moyen des cotisations sociales sur la rémunération nette",
+      "valeur": 45,
+      "unite": "%",
+      "precision": "Ordre de grandeur indicatif (environ 40 à 45 % du revenu net selon les tranches et caisses). Le calcul définitif dépend de la caisse et de la régularisation annuelle Urssaf.",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F31083",
+      "source_titre": "Entreprendre.Service-Public, Cotisations sociales du dirigeant (TNS)",
+      "verifie_le": "2026-12-17"
+    },
+    "statut_sasu_cotisations_sur_net_indicatif": {
+      "libelle": "Président de SASU/SAS (assimilé salarié) : taux indicatif global des cotisations rapportées au net avant impôt",
+      "valeur": 82,
+      "unite": "%",
+      "precision": "Ordre de grandeur indicatif (cotisations patronales et salariales cumulées hors assurance chômage, environ 80 à 82 % du salaire net avant impôt).",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F31083",
+      "source_titre": "Entreprendre.Service-Public, Protection sociale du dirigeant assimilé salarié",
+      "verifie_le": "2026-12-17"
+    },
+    "facture_amende_mention_manquante": {
+      "libelle": "Facturation : amende fiscale par mention obligatoire manquante ou inexacte",
+      "valeur": 15,
+      "unite": "€",
+      "precision": "Amende fiscale de 15 € par omission ou inexactitude, plafonnée au quart du montant de la facture (art. 1737 II du CGI).",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046867418",
+      "source_titre": "Légifrance, Code général des impôts, article 1737",
+      "verifie_le": "2026-12-17"
+    },
+    "facture_amende_commerciale_pm": {
+      "libelle": "Facturation entre professionnels : plafond d’amende administrative pour une personne morale",
+      "valeur": 375000,
+      "unite": "€",
+      "precision": "75 000 € pour une personne physique et 375 000 € pour une personne morale, doublés en cas de réitération dans les deux ans (art. L.441-9 C. com.).",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038411181",
+      "source_titre": "Légifrance, Code de commerce, article L.441-9",
+      "verifie_le": "2026-12-17"
+    },
+    "facture_nouvelles_mentions_decret_2022": {
+      "libelle": "Réforme facture électronique : nombre de nouvelles mentions obligatoires introduites par le décret n° 2022-1299",
+      "valeur": 4,
+      "unite": "mentions",
+      "precision": "Numéro SIREN du client, adresse de livraison des biens, catégorie des opérations (biens, services ou mixte) et option de paiement de la TVA d’après les débits.",
+      "source_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000046383394",
+      "source_titre": "Légifrance, Décret n° 2022-1299 du 7 octobre 2022",
+      "verifie_le": "2026-12-17"
     }
   }
 };
