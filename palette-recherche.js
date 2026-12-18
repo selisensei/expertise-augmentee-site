@@ -407,6 +407,7 @@
 
   function ajouterBoutonEntete() {
     if (document.querySelector("[data-ouvrir-palette]")) { return; }
+    if (document.querySelector('.menu a[href$="recherche.html"]')) { return; }
     var cible = document.querySelector("header.entete .entete-interne") || document.querySelector("header.entete");
     if (!cible) { return; }
     var btn = el("button", "ea-palette-bouton");

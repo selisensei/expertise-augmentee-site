@@ -3,7 +3,7 @@
   "use strict";
 
   function extraireNombre(texte) {
-    var m = String(texte || "").match(/^([+-]?)(\d[\d\s\u00a0\u202f]*)(?:,(\d+))?(.*)$/);
+    var m = String(texte || "").match(/^([+-]?)(\d(?:[\d\s\u00a0\u202f]*\d)?)(?:,(\d+))?(.*)$/);
     if (!m) { return null; }
     var signe = m[1] || "";
     var entier = m[2].replace(/[\s\u00a0\u202f]/g, "");
@@ -115,7 +115,6 @@
   function boot() {
     initProgression();
     initRevelations();
-    initChiffres();
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);

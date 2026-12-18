@@ -545,11 +545,11 @@ body:has(.volet[open]) { overflow: hidden; }
 .signature { margin: 0; font-size: .88rem; font-weight: 530; line-height: 1.48; letter-spacing: -.012em; }
 .mon-dossier { gap: .6rem; }
 .mon-dossier[aria-current] { background: var(--trajectoire); }
-.entete-interne { display: grid; grid-template-columns: auto 1fr auto; column-gap: 2.2rem; row-gap: 1.05rem; padding: 1.35rem 2rem 0; }
-a.logo { gap: .9rem; }
-a.logo img { width: 4.25rem; }
+.entete-interne { display: grid; grid-template-columns: auto 1fr auto; column-gap: 2rem; row-gap: .65rem; padding: .85rem 2rem 0; }
+a.logo { gap: .75rem; }
+a.logo img { width: 3.35rem; }
 a.logo .marque, footer.pied .marque-pied { font-family: var(--titre); font-weight: 640; letter-spacing: -.053em; }
-a.logo .marque { font-size: clamp(2.15rem, 3.65vw, 3.4rem); padding-top: .23em; }
+a.logo .marque { font-size: clamp(1.75rem, 2.8vw, 2.55rem); padding-top: .16em; }
 .signature { border-left: 1px solid var(--signal); padding-left: 1.5rem; }
 .entete-interne > .mon-dossier { grid-column: 3; grid-row: 1; }
 nav.menu { grid-column: 1/-1; grid-row: 2; border-block: 1px solid var(--nuit); }
@@ -820,10 +820,10 @@ main tr:target th, main tr:target td { background:var(--brume); }
 .accueil .une { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; }
 .accueil .une .kicker { font-size: .78rem; font-weight: 780; letter-spacing: .08em; text-transform: uppercase; color: var(--trajectoire); margin: 0 0 1.1rem; }
 .accueil .une .kicker span { color: var(--nuit); border-left: 1px solid var(--signal); margin-left: .6rem; padding-left: .7rem; }
-.accueil .une h1 { font-size: clamp(2.5rem, 5.4vw, 4.7rem); font-weight: 800; line-height: .98; letter-spacing: -.052em; margin: 0 0 1.4rem; max-width: 15ch; text-wrap: balance; }
+.accueil .une h1 { font-size: clamp(2.05rem, 4vw, 3.55rem); font-weight: 800; line-height: 1.02; letter-spacing: -.048em; margin: 0 0 1.05rem; max-width: 17ch; text-wrap: balance; }
 .accueil .une h1 a { color: inherit; text-decoration: none; background: linear-gradient(var(--trajectoire), var(--trajectoire)) 0 100% / 0 .09em no-repeat; transition: background-size .35s ease; }
 .accueil .une h1 a:hover { background-size: 100% .09em; }
-.accueil .une .synthese { font-size: clamp(1.1rem, 1.5vw, 1.32rem); line-height: 1.5; max-width: 46ch; margin: 0 0 1.6rem; }
+.accueil .une .synthese { font-size: clamp(1.02rem, 1.3vw, 1.18rem); line-height: 1.5; max-width: 48ch; margin: 0 0 1.25rem; }
 .accueil .une .suite { display: flex; align-items: center; gap: .8rem 1.4rem; flex-wrap: wrap; margin: 0; }
 .accueil .une .suite a:not(.bouton) { font-weight: 620; }
 .accueil a.bouton { display: inline-flex; align-items: center; min-height: 3rem; padding: .7rem 1.35rem; background: var(--trajectoire); color: var(--blanc);
@@ -942,18 +942,7 @@ main tr:target th, main tr:target td { background:var(--brume); }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes ea-monte { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes ea-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-  .accueil .une-texte > * { animation: ea-monte .55s cubic-bezier(.2, .7, .2, 1) both; }
-  .accueil .une-texte > :nth-child(2) { animation-delay: .06s; }
-  .accueil .une-texte > :nth-child(3) { animation-delay: .12s; }
-  .accueil .une-texte > :nth-child(4) { animation-delay: .18s; }
-  .accueil .une-texte > :nth-child(5) { animation-delay: .24s; }
-  .accueil .une-visuel, .accueil .une > .gravure { animation: ea-monte .7s .1s cubic-bezier(.2, .7, .2, 1) both; }
   .accueil .serie polyline { stroke-dasharray: 1; animation: ea-trace 1.3s .2s ease-out both; }
-  @supports (animation-timeline: view()) {
-    .accueil .tuile, .accueil .echeances li {
-      animation: ea-monte linear both; animation-timeline: view(); animation-range: entry 0% entry 55%;
-    }
-  }
 }
 
 /* La une de l'accueil reste sur fond blanc : c'est la couverture du carrousel qui porte la couleur. */
@@ -962,7 +951,7 @@ main tr:target th, main tr:target td { background:var(--brume); }
 
 /* La une avec graphique (13/12/2026) : bande nuit, le graphique de l'analyse à la place de la couverture.
    Sur nuit, la barre clé est blanche et les autres en signal : trajectoire n'y a pas assez de contraste. */
-.accueil .une.une-chiffre { background: var(--nuit); color: var(--blanc); box-shadow: 0 0 0 100vmax var(--nuit); clip-path: inset(0 -100vmax); padding-block: clamp(2rem, 5vw, 3.6rem); align-items: end; }
+.accueil .une.une-chiffre { background: var(--nuit); color: var(--blanc); box-shadow: 0 0 0 100vmax var(--nuit); clip-path: inset(0 -100vmax); padding-block: clamp(1.4rem, 3vw, 2.3rem); align-items: center; }
 .accueil .pouls + .une-chiffre { margin-top: calc(-1 * clamp(2.6rem, 5vw, 4.5rem)); }
 .accueil .une-chiffre h1, .accueil .une-chiffre .kicker, .accueil .une-chiffre .kicker span, .accueil .une-chiffre .note, .accueil .une-chiffre a:not(.bouton) { color: var(--blanc); }
 .accueil .une-chiffre h1 a { background-image: linear-gradient(var(--blanc), var(--blanc)); }
@@ -1943,8 +1932,13 @@ html.ea-motion-pret .ea-reveler.ea-visible {
 .atelier-col-saisie form#formulaire .champ { margin: 0; min-width: 0; }
 .atelier-col-saisie form#formulaire fieldset > label { grid-column: 1 / -1; }
 .atelier-col-saisie form#formulaire button[type="submit"] {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
   width: 100%; min-height: 2.85rem; font-weight: 720; letter-spacing: -.01em;
   transition: background-color var(--dur-rapide) var(--ease-editorial), transform var(--dur-rapide) var(--ease-editorial);
+}
+.atelier-col-saisie form#formulaire select,
+.atelier-col-saisie form#formulaire input:not([type="checkbox"]):not([type="radio"]) {
+  width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
 }
 .atelier-col-saisie form#formulaire button[type="submit"]:active { transform: translateY(1px); }
 
@@ -1954,12 +1948,12 @@ html.ea-motion-pret .ea-reveler.ea-visible {
   margin: 0 0 1.15rem; padding-bottom: .9rem; border-bottom: 1px solid var(--signal);
 }
 .atelier-scenarios-titre {
-  font-size: .75rem; font-weight: 780; text-transform: uppercase; letter-spacing: .06em;
-  color: var(--nuit); margin-right: .35rem;
+  width: 100%; font-size: .74rem; font-weight: 780; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--nuit); margin: 0 0 .1rem;
 }
 .atelier-puce {
-  min-height: 2.75rem; padding: .35rem .8rem; border: 1px solid var(--nuit); border-radius: var(--rayon);
-  background: var(--blanc); color: var(--nuit); font-size: .86rem; font-weight: 640; cursor: pointer;
+  min-height: 2.35rem; padding: .3rem .75rem; border: 1px solid var(--nuit); border-radius: var(--rayon);
+  background: var(--blanc); color: var(--nuit); font-size: .83rem; font-weight: 640; cursor: pointer;
   transition: background-color var(--dur-rapide) var(--ease-editorial), color var(--dur-rapide) var(--ease-editorial), border-color var(--dur-rapide) var(--ease-editorial);
 }
 .atelier-puce:hover, .atelier-puce[aria-pressed="true"] {
@@ -2057,3 +2051,76 @@ details.integrer-cabinet textarea {
   font-size: .74rem; font-weight: 780; text-transform: uppercase; letter-spacing: .06em; color: var(--trajectoire);
 }
 .orientateur-carte strong { font-size: .98rem; line-height: 1.3; color: var(--nuit); }
+
+/* Correctifs V13 : accessibilité sr-only, anti-débordement mobile, accès rapide outils et mascottes éditoriales */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+html, body { overflow-x: clip; }
+.accueil .une-texte, .accueil .une > *, .accueil .une-chiffre .graphique, .entete-interne { min-width: 0; }
+.accueil .une .synthese, .accueil .une .note, .accueil .pouls p { overflow-wrap: anywhere; }
+.accueil .une-chiffre .graphique { width: 100%; max-width: 100%; overflow: hidden; }
+.accueil .pouls { flex-wrap: wrap; gap: .4rem 1rem; }
+@media (max-width: 49rem) {
+  .accueil .une-chiffre { padding-block: 1.5rem 2rem; }
+  .accueil .une h1 { font-size: clamp(1.75rem, 8.2vw, 2.4rem); max-width: none; }
+  .accueil .une .synthese { font-size: 1rem; }
+  .accueil .une .suite { gap: .6rem 1rem; }
+  .accueil .pouls-echeance { white-space: normal; }
+}
+
+/* Bandeau d'accès rapide aux outils phares sous la une */
+.outils-une {
+  margin-block: 0; padding: 1.4rem 0 .4rem; border-bottom: 1px solid var(--signal);
+}
+.outils-une-grille {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; margin-top: .75rem;
+}
+.outils-une-carte {
+  display: flex; flex-direction: column; gap: .3rem; padding: .95rem 1.05rem;
+  background: var(--brume); color: var(--nuit); text-decoration: none;
+  border-top: 3px solid var(--nuit); border-radius: 0 0 var(--rayon) var(--rayon);
+  transition: transform var(--dur-rapide) var(--ease-editorial), border-color var(--dur-rapide) var(--ease-editorial);
+}
+.outils-une-carte:hover { transform: translateY(-2px); border-color: var(--trajectoire); }
+.outils-une-tag {
+  font-size: .72rem; font-weight: 760; text-transform: uppercase; letter-spacing: .06em; color: var(--nuit);
+}
+.outils-une-carte strong { font-size: .98rem; line-height: 1.28; color: var(--nuit); }
+.outils-une-carte span:last-child { font-size: .84rem; line-height: 1.38; color: var(--nuit); }
+@media (max-width: 60rem) { .outils-une-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 34rem) { .outils-une-grille { grid-template-columns: 1fr; } }
+
+/* Équipe de la rédaction (5 mascottes V3.6) */
+.equipe-mascottes { padding-block: .6rem 0; }
+.equipe-mascottes .chapo { margin: .35rem 0 1.25rem; font-size: 1rem; max-width: 62ch; }
+.equipe-grille {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .9rem;
+  list-style: none; padding: 0; margin: 0;
+}
+.equipe-carte {
+  display: flex; flex-direction: column; background: var(--blanc);
+  border: 1px solid var(--signal); border-radius: var(--rayon); overflow: hidden;
+}
+.equipe-carte img {
+  display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: top;
+  background: var(--brume); border-bottom: 1px solid var(--brume);
+}
+.equipe-corps { padding: .75rem .85rem .9rem; display: flex; flex-direction: column; gap: .2rem; }
+.equipe-nom { font-size: 1.02rem; font-weight: 760; color: var(--nuit); line-height: 1.2; }
+.equipe-role {
+  font-size: .72rem; font-weight: 760; text-transform: uppercase; letter-spacing: .05em; color: var(--trajectoire);
+}
+.equipe-domaine { font-size: .82rem; line-height: 1.35; color: var(--nuit); margin: .25rem 0 0; }
+@media (max-width: 64rem) { .equipe-grille { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 38rem) { .equipe-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Mascotte Auguste dans l'orientateur IA */
+.orientateur-tete { display: flex; align-items: center; gap: 1rem; margin-bottom: .9rem; }
+.orientateur-tete h2 { margin: .15rem 0 0; }
+.orientateur-mascotte {
+  flex: none; width: 3.75rem; height: 3.75rem; border-radius: 999px;
+  border: 2px solid var(--trajectoire); background: var(--blanc); object-fit: cover;
+}
+

@@ -179,6 +179,13 @@
       };
       form.addEventListener("change", planifierRecalcul);
       form.addEventListener("input", planifierRecalcul);
+      if (!dejaCalcule) {
+        window.setTimeout(function () {
+          if (dejaCalcule) { return; }
+          if (typeof form.checkValidity === "function" && !form.checkValidity()) { return; }
+          form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+        }, 0);
+      }
     }
   }
 
