@@ -5,17 +5,19 @@
     var h = parseInt(hauteurPx, 10);
     if (!Number.isFinite(h) || h < 420) { h = 760; }
     if (h > 1800) { h = 1800; }
+    var canon = String(outilUrl || "").trim().replace(/[?&]embed=1\b/, "").replace(/[?&]$/, "") || "https://expertise-augmentee.fr/outils/index.html";
     var src = String(outilUrl || "").trim();
     if (src.indexOf("embed=1") === -1) {
       src += (src.indexOf("?") === -1 ? "?embed=1" : "&embed=1");
     }
     var safeTitre = String(titre || "Calculateur L’Expertise Augmentée").replace(/"/g, "&quot;");
+    var safeCanon = canon.replace(/"/g, "&quot;");
     return (
       '<iframe src="' + src + '" title="' + safeTitre + '" ' +
       'width="100%" height="' + h + '" loading="lazy" ' +
       'style="border:1px solid #E3E9F2;border-radius:6px;background:#FFFFFF"></iframe>\n' +
-      '<p style="font-size:13px;margin:6px 0 0">Barèmes officiels vérifiés par ' +
-      '<a href="https://expertise-augmentee.fr/outils/index.html" rel="noopener">L’Expertise Augmentée</a>.</p>'
+      '<p style="font-size:13px;margin:6px 0 0">' +
+      '<a href="' + safeCanon + '" target="_blank" rel="noopener">' + safeTitre + ' — L’Expertise Augmentée (sources officielles)</a>.</p>'
     );
   }
   var api = { construireCodeIframe: construireCodeIframe };
