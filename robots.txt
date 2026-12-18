@@ -1,4 +1,24 @@
 User-agent: *
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://expertise-augmentee.fr/sitemap.xml
+# llms.txt: https://expertise-augmentee.fr/llms.txt
+# llms-full.txt: https://expertise-augmentee.fr/llms-full.txt

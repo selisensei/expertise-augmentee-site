@@ -2,6 +2,8 @@
   "schema": "ea-constantes/1",
   "editeur": "L’Expertise Augmentée",
   "domaine": "expertise-augmentee.fr",
+  "nb_constantes": 136,
+  "verifie_le": "2026-12-17",
   "mention_ia": "[IA] L'IA rédige, les sources officielles font foi. Relisez la source avant de décider.",
   "licence": "Sources officielles françaises et européennes ; réutilisation libre avec mention de la source.",
   "constantes": {
