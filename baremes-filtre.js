@@ -1,4 +1,4 @@
-/* Hydratation des 127 constantes depuis window.EA_DONNEES + filtre instantané. Pure DOM, 0 cookie, 0 réseau. */
+/* Hydratation des constantes officielles depuis window.EA_DONNEES + filtre instantané. Pure DOM, 0 cookie, 0 réseau. */
 (function () {
   "use strict";
   function normaliser(texte) {
@@ -28,6 +28,25 @@
     return "conformite";
   }
   var MOIS_COURTS = ["", "janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  function formaterDateIso(iso) {
+    if (typeof iso !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(iso.trim())) { return String(iso || ""); }
+    var p = iso.trim().split("-");
+    var j = parseInt(p[2], 10);
+    var m = parseInt(p[1], 10);
+    return (j === 1 ? "1er" : String(j)) + " " + (MOIS_COURTS[m] || p[1]) + " " + p[0];
+  }
+  function copierTexte(texte, btn) {
+    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") { return; }
+    navigator.clipboard.writeText(texte).then(function () {
+      var orig = btn.textContent;
+      btn.textContent = "Copié ✓";
+      btn.setAttribute("data-copie", "1");
+      window.setTimeout(function () {
+        btn.textContent = orig;
+        btn.removeAttribute("data-copie");
+      }, 1500);
+    }).catch(function () {});
+  }
   function formaterValeur(c) {
     if (c && typeof c.texte === "string" && c.texte.trim()) { return c.texte.trim(); }
     var val = c ? c.valeur : "";
@@ -113,7 +132,23 @@
 
         var tdVal = document.createElement("td");
         tdVal.className = "val";
-        tdVal.textContent = val;
+        var spanVal = document.createElement("span");
+        spanVal.textContent = val;
+        tdVal.appendChild(spanVal);
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          var btnCop = document.createElement("button");
+          btnCop.type = "button";
+          btnCop.className = "baremes-copier";
+          btnCop.textContent = "Copier";
+          btnCop.setAttribute("aria-label", "Copier " + val + " et sa source");
+          (function (vTxt, sTxt, dTxt, bEl) {
+            bEl.addEventListener("click", function () {
+              var citation = vTxt + " — " + sTxt + (dTxt ? " (vérifié le " + formaterDateIso(dTxt) + ")" : "");
+              copierTexte(citation, bEl);
+            });
+          })(val, srcTitre, verif, btnCop);
+          tdVal.appendChild(btnCop);
+        }
 
         var tdSrc = document.createElement("td");
         if (srcUrl.indexOf("https://") === 0) {
@@ -129,7 +164,7 @@
           tdSrc.appendChild(document.createElement("br"));
           var nv = document.createElement("span");
           nv.className = "note";
-          nv.textContent = "Vérifié le " + verif;
+          nv.textContent = "Vérifié le " + formaterDateIso(verif);
           tdSrc.appendChild(nv);
         }
 

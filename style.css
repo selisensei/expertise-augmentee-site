@@ -1748,12 +1748,15 @@ section[aria-labelledby^="api-"] button[data-copier-cible]:hover {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: .9rem;
 }
 .studio-cabinet .studio-bloc {
-  background: var(--blanc); border: 1px solid var(--signal); border-radius: var(--rayon); padding: .85rem;
+  display: flex; flex-direction: column; gap: .6rem;
+  background: var(--blanc); border: 1px solid var(--signal); border-radius: var(--rayon); padding: 1rem;
 }
-.studio-cabinet .studio-bloc h3 { margin: 0 0 .5rem; font-size: .95rem; color: var(--nuit); }
+.studio-cabinet .studio-bloc h3 { margin: 0; font-size: .95rem; color: var(--nuit); }
 .studio-cabinet .studio-bloc textarea {
-  width: 100%; font-family: inherit; font-size: .88rem; padding: .5rem;
+  width: 100%; min-height: 15.5rem; line-height: 1.48; flex: 1 1 auto;
+  font-family: inherit; font-size: .88rem; padding: .65rem;
   border: 1px solid var(--signal); border-radius: var(--rayon); color: var(--nuit); background: var(--brume);
+  box-sizing: border-box; resize: vertical;
 }
 
 /* Lecture par métier & comparatif Avant / Après (Lot 3) */
@@ -1929,7 +1932,7 @@ html.ea-motion-pret .ea-reveler.ea-visible {
   text-transform: uppercase; letter-spacing: .06em; color: var(--trajectoire);
   margin: 0 0 .35rem; padding-bottom: .45rem; border-bottom: 1px solid var(--signal);
 }
-.atelier-col-saisie form#formulaire .champ { margin: 0; min-width: 0; }
+.atelier-col-saisie form#formulaire .champ { margin: 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; }
 .atelier-col-saisie form#formulaire fieldset > label { grid-column: 1 / -1; }
 .atelier-col-saisie form#formulaire button[type="submit"] {
   display: inline-flex; align-items: center; justify-content: center; text-align: center;
@@ -2123,4 +2126,80 @@ html, body { overflow-x: clip; }
   flex: none; width: 3.75rem; height: 3.75rem; border-radius: 999px;
   border: 2px solid var(--trajectoire); background: var(--blanc); object-fit: cover;
 }
+
+/* Finitions V14 : expérience audience, raccourcis, copier 1-clic barèmes et mascottes contextuelles */
+p.renvoi:has(.bouton) { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+.atelier-col-resultat .resultat:focus { outline: none; }
+.atelier-col-resultat .resultat:focus-visible { outline: 2px solid var(--trajectoire); outline-offset: 2px; }
+.atelier-col-resultat .resultat h2 { margin-top: 0; font-size: 1.45rem; }
+.atelier-col-resultat .resultat table tbody tr:nth-child(even) { background: var(--brume); }
+
+/* Raccourcis rapides sous les 4 calculateurs phares */
+.outils-raccourcis {
+  display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .95rem; padding-bottom: .5rem;
+}
+.outils-raccourcis a {
+  display: inline-flex; align-items: center; min-height: 2.35rem; padding: .28rem .78rem;
+  border: 1px solid var(--signal); border-radius: 999px; background: var(--blanc); color: var(--nuit);
+  font-size: .84rem; font-weight: 620; text-decoration: none;
+  transition: border-color var(--dur-rapide) var(--ease-editorial), background-color var(--dur-rapide) var(--ease-editorial), color var(--dur-rapide) var(--ease-editorial);
+}
+.outils-raccourcis a:hover { border-color: var(--trajectoire); background: var(--brume); color: var(--nuit); }
+
+/* Badge mascotte discret dans la une */
+.accueil .une .kicker { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .55rem; }
+.une-mascotte {
+  display: inline-flex; align-items: center; gap: .38rem;
+  border-left: 1px solid var(--signal); padding-left: .6rem;
+  font-size: .76rem; font-weight: 680; text-transform: none; letter-spacing: 0;
+}
+.une-mascotte img {
+  width: 1.7rem; height: 1.7rem; border-radius: 999px; object-fit: cover;
+  border: 1.5px solid var(--blanc); background: var(--brume);
+}
+
+/* En-tête portails métiers (pour/*.html) avec mascotte référente */
+.pour-tete { display: flex; align-items: center; gap: 1rem; margin-bottom: .85rem; }
+.pour-tete h1 { margin: 0; }
+.pour-mascotte {
+  flex: none; width: 4.2rem; height: 4.2rem; border-radius: 999px;
+  border: 2px solid var(--nuit); background: var(--brume); object-fit: cover;
+}
+@media (max-width: 38rem) {
+  .pour-tete { gap: .75rem; }
+  .pour-mascotte { width: 3.1rem; height: 3.1rem; }
+}
+
+/* Article : supprimer la double barre d'actions sur desktop (le rail sticky suffit) + carte mascotte */
+@media (min-width: 67.5rem) {
+  .publication .barre-outils-article { display: none; }
+}
+.publication .photo-une img { max-height: 25rem; width: 100%; height: auto; object-fit: contain; background: var(--nuit); border-radius: 6px; }
+.studio-cabinet .studio-bloc button { justify-content: center; text-align: center; }
+main a.suivre, main a.suivre:visited { color: var(--blanc); }
+.rail-article .rail-mascotte {
+  display: none; align-items: center; gap: .75rem;
+  padding: .8rem .9rem; background: var(--brume); border-left: 3px solid var(--trajectoire); border-radius: 0 var(--rayon) var(--rayon) 0;
+}
+@media (min-width: 67.5rem) {
+  .rail-article .rail-mascotte { display: flex; }
+}
+.rail-mascotte img {
+  flex: none; width: 3.2rem; height: 3.2rem; border-radius: 999px;
+  border: 1.5px solid var(--nuit); background: var(--blanc); object-fit: cover;
+}
+.rail-mascotte p { margin: 0; font-size: .84rem; line-height: 1.35; color: var(--nuit); }
+.rail-mascotte a { font-size: .82rem; font-weight: 660; color: var(--nuit); text-decoration: underline; }
+
+/* Bouton Copier 1-clic dans le tableau des barèmes */
+.baremes-table td.val { vertical-align: top; }
+.baremes-copier {
+  display: inline-block; margin-left: .5rem; padding: .12rem .45rem;
+  font-size: .74rem; font-weight: 640; border: 1px solid var(--signal); border-radius: var(--rayon);
+  background: var(--blanc); color: var(--nuit); cursor: pointer; vertical-align: middle;
+}
+.baremes-copier:hover, .baremes-copier[data-copie="1"] {
+  background: var(--nuit); color: var(--blanc); border-color: var(--nuit);
+}
+@media print { .baremes-copier { display: none; } }
 

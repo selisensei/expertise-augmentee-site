@@ -166,24 +166,50 @@
     new MutationObserver(syncEtat).observe(result, { attributes: true, attributeFilter: ["hidden"] });
     syncEtat();
 
-    // 3. Recalcul réactif doux (debounce 240 ms) une fois le premier calcul lancé
+    // 3. Recalcul réactif doux (debounce 240 ms) + calcul initial sans voler le focus ni faire scroller
     if (submitBtn) {
+      function soumettreSilencieusement(estInitial) {
+        if (typeof form.checkValidity === "function" && !form.checkValidity()) { return; }
+        var actifAvant = document.activeElement;
+        var sx = window.scrollX || 0;
+        var sy = estInitial ? 0 : (window.scrollY || 0);
+        var selStart = null;
+        var selEnd = null;
+        if (actifAvant && (actifAvant.tagName === "INPUT" || actifAvant.tagName === "TEXTAREA")) {
+          try {
+            selStart = actifAvant.selectionStart;
+            selEnd = actifAvant.selectionEnd;
+          } catch (_e) {}
+        }
+        form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+        var restaurer = function () {
+          if (estInitial) {
+            if (document.activeElement && (document.activeElement === result || result.contains(document.activeElement))) {
+              document.activeElement.blur();
+            }
+          } else if (actifAvant && actifAvant !== document.body && document.activeElement !== actifAvant) {
+            try { actifAvant.focus({ preventScroll: true }); } catch (_e) {}
+            if (selStart !== null && typeof actifAvant.setSelectionRange === "function") {
+              try { actifAvant.setSelectionRange(selStart, selEnd); } catch (_e) {}
+            }
+          }
+          window.scrollTo(sx, sy);
+        };
+        restaurer();
+        window.requestAnimationFrame(restaurer);
+      }
       var chrono = null;
       var planifierRecalcul = function () {
         if (!dejaCalcule) { return; }
         window.clearTimeout(chrono);
-        chrono = window.setTimeout(function () {
-          if (typeof form.checkValidity === "function" && !form.checkValidity()) { return; }
-          form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-        }, 240);
+        chrono = window.setTimeout(function () { soumettreSilencieusement(false); }, 240);
       };
       form.addEventListener("change", planifierRecalcul);
       form.addEventListener("input", planifierRecalcul);
       if (!dejaCalcule) {
         window.setTimeout(function () {
           if (dejaCalcule) { return; }
-          if (typeof form.checkValidity === "function" && !form.checkValidity()) { return; }
-          form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+          soumettreSilencieusement(true);
         }, 0);
       }
     }
