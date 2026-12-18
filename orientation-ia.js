@@ -67,6 +67,17 @@
       });
     }
 
+    var augusteImg = document.querySelector(".orientateur-mascotte");
+    function setAuguste(expr) {
+      if (!augusteImg) { return; }
+      var cible = expr === "neutre" ? "../mascottes/auguste.webp" : ("../mascottes/expr/auguste-" + expr + ".webp");
+      if (augusteImg.getAttribute("src") === cible) { return; }
+      augusteImg.src = cible;
+      augusteImg.classList.remove("ea-pop-actif");
+      void augusteImg.offsetWidth;
+      augusteImg.classList.add("ea-pop-actif");
+    }
+
     function afficher(q) {
       var texte = String(q || "").trim();
       if (btnEff) { btnEff.hidden = !texte; }
@@ -75,8 +86,10 @@
         zone.hidden = true;
         zone.replaceChildren();
         filtrerCatalogue(texte);
+        setAuguste(texte ? "cherche" : "neutre");
         return;
       }
+      setAuguste("trouve");
       var top = matches[0].situation;
       zone.replaceChildren();
 
