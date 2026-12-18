@@ -149,21 +149,94 @@
       form.prepend(barre);
     }
 
-    // 2. État d'attente sobre dans la colonne résultat + micro-animation à chaque calcul
+    // 2. Mascotte expressive & état d'attente sobre dans la colonne résultat
+    var VOIX_CALC = {
+      antoine: {
+        reflechit: "Un instant, je vérifie le barème officiel et je recalcule…",
+        attention: "Point de vigilance : un seuil ou plafond est franchi. Regardez l’option la plus favorable avant de valider.",
+        approuve: "C’est propre et chiffré. Vérifiez le détail ligne par ligne, chaque taux renvoie à sa source.",
+        explique: "Voici la décomposition indicative. Modifiez un montant ou testez un scénario type pour comparer.",
+        sourire: "Parfait — ce chiffrage est prêt à être glissé dans le dossier client."
+      },
+      ines: {
+        reflechit: "J’ajuste les lignes du bulletin et les cotisations…",
+        attention: "Vigilance paie : ce franchissement ou cette condition modifie vos obligations sociales.",
+        approuve: "Tout est aligné côté paie. Pensez simplement à vérifier les spécificités de la convention collective.",
+        explique: "Voici l’impact net et employeur. Gardez en tête que c’est ce chiffre que votre salarié regarde en premier.",
+        sourire: "Impec ! Vous avez une base claire pour échanger avec le salarié ou le dirigeant."
+      },
+      claire: {
+        reflechit: "Je croise les seuils et les textes applicables…",
+        attention: "Attention : cette configuration déclenche une obligation légale ou un risque de sanction. Conservez la preuve au dossier.",
+        approuve: "Aucun signal bloquant détecté sur ces paramètres. Vérifiez tout de même la date d’entrée en vigueur.",
+        explique: "Voici ce que le texte impose — distingué clairement des simples bonnes pratiques.",
+        sourire: "C’est noté et sécurisé : la trace est prête pour votre dossier."
+      },
+      hugo: {
+        reflechit: "Je recalcule l’impact net sur la trésorerie…",
+        attention: "Signal trésorerie : anticipez l’effet sur votre cash et vos échéances dès ce trimestre.",
+        approuve: "Le scénario ressort nettement plus favorable. Un bon repère chiffré à poser en comité.",
+        explique: "Voici l’essentiel pour arbitrer vite. Testez une hypothèse haute et basse pour mesurer la marge.",
+        sourire: "Direct et prêt à présenter au dirigeant ou à la banque."
+      }
+    };
+    var carteMascotte = document.getElementById("mascotte-calcul");
+    var imgMascotte = carteMascotte ? carteMascotte.querySelector(".mascotte-calcul-img") : null;
+    var bulleMascotte = document.getElementById("mascotte-calcul-bulle");
+    var slugMascotte = carteMascotte ? (carteMascotte.getAttribute("data-mascotte") || "antoine") : "antoine";
+    var dernierEtat = "";
+    function reagirMascotte(etat) {
+      if (!carteMascotte || !imgMascotte || !bulleMascotte) { return; }
+      var voix = VOIX_CALC[slugMascotte] || VOIX_CALC.antoine;
+      var cible = "../mascottes/expr/" + slugMascotte + "-" + etat + ".webp";
+      carteMascotte.classList.remove("est-alerte", "est-approuve", "est-reflechit");
+      if (etat === "attention") { carteMascotte.classList.add("est-alerte"); }
+      if (etat === "approuve" || etat === "sourire") { carteMascotte.classList.add("est-approuve"); }
+      if (etat === "reflechit") { carteMascotte.classList.add("est-reflechit"); }
+      if (imgMascotte.getAttribute("src") !== cible) {
+        imgMascotte.src = cible;
+        imgMascotte.classList.remove("ea-pop-actif");
+        void imgMascotte.offsetWidth;
+        imgMascotte.classList.add("ea-pop-actif");
+      }
+      if (dernierEtat !== etat && voix[etat]) {
+        bulleMascotte.textContent = voix[etat];
+        bulleMascotte.classList.remove("ea-bulle-actif");
+        void bulleMascotte.offsetWidth;
+        bulleMascotte.classList.add("ea-bulle-actif");
+      }
+      dernierEtat = etat;
+    }
+
     var attente = document.querySelector(".atelier-attente");
     var dejaCalcule = !result.hidden && Boolean(details.textContent.trim());
     function syncEtat() {
-      var actif = !result.hidden && Boolean(details.textContent.trim());
+      var texteRes = details.textContent.trim();
+      var actif = !result.hidden && Boolean(texteRes);
       if (attente) { attente.hidden = actif; }
       if (actif) {
         dejaCalcule = true;
         result.classList.remove("atelier-maj");
         void result.offsetWidth;
         result.classList.add("atelier-maj");
+        var low = texteRes.toLowerCase();
+        if (/(hors plafond|dépasse|obligatoire|amende|sanction|alerte|majoré|non conforme|manquant|risque élevé|ca3 mensuelle)/.test(low)) {
+          reagirMascotte("attention");
+        } else if (/(conforme|plus élevé|éligible|exonéré|avantageux|économi|aucune obligation)/.test(low)) {
+          reagirMascotte("approuve");
+        } else {
+          reagirMascotte("explique");
+        }
       }
     }
     new MutationObserver(syncEtat).observe(details, { childList: true, subtree: true, characterData: true });
     new MutationObserver(syncEtat).observe(result, { attributes: true, attributeFilter: ["hidden"] });
+    if (atelier) {
+      atelier.addEventListener("click", function (e) {
+        var b = e.target && typeof e.target.closest === "function" ? e.target.closest(".actions-calcul button, [data-copier-cible]") : null;
+        if (b && dejaCalcule) { reagirMascotte("sourire"); }
+      });
+    }
     syncEtat();
 
     // 3. Recalcul réactif doux (debounce 240 ms) + calcul initial sans voler le focus ni faire scroller
@@ -201,6 +274,7 @@
       var chrono = null;
       var planifierRecalcul = function () {
         if (!dejaCalcule) { return; }
+        reagirMascotte("reflechit");
         window.clearTimeout(chrono);
         chrono = window.setTimeout(function () { soumettreSilencieusement(false); }, 240);
       };

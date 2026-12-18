@@ -2487,13 +2487,13 @@ main:has(.accueil-v2) > .bibliotheque, main:has(.accueil-v2) > .suite-edition { 
   display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .85fr);
   gap: clamp(1.8rem, 3.8vw, 3.2rem); align-items: start;
 }
-.media-v2-fil .fil-lignes li {
-  display: grid; grid-template-columns: minmax(0, 1fr) 9.5rem;
-  gap: .3rem 1.2rem; align-items: start; padding-block: 1.1rem;
+.accueil-v2 .media-v2-fil .fil-lignes li {
+  display: grid; grid-template-columns: minmax(0, 1fr) 10.5rem;
+  gap: .3rem 1.25rem; align-items: center; padding-block: 1.05rem;
 }
-.media-v2-fil .fil-lignes time { grid-column: 1; grid-row: 1; font-size: .78rem; font-weight: 640; margin: 0; }
-.media-v2-fil .fil-lignes .rubrique { display: none; }
-.media-v2-fil .fil-lignes li > div { grid-column: 1; grid-row: 2; min-width: 0; }
+.accueil-v2 .media-v2-fil .fil-lignes time { grid-column: 1; grid-row: 1; width: auto; font-size: .78rem; font-weight: 640; margin: 0; }
+.accueil-v2 .media-v2-fil .fil-lignes .rubrique { display: none; }
+.accueil-v2 .media-v2-fil .fil-lignes li > div { grid-column: 1; grid-row: 2; min-width: 0; max-width: none; }
 .media-v2-fil .fil-lignes h3 { font-size: 1.08rem; line-height: 1.28; margin: 0 0 .35rem; }
 .media-v2-fil .fil-lignes li > div p { font-size: .9rem; line-height: 1.45; margin: 0; }
 .media-v2-fil .fil-lignes .fil-photo { grid-column: 2; grid-row: 1 / span 2; width: 100%; align-self: center; }
@@ -2553,5 +2553,140 @@ main:has(.accueil-v2) > .bibliotheque, main:has(.accueil-v2) > .suite-edition { 
   .stage-visuel { max-width: 14rem; margin-inline: auto; }
   .stage-tabs { gap: .3rem; }
   .stage-tab span { font-size: .68rem; }
+}
+
+/* ==========================================================================
+   Phase 2 — Mascottes vivantes, animations d'apparition, catalogue & LinkedIn
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ea-mascotte-pop {
+    0% { transform: scale(.86) translateY(6px); opacity: .7; }
+    65% { transform: scale(1.04) translateY(-1px); opacity: 1; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  @keyframes ea-bulle-in {
+    from { opacity: .45; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes ea-hoche {
+    0%, 100% { transform: rotate(0deg); }
+    35% { transform: rotate(-4deg); }
+    70% { transform: rotate(4deg); }
+  }
+  .ea-pop-actif { animation: ea-mascotte-pop .32s var(--ease-editorial) both; }
+  .ea-bulle-actif { animation: ea-bulle-in .24s var(--ease-editorial) both; }
+  .mascotte-calcul.est-reflechit .mascotte-calcul-img { animation: ea-hoche .55s ease-in-out infinite; }
+}
+
+/* Carte de réaction de la mascotte au-dessus du résultat de chaque calculateur */
+.mascotte-calcul {
+  display: flex; align-items: center; gap: .95rem;
+  margin-bottom: .95rem; padding: .9rem 1.05rem;
+  border-radius: 14px; background-color: var(--brume); color: var(--nuit);
+  border: 1px solid color-mix(in srgb, var(--signal) 50%, transparent);
+  border-left: 4px solid var(--trajectoire);
+  transition: border-color .22s ease, background-color .22s ease;
+}
+.mascotte-calcul.est-alerte {
+  background-color: var(--nuit); color: var(--blanc); border-left-color: var(--trajectoire); border-color: var(--nuit);
+}
+.mascotte-calcul.est-alerte .mascotte-calcul-id strong,
+.mascotte-calcul.est-alerte .mascotte-calcul-id span,
+.mascotte-calcul.est-alerte .mascotte-calcul-bulle { color: var(--blanc); }
+.mascotte-calcul.est-approuve { border-left-color: var(--nuit); }
+.mascotte-calcul-img {
+  flex: none; width: 3.85rem; height: 3.85rem; border-radius: 999px; object-fit: cover;
+  border: 2px solid var(--blanc); background-color: var(--brume);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--nuit) 16%, transparent);
+}
+.mascotte-calcul-corps { min-width: 0; }
+.mascotte-calcul-id { margin: 0 0 .18rem; font-size: .8rem; color: var(--nuit); }
+.mascotte-calcul-id strong { font-weight: 800; }
+.mascotte-calcul-id span { font-weight: 600; }
+.mascotte-calcul-bulle { margin: 0; font-size: .9rem; line-height: 1.42; color: var(--nuit); }
+
+/* Invitation à s'abonner sur LinkedIn incarnée par la mascotte */
+.cta-linkedin-mascotte {
+  display: flex; align-items: center; gap: .95rem;
+  margin-top: 1.15rem; padding: 1.05rem 1.2rem;
+  border-radius: 14px; background-color: var(--nuit); color: var(--blanc);
+  background-image: radial-gradient(ellipse 85% 90% at 92% 15%, color-mix(in srgb, var(--trajectoire) 42%, transparent), transparent 70%);
+}
+.cta-linkedin-mascotte img {
+  flex: none; width: 3.1rem; height: 3.1rem; border-radius: 999px; object-fit: cover;
+  border: 2px solid var(--trajectoire); background-color: var(--brume);
+}
+.cta-linkedin-texte { flex: 1 1 auto; min-width: 0; }
+.cta-linkedin-texte .kicker { color: var(--blanc); margin: 0 0 .15rem; }
+.cta-linkedin-texte p { margin: 0 0 .55rem; font-size: .86rem; line-height: 1.42; color: var(--blanc); }
+.cta-linkedin-mascotte a.bouton {
+  background-color: var(--blanc); border-color: var(--blanc); color: var(--nuit);
+  font-size: .86rem; padding: .48rem 1rem; border-radius: 9px; white-space: nowrap;
+}
+.cta-linkedin-mascotte a.bouton:hover { background-color: var(--brume); border-color: var(--brume); color: var(--nuit); }
+.cta-linkedin-article { margin-block: 2.2rem 1.4rem; padding: 1.35rem 1.55rem; gap: 1.2rem; }
+.cta-linkedin-article img { width: 3.75rem; height: 3.75rem; }
+.cta-linkedin-article .cta-linkedin-texte p { margin-bottom: 0; font-size: .94rem; }
+@media (max-width: 44rem) {
+  .cta-linkedin-article { flex-direction: column; align-items: flex-start; }
+}
+body.mode-embed .cta-linkedin-mascotte { display: none; }
+@media print { .cta-linkedin-mascotte { display: none; } }
+
+/* Boutons LinkedIn + TikTok dans la carte studio de l'accueil */
+.video-actions { display: flex; flex-direction: column; gap: .55rem; }
+.media-v2-video a.video-cta-linkedin {
+  background-color: var(--trajectoire); border-color: var(--trajectoire); color: var(--blanc);
+}
+.media-v2-video a.video-cta-linkedin:hover {
+  background-color: var(--blanc); border-color: var(--blanc); color: var(--nuit);
+}
+.media-v2-video a.video-cta-tiktok {
+  background-color: var(--blanc); border-color: var(--blanc); color: var(--nuit);
+}
+
+/* Signature éditoriale (byline) en tête d'article */
+.byline-mascotte {
+  display: inline-flex; align-items: center; gap: .75rem;
+  margin: .35rem 0 1rem; padding: .5rem .95rem .5rem .55rem;
+  border-radius: 999px; background-color: var(--brume); color: var(--nuit);
+  border: 1px solid color-mix(in srgb, var(--signal) 45%, transparent);
+}
+.byline-mascotte img {
+  flex: none; width: 2.75rem; height: 2.75rem; border-radius: 999px; object-fit: cover;
+  border: 2px solid var(--blanc); background-color: var(--blanc);
+}
+.byline-nom { margin: 0; font-size: .88rem; line-height: 1.25; color: var(--nuit); }
+.byline-ton { margin: .1rem 0 0; font-size: .78rem; line-height: 1.25; color: var(--nuit); }
+
+/* Catalogue /outils/ guidé par les 4 mascottes + cartes élevées V2 */
+h2.cat-mascotte {
+  display: flex; align-items: center; gap: .85rem;
+  margin: 2.6rem 0 1.1rem; padding-bottom: .65rem; border-bottom: 2px solid var(--nuit);
+}
+h2.cat-mascotte img {
+  flex: none; width: 2.85rem; height: 2.85rem; border-radius: 999px; object-fit: cover;
+  border: 2px solid var(--trajectoire); background-color: var(--brume);
+}
+h2.cat-mascotte span { display: flex; flex-direction: column; gap: .12rem; line-height: 1.18; }
+h2.cat-mascotte small {
+  font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--trajectoire);
+}
+main:has(.orientateur-ia) ul.outils {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18.5rem, 100%), 1fr));
+  gap: 1rem;
+}
+main:has(.orientateur-ia) ul.outils a {
+  height: 100%; box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--signal) 48%, transparent);
+  border-top: 3px solid var(--nuit); border-radius: 14px;
+  background-color: var(--blanc); padding: 1.15rem 1.2rem;
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--nuit) 5%, transparent);
+  transition: transform var(--dur-rapide) var(--ease-editorial), border-color var(--dur-rapide) var(--ease-editorial), box-shadow var(--dur-rapide) var(--ease-editorial);
+}
+main:has(.orientateur-ia) ul.outils a:hover {
+  transform: translateY(-3px); border-top-color: var(--trajectoire); border-color: var(--trajectoire);
+  box-shadow: 0 16px 34px color-mix(in srgb, var(--nuit) 10%, transparent);
+  text-decoration: none;
 }
 
