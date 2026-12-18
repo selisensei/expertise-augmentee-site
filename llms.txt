@@ -90,6 +90,7 @@
 - `csrd_seuil_salaries` : 250 salariés (vérifié le 2026-12-11)
 
 ## Dernières analyses publiées
+- [Une PME paie en moyenne 0,50 point de plus qu'une grande entreprise pour emprunter.](https://expertise-augmentee.fr/publications/20261217-financement-des-entreprises-2026-10.html) (2026-12-18T08:31:01.004000+01:00 · Financement)
 - [À partir de 1 000 €, un micro-entrepreneur ne règle plus l'Urssaf par carte bancaire.](https://expertise-augmentee.fr/publications/20261217-les-micro-entrepreneurs-ne-peuvent-pas-payer-lur.html) (2026-12-17T08:30:29.252000+01:00 · Social et paie)
 - [Avocats : avoir une adresse sécurisée ne suffit pas, il faut l'utiliser.](https://expertise-augmentee.fr/publications/20261215-adresse-electronique-securisee-le-cnb-adopte-une.html) (2026-12-15T13:31:50.353000+01:00 · Profession et déontologie)
 - [Un outil d'intelligence artificielle est déjà là chez la plupart des avocats.](https://expertise-augmentee.fr/publications/20261214-barometre-des-usages-de-lia-dans-la-profession-d.html) (2026-12-15T11:30:51.799000+01:00 · Profession et déontologie)

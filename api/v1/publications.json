@@ -3,8 +3,27 @@
   "editeur": "L’Expertise Augmentée",
   "domaine": "expertise-augmentee.fr",
   "mention_ia": "[IA] L'IA rédige, les sources officielles font foi. Relisez la source avant de décider.",
-  "nombre": 6,
+  "nombre": 7,
   "publications": [
+    {
+      "id": "20261217-financement-des-entreprises-2026-10",
+      "url": "https://expertise-augmentee.fr/publications/20261217-financement-des-entreprises-2026-10.html",
+      "date": "2026-12-18T08:31:01.004000+01:00",
+      "rubrique": "Financement",
+      "titre": "Une PME paie en moyenne 0,50 point de plus qu'une grande entreprise pour emprunter.",
+      "accroche": "Crédit : une PME emprunte à 3,84 % en moyenne, 0,50 point de plus qu'une grande entreprise",
+      "decision": "Comparer le taux de chaque crédit en cours au taux moyen des PME d'octobre, puis interroger sa banque sur le taux de son prochain besoin d'ici la fin du mois.",
+      "chiffres_sources": 7,
+      "sources": [
+        {
+          "editeur": "Banque de France",
+          "titre": "Financement des entreprises - 2026-10",
+          "date": "2026-12-15",
+          "url": "https://www.banque-france.fr/fr/statistiques/credit/financement-des-entreprises-2026-10",
+          "sha256": "27416ef5d7f9ac03"
+        }
+      ]
+    },
     {
       "id": "20261217-les-micro-entrepreneurs-ne-peuvent-pas-payer-lur",
       "url": "https://expertise-augmentee.fr/publications/20261217-les-micro-entrepreneurs-ne-peuvent-pas-payer-lur.html",
