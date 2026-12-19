@@ -49,21 +49,43 @@
   }
 
   function rendre(r, p) {
-    var zone = document.getElementById("resultat-contenu"), h = "";
-    if (r.erreur) { h = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>"; }
-    else {
+    var zone = document.getElementById("resultat-contenu"), noeuds = [];
+    if (r.erreur) {
+      noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
+    } else {
       if (r.mode === "degressif") {
-        h += "<p>Taux dégressif" + NBSP + ": <strong>" + EA.pct(r.taux) + "</strong> (taux linéaire de " + EA.pct(100 / p.duree) + " × coefficient " + EA.nombre(r.coefficient, 2) + ").</p>";
+        noeuds.push(EA.el("p", null,
+          "Taux dégressif" + NBSP + ": ",
+          EA.el("strong", null, EA.pct(r.taux)),
+          " (taux linéaire de " + EA.pct(100 / p.duree) + " × coefficient " + EA.nombre(r.coefficient, 2) + ")."
+        ));
       } else {
-        h += "<p>Taux linéaire" + NBSP + ": <strong>" + EA.pct(r.taux) + "</strong>, première année au prorata de " + r.prorataJours + " jours sur 360.</p>";
+        noeuds.push(EA.el("p", null,
+          "Taux linéaire" + NBSP + ": ",
+          EA.el("strong", null, EA.pct(r.taux)),
+          ", première année au prorata de " + r.prorataJours + " jours sur 360."
+        ));
       }
-      h += "<table><caption>Plan d’amortissement de " + EA.euros(p.valeur) + "</caption><thead><tr><th scope=\"col\">Exercice</th><th scope=\"col\" class=\"nombre\">Dotation</th><th scope=\"col\" class=\"nombre\">Valeur nette comptable en fin d’exercice</th></tr></thead><tbody>";
-      r.lignes.forEach(function (l) {
-        h += "<tr><th scope=\"row\">" + l.annee + (l.lineaire ? " <span class=\"aide\">linéaire</span>" : "") + "</th><td class=\"nombre\">" + EA.euros(l.dotation) + "</td><td class=\"nombre\">" + EA.euros(l.vnc) + "</td></tr>";
-      });
-      h += "</tbody></table>";
+      noeuds.push(EA.el("table", null,
+        EA.el("caption", null, "Plan d’amortissement de " + EA.euros(p.valeur)),
+        EA.el("thead", null, EA.el("tr", null,
+          EA.el("th", { scope: "col" }, "Exercice"),
+          EA.el("th", { scope: "col", "class": "nombre" }, "Dotation"),
+          EA.el("th", { scope: "col", "class": "nombre" }, "Valeur nette comptable en fin d’exercice")
+        )),
+        EA.el("tbody", null, r.lignes.map(function (l) {
+          var th = l.lineaire
+            ? EA.el("th", { scope: "row" }, String(l.annee), " ", EA.el("span", { "class": "aide" }, "linéaire"))
+            : EA.el("th", { scope: "row" }, String(l.annee));
+          return EA.el("tr", null,
+            th,
+            EA.el("td", { "class": "nombre" }, EA.euros(l.dotation)),
+            EA.el("td", { "class": "nombre" }, EA.euros(l.vnc))
+          );
+        }))
+      ));
     }
-    zone.innerHTML = h;
+    EA.remplacer(zone, noeuds);
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();

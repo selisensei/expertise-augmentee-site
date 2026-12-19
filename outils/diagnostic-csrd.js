@@ -120,29 +120,58 @@
   }
 
   function rendre(r, p) {
-    var zone = document.getElementById("resultat-contenu"), h = "";
+    var zone = document.getElementById("resultat-contenu"), noeuds = [];
     if (r.erreur) {
-      h = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>";
+      noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
     } else {
-      h += "<p>Catégorie identifiée" + NNBSP + ":</p>";
-      h += "<p class=\"grand\">" + r.libelle + "</p>";
-      h += "<p>" + r.statutCsrd + "</p>";
-      h += "<p class=\"alerte\">" + r.noteOmnibus + "</p>";
+      noeuds.push(EA.el("p", null, "Catégorie identifiée" + NNBSP + ":"));
+      noeuds.push(EA.el("p", { "class": "grand" }, r.libelle));
+      noeuds.push(EA.el("p", null, r.statutCsrd));
+      noeuds.push(EA.el("p", { "class": "alerte" }, r.noteOmnibus));
 
-      h += "<table><caption>Position par rapport aux seuils de grande entreprise (Code de commerce)</caption><thead><tr><th scope=\"col\">Critère</th><th scope=\"col\" class=\"nombre\">Votre chiffre</th><th scope=\"col\" class=\"nombre\">Seuil grande entreprise</th><th scope=\"col\">Situation</th></tr></thead><tbody>";
-      h += "<tr><th scope=\"row\">Effectif moyen</th><td class=\"nombre\">" + EA.nombre(p.salaries, 0) + "</td><td class=\"nombre\">" + EA.nombre(v("csrd_seuil_salaries"), 0) + " salariés</td><td>" + (r.detailSeuils.salaries ? "Dépassé" : "Sous le seuil") + "</td></tr>";
-      h += "<tr><th scope=\"row\">Chiffre d’affaires net</th><td class=\"nombre\">" + EA.eurosEntiers(p.ca) + "</td><td class=\"nombre\">" + EA.eurosEntiers(v("csrd_seuil_ca")) + "</td><td>" + (r.detailSeuils.ca ? "Dépassé" : "Sous le seuil") + "</td></tr>";
-      h += "<tr><th scope=\"row\">Total du bilan</th><td class=\"nombre\">" + EA.eurosEntiers(p.bilan) + "</td><td class=\"nombre\">" + EA.eurosEntiers(v("csrd_seuil_bilan")) + "</td><td>" + (r.detailSeuils.bilan ? "Dépassé" : "Sous le seuil") + "</td></tr>";
-      h += "</tbody></table>";
+      noeuds.push(EA.el("table", null,
+        EA.el("caption", null, "Position par rapport aux seuils de grande entreprise (Code de commerce)"),
+        EA.el("thead", null, EA.el("tr", null,
+          EA.el("th", { scope: "col" }, "Critère"),
+          EA.el("th", { scope: "col", "class": "nombre" }, "Votre chiffre"),
+          EA.el("th", { scope: "col", "class": "nombre" }, "Seuil grande entreprise"),
+          EA.el("th", { scope: "col" }, "Situation")
+        )),
+        EA.el("tbody", null, [
+          EA.el("tr", null,
+            EA.el("th", { scope: "row" }, "Effectif moyen"),
+            EA.el("td", { "class": "nombre" }, EA.nombre(p.salaries, 0)),
+            EA.el("td", { "class": "nombre" }, EA.nombre(v("csrd_seuil_salaries"), 0) + " salariés"),
+            EA.el("td", null, r.detailSeuils.salaries ? "Dépassé" : "Sous le seuil")
+          ),
+          EA.el("tr", null,
+            EA.el("th", { scope: "row" }, "Chiffre d’affaires net"),
+            EA.el("td", { "class": "nombre" }, EA.eurosEntiers(p.ca)),
+            EA.el("td", { "class": "nombre" }, EA.eurosEntiers(v("csrd_seuil_ca"))),
+            EA.el("td", null, r.detailSeuils.ca ? "Dépassé" : "Sous le seuil")
+          ),
+          EA.el("tr", null,
+            EA.el("th", { scope: "row" }, "Total du bilan"),
+            EA.el("td", { "class": "nombre" }, EA.eurosEntiers(p.bilan)),
+            EA.el("td", { "class": "nombre" }, EA.eurosEntiers(v("csrd_seuil_bilan"))),
+            EA.el("td", null, r.detailSeuils.bilan ? "Dépassé" : "Sous le seuil")
+          )
+        ])
+      ));
 
-      h += "<h3>Les 3 actions concrètes à préparer</h3><ol>";
-      for (var i = 0; i < r.actions.length; i += 1) {
-        h += "<li>" + r.actions[i] + "</li>";
+      noeuds.push(EA.el("h3", null, "Les 3 actions concrètes à préparer"));
+      noeuds.push(EA.el("ol", null, r.actions.map(function (a) { return EA.el("li", null, a); })));
+      if (r.vsmeRecommandee) {
+        noeuds.push(EA.el("p", { "class": "aide" },
+          "Norme volontaire PME (VSME)" + NNBSP + ": ",
+          EA.el("strong", null, "recommandée"),
+          " pour structurer vos réponses sans charge excessive."
+        ));
+      } else {
+        noeuds.push(EA.el("p", { "class": "aide" }, "Norme volontaire PME (VSME)" + NNBSP + ": facultative dans votre cas, utile comme référence légère."));
       }
-      h += "</ol>";
-      h += "<p class=\"aide\">Norme volontaire PME (VSME)" + NNBSP + ": " + (r.vsmeRecommandee ? "<strong>recommandée</strong> pour structurer vos réponses sans charge excessive." : "facultative dans votre cas, utile comme référence légère.") + "</p>";
     }
-    zone.innerHTML = h;
+    EA.remplacer(zone, noeuds);
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();

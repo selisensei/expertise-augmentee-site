@@ -149,41 +149,72 @@
   }
 
   function rendre(r, p) {
-    var zone = document.getElementById("resultat-contenu"), h = "";
+    var zone = document.getElementById("resultat-contenu"), noeuds = [];
     if (r.erreur) {
-      h = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>";
+      noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
     } else {
-      h += "<p class=\"grand\">" + EA.euros(r.coutTotal) + "</p>";
-      h += "<p>pour l’indemnité et la contribution seules pour une ancienneté de " + dureeTexte(p.annees, p.mois) + ", avec une date de rupture au plus tôt le <strong>" + EA.dateTexte(r.calendrier.dateRupture) + "</strong> (" + r.calendrier.dureeCalendaires + " jours calendaires après signature).</p>";
+      noeuds.push(EA.el("p", { "class": "grand" }, EA.euros(r.coutTotal)));
+      noeuds.push(EA.el("p", null,
+        "pour l’indemnité et la contribution seules pour une ancienneté de " + dureeTexte(p.annees, p.mois) + ", avec une date de rupture au plus tôt le ",
+        EA.el("strong", null, EA.dateTexte(r.calendrier.dateRupture)),
+        " (" + r.calendrier.dureeCalendaires + " jours calendaires après signature)."
+      ));
       if (r.sousPlancher) {
-        h += "<p class=\"alerte\" role=\"alert\">Montant inférieur au plancher légal" + NNBSP + ": la DREETS refuse l’homologation si l’indemnité est inférieure à " + EA.euros(r.indemniteMin) + " (écart de " + EA.euros(centimes(r.indemniteMin - r.montantRetenu)) + ").</p>";
+        noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, "Montant inférieur au plancher légal" + NNBSP + ": la DREETS refuse l’homologation si l’indemnité est inférieure à " + EA.euros(r.indemniteMin) + " (écart de " + EA.euros(centimes(r.indemniteMin - r.montantRetenu)) + ")."));
       }
 
-      h += "<table><caption>Chiffrage indemnité et coût employeur</caption><tbody>";
-      h += "<tr><th scope=\"row\">Indemnité minimale légale (" + EA.nombre(r.anneesAvant, 2) + " an(s) × 1/4" + (r.anneesApres > 0 ? " + " + EA.nombre(r.anneesApres, 2) + " an(s) × 1/3" : "") + ")</th><td class=\"nombre\">" + EA.euros(r.indemniteMin) + "</td></tr>";
-      h += "<tr><th scope=\"row\">Indemnité spécifique retenue</th><td class=\"nombre\"><strong>" + EA.euros(r.montantRetenu) + "</strong></td></tr>";
+      var lignesChiffrage = [
+        EA.el("tr", null,
+          EA.el("th", { scope: "row" }, "Indemnité minimale légale (" + EA.nombre(r.anneesAvant, 2) + " an(s) × 1/4" + (r.anneesApres > 0 ? " + " + EA.nombre(r.anneesApres, 2) + " an(s) × 1/3" : "") + ")"),
+          EA.el("td", { "class": "nombre" }, EA.euros(r.indemniteMin))
+        ),
+        EA.el("tr", null,
+          EA.el("th", { scope: "row" }, "Indemnité spécifique retenue"),
+          EA.el("td", { "class": "nombre" }, EA.el("strong", null, EA.euros(r.montantRetenu)))
+        )
+      ];
       if (r.supraLegale > 0) {
-        h += "<tr><th scope=\"row\">Dont part supra-légale négociée</th><td class=\"nombre\">" + EA.euros(r.supraLegale) + "</td></tr>";
+        lignesChiffrage.push(EA.el("tr", null,
+          EA.el("th", { scope: "row" }, "Dont part supra-légale négociée"),
+          EA.el("td", { "class": "nombre" }, EA.euros(r.supraLegale))
+        ));
       }
-      h += "<tr><th scope=\"row\">Contribution patronale unique (" + EA.pct(r.tauxContribution) + ", art. L137-12 CSS)</th><td class=\"nombre\">" + EA.euros(r.contributionPatronale) + "</td></tr>";
-      h += "<tr><th scope=\"row\"><strong>Indemnité et contribution seules</strong></th><td class=\"nombre\"><strong>" + EA.euros(r.coutTotal) + "</strong></td></tr>";
-      h += "</tbody></table>";
+      lignesChiffrage.push(
+        EA.el("tr", null,
+          EA.el("th", { scope: "row" }, "Contribution patronale unique (" + EA.pct(r.tauxContribution) + ", art. L137-12 CSS)"),
+          EA.el("td", { "class": "nombre" }, EA.euros(r.contributionPatronale))
+        ),
+        EA.el("tr", null,
+          EA.el("th", { scope: "row" }, EA.el("strong", null, "Indemnité et contribution seules")),
+          EA.el("td", { "class": "nombre" }, EA.el("strong", null, EA.euros(r.coutTotal)))
+        )
+      );
+      noeuds.push(EA.el("table", null,
+        EA.el("caption", null, "Chiffrage indemnité et coût employeur"),
+        EA.el("tbody", null, lignesChiffrage)
+      ));
 
       var cal = r.calendrier;
-      h += "<table><caption>Calendrier indicatif si réception le jour du dépôt</caption><tbody>";
-      h += "<tr><th scope=\"row\">Signature de la convention</th><td>" + EA.dateTexte(cal.signature) + "</td></tr>";
-      h += "<tr><th scope=\"row\">Fin du délai de rétractation (15 jours calendaires" + (cal.retractationProrogee ? ", prorogé art. R1231-1" : "") + ")</th><td>" + EA.dateTexte(cal.finRetractation) + "</td></tr>";
-      h += "<tr><th scope=\"row\">Dépôt TéléRC / envoi DREETS au plus tôt</th><td>" + EA.dateTexte(cal.envoiHomologation) + "</td></tr>";
-      h += "<tr><th scope=\"row\">Fin du délai d’homologation DREETS (15 jours ouvrables" + (cal.homologationProrogee ? ", prorogé art. R1231-1" : "") + ")</th><td>" + EA.dateTexte(cal.finHomologation) + "</td></tr>";
-      h += "<tr><th scope=\"row\"><strong>Date de rupture du contrat au plus tôt</strong></th><td><strong>" + EA.dateTexte(cal.dateRupture) + "</strong></td></tr>";
-      h += "</tbody></table>";
+      noeuds.push(EA.el("table", null,
+        EA.el("caption", null, "Calendrier indicatif si réception le jour du dépôt"),
+        EA.el("tbody", null, [
+          EA.el("tr", null, EA.el("th", { scope: "row" }, "Signature de la convention"), EA.el("td", null, EA.dateTexte(cal.signature))),
+          EA.el("tr", null, EA.el("th", { scope: "row" }, "Fin du délai de rétractation (15 jours calendaires" + (cal.retractationProrogee ? ", prorogé art. R1231-1" : "") + ")"), EA.el("td", null, EA.dateTexte(cal.finRetractation))),
+          EA.el("tr", null, EA.el("th", { scope: "row" }, "Dépôt TéléRC / envoi DREETS au plus tôt"), EA.el("td", null, EA.dateTexte(cal.envoiHomologation))),
+          EA.el("tr", null, EA.el("th", { scope: "row" }, "Fin du délai d’homologation DREETS (15 jours ouvrables" + (cal.homologationProrogee ? ", prorogé art. R1231-1" : "") + ")"), EA.el("td", null, EA.dateTexte(cal.finHomologation))),
+          EA.el("tr", null, EA.el("th", { scope: "row" }, EA.el("strong", null, "Date de rupture du contrat au plus tôt")), EA.el("td", null, EA.el("strong", null, EA.dateTexte(cal.dateRupture))))
+        ])
+      ));
 
       if (cal.feriesEcartes.length) {
-        h += "<p>Jours fériés écartés pendant l’instruction DREETS" + NNBSP + ":</p><ul>" + cal.feriesEcartes.map(function (f) { return "<li>" + EA.dateTexte(f[0]) + ", " + f[1] + "</li>"; }).join("") + "</ul>";
+        noeuds.push(EA.el("p", null, "Jours fériés écartés pendant l’instruction DREETS" + NNBSP + ":"));
+        noeuds.push(EA.el("ul", null, cal.feriesEcartes.map(function (f) {
+          return EA.el("li", null, EA.dateTexte(f[0]) + ", " + f[1]);
+        })));
       }
-      h += "<p class=\"aide\">Vérifiez votre convention collective" + NNBSP + ": si son indemnité de licenciement dépasse " + EA.euros(r.indemniteMin) + ", ce montant conventionnel devient le plancher obligatoire.</p>";
+      noeuds.push(EA.el("p", { "class": "aide" }, "Vérifiez votre convention collective" + NNBSP + ": si son indemnité de licenciement dépasse " + EA.euros(r.indemniteMin) + ", ce montant conventionnel devient le plancher obligatoire."));
     }
-    zone.innerHTML = h;
+    EA.remplacer(zone, noeuds);
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();

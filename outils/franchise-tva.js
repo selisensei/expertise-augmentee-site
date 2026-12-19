@@ -51,22 +51,33 @@
   function lire(id) { var v = document.getElementById(id).value.replace(",", "."); return v === "" ? NaN : Number(v); }
 
   function rendre(r) {
-    var h = "";
-    if (r.erreur) { h = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>"; }
-    else {
-      h += "<p class=\"grand\" style=\"font-size:1.25rem;font-weight:700\">" + r.verdict + "</p>";
+    var noeuds = [];
+    if (r.erreur) {
+      noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
+    } else {
+      noeuds.push(EA.el("p", { "class": "grand", style: "font-size:1.25rem;font-weight:700" }, r.verdict));
       if (r.code !== "pas-de-franchise") {
-        h += "<table><caption>Marge restante sur l’année en cours</caption><thead><tr><th scope=\"col\">Assiette</th><th scope=\"col\" class=\"nombre\">Avant le seuil</th><th scope=\"col\" class=\"nombre\">Avant le seuil majoré</th></tr></thead><tbody>";
-        r.marges.forEach(function (m) {
-          h += "<tr><th scope=\"row\">" + m.quoi.replace(/^(le|la) /, "").replace(/^./, function (x) { return x.toUpperCase(); }) + "</th><td class=\"nombre\">" + EA.eurosEntiers(Math.max(0, m.avantSeuil)) + "</td><td class=\"nombre\">" + EA.eurosEntiers(Math.max(0, m.avantMajore)) + "</td></tr>";
-        });
-        h += "</tbody></table>";
+        noeuds.push(EA.el("table", null,
+          EA.el("caption", null, "Marge restante sur l’année en cours"),
+          EA.el("thead", null, EA.el("tr", null,
+            EA.el("th", { scope: "col" }, "Assiette"),
+            EA.el("th", { scope: "col", "class": "nombre" }, "Avant le seuil"),
+            EA.el("th", { scope: "col", "class": "nombre" }, "Avant le seuil majoré")
+          )),
+          EA.el("tbody", null, r.marges.map(function (m) {
+            return EA.el("tr", null,
+              EA.el("th", { scope: "row" }, m.quoi.replace(/^(le|la) /, "").replace(/^./, function (x) { return x.toUpperCase(); })),
+              EA.el("td", { "class": "nombre" }, EA.eurosEntiers(Math.max(0, m.avantSeuil))),
+              EA.el("td", { "class": "nombre" }, EA.eurosEntiers(Math.max(0, m.avantMajore)))
+            );
+          }))
+        ));
       }
       if (r.alerte2027) {
-        h += "<p class=\"alerte\">Pour 2027, le simulateur applique les seuils vérifiés le 6" + NBSP + "décembre 2026. Aucune source officielle consultée ne fixe d’autres montants pour 2027" + NNBSP + "; vérifiez-les après la loi de finances pour 2027.</p>";
+        noeuds.push(EA.el("p", { "class": "alerte" }, "Pour 2027, le simulateur applique les seuils vérifiés le 6" + NBSP + "décembre 2026. Aucune source officielle consultée ne fixe d’autres montants pour 2027" + NNBSP + "; vérifiez-les après la loi de finances pour 2027."));
       }
     }
-    document.getElementById("resultat-contenu").innerHTML = h;
+    EA.remplacer(document.getElementById("resultat-contenu"), noeuds);
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();
