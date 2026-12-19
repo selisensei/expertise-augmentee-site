@@ -3,7 +3,7 @@
   "editeur": "L’Expertise Augmentée",
   "domaine": "expertise-augmentee.fr",
   "nb_constantes": 136,
-  "verifie_le": "2026-12-17",
+  "verifie_le": "2026-12-19",
   "mention_ia": "[IA] L'IA rédige, les sources officielles font foi. Relisez la source avant de décider.",
   "licence": "Sources officielles françaises et européennes ; réutilisation libre avec mention de la source.",
   "constantes": {
@@ -53,13 +53,13 @@
     },
     "bce_refi_dernier": {
       "libelle": "Dernier taux de refinancement BCE publié",
-      "valeur": 2.65,
+      "valeur": 2.9,
       "unite": "%",
-      "depuis": "2026-09-16",
-      "precision": "En vigueur depuis le 16 septembre 2026. Il ne deviendra la référence du 1er semestre 2027 que s’il est toujours en vigueur au 1er janvier 2027.",
-      "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
-      "source_titre": "BCE, Key ECB interest rates",
-      "verifie_le": "2026-12-06"
+      "depuis": "2026-12-23",
+      "precision": "Décision du 17 décembre 2026, applicable à compter du 23 décembre 2026. Il deviendra la référence du 1er semestre 2027 s’il est toujours en vigueur au 1er janvier 2027.",
+      "source_url": "https://www.banque-france.fr/en/policy-rates",
+      "source_titre": "Banque de France, taux directeurs de la BCE",
+      "verifie_le": "2026-12-19"
     },
     "majoration_points": {
       "libelle": "Majoration du taux BCE pour le taux légal des pénalités (à défaut de clause contraire)",
@@ -1138,25 +1138,25 @@
       "libelle": "Suppression du régime réel simplifié de TVA (RSI)",
       "valeur": "2027-01-01",
       "unite": "date",
-      "source_url": "https://www.impots.gouv.fr/professionnel/questions/suppression-du-regime-simplifie-de-tva-au-1er-janvier-2027",
-      "source_titre": "DGFiP, Suppression du régime simplifié de TVA au 1er janvier 2027",
-      "verifie_le": "2026-12-16"
+      "source_url": "https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la-tva-est-supprime-compter-du-1er-janvier-2027",
+      "source_titre": "impots.gouv.fr, le régime simplifié d’imposition à la TVA est supprimé à compter du 1er janvier 2027",
+      "verifie_le": "2026-12-19"
     },
     "tva_ca3_trimestriel_seuil_n1": {
       "libelle": "TVA 2027 : plafond de CA HT N-1 pour déclarer en CA3 trimestrielle (mensuelle au-delà)",
       "valeur": 1000000,
       "unite": "€",
-      "source_url": "https://www.impots.gouv.fr/professionnel/questions/suppression-du-regime-simplifie-de-tva-au-1er-janvier-2027",
-      "source_titre": "DGFiP, Suppression du régime simplifié de TVA au 1er janvier 2027",
-      "verifie_le": "2026-12-16"
+      "source_url": "https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la-tva-est-supprime-compter-du-1er-janvier-2027",
+      "source_titre": "impots.gouv.fr, le régime simplifié d’imposition à la TVA est supprimé à compter du 1er janvier 2027",
+      "verifie_le": "2026-12-19"
     },
     "tva_ca3_trimestriel_seuil_n": {
       "libelle": "TVA 2027 : plafond majoré de CA HT de l’année en cours pour la CA3 trimestrielle",
       "valeur": 1100000,
       "unite": "€",
-      "source_url": "https://www.impots.gouv.fr/professionnel/questions/suppression-du-regime-simplifie-de-tva-au-1er-janvier-2027",
-      "source_titre": "DGFiP, Suppression du régime simplifié de TVA au 1er janvier 2027",
-      "verifie_le": "2026-12-16"
+      "source_url": "https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la-tva-est-supprime-compter-du-1er-janvier-2027",
+      "source_titre": "impots.gouv.fr, le régime simplifié d’imposition à la TVA est supprimé à compter du 1er janvier 2027",
+      "verifie_le": "2026-12-19"
     },
     "seuil_social_11": {
       "libelle": "Seuil d’effectif social : mise en place du CSE et forfait social sur la prévoyance",
@@ -1210,19 +1210,21 @@
     },
     "micro_plafond_ventes": {
       "libelle": "Micro-entreprise : plafond annuel de chiffre d’affaires HT (ventes de marchandises et hébergement)",
-      "valeur": 188700,
+      "valeur": 203100,
       "unite": "€",
-      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F32353",
-      "source_titre": "Entreprendre.Service-Public, Régime fiscal de la micro-entreprise",
-      "verifie_le": "2026-12-16"
+      "source_url": "https://entreprendre.service-public.gouv.fr/actualites/A18813",
+      "source_titre": "Entreprendre.Service-Public, plafonds de la micro-entreprise 2026-2028 (arrêté du 27 janvier 2026)",
+      "verifie_le": "2026-12-19",
+      "precision": "Révision triennale (article 50-0 du CGI) : valable du 1er janvier 2026 au 31 décembre 2028."
     },
     "micro_plafond_services": {
       "libelle": "Micro-entreprise : plafond annuel de chiffre d’affaires HT (prestations de services BIC et BNC)",
-      "valeur": 77700,
+      "valeur": 83600,
       "unite": "€",
-      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F32353",
-      "source_titre": "Entreprendre.Service-Public, Régime fiscal de la micro-entreprise",
-      "verifie_le": "2026-12-16"
+      "source_url": "https://entreprendre.service-public.gouv.fr/actualites/A18813",
+      "source_titre": "Entreprendre.Service-Public, plafonds de la micro-entreprise 2026-2028 (arrêté du 27 janvier 2026)",
+      "verifie_le": "2026-12-19",
+      "precision": "Révision triennale (article 50-0 du CGI) : valable du 1er janvier 2026 au 31 décembre 2028."
     },
     "micro_abattement_ventes": {
       "libelle": "Micro-BIC ventes de marchandises : abattement forfaitaire pour frais professionnels",

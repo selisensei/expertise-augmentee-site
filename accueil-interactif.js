@@ -32,22 +32,22 @@
     var env = ca * 0.85;
     var eurlMois = (env * 0.62) / 12;
     var sasuMois = (env * 0.51) / 12;
-    var microEligible = ca <= 77700;
-    var microMois = microEligible ? ((ca * 0.754 - Math.max(0, ca * 0.66 - 11497) * 0.14) / 12) : 0;
+    var microEligible = ca <= 83600;   // plafond services 2026-2028 (donnees.json : micro_plafond_services)
+    var microMois = microEligible ? ((ca * 0.744 - Math.max(0, ca * 0.66 - 11600) * 0.14) / 12) : 0;
     var max = Math.max(eurlMois, sasuMois, microMois, 1);
     var gagnant = microEligible && microMois >= eurlMois ? "la micro-entreprise" : "l’EURL (IS · TNS)";
     return {
       valeur: euro(ca) + " CA HT / an",
       lignes: [
         { label: "EURL à l’IS (gérant TNS)", montant: euro(eurlMois) + " / mois", pct: Math.round((eurlMois / max) * 100), accent: !microEligible || eurlMois > microMois },
-        { label: "Micro-entreprise (BNC)", montant: microEligible ? euro(microMois) + " / mois" : "Hors plafond (> 77\u202f700\u202f€)", pct: microEligible ? Math.round((microMois / max) * 100) : 0, accent: microEligible && microMois >= eurlMois },
+        { label: "Micro-entreprise (BNC)", montant: microEligible ? euro(microMois) + " / mois" : "Hors plafond (> 83\u202f600\u202f€)", pct: microEligible ? Math.round((microMois / max) * 100) : 0, accent: microEligible && microMois >= eurlMois },
         { label: "SASU (assimilé salarié)", montant: euro(sasuMois) + " / mois", pct: Math.round((sasuMois / max) * 100), accent: false }
       ],
       bulle: microEligible
         ? "Avec 15\u202f% de frais estimés, " + gagnant + " maximise le net mensuel avant arbitrage protection sociale."
-        : "Au-delà de 77\u202f700\u202f€ de CA en prestations, la micro-entreprise sort du plafond : l’EURL laisse plus de net immédiat que la SASU.",
+        : "Au-delà de 83\u202f600\u202f€ de CA en prestations, la micro-entreprise sort du plafond : l’EURL laisse plus de net immédiat que la SASU.",
       mascotte: "antoine",
-      mascotteNom: "Antoine · Expert-comptable",
+      mascotteNom: "Antoine · Comptabilité et fiscalité",
       ctaTexte: "Comparer avec vos vraies charges et l’ACRE →",
       ctaHref: "outils/comparateur-statut-dirigeant.html"
     };

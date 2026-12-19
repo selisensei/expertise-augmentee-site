@@ -158,25 +158,34 @@
     var abatPropEuros = centimes(pvBrute * tauxProp / 100);
     var abatRetraiteEuros = departRetraite ? Math.min(pvBrute, plafondRetraite) : 0;
 
-    var abattementBareme = 0;
-    var typeAbattement = "Aucun abattement IR";
+    /* CSG déductible (art. 154 quinquies II CGI) : 6,8 % de la plus-value brute avec l'abattement de droit commun ;
+       avec l'abattement renforcé PME ou l'abattement fixe de départ à la retraite, 6,8 % de la seule fraction imposée.
+       Elle se déduit du revenu global (l'année de son paiement) : l'outil l'impute sur le revenu de la même année.
+       Les deux abattements ne se cumulent pas : l'outil retient celui qui donne l'impôt le plus faible, CSG déductible
+       comprise (un abattement plus petit peut l'emporter grâce à une CSG déductible plus large). */
     var conflitNonCumul = departRetraite && abatPropEuros > 0;
-
-    if (abatRetraiteEuros > 0 && abatRetraiteEuros >= abatPropEuros) {
-      abattementBareme = abatRetraiteEuros;
-      typeAbattement = "Abattement fixe départ retraite (art. 150-0 D ter CGI)";
-    } else if (abatPropEuros > 0) {
-      abattementBareme = abatPropEuros;
-      typeAbattement = (pmeMoins10Ans ? "Abattement renforcé PME (" : "Abattement durée de détention (") + tauxProp + NBSP + "%)";
-    }
-
-    var pvApresAbattement = Math.max(0, centimes(pvBrute - abattementBareme));
-    /* CSG déductible (6,8 %) plafonnée à la fraction effectivement soumise au barème (art. 154 quinquies CGI) */
-    var csgDeductible = Math.min(centimes(pvBrute * tauxCsgDed / 100), pvApresAbattement);
-    var baseIrBareme = Math.max(0, centimes(pvApresAbattement - csgDeductible));
-
     var irHorsCession = calculIR2026(p.autresRevenus, couple, parts);
-    var irAvecCession = calculIR2026(p.autresRevenus + baseIrBareme, couple, parts);
+    var candidats = [{ abattement: 0, type: "Aucun abattement IR", fractionImposee: false }];
+    if (abatPropEuros > 0) {
+      candidats.push({ abattement: abatPropEuros, fractionImposee: pmeMoins10Ans,
+        type: (pmeMoins10Ans ? "Abattement renforcé PME (" : "Abattement durée de détention (") + tauxProp + NBSP + "%)" });
+    }
+    if (abatRetraiteEuros > 0) {
+      candidats.push({ abattement: abatRetraiteEuros, fractionImposee: true, type: "Abattement fixe départ retraite (art. 150-0 D ter CGI)" });
+    }
+    var retenu = null;
+    candidats.forEach(function (c) {
+      c.pvApres = Math.max(0, centimes(pvBrute - c.abattement));
+      c.csg = centimes((c.fractionImposee ? c.pvApres : pvBrute) * tauxCsgDed / 100);
+      c.ir = calculIR2026(Math.max(0, p.autresRevenus + c.pvApres - c.csg), couple, parts);
+      if (retenu === null || c.ir < retenu.ir || (c.ir === retenu.ir && c.abattement > retenu.abattement)) { retenu = c; }
+    });
+    var abattementBareme = retenu.abattement;
+    var typeAbattement = retenu.type;
+    var pvApresAbattement = retenu.pvApres;
+    var csgDeductible = retenu.csg;
+    var baseIrBareme = pvApresAbattement;
+    var irAvecCession = retenu.ir;
     var irBareme = Math.max(0, centimes(irAvecCession - irHorsCession));
     var totalBareme = centimes(irBareme + ps);
     var netBareme = centimes(pvBrute - totalBareme);

@@ -2690,3 +2690,6 @@ main:has(.orientateur-ia) ul.outils a:hover {
   text-decoration: none;
 }
 
+
+/* 19/12/2026 : contour de focus blanc sur les zones nuit (le bleu y donne 2,84:1, sous le minimum de 3:1). */
+.hero-v2 :focus-visible, .radar-phare :focus-visible, .media-v2-video :focus-visible, .cta-linkedin-mascotte :focus-visible { outline-color: #FFFFFF; }

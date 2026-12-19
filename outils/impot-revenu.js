@@ -29,12 +29,16 @@
     return { lignes: lignes, total: total, tmi: tmi };
   }
 
-  function calculCore(revenu, frais, couple, parts) {
+  function calculCore(revenu, frais, couple, parts, revenu2) {
     var abMin = c("ir_abattement_10_min", 509);
     var abMax = c("ir_abattement_10_max", 14555);
-    var abattement = frais === "abattement10"
-      ? Math.min(revenu, Math.max(abMin, Math.min(abMax, revenu * 0.10)))
-      : 0;
+    // La déduction de 10 % est plafonnée par personne (CGI art. 83, 3°), pas par foyer. Pour un couple, la part du
+    // second déclarant est saisie à part ; laissée à 0, tout le revenu est compté pour un seul déclarant, ce qui
+    // ne surestime jamais l'abattement.
+    var second = couple ? Math.min(revenu, Math.max(0, Number(revenu2) || 0)) : 0;
+    var declarants = second > 0 ? 2 : 1;
+    function abattementPersonne(x) { return x > 0 ? Math.min(x, Math.max(abMin, Math.min(abMax, x * 0.10))) : 0; }
+    var abattement = frais === "abattement10" ? abattementPersonne(revenu - second) + abattementPersonne(second) : 0;
     var rni = Math.max(0, revenu - abattement);
     var baseParts = couple ? 2 : 1;
     var partsEff = Math.max(baseParts, parts);
@@ -55,6 +59,7 @@
     var tauxMoyen = rni > 0 ? (impotNet / rni) * 100 : 0;
     return {
       abattement: abattement,
+      declarants: declarants,
       rni: rni,
       quotient: q,
       parts: partsEff,
@@ -78,10 +83,10 @@
     if (!Number.isFinite(parts) || parts < 1) {
       return { erreur: "Indiquez un nombre de parts valide (au moins 1)." };
     }
-    var res = calculCore(p.revenu, p.frais || "abattement10", couple, parts);
+    var res = calculCore(p.revenu, p.frais || "abattement10", couple, parts, p.revenu2);
     var supp = Math.max(0, Number(p.supplement) || 0);
     if (supp > 0) {
-      var apres = calculCore(p.revenu + supp, p.frais || "abattement10", couple, parts);
+      var apres = calculCore(p.revenu + supp, p.frais || "abattement10", couple, parts, p.revenu2);
       res.supplement = {
         montant: supp,
         impotEnPlus: apres.impotNet - res.impotNet,
@@ -106,7 +111,7 @@
       h += "<p>Impôt net à payer (barème 2026)" + NNBSP + ": <strong class=\"grand\">" + EA.euros(r.impotNet) + "</strong></p>";
       h += "<p>Soit <strong>" + EA.euros(r.mensualite) + " / mois</strong> · Tranche marginale (TMI)" + NNBSP + ": <strong>" + r.tmi + NBSP + "%</strong> · Taux moyen" + NNBSP + ": <strong>" + EA.pct(r.tauxMoyen) + "</strong>.</p>";
       if (r.abattement > 0) {
-        h += "<p>Revenu net imposable après abattement de 10" + NBSP + "% (" + EA.euros(r.abattement) + ")" + NNBSP + ": <strong>" + EA.euros(r.rni) + "</strong> (quotient familial" + NNBSP + ": " + EA.euros(r.quotient) + " par part).</p>";
+        h += "<p>Revenu net imposable après abattement de 10" + NBSP + "% (" + EA.euros(r.abattement) + (r.declarants === 2 ? ", plafonné pour chacun des deux déclarants" : "") + ")" + NNBSP + ": <strong>" + EA.euros(r.rni) + "</strong> (quotient familial" + NNBSP + ": " + EA.euros(r.quotient) + " par part).</p>";
       }
       if (r.plafonne) {
         h += "<p class=\"alerte\">Plafonnement du quotient familial appliqué (" + EA.euros(c("ir_plafond_demi_part", 1807)) + " par demi-part supplémentaire).</p>";
@@ -132,6 +137,10 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    function lireSecond() {   // champ absent (page plus ancienne en cache) : un seul déclarant, comme laissé à 0
+      var champ = document.getElementById("revenu2");
+      return champ ? Number(String(champ.value).replace(",", ".")) || 0 : 0;
+    }
     var form = document.getElementById("formulaire");
     if (!form) { return; }
     form.addEventListener("submit", function (e) {
@@ -141,7 +150,8 @@
         frais: document.getElementById("frais").value,
         situation: document.getElementById("situation").value,
         parts: Number(document.getElementById("parts").value.replace(",", ".")),
-        supplement: Number(document.getElementById("supplement").value.replace(",", ".")) || 0
+        supplement: Number(document.getElementById("supplement").value.replace(",", ".")) || 0,
+        revenu2: lireSecond()
       }));
     });
   });

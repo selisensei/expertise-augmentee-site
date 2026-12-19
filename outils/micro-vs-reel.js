@@ -91,7 +91,7 @@
     if (activite === "bic_ventes") {
       return {
         libelle: "Ventes de marchandises / hébergement (BIC)",
-        plafondMicro: val("micro_plafond_ventes", 188700),
+        plafondMicro: val("micro_plafond_ventes", 203100),
         abattementTaux: val("micro_abattement_ventes", 71),
         vlTaux: val("micro_vl_ventes", 1),
         cotisMicroTaux: COTIS_MICRO.bic_ventes,
@@ -102,7 +102,7 @@
     if (activite === "bic_services") {
       return {
         libelle: "Prestations de services commerciales / artisanales (BIC)",
-        plafondMicro: val("micro_plafond_services", 77700),
+        plafondMicro: val("micro_plafond_services", 83600),
         abattementTaux: val("micro_abattement_services", 50),
         vlTaux: val("micro_vl_services", 1.7),
         cotisMicroTaux: COTIS_MICRO.bic_services,
@@ -112,7 +112,7 @@
     }
     return {
       libelle: "Professions libérales / prestations intellectuelles (BNC)",
-      plafondMicro: val("micro_plafond_services", 77700),
+      plafondMicro: val("micro_plafond_services", 83600),
       abattementTaux: val("micro_abattement_bnc", 34),
       vlTaux: val("micro_vl_bnc", 2.2),
       cotisMicroTaux: COTIS_MICRO.bnc,

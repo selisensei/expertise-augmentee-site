@@ -3,9 +3,9 @@
   "use strict";
 
   var MICRO_PARAMS = {
-    bnc: { plafond: 77700, abattement: 0.34, cotis: 0.246 },
-    services: { plafond: 77700, abattement: 0.50, cotis: 0.212 },
-    ventes: { plafond: 188700, abattement: 0.71, cotis: 0.123 }
+    bnc: { plafond: 83600, abattement: 0.34, cotis: 0.256 },
+    services: { plafond: 83600, abattement: 0.50, cotis: 0.212 },
+    ventes: { plafond: 203100, abattement: 0.71, cotis: 0.123 }
   };
 
   function irBareme2026(revenuImposable, parts) {
