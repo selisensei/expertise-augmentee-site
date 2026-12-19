@@ -116,36 +116,57 @@
   }
 
   function rendre(r, p) {
-    var zone = document.getElementById("resultat-contenu"), h = "";
+    var zone = document.getElementById("resultat-contenu"), noeuds = [];
     if (r.erreur) {
-      h = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>";
+      noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
     } else {
       var c = r.choix, sRem = r.toutRemuneration, sDiv = r.toutDividendes;
       var libStatut = p.statut === "sasu" ? "SASU (assimilé salarié)" : "EURL (gérant majoritaire TNS)";
       var libOpt = p.optionFiscale === "pfu" ? "PFU à " + EA.pct(v("pfu_taux_global")) : "barème progressif (TMI " + p.tmi + NBSP + "%)";
-      h += "<p class=\"grand\">" + EA.euros(c.netDisponible) + "</p>";
-      h += "<p>de net disponible estimé pour le dirigeant (" + libStatut + ", " + libOpt + "), soit un taux de prélèvement global de <strong>" + EA.pct(c.tauxPrelevementGlobal) + "</strong> sur " + EA.euros(p.benefice) + ".</p>";
+      var ligne = function (libelle, a, b, d, gras) {
+        return EA.el("tr", null,
+          EA.el("th", { scope: "row" }, gras ? EA.el("strong", null, libelle) : libelle),
+          EA.el("td", { "class": "nombre" }, gras ? EA.el("strong", null, a) : a),
+          EA.el("td", { "class": "nombre" }, gras ? EA.el("strong", null, b) : b),
+          EA.el("td", { "class": "nombre" }, gras ? EA.el("strong", null, d) : d)
+        );
+      };
+      noeuds.push(EA.el("p", { "class": "grand" }, EA.euros(c.netDisponible)));
+      noeuds.push(EA.el("p", null,
+        "de net disponible estimé pour le dirigeant (" + libStatut + ", " + libOpt + "), soit un taux de prélèvement global de ",
+        EA.el("strong", null, EA.pct(c.tauxPrelevementGlobal)),
+        " sur " + EA.euros(p.benefice) + "."
+      ));
 
-      h += "<table><caption>Tableau comparatif des scénarios</caption><thead><tr><th scope=\"col\">Poste</th><th scope=\"col\" class=\"nombre\">100" + NBSP + "% rémunération</th><th scope=\"col\" class=\"nombre\">Votre répartition (" + EA.nombre(c.partRemuneration, 0) + NBSP + "% / " + EA.nombre(100 - c.partRemuneration, 0) + NBSP + "%)</th><th scope=\"col\" class=\"nombre\">100" + NBSP + "% dividendes</th></tr></thead><tbody>";
-      h += "<tr><th scope=\"row\">Cotisations sociales rémunération (indicatif)</th><td class=\"nombre\">" + EA.euros(sRem.cotisRem) + "</td><td class=\"nombre\">" + EA.euros(c.cotisRem) + "</td><td class=\"nombre\">" + EA.euros(sDiv.cotisRem) + "</td></tr>";
-      h += "<tr><th scope=\"row\">Rémunération nette avant IR</th><td class=\"nombre\">" + EA.euros(sRem.remNetteAvantIR) + "</td><td class=\"nombre\">" + EA.euros(c.remNetteAvantIR) + "</td><td class=\"nombre\">" + EA.euros(sDiv.remNetteAvantIR) + "</td></tr>";
-      h += "<tr><th scope=\"row\">Impôt sur les sociétés (15" + NBSP + "% / 25" + NBSP + "%)</th><td class=\"nombre\">" + EA.euros(sRem.is) + "</td><td class=\"nombre\">" + EA.euros(c.is) + "</td><td class=\"nombre\">" + EA.euros(sDiv.is) + "</td></tr>";
-      h += "<tr><th scope=\"row\">Dividendes bruts distribués</th><td class=\"nombre\">" + EA.euros(sRem.dividendesBruts) + "</td><td class=\"nombre\">" + EA.euros(c.dividendesBruts) + "</td><td class=\"nombre\">" + EA.euros(sDiv.dividendesBruts) + "</td></tr>";
-      h += "<tr><th scope=\"row\">Prélèvements sur dividendes (PS, TNS, IR)</th><td class=\"nombre\">" + EA.euros(sRem.prelevementsDiv) + "</td><td class=\"nombre\">" + EA.euros(c.prelevementsDiv) + "</td><td class=\"nombre\">" + EA.euros(sDiv.prelevementsDiv) + "</td></tr>";
-      h += "<tr><th scope=\"row\">Impôt sur le revenu estimé (rémunération)</th><td class=\"nombre\">" + EA.euros(sRem.irRem) + "</td><td class=\"nombre\">" + EA.euros(c.irRem) + "</td><td class=\"nombre\">" + EA.euros(sDiv.irRem) + "</td></tr>";
-      h += "<tr><th scope=\"row\"><strong>Net disponible dirigeant</strong></th><td class=\"nombre\"><strong>" + EA.euros(sRem.netDisponible) + "</strong></td><td class=\"nombre\"><strong>" + EA.euros(c.netDisponible) + "</strong></td><td class=\"nombre\"><strong>" + EA.euros(sDiv.netDisponible) + "</strong></td></tr>";
-      h += "<tr><th scope=\"row\">Taux de prélèvement global</th><td class=\"nombre\">" + EA.pct(sRem.tauxPrelevementGlobal) + "</td><td class=\"nombre\">" + EA.pct(c.tauxPrelevementGlobal) + "</td><td class=\"nombre\">" + EA.pct(sDiv.tauxPrelevementGlobal) + "</td></tr>";
-      h += "</tbody></table>";
+      noeuds.push(EA.el("table", null,
+        EA.el("caption", null, "Tableau comparatif des scénarios"),
+        EA.el("thead", null, EA.el("tr", null,
+          EA.el("th", { scope: "col" }, "Poste"),
+          EA.el("th", { scope: "col", "class": "nombre" }, "100" + NBSP + "% rémunération"),
+          EA.el("th", { scope: "col", "class": "nombre" }, "Votre répartition (" + EA.nombre(c.partRemuneration, 0) + NBSP + "% / " + EA.nombre(100 - c.partRemuneration, 0) + NBSP + "%)"),
+          EA.el("th", { scope: "col", "class": "nombre" }, "100" + NBSP + "% dividendes")
+        )),
+        EA.el("tbody", null, [
+          ligne("Cotisations sociales rémunération (indicatif)", EA.euros(sRem.cotisRem), EA.euros(c.cotisRem), EA.euros(sDiv.cotisRem), false),
+          ligne("Rémunération nette avant IR", EA.euros(sRem.remNetteAvantIR), EA.euros(c.remNetteAvantIR), EA.euros(sDiv.remNetteAvantIR), false),
+          ligne("Impôt sur les sociétés (15" + NBSP + "% / 25" + NBSP + "%)", EA.euros(sRem.is), EA.euros(c.is), EA.euros(sDiv.is), false),
+          ligne("Dividendes bruts distribués", EA.euros(sRem.dividendesBruts), EA.euros(c.dividendesBruts), EA.euros(sDiv.dividendesBruts), false),
+          ligne("Prélèvements sur dividendes (PS, TNS, IR)", EA.euros(sRem.prelevementsDiv), EA.euros(c.prelevementsDiv), EA.euros(sDiv.prelevementsDiv), false),
+          ligne("Impôt sur le revenu estimé (rémunération)", EA.euros(sRem.irRem), EA.euros(c.irRem), EA.euros(sDiv.irRem), false),
+          ligne("Net disponible dirigeant", EA.euros(sRem.netDisponible), EA.euros(c.netDisponible), EA.euros(sDiv.netDisponible), true),
+          ligne("Taux de prélèvement global", EA.pct(sRem.tauxPrelevementGlobal), EA.pct(c.tauxPrelevementGlobal), EA.pct(sDiv.tauxPrelevementGlobal), false)
+        ])
+      ));
 
       if (p.statut === "eurl" && c.divTNS > 0) {
-        h += "<p class=\"alerte\">En EURL, " + EA.euros(c.divTNS) + " de dividendes dépassent 10" + NBSP + "% de votre capital et compte courant" + NNBSP + ": cette fraction supporte les cotisations sociales TNS (estimées à " + EA.euros(c.cotisTnsDiv) + ") au lieu des " + EA.pct(v("pfu_taux_ps")) + " de prélèvements sociaux.</p>";
+        noeuds.push(EA.el("p", { "class": "alerte" }, "En EURL, " + EA.euros(c.divTNS) + " de dividendes dépassent 10" + NBSP + "% de votre capital et compte courant" + NNBSP + ": cette fraction supporte les cotisations sociales TNS (estimées à " + EA.euros(c.cotisTnsDiv) + ") au lieu des " + EA.pct(v("pfu_taux_ps")) + " de prélèvements sociaux."));
       }
       if (p.statut === "sasu" && c.partRemuneration === 0) {
-        h += "<p class=\"alerte\">En SASU sans rémunération, les dividendes ne valident aucun trimestre de retraite et peuvent exposer à la cotisation subsidiaire maladie (PUMA).</p>";
+        noeuds.push(EA.el("p", { "class": "alerte" }, "En SASU sans rémunération, les dividendes ne valident aucun trimestre de retraite et peuvent exposer à la cotisation subsidiaire maladie (PUMA)."));
       }
-      h += "<p class=\"aide\">Estimation indicative à tranche marginale constante (" + p.tmi + NBSP + "%), hors quotient familial, progressivité du barème et autres revenus du foyer.</p>";
+      noeuds.push(EA.el("p", { "class": "aide" }, "Estimation indicative à tranche marginale constante (" + p.tmi + NBSP + "%), hors quotient familial, progressivité du barème et autres revenus du foyer."));
     }
-    zone.innerHTML = h;
+    EA.remplacer(zone, noeuds);
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();

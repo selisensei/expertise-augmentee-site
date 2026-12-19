@@ -107,29 +107,58 @@
       p.textContent = r.erreur;
       zone.appendChild(p);
     } else {
-      var h = "";
-      h += "<p>Impôt net à payer (barème 2026)" + NNBSP + ": <strong class=\"grand\">" + EA.euros(r.impotNet) + "</strong></p>";
-      h += "<p>Soit <strong>" + EA.euros(r.mensualite) + " / mois</strong> · Tranche marginale (TMI)" + NNBSP + ": <strong>" + r.tmi + NBSP + "%</strong> · Taux moyen" + NNBSP + ": <strong>" + EA.pct(r.tauxMoyen) + "</strong>.</p>";
+      var noeuds = [
+        EA.el("p", null, "Impôt net à payer (barème 2026)" + NNBSP + ": ", EA.el("strong", { "class": "grand" }, EA.euros(r.impotNet))),
+        EA.el("p", null,
+          "Soit ",
+          EA.el("strong", null, EA.euros(r.mensualite) + " / mois"),
+          " · Tranche marginale (TMI)" + NNBSP + ": ",
+          EA.el("strong", null, r.tmi + NBSP + "%"),
+          " · Taux moyen" + NNBSP + ": ",
+          EA.el("strong", null, EA.pct(r.tauxMoyen)),
+          "."
+        )
+      ];
       if (r.abattement > 0) {
-        h += "<p>Revenu net imposable après abattement de 10" + NBSP + "% (" + EA.euros(r.abattement) + (r.declarants === 2 ? ", plafonné pour chacun des deux déclarants" : "") + ")" + NNBSP + ": <strong>" + EA.euros(r.rni) + "</strong> (quotient familial" + NNBSP + ": " + EA.euros(r.quotient) + " par part).</p>";
+        noeuds.push(EA.el("p", null,
+          "Revenu net imposable après abattement de 10" + NBSP + "% (" + EA.euros(r.abattement) + (r.declarants === 2 ? ", plafonné pour chacun des deux déclarants" : "") + ")" + NNBSP + ": ",
+          EA.el("strong", null, EA.euros(r.rni)),
+          " (quotient familial" + NNBSP + ": " + EA.euros(r.quotient) + " par part)."
+        ));
       }
       if (r.plafonne) {
-        h += "<p class=\"alerte\">Plafonnement du quotient familial appliqué (" + EA.euros(c("ir_plafond_demi_part", 1807)) + " par demi-part supplémentaire).</p>";
+        noeuds.push(EA.el("p", { "class": "alerte" }, "Plafonnement du quotient familial appliqué (" + EA.euros(c("ir_plafond_demi_part", 1807)) + " par demi-part supplémentaire)."));
       }
       if (r.decote > 0) {
-        h += "<p>Décote appliquée" + NNBSP + ": <strong>−" + EA.euros(r.decote) + "</strong>.</p>";
+        noeuds.push(EA.el("p", null, "Décote appliquée" + NNBSP + ": ", EA.el("strong", null, "−" + EA.euros(r.decote)), "."));
       }
-      h += "<table><caption>Détail par tranche (pour 1 part, multiplié par " + r.parts + " part" + (r.parts > 1 ? "s" : "") + ")</caption>";
-      h += "<thead><tr><th scope=\"col\">Tranche</th><th scope=\"col\" class=\"nombre\">Taux</th><th scope=\"col\" class=\"nombre\">Base (1 part)</th><th scope=\"col\" class=\"nombre\">Impôt foyer</th></tr></thead><tbody>";
-      r.tranches.forEach(function (t) {
-        var borne = t.max === Infinity ? "Au-delà de " + EA.euros(t.min) : "De " + EA.euros(t.min) + " à " + EA.euros(t.max);
-        h += "<tr><th scope=\"row\">" + borne + "</th><td class=\"nombre\">" + t.taux + NBSP + "%</td><td class=\"nombre\">" + EA.euros(t.base) + "</td><td class=\"nombre\">" + EA.euros(t.impot * r.parts) + "</td></tr>";
-      });
-      h += "</tbody></table>";
+      noeuds.push(EA.el("table", null,
+        EA.el("caption", null, "Détail par tranche (pour 1 part, multiplié par " + r.parts + " part" + (r.parts > 1 ? "s" : "") + ")"),
+        EA.el("thead", null, EA.el("tr", null,
+          EA.el("th", { scope: "col" }, "Tranche"),
+          EA.el("th", { scope: "col", "class": "nombre" }, "Taux"),
+          EA.el("th", { scope: "col", "class": "nombre" }, "Base (1 part)"),
+          EA.el("th", { scope: "col", "class": "nombre" }, "Impôt foyer")
+        )),
+        EA.el("tbody", null, r.tranches.map(function (t) {
+          var borne = t.max === Infinity ? "Au-delà de " + EA.euros(t.min) : "De " + EA.euros(t.min) + " à " + EA.euros(t.max);
+          return EA.el("tr", null,
+            EA.el("th", { scope: "row" }, borne),
+            EA.el("td", { "class": "nombre" }, t.taux + NBSP + "%"),
+            EA.el("td", { "class": "nombre" }, EA.euros(t.base)),
+            EA.el("td", { "class": "nombre" }, EA.euros(t.impot * r.parts))
+          );
+        }))
+      ));
       if (r.supplement) {
-        h += "<p><strong>Impact d’un revenu supplémentaire de " + EA.euros(r.supplement.montant) + "</strong>" + NNBSP + ": " + EA.euros(r.supplement.impotEnPlus) + " d’impôt en plus (" + EA.pct(r.supplement.tauxEffectifSupp) + "), soit <strong>" + EA.euros(r.supplement.resteEnPoche) + "</strong> conservés après IR.</p>";
+        noeuds.push(EA.el("p", null,
+          EA.el("strong", null, "Impact d’un revenu supplémentaire de " + EA.euros(r.supplement.montant)),
+          NNBSP + ": " + EA.euros(r.supplement.impotEnPlus) + " d’impôt en plus (" + EA.pct(r.supplement.tauxEffectifSupp) + "), soit ",
+          EA.el("strong", null, EA.euros(r.supplement.resteEnPoche)),
+          " conservés après IR."
+        ));
       }
-      zone.innerHTML = h;
+      EA.remplacer(zone, noeuds);
     }
     var res = document.getElementById("resultat");
     res.hidden = false;

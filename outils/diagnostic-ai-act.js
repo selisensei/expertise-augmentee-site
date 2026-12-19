@@ -157,30 +157,41 @@
       minimal: "Risque minimal"
     }[r.niveau];
 
-    var h = "";
-    h += "<p class=\"compteur\">" + EA.echapper(etiquette) + "</p>";
-    h += "<p class=\"grand\" style=\"font-size:var(--step-2)\">" + EA.echapper(r.titreNiveau) + "</p>";
-    h += "<p>" + EA.echapper(r.resume) + "</p>";
+    var noeuds = [
+      EA.el("p", { "class": "compteur" }, etiquette),
+      EA.el("p", { "class": "grand", style: "font-size:var(--step-2)" }, r.titreNiveau),
+      EA.el("p", null, r.resume)
+    ];
     if (r.alerte) {
-      h += "<p class=\"alerte\" role=\"status\">" + EA.echapper(r.alerte) + "</p>";
+      noeuds.push(EA.el("p", { "class": "alerte", role: "status" }, r.alerte));
     }
 
-    h += "<h3>Obligations applicables (" + EA.echapper(r.metier) + ")</h3>";
-    h += "<table><caption>Matrice de conformité et de gouvernance</caption><thead><tr><th scope=\"col\">Volet</th><th scope=\"col\">Ce qu’il faut appliquer</th></tr></thead><tbody>";
-    r.obligations.forEach(function (o) {
-      h += "<tr><th scope=\"row\">" + EA.echapper(o.titre) + "</th><td>" + EA.echapper(o.detail) + "</td></tr>";
-    });
-    h += "</tbody></table>";
+    noeuds.push(EA.el("h3", null, "Obligations applicables (" + r.metier + ")"));
+    noeuds.push(EA.el("table", null,
+      EA.el("caption", null, "Matrice de conformité et de gouvernance"),
+      EA.el("thead", null, EA.el("tr", null,
+        EA.el("th", { scope: "col" }, "Volet"),
+        EA.el("th", { scope: "col" }, "Ce qu’il faut appliquer")
+      )),
+      EA.el("tbody", null, r.obligations.map(function (o) {
+        return EA.el("tr", null,
+          EA.el("th", { scope: "row" }, o.titre),
+          EA.el("td", null, o.detail)
+        );
+      }))
+    ));
 
-    h += "<h3>Check-list imprimable de gouvernance IA</h3>";
-    h += "<ul class=\"checklist\">";
-    r.checklist.forEach(function (item, i) {
-      h += "<li><label><input type=\"checkbox\" name=\"check-ai-" + (i + 1) + "\"> <span>" + EA.echapper(item) + "</span></label></li>";
-    });
-    h += "</ul>";
-    h += "<p class=\"aide\">Diagnostic établi localement le " + EA.dateTexte(new Date()) + ". Cochez les points vérifiés puis imprimez votre fiche (aucune donnée n’est transmise).</p>";
+    noeuds.push(EA.el("h3", null, "Check-list imprimable de gouvernance IA"));
+    noeuds.push(EA.el("ul", { "class": "checklist" }, r.checklist.map(function (item, i) {
+      return EA.el("li", null, EA.el("label", null,
+        EA.el("input", { type: "checkbox", name: "check-ai-" + (i + 1) }),
+        " ",
+        EA.el("span", null, item)
+      ));
+    })));
+    noeuds.push(EA.el("p", { "class": "aide" }, "Diagnostic établi localement le " + EA.dateTexte(new Date()) + ". Cochez les points vérifiés puis imprimez votre fiche (aucune donnée n’est transmise)."));
 
-    zone.innerHTML = h;
+    EA.remplacer(zone, noeuds);
     if (btnPrint) { btnPrint.hidden = false; }
     if (focusResultat) { document.getElementById("resultat").focus(); }
   }

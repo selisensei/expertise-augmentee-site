@@ -27,17 +27,28 @@
   }
 
   function rendre(r) {
-    var zone = document.getElementById("resultat-contenu"), h = "";
-    if (r.erreur) { h = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>"; }
-    else {
-      h += "<p>Sur ces chiffres, votre société est une" + NBSP + ":</p>";
-      h += "<p class=\"grand\">" + r.libelle.charAt(0).toUpperCase() + r.libelle.slice(1) + "</p>";
-      h += r.cac
-        ? "<p class=\"alerte\">Commissaire aux comptes" + NBSP + ": <strong>obligatoire</strong> pour une SA, une SAS, une SARL ou une SNC, puisque deux des trois seuils sont dépassés.</p>"
-        : "<p>Commissaire aux comptes" + NBSP + ": <strong>pas obligatoire</strong> au titre des seuils (moins de deux seuils dépassés). Les statuts, un groupe ou une demande d’associés peuvent l’imposer.</p>";
-      h += "<p class=\"aide\">Une catégorie ne change que si les seuils sont franchis à la clôture de deux exercices consécutifs. Vérifiez vos deux derniers bilans.</p>";
+    var zone = document.getElementById("resultat-contenu"), noeuds = [];
+    if (r.erreur) {
+      noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
+    } else {
+      noeuds.push(EA.el("p", null, "Sur ces chiffres, votre société est une" + NBSP + ":"));
+      noeuds.push(EA.el("p", { "class": "grand" }, r.libelle.charAt(0).toUpperCase() + r.libelle.slice(1)));
+      if (r.cac) {
+        noeuds.push(EA.el("p", { "class": "alerte" },
+          "Commissaire aux comptes" + NBSP + ": ",
+          EA.el("strong", null, "obligatoire"),
+          " pour une SA, une SAS, une SARL ou une SNC, puisque deux des trois seuils sont dépassés."
+        ));
+      } else {
+        noeuds.push(EA.el("p", null,
+          "Commissaire aux comptes" + NBSP + ": ",
+          EA.el("strong", null, "pas obligatoire"),
+          " au titre des seuils (moins de deux seuils dépassés). Les statuts, un groupe ou une demande d’associés peuvent l’imposer."
+        ));
+      }
+      noeuds.push(EA.el("p", { "class": "aide" }, "Une catégorie ne change que si les seuils sont franchis à la clôture de deux exercices consécutifs. Vérifiez vos deux derniers bilans."));
     }
-    zone.innerHTML = h;
+    EA.remplacer(zone, noeuds);
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();

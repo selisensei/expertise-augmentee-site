@@ -24,19 +24,23 @@
   }
 
   function rendre(r, p) {
-    var zone = document.getElementById("resultat-contenu"), h = "";
-    if (r.erreur) { h = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>"; }
-    else {
-      h += "<p class=\"grand\">" + EA.euros(p.sens === "ttc" ? r.ht : r.ttc) + "</p>";
-      h += "<p>" + (p.sens === "ttc" ? "hors taxes" : "toutes taxes comprises") + ", au taux de " + EA.pct(r.taux) + ".</p>";
-      h += "<table><caption>Détail</caption><tbody>";
-      h += "<tr><th scope=\"row\">Montant hors taxes</th><td class=\"nombre\">" + EA.euros(r.ht) + "</td></tr>";
-      h += "<tr><th scope=\"row\">TVA à " + EA.pct(r.taux) + "</th><td class=\"nombre\">" + EA.euros(r.tva) + "</td></tr>";
-      h += "<tr><th scope=\"row\">Montant toutes taxes comprises</th><td class=\"nombre\">" + EA.euros(r.ttc) + "</td></tr>";
-      h += "</tbody></table>";
-      h += "<p class=\"aide\">Arrondi au centime. Sur une facture, la TVA se calcule en principe sur le total hors taxes de chaque taux" + NBSP + ": ligne par ligne, les arrondis peuvent différer de quelques centimes.</p>";
+    var zone = document.getElementById("resultat-contenu"), noeuds = [];
+    if (r.erreur) {
+      noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
+    } else {
+      noeuds.push(EA.el("p", { "class": "grand" }, EA.euros(p.sens === "ttc" ? r.ht : r.ttc)));
+      noeuds.push(EA.el("p", null, (p.sens === "ttc" ? "hors taxes" : "toutes taxes comprises") + ", au taux de " + EA.pct(r.taux) + "."));
+      noeuds.push(EA.el("table", null,
+        EA.el("caption", null, "Détail"),
+        EA.el("tbody", null,
+          EA.el("tr", null, EA.el("th", { scope: "row" }, "Montant hors taxes"), EA.el("td", { "class": "nombre" }, EA.euros(r.ht))),
+          EA.el("tr", null, EA.el("th", { scope: "row" }, "TVA à " + EA.pct(r.taux)), EA.el("td", { "class": "nombre" }, EA.euros(r.tva))),
+          EA.el("tr", null, EA.el("th", { scope: "row" }, "Montant toutes taxes comprises"), EA.el("td", { "class": "nombre" }, EA.euros(r.ttc)))
+        )
+      ));
+      noeuds.push(EA.el("p", { "class": "aide" }, "Arrondi au centime. Sur une facture, la TVA se calcule en principe sur le total hors taxes de chaque taux" + NBSP + ": ligne par ligne, les arrondis peuvent différer de quelques centimes."));
     }
-    zone.innerHTML = h;
+    EA.remplacer(zone, noeuds);
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();

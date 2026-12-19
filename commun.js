@@ -1,7 +1,7 @@
 /* Utilitaires partagés par les outils. Aucune requête réseau : les données viennent de donnees.js. */
 (function () {
   "use strict";
-  var D = window.EA_DONNEES;
+  var D = typeof window !== "undefined" ? window.EA_DONNEES : null;
   var NBSP = " ";
   var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 
@@ -25,9 +25,61 @@
   function echapper(s) {
     return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[ch]; });
   }
+  function vider(noeud) {
+    if (!noeud) { return noeud; }
+    if (typeof noeud.textContent !== "undefined") { noeud.textContent = ""; }
+    while (noeud.firstChild) { noeud.removeChild(noeud.firstChild); }
+    return noeud;
+  }
+  function ajouterEnfant(parent, enfant) {
+    if (enfant === null || enfant === undefined || enfant === false) { return; }
+    if (Array.isArray(enfant)) {
+      enfant.forEach(function (x) { ajouterEnfant(parent, x); });
+      return;
+    }
+    if (typeof enfant === "string" || typeof enfant === "number") {
+      parent.appendChild(document.createTextNode(String(enfant)));
+    } else {
+      parent.appendChild(enfant);
+    }
+  }
+  function el(tag, attrs) {
+    var noeud = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) { return; }
+        if (k === "class" || k === "className") { noeud.className = String(v); }
+        else { noeud.setAttribute(k, v === true ? "" : String(v)); }
+      });
+    }
+    if (arguments.length === 3 && (typeof arguments[2] === "string" || typeof arguments[2] === "number")) {
+      noeud.textContent = String(arguments[2]);
+    } else {
+      for (var i = 2; i < arguments.length; i += 1) {
+        ajouterEnfant(noeud, arguments[i]);
+      }
+    }
+    return noeud;
+  }
+  function remplacer(zone) {
+    vider(zone);
+    for (var i = 1; i < arguments.length; i += 1) {
+      ajouterEnfant(zone, arguments[i]);
+    }
+    return zone;
+  }
   function citation(cle) {
     var v = c(cle);
     return "Source" + NBSP + ": <a href=\"" + echapper(v.source_url) + "\">" + echapper(v.source_titre) + "</a>, vérifié le " + dateTexte(v.verifie_le) + ".";
+  }
+  function noeudsCitation(cle) {
+    var v = c(cle);
+    return [
+      "Source" + NBSP + ": ",
+      el("a", { href: v.source_url }, v.source_titre),
+      ", vérifié le " + dateTexte(v.verifie_le) + "."
+    ];
   }
   function valeurTexte(cle) {
     var v = c(cle);
@@ -42,8 +94,12 @@
   }
   /* Remplit les éléments marqués data-valeur="cle" et data-source="cle", puis la liste des sources. */
   function remplir() {
-    Array.prototype.forEach.call(document.querySelectorAll("[data-valeur]"), function (el) { el.textContent = valeurTexte(el.getAttribute("data-valeur")); });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-source]"), function (el) { el.innerHTML = citation(el.getAttribute("data-source")); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-valeur]"), function (noeud) { noeud.textContent = valeurTexte(noeud.getAttribute("data-valeur")); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-source]"), function (noeud) {
+      if (typeof document.createElement === "function" && typeof noeud.appendChild === "function") {
+        remplacer(noeud, noeudsCitation(noeud.getAttribute("data-source")));
+      }
+    });
     var liste = document.getElementById("liste-sources");
     if (liste) {
       var cles = liste.getAttribute("data-cles").split(/\s+/);
@@ -59,10 +115,12 @@
         var titre = document.getElementById("titre-sources");
         if (titre && derniere) { titre.textContent = "Sources, vérifiées le " + dateTexte(derniere); }
       }
-      liste.innerHTML = cles.map(function (k) {
-        var v = c(k);
-        return "<li><strong>" + echapper(v.libelle) + "</strong>" + NBSP + ": " + valeurTexte(k) + ". " + citation(k) + "</li>";
-      }).join("");
+      if (typeof document.createElement === "function" && typeof liste.appendChild === "function") {
+        remplacer(liste, cles.map(function (k) {
+          var v = c(k);
+          return el("li", null, el("strong", null, v.libelle), NBSP + ": " + valeurTexte(k) + ". ", noeudsCitation(k));
+        }));
+      }
       afficherVerification(cles);
     }
   }
@@ -101,11 +159,35 @@
     });
     return h;
   }
+  function noeudsVerification(r) {
+    var noeuds = [];
+    if (r.verifie_le) {
+      noeuds.push(el("p", { "class": "aide" }, "Valeurs vérifiées le " + dateTexte(r.verifie_le) + "."));
+    }
+    r.periodes.forEach(function (p) {
+      if (p.depassee) {
+        noeuds.push(el("p", { "class": "alerte", role: "alert" },
+          el("strong", null, "Valeur peut-être dépassée" + NBSP + ":"),
+          " " + p.libelle + ", valable jusqu’au " + dateCourte(p.fin) +
+          ". La valeur suivante n’est pas encore dans les données de cet outil" + NBSP +
+          ": pour une date postérieure au " + dateCourte(p.fin) +
+          ", ne vous fiez pas au résultat et vérifiez la valeur en vigueur sur la source officielle."
+        ));
+      } else {
+        noeuds.push(el("p", { "class": "aide" }, p.libelle + NBSP + ": valable jusqu’au " + dateCourte(p.fin) + "."));
+      }
+    });
+    return noeuds;
+  }
   function afficherVerification(cles) {
     var zone = document.getElementById("verification");
     if (!zone) { return; }
     var r = verification(cles, aujourdhui());
-    zone.innerHTML = texteVerification(r);
+    if (typeof document.createElement === "function" && typeof zone.appendChild === "function") {
+      remplacer(zone, noeudsVerification(r));
+    } else {
+      zone.innerHTML = texteVerification(r);
+    }
     var contenu = document.getElementById("resultat-contenu");
     /* Période dépassée : l'avertissement passe avant le résultat. */
     if (r.depassee && contenu && contenu.parentNode === zone.parentNode) { zone.parentNode.insertBefore(zone, contenu); }
@@ -123,6 +205,8 @@
     });
     return refs;
   }
-  window.EA = { tauxParSemestre: tauxParSemestre, c: c, nombre: nombre, euros: euros, eurosEntiers: eurosEntiers, pct: pct, dateIso: dateIso, dateTexte: dateTexte, echapper: echapper, citation: citation, valeurTexte: valeurTexte, remplir: remplir, verification: verification, texteVerification: texteVerification };
-  document.addEventListener("DOMContentLoaded", remplir);
+  var EA = { tauxParSemestre: tauxParSemestre, c: c, nombre: nombre, euros: euros, eurosEntiers: eurosEntiers, pct: pct, dateIso: dateIso, dateTexte: dateTexte, echapper: echapper, vider: vider, el: el, remplacer: remplacer, citation: citation, valeurTexte: valeurTexte, remplir: remplir, verification: verification, texteVerification: texteVerification };
+  if (typeof window !== "undefined") { window.EA = EA; }
+  if (typeof module !== "undefined" && module.exports) { module.exports = EA; }
+  if (typeof document !== "undefined" && typeof document.addEventListener === "function") { document.addEventListener("DOMContentLoaded", remplir); }
 })();

@@ -25,23 +25,44 @@
   }
 
   function rendre(r, p) {
-    var zone = document.getElementById("resultat-contenu"), h = "";
-    if (r.erreur) { h = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>"; }
-    else {
-      h += "<p class=\"grand\">" + EA.euros(r.is) + "</p>";
-      h += "<p>d’impôt sur les sociétés pour un bénéfice de " + EA.euros(p.benefice) + ", soit un taux moyen de " + EA.pct(r.tauxMoyen) + ".</p>";
-      h += "<table><caption>Détail</caption><tbody>";
+    var zone = document.getElementById("resultat-contenu"), noeuds = [];
+    if (r.erreur) {
+      noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
+    } else {
+      noeuds.push(EA.el("p", { "class": "grand" }, EA.euros(r.is)));
+      noeuds.push(EA.el("p", null, "d’impôt sur les sociétés pour un bénéfice de " + EA.euros(p.benefice) + ", soit un taux moyen de " + EA.pct(r.tauxMoyen) + "."));
+      var lignes = [];
       if (r.reduit) {
-        h += "<tr><th scope=\"row\">" + EA.euros(r.base15) + " à " + EA.pct(v("is_taux_reduit")) + " (plafond de " + EA.euros(r.plafond) + " pour " + p.mois + " mois)</th><td class=\"nombre\">" + EA.euros(r.is15) + "</td></tr>";
+        lignes.push(EA.el("tr", null,
+          EA.el("th", { scope: "row" }, EA.euros(r.base15) + " à " + EA.pct(v("is_taux_reduit")) + " (plafond de " + EA.euros(r.plafond) + " pour " + p.mois + " mois)"),
+          EA.el("td", { "class": "nombre" }, EA.euros(r.is15))
+        ));
       }
-      h += "<tr><th scope=\"row\">" + EA.euros(r.base25) + " à " + EA.pct(v("is_taux_normal")) + "</th><td class=\"nombre\">" + EA.euros(r.is25) + "</td></tr>";
-      h += "</tbody></table>";
-      if (!r.reduit) { h += "<p class=\"alerte\">Taux réduit non appliqué" + NBSP + ": il suppose un chiffre d’affaires d’au plus " + EA.eurosEntiers(v("is_ca_max_reduit")) + " et un capital entièrement libéré, détenu pour 75" + NBSP + "% au moins par des personnes physiques.</p>"; }
-      if (r.csbMotif === "exoneree") { h += "<p>Contribution sociale sur l’IS" + NBSP + ": <strong>non due</strong> (chiffre d’affaires d’au plus " + EA.eurosEntiers(v("is_csb_ca_exoneration")) + " et capital détenu par des personnes physiques).</p>"; }
-      else if (r.csbMotif === "duree") { h += "<p>Contribution sociale sur l’IS" + NBSP + ": non calculée pour un exercice qui ne dure pas 12 mois.</p>"; }
-      else { h += "<p>Contribution sociale sur l’IS" + NBSP + ": <strong>" + EA.euros(r.csb) + "</strong> (" + EA.pct(v("is_csb_taux")) + " de l’IS au-delà de " + EA.eurosEntiers(v("is_csb_abattement")) + ").</p>"; }
+      lignes.push(EA.el("tr", null,
+        EA.el("th", { scope: "row" }, EA.euros(r.base25) + " à " + EA.pct(v("is_taux_normal"))),
+        EA.el("td", { "class": "nombre" }, EA.euros(r.is25))
+      ));
+      noeuds.push(EA.el("table", null, EA.el("caption", null, "Détail"), EA.el("tbody", null, lignes)));
+      if (!r.reduit) {
+        noeuds.push(EA.el("p", { "class": "alerte" }, "Taux réduit non appliqué" + NBSP + ": il suppose un chiffre d’affaires d’au plus " + EA.eurosEntiers(v("is_ca_max_reduit")) + " et un capital entièrement libéré, détenu pour 75" + NBSP + "% au moins par des personnes physiques."));
+      }
+      if (r.csbMotif === "exoneree") {
+        noeuds.push(EA.el("p", null,
+          "Contribution sociale sur l’IS" + NBSP + ": ",
+          EA.el("strong", null, "non due"),
+          " (chiffre d’affaires d’au plus " + EA.eurosEntiers(v("is_csb_ca_exoneration")) + " et capital détenu par des personnes physiques)."
+        ));
+      } else if (r.csbMotif === "duree") {
+        noeuds.push(EA.el("p", null, "Contribution sociale sur l’IS" + NBSP + ": non calculée pour un exercice qui ne dure pas 12 mois."));
+      } else {
+        noeuds.push(EA.el("p", null,
+          "Contribution sociale sur l’IS" + NBSP + ": ",
+          EA.el("strong", null, EA.euros(r.csb)),
+          " (" + EA.pct(v("is_csb_taux")) + " de l’IS au-delà de " + EA.eurosEntiers(v("is_csb_abattement")) + ")."
+        ));
+      }
     }
-    zone.innerHTML = h;
+    EA.remplacer(zone, noeuds);
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();

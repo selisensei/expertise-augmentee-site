@@ -60,9 +60,12 @@
       p.textContent = r.erreur;
       zone.appendChild(p);
     } else {
-      var h = "<p class=\"grand\">" + r.titre + "</p><p>" + r.resume + "</p>";
-      h += "<h3>Actions à engager</h3><ul>" + r.actions.map(function (a) { return "<li>" + a + "</li>"; }).join("") + "</ul>";
-      zone.innerHTML = h;
+      EA.remplacer(zone, [
+        EA.el("p", { "class": "grand" }, r.titre),
+        EA.el("p", null, r.resume),
+        EA.el("h3", null, "Actions à engager"),
+        EA.el("ul", null, r.actions.map(function (a) { return EA.el("li", null, a); }))
+      ]);
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
