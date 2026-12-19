@@ -53,7 +53,12 @@
   function rendre(r) {
     var zone = document.getElementById("resultat-contenu");
     if (r.erreur) {
-      zone.innerHTML = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>";
+      zone.textContent = "";
+      var p = document.createElement("p");
+      p.className = "alerte";
+      p.setAttribute("role", "alert");
+      p.textContent = r.erreur;
+      zone.appendChild(p);
     } else {
       var h = "<p class=\"grand\">" + r.titre + "</p><p>" + r.resume + "</p>";
       h += "<h3>Actions à engager</h3><ul>" + r.actions.map(function (a) { return "<li>" + a + "</li>"; }).join("") + "</ul>";

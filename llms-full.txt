@@ -47,7 +47,7 @@
 - [Kits 2027 (emails clients & check-lists)](https://expertise-augmentee.fr/kits/index.html)
 - [Kit Facture électronique 2026–2027](https://expertise-augmentee.fr/kits/facture-electronique-2027.html)
 - [Kit Fin du RSI TVA 2027](https://expertise-augmentee.fr/kits/fin-rsi-tva-2027.html)
-- [Simulations chiffrées prêtes à lire (brut/net, micro, dividendes)](https://expertise-augmentee.fr/simulations/index.html)
+- [Simulations chiffrées prêtes à lire (brut/net, micro, dividendes, IS PME, IK)](https://expertise-augmentee.fr/simulations/index.html)
 - [Comparatifs fiscaux et juridiques 2027](https://expertise-augmentee.fr/comparatifs/index.html)
 - [SASU ou EURL en 2027](https://expertise-augmentee.fr/comparatifs/sasu-ou-eurl-2027.html)
 - [PFU (flat tax) ou barème progressif 2026](https://expertise-augmentee.fr/comparatifs/pfu-ou-bareme-progressif-2026.html)

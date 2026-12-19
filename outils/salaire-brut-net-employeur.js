@@ -109,7 +109,12 @@
   function rendre(r) {
     var zone = document.getElementById("resultat-contenu");
     if (r.erreur) {
-      zone.innerHTML = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>";
+      zone.textContent = "";
+      var p = document.createElement("p");
+      p.className = "alerte";
+      p.setAttribute("role", "alert");
+      p.textContent = r.erreur;
+      zone.appendChild(p);
     } else {
       var h = "";
       h += "<p>Net en poche après impôt (estimé)" + NNBSP + ": <strong class=\"grand\">" + EA.euros(r.netApresIrMensuel) + " / mois</strong></p>";
