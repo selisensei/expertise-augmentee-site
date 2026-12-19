@@ -24,20 +24,20 @@
     var categorie = document.querySelector("input[name=categorie]:checked").value;
     var liste = echeances(categorie, new Date());
     var aVenir = liste.filter(function (e) { return e.jours > 0; }).sort(function (a, b) { return a.jours - b.jours; });
-    var noeuds = [];
+    var h = "";
     if (aVenir.length) {
-      noeuds.push(EA.el("p", null, "Prochaine échéance" + NBSP + ": " + aVenir[0].libelle.toLowerCase() + ", le " + EA.dateTexte(aVenir[0].date) + "."));
-      noeuds.push(EA.el("p", { "class": "compteur" }, "J-" + aVenir[0].jours));
+      h += "<p>Prochaine échéance" + NBSP + ": " + aVenir[0].libelle.toLowerCase() + ", le " + EA.dateTexte(aVenir[0].date) + ".</p>";
+      h += "<p class=\"compteur\">J-" + aVenir[0].jours + "</p>";
     } else {
-      noeuds.push(EA.el("p", { "class": "compteur" }, "En vigueur"));
-      noeuds.push(EA.el("p", null, "Toutes vos obligations s’appliquent déjà."));
+      h += "<p class=\"compteur\">En vigueur</p><p>Toutes vos obligations s’appliquent déjà.</p>";
     }
-    noeuds.push(EA.el("ul", null, liste.map(function (e) {
+    h += "<ul>";
+    liste.forEach(function (e) {
       var etat = e.jours > 0 ? "dans " + pluriel(e.jours) : (e.jours === 0 ? "aujourd’hui" : "en vigueur depuis " + pluriel(-e.jours));
-      return EA.el("li", null, EA.el("strong", null, e.libelle), NBSP + ": " + EA.dateTexte(e.date) + ", " + etat + ".");
-    })));
-    noeuds.push(EA.el("p", { "class": "aide" }, "Calculé à la date de votre appareil (" + EA.dateTexte(new Date()) + ")."));
-    EA.remplacer(document.getElementById("resultat-contenu"), noeuds);
+      h += "<li><strong>" + e.libelle + "</strong>" + NBSP + ": " + EA.dateTexte(e.date) + ", " + etat + ".</li>";
+    });
+    h += "</ul><p class=\"aide\">Calculé à la date de votre appareil (" + EA.dateTexte(new Date()) + ").</p>";
+    document.getElementById("resultat-contenu").innerHTML = h;
   }
 
   document.addEventListener("DOMContentLoaded", function () {

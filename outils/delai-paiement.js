@@ -29,19 +29,14 @@
   }
 
   function rendre(r) {
-    var zone = document.getElementById("resultat-contenu"), noeuds = [];
-    if (r.erreur) {
-      noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
-    } else {
-      noeuds.push(EA.el("p", null, "Date limite de paiement" + NBSP + ":"));
-      noeuds.push(EA.el("p", { "class": "grand" }, EA.dateTexte(r.echeance)));
-      noeuds.push(EA.el("p", null,
-        "Les pénalités de retard et l’indemnité forfaitaire de recouvrement sont dues à partir du " + EA.dateTexte(r.penalites) + " si la facture n’est pas réglée. Calculez-les avec le ",
-        EA.el("a", { href: "penalites-retard.html" }, "calculateur de pénalités de retard"),
-        "."
-      ));
+    var zone = document.getElementById("resultat-contenu"), h = "";
+    if (r.erreur) { h = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>"; }
+    else {
+      h += "<p>Date limite de paiement" + NBSP + ":</p>";
+      h += "<p class=\"grand\">" + EA.dateTexte(r.echeance) + "</p>";
+      h += "<p>Les pénalités de retard et l’indemnité forfaitaire de recouvrement sont dues à partir du " + EA.dateTexte(r.penalites) + " si la facture n’est pas réglée. Calculez-les avec le <a href=\"penalites-retard.html\">calculateur de pénalités de retard</a>.</p>";
     }
-    EA.remplacer(zone, noeuds);
+    zone.innerHTML = h;
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();

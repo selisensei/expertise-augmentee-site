@@ -35,48 +35,40 @@
   }
 
   function afficherBaremes() {
-    var noeuds = Object.keys(BAREMES).map(function (type) {
+    var h = "";
+    Object.keys(BAREMES).forEach(function (type) {
       var b = bareme(type);
-      return EA.el("div", { "class": "table-defilante", role: "region", tabindex: "0", "aria-label": "Barème " + BAREMES[type].titre },
-        EA.el("table", null,
-          EA.el("caption", null, BAREMES[type].titre + " (d" + NBSP + "= distance annuelle en km)"),
-          EA.el("thead", null, EA.el("tr", null,
-            EA.el("th", { scope: "col" }, "Puissance"),
-            [0, 1, 2].map(function (i) { return EA.el("th", { scope: "col", "class": "nombre" }, libelleTranche(b.seuils, i)); })
-          )),
-          EA.el("tbody", null, b.lignes.map(function (l) {
-            return EA.el("tr", null,
-              EA.el("th", { scope: "row" }, l.libelle),
-              l.tranches.map(function (t) { return EA.el("td", { "class": "nombre" }, formule(t)); })
-            );
-          }))
-        )
-      );
+      h += '<div class="table-defilante" role="region" tabindex="0" aria-label="Barème ' + EA.echapper(BAREMES[type].titre) + '"><table><caption>' + BAREMES[type].titre + " (d" + NBSP + "= distance annuelle en km)</caption><thead><tr><th scope=\"col\">Puissance</th>";
+      [0, 1, 2].forEach(function (i) { h += "<th scope=\"col\" class=\"nombre\">" + libelleTranche(b.seuils, i) + "</th>"; });
+      h += "</tr></thead><tbody>";
+      b.lignes.forEach(function (l) {
+        h += "<tr><th scope=\"row\">" + EA.echapper(l.libelle) + "</th>";
+        l.tranches.forEach(function (t) { h += "<td class=\"nombre\">" + formule(t) + "</td>"; });
+        h += "</tr>";
+      });
+      h += "</tbody></table></div>";
     });
-    EA.remplacer(document.getElementById("tables-baremes"), noeuds);
+    document.getElementById("tables-baremes").innerHTML = h;
   }
 
   function remplirPuissances() {
     var type = document.getElementById("type").value, b = bareme(type), sel = document.getElementById("puissance");
-    EA.remplacer(sel, b.lignes.map(function (l, i) { return EA.el("option", { value: String(i) }, l.libelle); }));
+    sel.innerHTML = b.lignes.map(function (l, i) { return "<option value=\"" + i + "\">" + EA.echapper(l.libelle) + "</option>"; }).join("");
     if (type === "voiture") { sel.value = "2"; }
     document.getElementById("bloc-puissance").hidden = b.lignes.length < 2;
   }
 
   function rendre(r, p) {
-    var zone = document.getElementById("resultat-contenu"), noeuds = [];
-    if (r.erreur) {
-      noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
-    } else {
-      noeuds.push(EA.el("p", { "class": "grand" }, EA.euros(r.total)));
-      noeuds.push(EA.el("p", null, r.libelle + ", " + km(p.distance) + NNBSP + ": tranche «" + NNBSP + libelleTranche(r.seuils, r.tranche).toLowerCase() + NNBSP + "», formule " + formule([r.coefficient, r.fixe]) + "."));
-      noeuds.push(EA.el("p", null, "Calcul" + NBSP + ": " + EA.nombre(p.distance, 0) + " × " + coef(r.coefficient) + (r.fixe ? " + " + EA.nombre(r.fixe, 0) : "") + " = " + EA.euros(r.base) + "."));
-      if (p.electrique) {
-        noeuds.push(EA.el("p", null, "Majoration véhicule électrique de " + EA.valeurTexte("ik_majoration_electrique") + NNBSP + ": + " + EA.euros(r.majoration) + "."));
-      }
-      noeuds.push(EA.el("p", { "class": "aide" }, "Barème des revenus de 2025 (déclaration de 2026). Vérifiez le barème de l’année concernée avant de déclarer."));
+    var zone = document.getElementById("resultat-contenu"), h = "";
+    if (r.erreur) { h = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>"; }
+    else {
+      h += "<p class=\"grand\">" + EA.euros(r.total) + "</p>";
+      h += "<p>" + EA.echapper(r.libelle) + ", " + km(p.distance) + NNBSP + ": tranche «" + NNBSP + libelleTranche(r.seuils, r.tranche).toLowerCase() + NNBSP + "», formule " + formule([r.coefficient, r.fixe]) + ".</p>";
+      h += "<p>Calcul" + NBSP + ": " + EA.nombre(p.distance, 0) + " × " + coef(r.coefficient) + (r.fixe ? " + " + EA.nombre(r.fixe, 0) : "") + " = " + EA.euros(r.base) + ".</p>";
+      if (p.electrique) { h += "<p>Majoration véhicule électrique de " + EA.valeurTexte("ik_majoration_electrique") + NNBSP + ": + " + EA.euros(r.majoration) + ".</p>"; }
+      h += "<p class=\"aide\">Barème des revenus de 2025 (déclaration de 2026). Vérifiez le barème de l’année concernée avant de déclarer.</p>";
     }
-    EA.remplacer(zone, noeuds);
+    zone.innerHTML = h;
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();

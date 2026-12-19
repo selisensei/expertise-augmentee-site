@@ -46,13 +46,9 @@
   }
 
   function afficherTaux() {
-    EA.remplacer(document.getElementById("table-taux"), SEMESTRES.map(function (s) {
-      return EA.el("tr", null,
-        EA.el("th", { scope: "row" }, libelleSemestre(s)),
-        EA.el("td", { "class": "nombre" }, EA.pct(EA.c(REF.part[s]).valeur)),
-        EA.el("td", { "class": "nombre" }, EA.pct(EA.c(REF.pro[s]).valeur))
-      );
-    }));
+    document.getElementById("table-taux").innerHTML = SEMESTRES.map(function (s) {
+      return "<tr><th scope=\"row\">" + libelleSemestre(s) + "</th><td class=\"nombre\">" + EA.pct(EA.c(REF.part[s]).valeur) + "</td><td class=\"nombre\">" + EA.pct(EA.c(REF.pro[s]).valeur) + "</td></tr>";
+    }).join("");
   }
 
   function lireNombre(id) { var v = document.getElementById(id).value.replace(",", "."); return v === "" ? NaN : Number(v); }
@@ -87,38 +83,21 @@
   }
 
   function rendre(r, p) {
-    var zone = document.getElementById("resultat-contenu"), noeuds = [];
-    if (r.erreur) {
-      noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
-    } else if (r.jours === 0) {
-      noeuds.push(EA.el("p", null, "Aucun intérêt" + NNBSP + ": la date de paiement n’est pas postérieure au point de départ."));
-    } else {
-      noeuds.push(EA.el("p", null, "Durée" + NBSP + ": ", EA.el("strong", null, r.jours + " jour" + (r.jours > 1 ? "s" : ""))));
-      noeuds.push(EA.el("p", { "class": "grand" }, EA.euros(r.interets)));
-      noeuds.push(EA.el("p", null, "d’intérêts au taux légal sur " + EA.euros(p.montant) + ", soit " + EA.euros(p.montant + r.interets) + " au total."));
-      noeuds.push(EA.el("table", null,
-        EA.el("caption", null, "Détail par semestre"),
-        EA.el("thead", null, EA.el("tr", null,
-          EA.el("th", { scope: "col" }, "Semestre"),
-          EA.el("th", { scope: "col", "class": "nombre" }, "Jours"),
-          EA.el("th", { scope: "col", "class": "nombre" }, "Taux annuel"),
-          EA.el("th", { scope: "col", "class": "nombre" }, "Intérêts")
-        )),
-        EA.el("tbody", null, r.lignes.map(function (g) {
-          var tdTaux = g.verifie
-            ? EA.el("td", { "class": "nombre" }, EA.pct(g.taux))
-            : EA.el("td", { "class": "nombre" }, EA.pct(g.taux), " ", EA.el("span", { "class": "aide" }, "saisi"));
-          return EA.el("tr", null,
-            EA.el("th", { scope: "row" }, libelleSemestre(g.semestre)),
-            EA.el("td", { "class": "nombre" }, String(g.jours)),
-            tdTaux,
-            EA.el("td", { "class": "nombre" }, EA.euros(g.montant))
-          );
-        }))
-      ));
-      r.alertes.forEach(function (a) { noeuds.push(EA.el("p", { "class": "alerte" }, a)); });
+    var zone = document.getElementById("resultat-contenu"), h = "";
+    if (r.erreur) { h = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>"; }
+    else if (r.jours === 0) { h = "<p>Aucun intérêt" + NNBSP + ": la date de paiement n’est pas postérieure au point de départ.</p>"; }
+    else {
+      h += "<p>Durée" + NBSP + ": <strong>" + r.jours + " jour" + (r.jours > 1 ? "s" : "") + "</strong></p>";
+      h += "<p class=\"grand\">" + EA.euros(r.interets) + "</p>";
+      h += "<p>d’intérêts au taux légal sur " + EA.euros(p.montant) + ", soit " + EA.euros(p.montant + r.interets) + " au total.</p>";
+      h += "<table><caption>Détail par semestre</caption><thead><tr><th scope=\"col\">Semestre</th><th scope=\"col\" class=\"nombre\">Jours</th><th scope=\"col\" class=\"nombre\">Taux annuel</th><th scope=\"col\" class=\"nombre\">Intérêts</th></tr></thead><tbody>";
+      r.lignes.forEach(function (g) {
+        h += "<tr><th scope=\"row\">" + libelleSemestre(g.semestre) + "</th><td class=\"nombre\">" + g.jours + "</td><td class=\"nombre\">" + EA.pct(g.taux) + (g.verifie ? "" : " <span class=\"aide\">saisi</span>") + "</td><td class=\"nombre\">" + EA.euros(g.montant) + "</td></tr>";
+      });
+      h += "</tbody></table>";
+      r.alertes.forEach(function (a) { h += "<p class=\"alerte\">" + a + "</p>"; });
     }
-    EA.remplacer(zone, noeuds);
+    zone.innerHTML = h;
     if (!r.erreur && r.jours > 0 && p) {
       var det = document.createElement("details");
       det.className = "kit-client";

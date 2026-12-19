@@ -77,23 +77,19 @@
   }
 
   function rendre(r, p) {
-    var zone = document.getElementById("resultat-contenu"), noeuds = [], libelle = p.type === "ouvres" ? "ouvré" : "ouvrable";
-    if (r.erreur) {
-      noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
-    } else if (p.mode === "ajouter") {
-      noeuds.push(EA.el("p", null, "Le " + p.n, EA.el("sup", null, "e"), " jour " + libelle + " après le " + EA.dateTexte(p.debut) + " tombe le" + NBSP + ":"));
-      noeuds.push(EA.el("p", { "class": "grand" }, EA.dateTexte(r.date)));
+    var zone = document.getElementById("resultat-contenu"), h = "", libelle = p.type === "ouvres" ? "ouvré" : "ouvrable";
+    if (r.erreur) { h = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>"; }
+    else if (p.mode === "ajouter") {
+      h += "<p>Le " + p.n + "<sup>e</sup> jour " + libelle + " après le " + EA.dateTexte(p.debut) + " tombe le" + NBSP + ":</p>";
+      h += "<p class=\"grand\">" + EA.dateTexte(r.date) + "</p>";
     } else {
-      noeuds.push(EA.el("p", { "class": "grand" }, r.jours + " jour" + (r.jours > 1 ? "s " : " ") + libelle + (r.jours > 1 ? "s" : "")));
-      noeuds.push(EA.el("p", null, "du " + EA.dateTexte(p.debut) + " au " + EA.dateTexte(p.fin) + " inclus, sur " + r.calendaires + " jours calendaires."));
+      h += "<p class=\"grand\">" + r.jours + " jour" + (r.jours > 1 ? "s " : " ") + libelle + (r.jours > 1 ? "s" : "") + "</p>";
+      h += "<p>du " + EA.dateTexte(p.debut) + " au " + EA.dateTexte(p.fin) + " inclus, sur " + r.calendaires + " jours calendaires.</p>";
     }
     if (!r.erreur && r.feries.length) {
-      noeuds.push(EA.el("p", null, "Jours fériés écartés" + NBSP + ":"));
-      noeuds.push(EA.el("ul", null, r.feries.map(function (f) {
-        return EA.el("li", null, EA.dateTexte(f[0]) + ", " + f[1]);
-      })));
+      h += "<p>Jours fériés écartés" + NBSP + ":</p><ul>" + r.feries.map(function (f) { return "<li>" + EA.dateTexte(f[0]) + ", " + f[1] + "</li>"; }).join("") + "</ul>";
     }
-    EA.remplacer(zone, noeuds);
+    zone.innerHTML = h;
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();

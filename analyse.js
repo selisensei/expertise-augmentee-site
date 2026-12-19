@@ -1,4 +1,4 @@
-/* Page d'analyse : le test « suis-je concerné » devient cliquable, les gestes cochés sont suivis en mémoire (0 cookie, 0 stockage local).
+/* Page d'analyse : le test « suis-je concerné » devient cliquable, les gestes cochés sont retenus dans ce navigateur.
    Sans script, le test se lit en entier et les cases se cochent quand même. */
 (function () {
   "use strict";
@@ -60,16 +60,21 @@
   const cases = Array.from(document.querySelectorAll(".gestes input[type=checkbox]"));
   const avance = document.querySelector(".gestes .avance");
   if (cases.length && avance) {
-    let faits = cases.map(function (c, i) { return c.checked ? i : -1; }).filter(function (k) { return k >= 0; });
+    const cle = "ea-gestes:" + location.pathname;
+    let faits = [];
+    try { faits = JSON.parse(localStorage.getItem(cle)) || []; } catch (e) { faits = []; }
     const dire = function () {
-      const n = faits.length;
+      const n = cases.filter(function (c) { return c.checked; }).length;
       avance.hidden = !n;
       avance.textContent = n === cases.length ? "Tout est fait." : n + (n > 1 ? " gestes faits sur " : " geste fait sur ") + cases.length + ".";
     };
-    cases.forEach(function (c) {
+    cases.forEach(function (c, i) {
+      c.checked = faits.indexOf(i) >= 0;
       c.addEventListener("change", function () {
-        faits = cases.map(function (x, k) { return x.checked ? k : -1; }).filter(function (k) { return k >= 0; });
         dire();
+        try {
+          localStorage.setItem(cle, JSON.stringify(cases.map(function (x, k) { return x.checked ? k : -1; }).filter(function (k) { return k >= 0; })));
+        } catch (e) { /* navigation privée : les cases restent utilisables */ }
       });
     });
     dire();

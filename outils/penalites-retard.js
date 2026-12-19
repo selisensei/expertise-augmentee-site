@@ -70,14 +70,10 @@
 
   function afficherReferences() {
     var corps = document.getElementById("table-references");
-    EA.remplacer(corps, Object.keys(REF_BCE).map(function (s) {
+    corps.innerHTML = Object.keys(REF_BCE).map(function (s) {
       var v = EA.c(REF_BCE[s]).valeur;
-      return EA.el("tr", null,
-        EA.el("th", { scope: "row" }, libelleSemestre(s)),
-        EA.el("td", { "class": "nombre" }, EA.pct(v)),
-        EA.el("td", { "class": "nombre" }, EA.pct(v + majoration()))
-      );
-    }));
+      return "<tr><th scope=\"row\">" + libelleSemestre(s) + "</th><td class=\"nombre\">" + EA.pct(v) + "</td><td class=\"nombre\">" + EA.pct(v + majoration()) + "</td></tr>";
+    }).join("");
   }
 
   function lireParametres() {
@@ -119,38 +115,22 @@
   }
 
   function rendre(r, p) {
-    var zone = document.getElementById("resultat-contenu"), noeuds = [];
-    if (r.erreur) {
-      noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
-    } else if (r.jours === 0) {
-      noeuds.push(EA.el("p", null, "Aucun retard" + NNBSP + ": le paiement est intervenu au plus tard à l’échéance."));
-    } else {
-      noeuds.push(EA.el("p", null, "Retard" + NBSP + ": ", EA.el("strong", null, r.jours + " jour" + (r.jours > 1 ? "s" : ""))));
-      noeuds.push(EA.el("p", { "class": "grand" }, EA.euros(r.total)));
-      noeuds.push(EA.el("p", null, "soit " + EA.euros(r.penalites) + " de pénalités et " + EA.euros(r.indemnite) + " d’indemnité forfaitaire."));
-      noeuds.push(EA.el("table", null,
-        EA.el("caption", null, "Détail par semestre"),
-        EA.el("thead", null, EA.el("tr", null,
-          EA.el("th", { scope: "col" }, "Semestre"),
-          EA.el("th", { scope: "col", "class": "nombre" }, "Jours"),
-          EA.el("th", { scope: "col", "class": "nombre" }, "Taux annuel"),
-          EA.el("th", { scope: "col", "class": "nombre" }, "Pénalités")
-        )),
-        EA.el("tbody", null, r.lignes.map(function (g) {
-          var tdTaux = g.bce !== null && g.bce !== undefined
-            ? EA.el("td", { "class": "nombre" }, EA.pct(g.taux), " ", EA.el("span", { "class": "aide" }, "BCE " + EA.pct(g.bce) + (g.verifie ? ", vérifié" : ", saisi")))
-            : EA.el("td", { "class": "nombre" }, EA.pct(g.taux));
-          return EA.el("tr", null,
-            EA.el("th", { scope: "row" }, libelleSemestre(g.semestre)),
-            EA.el("td", { "class": "nombre" }, String(g.jours)),
-            tdTaux,
-            EA.el("td", { "class": "nombre" }, EA.euros(g.montant))
-          );
-        }))
-      ));
-      r.alertes.forEach(function (a) { noeuds.push(EA.el("p", { "class": "alerte" }, a)); });
+    var zone = document.getElementById("resultat-contenu"), h = "";
+    if (r.erreur) { h = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>"; }
+    else if (r.jours === 0) { h = "<p>Aucun retard" + NNBSP + ": le paiement est intervenu au plus tard à l’échéance.</p>"; }
+    else {
+      h += "<p>Retard" + NBSP + ": <strong>" + r.jours + " jour" + (r.jours > 1 ? "s" : "") + "</strong></p>";
+      h += "<p class=\"grand\">" + EA.euros(r.total) + "</p>";
+      h += "<p>soit " + EA.euros(r.penalites) + " de pénalités et " + EA.euros(r.indemnite) + " d’indemnité forfaitaire.</p>";
+      h += "<table><caption>Détail par semestre</caption><thead><tr><th scope=\"col\">Semestre</th><th scope=\"col\" class=\"nombre\">Jours</th><th scope=\"col\" class=\"nombre\">Taux annuel</th><th scope=\"col\" class=\"nombre\">Pénalités</th></tr></thead><tbody>";
+      r.lignes.forEach(function (g) {
+        var detail = g.bce !== null && g.bce !== undefined ? " <span class=\"aide\">BCE " + EA.pct(g.bce) + (g.verifie ? ", vérifié" : ", saisi") + "</span>" : "";
+        h += "<tr><th scope=\"row\">" + libelleSemestre(g.semestre) + "</th><td class=\"nombre\">" + g.jours + "</td><td class=\"nombre\">" + EA.pct(g.taux) + detail + "</td><td class=\"nombre\">" + EA.euros(g.montant) + "</td></tr>";
+      });
+      h += "</tbody></table>";
+      r.alertes.forEach(function (a) { h += "<p class=\"alerte\">" + a + "</p>"; });
     }
-    EA.remplacer(zone, noeuds);
+    zone.innerHTML = h;
     if (!r.erreur && r.jours > 0 && p) {
       var det = document.createElement("details");
       det.className = "kit-client";

@@ -56,27 +56,12 @@
     }
     actions.push("Garder une trace écrite de vos démarches de mise en conformité (amendes CGI art. 1737 : 50 € par facture non conforme, plafonnée à 15 000 €/an ; 500 € par défaut d’e-reporting).");
 
-    contenu.textContent = "";
-    var hCal = document.createElement("h3");
-    hCal.textContent = "Votre calendrier applicable";
-    contenu.appendChild(hCal);
-    var ul = document.createElement("ul");
-    lignes.forEach(function (l) {
-      var li = document.createElement("li");
-      li.textContent = l;
-      ul.appendChild(li);
-    });
-    contenu.appendChild(ul);
-    var hAct = document.createElement("h3");
-    hAct.textContent = "Vos priorités d’action";
-    contenu.appendChild(hAct);
-    var ol = document.createElement("ol");
-    actions.forEach(function (a) {
-      var li = document.createElement("li");
-      li.textContent = a;
-      ol.appendChild(li);
-    });
-    contenu.appendChild(ol);
+    var html = "<h3>Votre calendrier applicable</h3><ul>" +
+      lignes.map(function (l) { return "<li>" + l + "</li>"; }).join("") +
+      "</ul><h3>Vos priorités d’action</h3><ol>" +
+      actions.map(function (a) { return "<li>" + a + "</li>"; }).join("") +
+      "</ol>";
+    contenu.innerHTML = html;
 
     if (copie) {
       copie.value = "Feuille de route Facture électronique 2027 (L’Expertise Augmentée)\n" +

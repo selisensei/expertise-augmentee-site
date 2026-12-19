@@ -154,47 +154,38 @@
     var zone = document.getElementById("resultat-contenu");
     var btnPrint = document.getElementById("imprimer-fiche");
     if (r.erreur) {
-      EA.remplacer(zone, EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
+      zone.innerHTML = "<p class=\"alerte\" role=\"alert\">" + EA.echapper(r.erreur) + "</p>";
       if (btnPrint) { btnPrint.hidden = true; }
       return;
     }
 
-    var noeuds = [
-      EA.el("p", { "class": "compteur" }, !r.estGe && r.joursEmission > 0 ? "J-" + r.joursEmission : "En vigueur"),
-      EA.el("p", { "class": "grand", style: "font-size:var(--step-2)" }, r.titreStatut)
-    ];
+    var h = "";
+    if (!r.estGe && r.joursEmission > 0) {
+      h += "<p class=\"compteur\">J-" + r.joursEmission + "</p>";
+    } else {
+      h += "<p class=\"compteur\">En vigueur</p>";
+    }
+    h += "<p class=\"grand\" style=\"font-size:var(--step-2)\">" + EA.echapper(r.titreStatut) + "</p>";
     if (r.alerte) {
-      noeuds.push(EA.el("p", { "class": "alerte", role: "status" }, r.alerte));
+      h += "<p class=\"alerte\" role=\"status\">" + EA.echapper(r.alerte) + "</p>";
     }
 
-    noeuds.push(EA.el("h3", null, "Ce qui s’applique à votre entreprise"));
-    noeuds.push(EA.el("table", null,
-      EA.el("caption", null, "Synthèse des flux et échéances"),
-      EA.el("thead", null, EA.el("tr", null,
-        EA.el("th", { scope: "col" }, "Flux"),
-        EA.el("th", { scope: "col" }, "Statut"),
-        EA.el("th", { scope: "col" }, "Ce que cela implique")
-      )),
-      EA.el("tbody", null, r.flux.map(function (f) {
-        return EA.el("tr", null,
-          EA.el("th", { scope: "row" }, f.nom),
-          EA.el("td", null, EA.el("strong", null, f.statut)),
-          EA.el("td", null, f.detail)
-        );
-      }))
-    ));
+    h += "<h3>Ce qui s’applique à votre entreprise</h3>";
+    h += "<table><caption>Synthèse des flux et échéances</caption><thead><tr><th scope=\"col\">Flux</th><th scope=\"col\">Statut</th><th scope=\"col\">Ce que cela implique</th></tr></thead><tbody>";
+    r.flux.forEach(function (f) {
+      h += "<tr><th scope=\"row\">" + EA.echapper(f.nom) + "</th><td><strong>" + EA.echapper(f.statut) + "</strong></td><td>" + EA.echapper(f.detail) + "</td></tr>";
+    });
+    h += "</tbody></table>";
 
-    noeuds.push(EA.el("h3", null, "Votre plan d’action en quatre étapes"));
-    noeuds.push(EA.el("ul", { "class": "checklist" }, r.etapes.map(function (etape, i) {
-      return EA.el("li", null, EA.el("label", null,
-        EA.el("input", { type: "checkbox", name: "etape-fe-" + (i + 1) }),
-        " ",
-        EA.el("span", null, EA.el("strong", null, "Étape " + (i + 1) + NNBSP + ":"), " " + etape)
-      ));
-    })));
-    noeuds.push(EA.el("p", { "class": "aide" }, "Diagnostic calculé localement le " + EA.dateTexte(new Date()) + ". Cochez vos étapes puis imprimez la fiche client (aucune donnée n’est envoyée)."));
+    h += "<h3>Votre plan d’action en quatre étapes</h3>";
+    h += "<ul class=\"checklist\">";
+    r.etapes.forEach(function (etape, i) {
+      h += "<li><label><input type=\"checkbox\" name=\"etape-fe-" + (i + 1) + "\"> <span><strong>Étape " + (i + 1) + NNBSP + ":</strong> " + EA.echapper(etape) + "</span></label></li>";
+    });
+    h += "</ul>";
+    h += "<p class=\"aide\">Diagnostic calculé localement le " + EA.dateTexte(new Date()) + ". Cochez vos étapes puis imprimez la fiche client (aucune donnée n’est envoyée).</p>";
 
-    EA.remplacer(zone, noeuds);
+    zone.innerHTML = h;
     if (btnPrint) { btnPrint.hidden = false; }
     if (focusResultat) { document.getElementById("resultat").focus(); }
   }

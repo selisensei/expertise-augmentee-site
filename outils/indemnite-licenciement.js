@@ -65,28 +65,24 @@
   }
 
   function rendre(r) {
-    var zone = document.getElementById("resultat-contenu"), noeuds = [];
-    if (r.erreur) {
-      noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
-    } else if (!r.droit) {
-      noeuds.push(EA.el("p", { "class": "alerte" }, "Ancienneté à l’envoi de la lettre" + NNBSP + ": " + dureeTexte(r.ancienneteEnvoi) + ". L’indemnité légale suppose au moins " + EA.valeurTexte("licenciement_anciennete_min_mois") + " d’ancienneté ininterrompue" + NNBSP + ": elle n’est pas due, sauf disposition plus favorable de la convention collective ou du contrat."));
+    var zone = document.getElementById("resultat-contenu"), h = "";
+    if (r.erreur) { h = "<p class=\"alerte\" role=\"alert\">" + r.erreur + "</p>"; }
+    else if (!r.droit) {
+      h = "<p class=\"alerte\">Ancienneté à l’envoi de la lettre" + NNBSP + ": " + dureeTexte(r.ancienneteEnvoi) + ". L’indemnité légale suppose au moins " + EA.valeurTexte("licenciement_anciennete_min_mois") + " d’ancienneté ininterrompue" + NNBSP + ": elle n’est pas due, sauf disposition plus favorable de la convention collective ou du contrat.</p>";
     } else {
       var ref = r.reference;
-      noeuds.push(EA.el("p", { "class": "grand" }, EA.euros(r.montant)));
-      noeuds.push(EA.el("p", null, "Indemnité légale minimale pour " + dureeTexte(r.anciennete) + " d’ancienneté à la fin du contrat."));
-      var lignes = [
-        EA.el("tr", null, EA.el("th", { scope: "row" }, "Moyenne des 12 derniers mois"), EA.el("td", { "class": "nombre" }, EA.euros(ref.moyenne12))),
-        EA.el("tr", null, EA.el("th", { scope: "row" }, "Moyenne des 3 derniers mois, prime au prorata"), EA.el("td", { "class": "nombre" }, ref.moyenne3 === null ? "non renseignée" : EA.euros(ref.moyenne3))),
-        EA.el("tr", null, EA.el("th", { scope: "row" }, "Salaire de référence retenu (le plus favorable)"), EA.el("td", { "class": "nombre" }, EA.el("strong", null, EA.euros(ref.montant)))),
-        EA.el("tr", null, EA.el("th", { scope: "row" }, EA.nombre(r.anneesAvant, 2) + " année(s) × 1/4 de mois"), EA.el("td", { "class": "nombre" }, EA.euros(r.part1)))
-      ];
-      if (r.anneesApres > 0) {
-        lignes.push(EA.el("tr", null, EA.el("th", { scope: "row" }, EA.nombre(r.anneesApres, 2) + " année(s) au-delà de 10 ans × 1/3 de mois"), EA.el("td", { "class": "nombre" }, EA.euros(r.part2))));
-      }
-      noeuds.push(EA.el("table", null, EA.el("caption", null, "Détail du calcul"), EA.el("tbody", null, lignes)));
-      noeuds.push(EA.el("p", { "class": "aide" }, "Montant brut. Vérifiez votre convention collective" + NNBSP + ": elle peut prévoir une indemnité plus élevée, qui s’applique alors."));
+      h += "<p class=\"grand\">" + EA.euros(r.montant) + "</p>";
+      h += "<p>Indemnité légale minimale pour " + dureeTexte(r.anciennete) + " d’ancienneté à la fin du contrat.</p>";
+      h += "<table><caption>Détail du calcul</caption><tbody>";
+      h += "<tr><th scope=\"row\">Moyenne des 12 derniers mois</th><td class=\"nombre\">" + EA.euros(ref.moyenne12) + "</td></tr>";
+      h += "<tr><th scope=\"row\">Moyenne des 3 derniers mois, prime au prorata</th><td class=\"nombre\">" + (ref.moyenne3 === null ? "non renseignée" : EA.euros(ref.moyenne3)) + "</td></tr>";
+      h += "<tr><th scope=\"row\">Salaire de référence retenu (le plus favorable)</th><td class=\"nombre\"><strong>" + EA.euros(ref.montant) + "</strong></td></tr>";
+      h += "<tr><th scope=\"row\">" + EA.nombre(r.anneesAvant, 2) + " année(s) × 1/4 de mois</th><td class=\"nombre\">" + EA.euros(r.part1) + "</td></tr>";
+      if (r.anneesApres > 0) { h += "<tr><th scope=\"row\">" + EA.nombre(r.anneesApres, 2) + " année(s) au-delà de 10 ans × 1/3 de mois</th><td class=\"nombre\">" + EA.euros(r.part2) + "</td></tr>"; }
+      h += "</tbody></table>";
+      h += "<p class=\"aide\">Montant brut. Vérifiez votre convention collective" + NNBSP + ": elle peut prévoir une indemnité plus élevée, qui s’applique alors.</p>";
     }
-    EA.remplacer(zone, noeuds);
+    zone.innerHTML = h;
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();

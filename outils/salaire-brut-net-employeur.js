@@ -116,44 +116,23 @@
       p.textContent = r.erreur;
       zone.appendChild(p);
     } else {
-      var ligne = function (libelle, mensuel, annuel, gras) {
-        return EA.el("tr", null,
-          EA.el("th", { scope: "row" }, libelle),
-          EA.el("td", { "class": "nombre" }, gras ? EA.el("strong", null, mensuel) : mensuel),
-          EA.el("td", { "class": "nombre" }, gras ? EA.el("strong", null, annuel) : annuel)
-        );
-      };
-      EA.remplacer(zone, [
-        EA.el("p", null, "Net en poche après impôt (estimé)" + NNBSP + ": ", EA.el("strong", { "class": "grand" }, EA.euros(r.netApresIrMensuel) + " / mois")),
-        EA.el("p", null,
-          "Coût complet employeur" + NNBSP + ": ",
-          EA.el("strong", null, EA.euros(r.coutCompletMensuel) + " / mois"),
-          " (" + EA.euros(r.coutCompletAn) + " / an). Pour ",
-          EA.el("strong", null, "1" + NBSP + "€"),
-          " net en poche après impôt, le coût employeur ressort à ",
-          EA.el("strong", null, r.ratioCoutSurNetPoche.toFixed(2).replace(".", ",") + NBSP + "€"),
-          "."
-        ),
-        EA.el("table", null,
-          EA.el("caption", null, "Synthèse mensuelle et annuelle (" + r.statutLibelle + ")"),
-          EA.el("thead", null, EA.el("tr", null,
-            EA.el("th", { scope: "col" }, "Poste"),
-            EA.el("th", { scope: "col", "class": "nombre" }, "Mensuel"),
-            EA.el("th", { scope: "col", "class": "nombre" }, "Annuel")
-          )),
-          EA.el("tbody", null, [
-            ligne("Salaire brut", EA.euros(r.brutMensuel), EA.euros(r.brutAnnuel), false),
-            ligne("Cotisations salariales (~" + r.tauxSalPct.toFixed(0) + NBSP + "%)", "−" + EA.euros(r.cotSalAn / 12), "−" + EA.euros(r.cotSalAn), false),
-            ligne("Salaire net avant impôt", EA.euros(r.netAvantIrMensuel), EA.euros(r.netAvantIrAn), true),
-            ligne("Net imposable (avec CSG/CRDS non déductible 2,9" + NBSP + "%)", EA.euros(r.netImposableAn / 12), EA.euros(r.netImposableAn), false),
-            ligne("Impôt sur le revenu / PAS estimé (" + EA.pct(r.tauxPas) + ")", "−" + EA.euros(r.impotMensuel), "−" + EA.euros(r.impotAn), false),
-            ligne("Net en poche après impôt", EA.euros(r.netApresIrMensuel), EA.euros(r.netApresIrAn), true),
-            ligne("Cotisations patronales (~" + r.tauxPatPct.toFixed(0) + NBSP + "%)", "+" + EA.euros(r.cotPatAn / 12), "+" + EA.euros(r.cotPatAn), false),
-            ligne("Coûts complémentaires employeur (mutuelle, titres, transport)", "+" + EA.euros(r.avantagesAn / 12), "+" + EA.euros(r.avantagesAn), false),
-            ligne("Coût total employeur", EA.euros(r.coutCompletMensuel), EA.euros(r.coutCompletAn), true)
-          ])
-        )
-      ]);
+      var h = "";
+      h += "<p>Net en poche après impôt (estimé)" + NNBSP + ": <strong class=\"grand\">" + EA.euros(r.netApresIrMensuel) + " / mois</strong></p>";
+      h += "<p>Coût complet employeur" + NNBSP + ": <strong>" + EA.euros(r.coutCompletMensuel) + " / mois</strong> (" + EA.euros(r.coutCompletAn) + " / an). ";
+      h += "Pour <strong>1" + NBSP + "€</strong> net en poche après impôt, le coût employeur ressort à <strong>" + r.ratioCoutSurNetPoche.toFixed(2).replace(".", ",") + NBSP + "€</strong>.</p>";
+      h += "<table><caption>Synthèse mensuelle et annuelle (" + r.statutLibelle + ")</caption>";
+      h += "<thead><tr><th scope=\"col\">Poste</th><th scope=\"col\" class=\"nombre\">Mensuel</th><th scope=\"col\" class=\"nombre\">Annuel</th></tr></thead><tbody>";
+      h += "<tr><th scope=\"row\">Salaire brut</th><td class=\"nombre\">" + EA.euros(r.brutMensuel) + "</td><td class=\"nombre\">" + EA.euros(r.brutAnnuel) + "</td></tr>";
+      h += "<tr><th scope=\"row\">Cotisations salariales (~" + r.tauxSalPct.toFixed(0) + NBSP + "%)</th><td class=\"nombre\">−" + EA.euros(r.cotSalAn / 12) + "</td><td class=\"nombre\">−" + EA.euros(r.cotSalAn) + "</td></tr>";
+      h += "<tr><th scope=\"row\">Salaire net avant impôt</th><td class=\"nombre\"><strong>" + EA.euros(r.netAvantIrMensuel) + "</strong></td><td class=\"nombre\"><strong>" + EA.euros(r.netAvantIrAn) + "</strong></td></tr>";
+      h += "<tr><th scope=\"row\">Net imposable (avec CSG/CRDS non déductible 2,9" + NBSP + "%)</th><td class=\"nombre\">" + EA.euros(r.netImposableAn / 12) + "</td><td class=\"nombre\">" + EA.euros(r.netImposableAn) + "</td></tr>";
+      h += "<tr><th scope=\"row\">Impôt sur le revenu / PAS estimé (" + EA.pct(r.tauxPas) + ")</th><td class=\"nombre\">−" + EA.euros(r.impotMensuel) + "</td><td class=\"nombre\">−" + EA.euros(r.impotAn) + "</td></tr>";
+      h += "<tr><th scope=\"row\">Net en poche après impôt</th><td class=\"nombre\"><strong>" + EA.euros(r.netApresIrMensuel) + "</strong></td><td class=\"nombre\"><strong>" + EA.euros(r.netApresIrAn) + "</strong></td></tr>";
+      h += "<tr><th scope=\"row\">Cotisations patronales (~" + r.tauxPatPct.toFixed(0) + NBSP + "%)</th><td class=\"nombre\">+" + EA.euros(r.cotPatAn / 12) + "</td><td class=\"nombre\">+" + EA.euros(r.cotPatAn) + "</td></tr>";
+      h += "<tr><th scope=\"row\">Coûts complémentaires employeur (mutuelle, titres, transport)</th><td class=\"nombre\">+" + EA.euros(r.avantagesAn / 12) + "</td><td class=\"nombre\">+" + EA.euros(r.avantagesAn) + "</td></tr>";
+      h += "<tr><th scope=\"row\">Coût total employeur</th><td class=\"nombre\"><strong>" + EA.euros(r.coutCompletMensuel) + "</strong></td><td class=\"nombre\"><strong>" + EA.euros(r.coutCompletAn) + "</strong></td></tr>";
+      h += "</tbody></table>";
+      zone.innerHTML = h;
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
