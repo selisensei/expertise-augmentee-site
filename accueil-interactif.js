@@ -65,6 +65,7 @@
     function activer(id) {
       tabs.forEach(function (t) {
         var actif = t.getAttribute("data-mascotte-tab") === id;
+        t.tabIndex = actif ? 0 : -1;
         t.setAttribute("aria-selected", actif ? "true" : "false");
         t.classList.toggle("est-actif", actif);
       });
@@ -78,11 +79,34 @@
         }
       });
     }
-    tabs.forEach(function (t) {
-      t.addEventListener("click", function () {
-        activer(t.getAttribute("data-mascotte-tab"));
+    function ouvrirLien() {
+      var cible = document.getElementById(location.hash.slice(1));
+      if (tabs.indexOf(cible) >= 0) {
+        activer(cible.getAttribute("data-mascotte-tab"));
+        cible.closest(".studio-stage").scrollIntoView({block: "nearest"});
+      } else if (!location.hash) {
+        activer(tabs[0].getAttribute("data-mascotte-tab"));
+      }
+    }
+    function choisir(t) {
+      activer(t.getAttribute("data-mascotte-tab"));
+      if (location.protocol !== "file:") {
+        history.replaceState(history.state, "", "#" + t.id);
+      }
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { choisir(t); });
+      t.addEventListener("keydown", function (event) {
+        var n = tabs.length;
+        var index = {ArrowLeft: (i+n-1)%n, ArrowRight: (i+1)%n, Home: 0, End: n-1}[event.key];
+        if (typeof index !== "number") return;
+        event.preventDefault();
+        choisir(tabs[index]);
+        tabs[index].focus();
       });
     });
+    window.addEventListener("hashchange", ouvrirLien);
+    ouvrirLien();
   }
 
   function initDemo() {

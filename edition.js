@@ -54,7 +54,7 @@
     var b = document.createElement("button"), title = row.querySelector("b").textContent, date = row.querySelector("time").dateTime;
     b.type = "button";
     b.textContent = "Rappel .ics";
-    b.setAttribute("aria-label","Télécharger le rappel provisoire du "+date+" · "+title);
+    b.setAttribute("aria-label",b.textContent+" · Télécharger le rappel provisoire du "+date+" · "+title);
     b.addEventListener("click", function () {
       var url = row.querySelector("a").getAttribute("href");
       if (!url.startsWith("https://")) { url = "https://expertise-augmentee.fr/reperes/calendrier-fiscal-2027.html"; }

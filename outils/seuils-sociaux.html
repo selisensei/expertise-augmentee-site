@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulateur Seuils Sociaux (11, 20, 50, 250 salariés) et gel 5 ans</title>
+<title>Seuils sociaux par effectif et gel sur cinq ans</title>
 <meta name="description" content="Simulez les obligations aux seuils de 11, 20, 50 et 250 salariés : CSE, FNAL 0,50 %, PEEC, OETH, BDESE et règle de gel 5 ans (art. L.130-1 CSS).">
 <link rel="canonical" href="https://expertise-augmentee.fr/outils/seuils-sociaux.html">
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -11,7 +11,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulateur de franchissement des seuils sociaux (11, 20, 50, 250 salariés)", "url": "https://expertise-augmentee.fr/outils/seuils-sociaux.html", "applicationCategory": "BusinessApplication", "operatingSystem": "All", "inLanguage": "fr", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "L’Expertise Augmentée", "url": "https://expertise-augmentee.fr"}, "description": "Cartographie des obligations sociales, RH et de cotisations déclenchées ou neutralisées aux seuils de 11, 20, 50 et 250 salariés, avec règle de gel de 5 ans (article L130-1 du CSS)."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment fonctionne la règle de gel de 5 ans lors du franchissement d’un seuil social ?", "acceptedAnswer": {"@type": "Answer", "text": "Selon l’article L.130-1 du Code de la sécurité sociale (loi PACTE), le franchissement à la hausse d’un seuil d’effectif n’est pris en compte qu’après 5 années civiles consécutives au-dessus du seuil. Si l’effectif repasse en dessous pendant une seule année, un nouveau délai de 5 ans repart à zéro."}}, {"@type": "Question", "name": "Le CSE et le règlement intérieur bénéficient-ils du gel de 5 ans ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Les obligations de représentation du personnel (mise en place du CSE à 11 salariés, attributions étendues du CSE et BDESE à 50 salariés) ainsi que le règlement intérieur obéissent à une règle distincte du Code du travail : ils deviennent obligatoires lorsque le seuil est atteint pendant 12 mois consécutifs."}}, {"@type": "Question", "name": "Comment se calcule l’effectif moyen annuel (EMA) au sens de l’article L.130-1 du CSS ?", "acceptedAnswer": {"@type": "Answer", "text": "L’effectif moyen annuel correspond à la moyenne du nombre de personnes employées au cours de chacun des mois de l’année civile précédente, en équivalent temps plein (ETP). Certains contrats comme les apprentis et contrats de professionnalisation sont exclus de ce décompte."}}, {"@type": "Question", "name": "Quelles cotisations augmentent au franchissement du seuil de 50 salariés ?", "acceptedAnswer": {"@type": "Answer", "text": "Au bout de 5 années civiles consécutives à 50 salariés ou plus, la cotisation FNAL passe de 0,10 % (plafonné) à 0,50 % sur la totalité des salaires, la participation à l’effort de construction (PEEC / Action Logement, 0,45 %) s’applique et la participation aux résultats devient obligatoire dans les entreprises privées."}}]}</script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Simulateur Seuils Sociaux (11, 20, 50, 250 salariés) et gel 5 ans">
+<meta property="og:title" content="Seuils sociaux par effectif et gel sur cinq ans">
 <meta property="og:description" content="Simulez les obligations aux seuils de 11, 20, 50 et 250 salariés : CSE, FNAL 0,50 %, PEEC, OETH, BDESE et règle de gel 5 ans (art. L.130-1 CSS).">
 <meta property="og:url" content="https://expertise-augmentee.fr/outils/seuils-sociaux.html">
 <meta property="og:image" content="https://expertise-augmentee.fr/og/outils/seuils-sociaux.png">
@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="alternate" type="application/atom+xml" title="L’Expertise Augmentée" href="../flux.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://expertise-augmentee.fr/", "name": "Accueil", "position": 1}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/outils/index.html", "name": "Outils", "position": 2}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/outils/seuils-sociaux.html", "name": "Simulateur Seuils Sociaux (11, 20, 50, 250 salariés) et gel 5 ans", "position": 3}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://expertise-augmentee.fr/", "name": "Accueil", "position": 1}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/outils/index.html", "name": "Outils", "position": 2}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/outils/seuils-sociaux.html", "name": "Seuils sociaux par effectif et gel sur cinq ans", "position": 3}]}</script>
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -97,7 +97,7 @@
     <div id="resultat-contenu"></div>
     <div id="verification"></div>
   </section>
-  <aside class="cta-linkedin-mascotte" aria-label="Suivre sur LinkedIn"><img src="../mascottes/expr/ines-sourire.webp" width="48" height="48" loading="lazy" alt="Inès, gestionnaire de paie"><div class="cta-linkedin-texte"><p><strong>Utile pour vos dossiers&#8239;?</strong> Suivez Inès et l’équipe sur LinkedIn pour les alertes paie, DSN et seuils sociaux vérifiés.</p><a class="bouton" href="https://www.linkedin.com/company/136095639/" rel="noreferrer">S’abonner sur LinkedIn ↗</a></div></aside>
+  <aside class="cta-linkedin-mascotte" aria-label="Suivre sur LinkedIn"><img src="../mascottes/expr/ines-sourire.webp" width="48" height="48" loading="lazy" alt="Inès, gestionnaire de paie"><div class="cta-linkedin-texte"><p><strong>Utile pour vos dossiers&#8239;?</strong> Suivez Inès et l’équipe sur LinkedIn pour les alertes paie, DSN et seuils sociaux vérifiés.</p><a href="../index.html#tab-ines">Voir les outils de Inès</a><a class="bouton" href="https://www.linkedin.com/company/136095639/" rel="noreferrer">S’abonner sur LinkedIn ↗</a></div></aside>
   </div>
 </div>
 
@@ -117,7 +117,7 @@
     <h2 id="titre-sources">Sources, vérifiées le 16&nbsp;décembre 2026</h2>
     <ul id="liste-sources" data-cles="seuil_social_11 seuil_social_20 seuil_social_50 seuil_social_250 seuil_social_gel_annees"></ul>
   </section>
-  <section class="outils-lies" aria-labelledby="titre-outils-lies">
+<section class="ea-croise" hidden aria-labelledby="titre-croise"><h2 id="titre-croise">Après le calcul avec Inès</h2><p data-lecture></p><div class="ea-actions"><button type="button" data-garder>Garder cette simulation</button><button type="button" data-effacer hidden>Effacer les simulations</button></div><p class="note">Jusqu’à trois résultats par outil dans cet onglet. Aucun montant envoyé au serveur.</p><p role="status" data-info></p><div data-comparaison></div><label>Étape suivante <select data-choix><option value="verifier">Vérifier un point</option><option value="comparer">Explorer une variante</option></select></label><div data-suite="verifier"><img src="../mascottes/claire.webp" width="56" height="56" alt="Portrait de Claire"><p><strong>Claire</strong> · Quand le seuil a-t-il été atteint pour la première fois ?</p><button type="button" data-revoir="annees_franchissement">Revoir la saisie</button><span>Outil complémentaire · <a href="../outils/taille-entreprise.html">Taille de la société et commissaire aux comptes</a></span></div><div data-suite="comparer" hidden><img src="../mascottes/auguste.webp" width="56" height="56" alt="Portrait de Auguste"><p><strong>Auguste</strong> · Pour comparer les options, examinez aussi ce second calcul.</p><span>Outil complémentaire · <a href="../outils/salaire-brut-net-employeur.html">Calculatrice Salaire Brut, Net, Coût Employeur et Impôt</a></span></div><p><a href="../cas-pratiques/index.html">Voir les cas pratiques en vidéo</a></p></section>  <section class="outils-lies" aria-labelledby="titre-outils-lies">
     <h2 id="titre-outils-lies">Poursuivre le dossier</h2>
     <ul>
     <li><a href="taille-entreprise.html">Taille de la société et commissaire aux comptes →</a></li>
@@ -146,5 +146,5 @@
 <script src="../commun.js"></script>
 <script src="../justificatif.js"></script>
 <script src="seuils-sociaux.js"></script>
-<script defer src="../atelier-simulateur.js"></script><script defer src="../partage-cabinet.js"></script></body>
+<script defer src="../dossier-croise.js"></script><script defer src="../atelier-simulateur.js"></script><script defer src="../partage-cabinet.js"></script></body>
 </html>

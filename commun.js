@@ -111,17 +111,17 @@
             if (cles.indexOf(references[s]) === -1) { cles.push(references[s]); }
           });
         });
-        var derniere = cles.map(function (cle) { return c(cle).verifie_le; }).sort().pop();
-        var titre = document.getElementById("titre-sources");
-        if (titre && derniere) { titre.textContent = "Sources, vérifiées le " + dateTexte(derniere); }
       }
+      var bilan = verification(cles, aujourdhui());
+      var titre = document.getElementById("titre-sources");
+      if (titre && bilan.verifie_le) { titre.textContent = "Sources vérifiées " + datesVerification(bilan); }
       if (typeof document.createElement === "function" && typeof liste.appendChild === "function") {
         remplacer(liste, cles.map(function (k) {
           var v = c(k);
           return el("li", null, el("strong", null, v.libelle), NBSP + ": " + valeurTexte(k) + ". ", noeudsCitation(k));
         }));
       }
-      afficherVerification(cles);
+      afficherVerification(bilan);
     }
   }
   function aujourdhui() {
@@ -132,10 +132,13 @@
   /* Ce que la page dit de ses valeurs : la vérification la plus ancienne et, pour chaque série datée dans donnees.json
      (valable_du, valable_jusqu_au), sa période la plus récente. Au-delà de cette période, la page le dit. */
   function verification(cles, jour) {
-    var verifie = null, series = {};
+    var verifie = null, derniere = null, series = {};
     cles.forEach(function (k) {
       var v = c(k);
-      if (/^\d{4}-\d{2}-\d{2}$/.test(v.verifie_le || "") && (!verifie || v.verifie_le < verifie)) { verifie = v.verifie_le; }
+      if (/^\d{4}-\d{2}-\d{2}$/.test(v.verifie_le || "")) {
+        if (!verifie || v.verifie_le < verifie) { verifie = v.verifie_le; }
+        if (!derniere || v.verifie_le > derniere) { derniere = v.verifie_le; }
+      }
       if (!/^\d{4}-\d{2}-\d{2}$/.test(v.valable_jusqu_au || "")) { return; }
       var serie = k.replace(/_\d{4}(_.*)?$/, "");
       if (!series[serie] || v.valable_jusqu_au > c(series[serie]).valable_jusqu_au) { series[serie] = k; }
@@ -144,10 +147,14 @@
       var v = c(series[s]);
       return { cle: series[s], libelle: v.libelle, fin: v.valable_jusqu_au, depassee: jour > v.valable_jusqu_au };
     });
-    return { verifie_le: verifie, periodes: periodes, depassee: periodes.some(function (p) { return p.depassee; }) };
+    return { verifie_le: verifie, derniere: derniere, periodes: periodes, depassee: periodes.some(function (p) { return p.depassee; }) };
+  }
+  function datesVerification(r) {
+    if (!r.derniere || r.derniere === r.verifie_le) { return "le " + dateTexte(r.verifie_le); }
+    return "entre le " + dateTexte(r.verifie_le) + " et le " + dateTexte(r.derniere);
   }
   function texteVerification(r) {
-    var h = r.verifie_le ? "<p class=\"aide\">Valeurs vérifiées le " + dateTexte(r.verifie_le) + ".</p>" : "";
+    var h = r.verifie_le ? "<p class=\"aide\">Valeurs vérifiées " + datesVerification(r) + ".</p>" : "";
     r.periodes.forEach(function (p) {
       if (p.depassee) {
         h += "<p class=\"alerte\" role=\"alert\"><strong>Valeur peut-être dépassée" + NBSP + ":</strong> " + echapper(p.libelle) +
@@ -162,7 +169,7 @@
   function noeudsVerification(r) {
     var noeuds = [];
     if (r.verifie_le) {
-      noeuds.push(el("p", { "class": "aide" }, "Valeurs vérifiées le " + dateTexte(r.verifie_le) + "."));
+      noeuds.push(el("p", { "class": "aide" }, "Valeurs vérifiées " + datesVerification(r) + "."));
     }
     r.periodes.forEach(function (p) {
       if (p.depassee) {
@@ -179,10 +186,9 @@
     });
     return noeuds;
   }
-  function afficherVerification(cles) {
+  function afficherVerification(r) {
     var zone = document.getElementById("verification");
     if (!zone) { return; }
-    var r = verification(cles, aujourdhui());
     if (typeof document.createElement === "function" && typeof zone.appendChild === "function") {
       remplacer(zone, noeudsVerification(r));
     } else {

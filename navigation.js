@@ -8,6 +8,11 @@
     if (texte) e.textContent = texte;
     return e;
   }
+  // Le montant de l’exemple emprunte le format de partage local du simulateur.
+  document.querySelectorAll("a[data-exemple-ca]").forEach(function (lien) {
+    const ca = lien.getAttribute("data-exemple-ca");
+    if (/^[1-9][0-9]{0,8}$/.test(ca)) lien.hash = "s=ca=" + ca;
+  });
   // Répéter les en-têtes dans les tableaux étroits sans dupliquer les valeurs ni les liens.
   function presenter(table) {
     if (!table.tHead || table.tHead.rows.length !== 1 || !table.tBodies.length) return;
@@ -39,9 +44,32 @@
       if (cadre.scrollWidth <= cadre.clientWidth) cadre.removeAttribute("tabindex");
     }
   }
+  // Une zone qui déborde doit pouvoir défiler au clavier, même après un nouveau calcul.
+  // Restituer le tabindex initial sur les résultats courts pour conserver la prise de focus du formulaire.
+  function defilementClavier(zone) {
+    const initial = zone.getAttribute("tabindex");
+    function verifier() {
+      const actif = zone.clientWidth > 0 && zone.scrollWidth > zone.clientWidth;
+      if (actif) zone.tabIndex = 0;
+      else if (initial === null) zone.removeAttribute("tabindex");
+      else zone.setAttribute("tabindex", initial);
+    }
+    verifier();
+    if (typeof ResizeObserver === "function") new ResizeObserver(verifier).observe(zone);
+    else window.addEventListener("resize", verifier);
+    if (typeof MutationObserver === "function") {
+      new MutationObserver(verifier).observe(zone, {
+        subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["hidden"]
+      });
+    }
+    if (document.fonts) document.fonts.ready.then(verifier);
+  }
   // Les barèmes kilométriques sont assemblés lors de DOMContentLoaded.
   document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll("main .table-defilante table").forEach(presenter);
+    document.querySelectorAll("main table").forEach(function (table) {
+      if (!table.closest(".resultat, #resultat") && !table.classList.contains("lecture-table")) presenter(table);
+    });
+    document.querySelectorAll("main #resultat, main .table-defilante").forEach(defilementClavier);
   });
 
   const outils = document.querySelector(".trouver-outil");

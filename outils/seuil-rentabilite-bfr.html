@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculateur Seuil de Rentabilité, Point Mort et BFR</title>
+<title>Calcul du seuil de rentabilité, du point mort et du BFR</title>
 <meta name="description" content="Calculez marge sur coûts variables, seuil de rentabilité, point mort, marge de sécurité, BFR en jours de CA et impact trésorerie d’un retard client de 15 j.">
 <link rel="canonical" href="https://expertise-augmentee.fr/outils/seuil-rentabilite-bfr.html">
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -11,7 +11,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculateur de Seuil de Rentabilité, Point Mort et BFR", "url": "https://expertise-augmentee.fr/outils/seuil-rentabilite-bfr.html", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "fr", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "L’Expertise Augmentée", "url": "https://expertise-augmentee.fr"}, "description": "Calcul du taux de marge sur coûts variables, du seuil de rentabilité, du point mort en jours, de la marge de sécurité, du BFR en euros et jours de CA, avec scénario de stress client (+15 jours)."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle différence entre le seuil de rentabilité et le point mort ?", "acceptedAnswer": {"@type": "Answer", "text": "Le seuil de rentabilité est exprimé en euros de chiffre d’affaires HT : c’est le niveau d’activité minimum qui couvre l’ensemble des charges variables et fixes (résultat nul). Le point mort traduit ce même seuil en nombre de jours d’activité ou en date calendaire sur l’exercice."}}, {"@type": "Question", "name": "Comment se calcule le besoin en fonds de roulement (BFR) ?", "acceptedAnswer": {"@type": "Answer", "text": "Le BFR d’exploitation est égal aux créances clients TTC majorées des stocks HT, diminuées des dettes fournisseurs TTC. Un BFR positif représente un besoin de trésorerie permanent à financer par le fonds de roulement ou un financement court terme."}}, {"@type": "Question", "name": "Pourquoi inclure la TVA dans le calcul des créances clients et dettes fournisseurs ?", "acceptedAnswer": {"@type": "Answer", "text": "Les factures clients et fournisseurs sont encaissées et réglées toutes taxes comprises (TTC). Intégrer le taux moyen de TVA reflète donc fidèlement le décalage de trésorerie réel supporté par l’entreprise entre la facturation et l’encaissement."}}, {"@type": "Question", "name": "Quel est le délai maximal légal de paiement entre professionnels en France ?", "acceptedAnswer": {"@type": "Answer", "text": "En vertu de l’article L.441-10 du Code de commerce, le délai convenu entre professionnels ne peut pas dépasser 60 jours à compter de la date d’émission de la facture, ou 45 jours fin de mois si le contrat le prévoit. À défaut d’accord, le délai est de 30 jours."}}]}</script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Calculateur Seuil de Rentabilité, Point Mort et BFR">
+<meta property="og:title" content="Calcul du seuil de rentabilité, du point mort et du BFR">
 <meta property="og:description" content="Calculez marge sur coûts variables, seuil de rentabilité, point mort, marge de sécurité, BFR en jours de CA et impact trésorerie d’un retard client de 15 j.">
 <meta property="og:url" content="https://expertise-augmentee.fr/outils/seuil-rentabilite-bfr.html">
 <meta property="og:image" content="https://expertise-augmentee.fr/og/outils/seuil-rentabilite-bfr.png">
@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="alternate" type="application/atom+xml" title="L’Expertise Augmentée" href="../flux.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://expertise-augmentee.fr/", "name": "Accueil", "position": 1}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/outils/index.html", "name": "Outils", "position": 2}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/outils/seuil-rentabilite-bfr.html", "name": "Calculateur Seuil de Rentabilité, Point Mort et BFR", "position": 3}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://expertise-augmentee.fr/", "name": "Accueil", "position": 1}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/outils/index.html", "name": "Outils", "position": 2}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/outils/seuil-rentabilite-bfr.html", "name": "Calcul du seuil de rentabilité, du point mort et du BFR", "position": 3}]}</script>
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -57,7 +57,7 @@
       <legend>Structure d’exploitation (exercice 12 mois)</legend>
       <div class="champ">
         <label for="ca">Chiffre d’affaires annuel HT (€)</label>
-        <input id="ca" name="ca" type="number" inputmode="decimal" min="1" step="1000" value="600000" required>
+        <input id="ca" name="ca" type="number" inputmode="decimal" min="1" step="0.01" value="600000" required>
       </div>
       <div class="champ">
         <label for="mode_cv">Mode de saisie des charges variables</label>
@@ -68,12 +68,12 @@
       </div>
       <div class="champ">
         <label for="charges_variables" id="label_cv">Charges variables annuelles HT (€)</label>
-        <input id="charges_variables" name="charges_variables" type="number" inputmode="decimal" min="0" step="1000" value="240000" required>
+        <input id="charges_variables" name="charges_variables" type="number" inputmode="decimal" min="0" step="0.01" value="240000" required>
         <span class="aide">Achats consommés, matières premières, sous-traitance directe, commissions proportionnelles au CA.</span>
       </div>
       <div class="champ">
         <label for="charges_fixes">Charges fixes annuelles HT (€)</label>
-        <input id="charges_fixes" name="charges_fixes" type="number" inputmode="decimal" min="0" step="1000" value="270000" required>
+        <input id="charges_fixes" name="charges_fixes" type="number" inputmode="decimal" min="0" step="0.01" value="270000" required>
         <span class="aide">Masse salariale fixe, loyers, assurances, honoraires, logiciels, amortissements.</span>
       </div>
     </fieldset>
@@ -114,7 +114,7 @@
     <div id="resultat-contenu"></div>
     <div id="verification"></div>
   </section>
-  <aside class="cta-linkedin-mascotte" aria-label="Suivre sur LinkedIn"><img src="../mascottes/expr/hugo-sourire.webp" width="48" height="48" loading="lazy" alt="Hugo, directeur financier"><div class="cta-linkedin-texte"><p><strong>Utile pour vos dossiers&#8239;?</strong> Suivez Hugo et l’équipe sur LinkedIn pour les arbitrages dirigeants et repères de trésorerie.</p><a class="bouton" href="https://www.linkedin.com/company/136095639/" rel="noreferrer">S’abonner sur LinkedIn ↗</a></div></aside>
+  <aside class="cta-linkedin-mascotte" aria-label="Suivre sur LinkedIn"><img src="../mascottes/expr/hugo-sourire.webp" width="48" height="48" loading="lazy" alt="Hugo, directeur financier"><div class="cta-linkedin-texte"><p><strong>Utile pour vos dossiers&#8239;?</strong> Suivez Hugo et l’équipe sur LinkedIn pour les arbitrages dirigeants et repères de trésorerie.</p><a href="../index.html#tab-hugo">Voir les outils de Hugo</a><a class="bouton" href="https://www.linkedin.com/company/136095639/" rel="noreferrer">S’abonner sur LinkedIn ↗</a></div></aside>
   </div>
 </div>
 
@@ -134,7 +134,7 @@
     <h2 id="titre-sources">Sources, vérifiées le 8&nbsp;décembre 2026</h2>
     <ul id="liste-sources" data-cles="delai_max_jours delai_fdm_jours delai_defaut_jours tva_taux_normal tva_taux_intermediaire tva_taux_reduit"></ul>
   </section>
-  <section class="outils-lies" aria-labelledby="titre-outils-lies">
+<section class="ea-croise" hidden aria-labelledby="titre-croise"><h2 id="titre-croise">Après le calcul avec Hugo</h2><p data-lecture></p><div class="ea-actions"><button type="button" data-garder>Garder cette simulation</button><button type="button" data-effacer hidden>Effacer les simulations</button></div><p class="note">Jusqu’à trois résultats par outil dans cet onglet. Aucun montant envoyé au serveur.</p><p role="status" data-info></p><div data-comparaison></div><label>Étape suivante <select data-choix><option value="verifier">Vérifier un point</option><option value="comparer">Explorer une variante</option></select></label><div data-suite="verifier"><img src="../mascottes/auguste.webp" width="56" height="56" alt="Portrait de Auguste"><p><strong>Auguste</strong> · Que devient le besoin de financement si les clients règlent plus tard ?</p><button type="button" data-revoir="delai_clients">Revoir la saisie</button><span>Outil complémentaire · <a href="../outils/delai-paiement.html">Date limite de paiement</a></span></div><div data-suite="comparer" hidden><img src="../mascottes/auguste.webp" width="56" height="56" alt="Portrait de Auguste"><p><strong>Auguste</strong> · Pour comparer les options, examinez aussi ce second calcul.</p><span>Outil complémentaire · <a href="../outils/penalites-retard.html">Pénalités de retard de paiement</a></span></div><p><a href="../cas-pratiques/seuil-rentabilite-bfr.html">Voir les cas pratiques en vidéo</a></p></section>  <section class="outils-lies" aria-labelledby="titre-outils-lies">
     <h2 id="titre-outils-lies">Poursuivre le dossier</h2>
     <ul>
     <li><a href="delai-paiement.html">Date limite de paiement d’une facture →</a></li>
@@ -163,5 +163,5 @@
 <script src="../commun.js"></script>
 <script src="../justificatif.js"></script>
 <script src="seuil-rentabilite-bfr.js"></script>
-<script defer src="../atelier-simulateur.js"></script><script defer src="../partage-cabinet.js"></script></body>
+<script defer src="../dossier-croise.js"></script><script defer src="../atelier-simulateur.js"></script><script defer src="../partage-cabinet.js"></script></body>
 </html>

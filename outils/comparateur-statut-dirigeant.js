@@ -2,21 +2,41 @@
 (function () {
   "use strict";
 
-  var MICRO_PARAMS = {
-    bnc: { plafond: 83600, abattement: 0.34, cotis: 0.256 },
-    services: { plafond: 83600, abattement: 0.50, cotis: 0.212 },
-    ventes: { plafond: 203100, abattement: 0.71, cotis: 0.123 }
-  };
+  var donnees = typeof module !== "undefined" && module.exports
+    ? require("../donnees.json") : window.EA_DONNEES;
+  var constantes = donnees.constantes;
+
+  function valeur(cle) {
+    var v = constantes[cle].valeur;
+    if (!Number.isFinite(v)) { throw new Error("Barème indisponible : " + cle); }
+    return v;
+  }
+
+  function situationAcre(iso, activite) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) { return null; }
+    var debut = new Date(iso + "T00:00:00Z");
+    if (!Number.isFinite(debut.getTime()) || debut.toISOString().slice(0, 10) !== iso) { return null; }
+    var fin = new Date(Date.UTC(debut.getUTCFullYear(), (Math.floor(debut.getUTCMonth() / 3) + 4) * 3, 0));
+    var cle = "acre_taux_exoneration_micro";
+    var bascule = constantes[cle].valable_du;
+    var annee = constantes["micro_cotisations_" + activite].valable_du.slice(0, 4);
+    if (!bascule || iso.slice(0, 4) > annee || String(fin.getUTCFullYear()) < annee) { return null; }
+    var reduction = valeur(iso < bascule ? cle + "_anterieur" : cle);
+    // Calcul en dixièmes de point pour éviter un arrondi supérieur parasite en virgule flottante.
+    var dixiemes = Math.round(valeur("micro_cotisations_" + activite) * 10);
+    var taux = Math.ceil(dixiemes * (100 - reduction) / 100) / 10;
+    return { fin: fin.toISOString().slice(0, 10), reduction: reduction, taux: taux };
+  }
 
   function irBareme2026(revenuImposable, parts) {
     var r = Math.max(0, Number(revenuImposable) || 0);
     var p = Math.max(1, Number(parts) || 1);
     var q = r / p;
     var tranches = [
-      [11600, 0],
-      [29579, 0.11],
-      [84577, 0.30],
-      [181917, 0.41],
+      [valeur("ir_tranche_1_max"), 0],
+      [valeur("ir_tranche_2_max"), 0.11],
+      [valeur("ir_tranche_3_max"), 0.30],
+      [valeur("ir_tranche_4_max"), 0.41],
       [Infinity, 0.45]
     ];
     var impPart = 0;
@@ -35,38 +55,52 @@
     var ch = Math.max(0, Number(charges) || 0);
     var p = Number(parts || 1);
     if (!Number.isFinite(ca) || ca <= 0) { return null; }
-    var mp = MICRO_PARAMS[activite] || MICRO_PARAMS.bnc;
+    if (["ventes", "services", "bnc"].indexOf(activite) < 0 || !Number.isFinite(ch) || !Number.isFinite(p) || p <= 0) { return null; }
+    var mp = {
+      plafond: valeur(activite === "ventes" ? "micro_plafond_ventes" : "micro_plafond_services"),
+      cotis: valeur("micro_cotisations_" + activite) / 100,
+      abattement: valeur("micro_abattement_" + activite) / 100
+    };
     var beneficeAvantRemu = Math.max(0, ca - ch);
 
     // 1. Micro-entreprise
-    var tauxMicro = acre ? mp.cotis * 0.5 : mp.cotis;
-    var cotisMicro = Math.round(ca * tauxMicro);
+    var aide = acre ? situationAcre(acre.date, activite) : null;
+    var assiette = acre ? acre.montant : 0;
+    var erreur = "";
+    if (acre && !aide) {
+      erreur = "Indiquez une création ou reprise dont la période d’ACRE couvre une partie de l’année simulée.";
+    } else if (!Number.isFinite(assiette) || assiette < 0 || assiette > ca) {
+      erreur = "Indiquez la part encaissée pendant l’ACRE, entre zéro et votre chiffre d’affaires annuel.";
+    }
+    var cotisMicro = erreur ? null : Math.round((ca - assiette) * mp.cotis + (aide ? assiette * aide.taux / 100 : 0));
     var imposableMicro = Math.round(ca * (1 - mp.abattement));
     var irMicro = irBareme2026(imposableMicro, p);
     var netMicro = Math.round(ca - ch - cotisMicro - irMicro);
 
     // 2. EURL à l'IS (TNS : ~45 % sur net, abattement 10 % IR)
-    var tauxTns = 0.45;
+    var tauxTns = valeur("statut_tns_cotisations_taux_indicatif") / 100;
     var netAvantIrEurl = Math.round(beneficeAvantRemu / (1 + tauxTns));
     var cotisEurl = beneficeAvantRemu - netAvantIrEurl;
     var irEurl = irBareme2026(netAvantIrEurl * 0.9, p);
     var netEurl = netAvantIrEurl - irEurl;
 
     // 3. SASU à l'IS (Assimilé salarié : ~82 % sur net avant impôt, abattement 10 % IR)
-    var tauxSasu = 0.82;
+    var tauxSasu = valeur("statut_sasu_cotisations_sur_net_indicatif") / 100;
     var netAvantIrSasu = Math.round(beneficeAvantRemu / (1 + tauxSasu));
     var cotisSasu = beneficeAvantRemu - netAvantIrSasu;
     var irSasu = irBareme2026(netAvantIrSasu * 0.9, p);
     var netSasu = netAvantIrSasu - irSasu;
 
     return {
+      erreur: erreur,
+      acre: aide,
       beneficeAvantRemu: beneficeAvantRemu,
       micro: {
         eligible: ca <= mp.plafond,
         plafond: mp.plafond,
         cotisations: cotisMicro,
         ir: irMicro,
-        netDisponible: netMicro
+        netDisponible: erreur ? null : netMicro
       },
       eurl: {
         cotisations: cotisEurl,
@@ -109,20 +143,43 @@
     return tr;
   }
 
+  var caseAcre = document.getElementById("acre");
+  var dateAcre = document.getElementById("date-acre");
+  var montantAcre = document.getElementById("ca-acre");
+  var activite = document.getElementById("activite");
+
+  function resumeAcre(a) {
+    return "Fin de l’ACRE le " + a.fin.split("-").reverse().join("/") +
+      ". Exonération de " + a.reduction + " %. Taux de cotisations réduit à " +
+      a.taux.toLocaleString("fr-FR") + " %.";
+  }
+
+  function montrerAcre() {
+    var actif = caseAcre.checked;
+    document.getElementById("periode-acre").hidden = !actif;
+    dateAcre.disabled = montantAcre.disabled = !actif;
+    var aide = actif && situationAcre(dateAcre.value, activite.value);
+    document.getElementById("fin-acre").textContent = aide ? resumeAcre(aide) :
+      "La date détermine le taux et la fin de l’exonération.";
+  }
+  montrerAcre();
+  form.addEventListener("input", function () { zone.hidden = true; montrerAcre(); });
+  form.addEventListener("change", montrerAcre);
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var ca = document.getElementById("ca_ht").value;
     var ch = document.getElementById("charges").value;
     var act = document.getElementById("activite").value;
     var parts = document.getElementById("parts").value;
-    var acre = Boolean(document.getElementById("acre").checked);
+    var acre = caseAcre.checked ? { date: dateAcre.value, montant: montantAcre.valueAsNumber } : null;
 
     var r = comparerStatuts(ca, ch, act, parts, acre);
     contenu.replaceChildren();
-    if (!r) {
+    if (!r || r.erreur || !form.checkValidity()) {
       var err = document.createElement("p");
       err.setAttribute("role", "alert");
-      err.textContent = "Saisissez un chiffre d’affaires positif.";
+      err.textContent = (r && r.erreur) || "Vérifiez les montants. Le chiffre d’affaires doit être positif et les charges positives ou nulles.";
       contenu.appendChild(err);
       zone.hidden = false;
       return;
@@ -164,6 +221,11 @@
     );
     table.append(cap, thead, tbody);
     contenu.append(pTop, table);
+    if (r.acre) {
+      var periode = document.createElement("p");
+      periode.textContent = resumeAcre(r.acre) + " Montant éligible retenu en micro-entreprise : " + eur(acre.montant) + ".";
+      contenu.appendChild(periode);
+    }
 
     if (!r.micro.eligible) {
       var note = document.createElement("p");

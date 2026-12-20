@@ -151,33 +151,33 @@
 
     // 2. Mascotte expressive & état d'attente sobre dans la colonne résultat
     var VOIX_CALC = {
-      antoine: {
-        reflechit: "Un instant, je vérifie le barème officiel et je recalcule…",
-        attention: "Point de vigilance : un seuil ou plafond est franchi. Regardez l’option la plus favorable avant de valider.",
-        approuve: "C’est propre et chiffré. Vérifiez le détail ligne par ligne, chaque taux renvoie à sa source.",
-        explique: "Voici la décomposition indicative. Modifiez un montant ou testez un scénario type pour comparer.",
-        sourire: "Parfait — ce chiffrage est prêt à être glissé dans le dossier client."
+      "antoine": {
+        "reflechit": "Gardez la période de calcul sous les yeux.",
+        "attention": "Quel seuil s’applique à votre situation ?",
+        "approuve": "Reprenez la base de calcul avant de comparer les montants.",
+        "explique": "Modifiez un seul montant pour isoler son effet.",
+        "sourire": "Notez les hypothèses avec le chiffre retenu."
       },
-      ines: {
-        reflechit: "J’ajuste les lignes du bulletin et les cotisations…",
-        attention: "Vigilance paie : ce franchissement ou cette condition modifie vos obligations sociales.",
-        approuve: "Tout est aligné côté paie. Pensez simplement à vérifier les spécificités de la convention collective.",
-        explique: "Voici l’impact net et employeur. Gardez en tête que c’est ce chiffre que votre salarié regarde en premier.",
-        sourire: "Impec ! Vous avez une base claire pour échanger avec le salarié ou le dirigeant."
+      "ines": {
+        "reflechit": "Pour qui faites-vous cette estimation ?",
+        "attention": "Vérifiez les dates et la convention collective applicable.",
+        "approuve": "Quel point faudra-t-il expliquer au salarié ?",
+        "explique": "Pour l’expliquer simplement, partez de la situation du salarié.",
+        "sourire": "Gardez la période et le profil du salarié avec le résultat."
       },
-      claire: {
-        reflechit: "Je croise les seuils et les textes applicables…",
-        attention: "Attention : cette configuration déclenche une obligation légale ou un risque de sanction. Conservez la preuve au dossier.",
-        approuve: "Aucun signal bloquant détecté sur ces paramètres. Vérifiez tout de même la date d’entrée en vigueur.",
-        explique: "Voici ce que le texte impose — distingué clairement des simples bonnes pratiques.",
-        sourire: "C’est noté et sécurisé : la trace est prête pour votre dossier."
+      "claire": {
+        "reflechit": "Quel texte s’applique à votre dossier ?",
+        "attention": "Relisez la condition signalée et les exceptions prévues.",
+        "approuve": "Vérifiez le champ d’application du texte.",
+        "explique": "Distinguez la règle générale des exceptions liées au dossier.",
+        "sourire": "Conservez la date et la référence du texte consulté."
       },
-      hugo: {
-        reflechit: "Je recalcule l’impact net sur la trésorerie…",
-        attention: "Signal trésorerie : anticipez l’effet sur votre cash et vos échéances dès ce trimestre.",
-        approuve: "Le scénario ressort nettement plus favorable. Un bon repère chiffré à poser en comité.",
-        explique: "Voici l’essentiel pour arbitrer vite. Testez une hypothèse haute et basse pour mesurer la marge.",
-        sourire: "Direct et prêt à présenter au dirigeant ou à la banque."
+      "hugo": {
+        "reflechit": "Quelle décision voulez-vous prendre ?",
+        "attention": "Quelle hypothèse fragilise le plus votre scénario ?",
+        "approuve": "Comparez avec une hypothèse plus prudente.",
+        "explique": "Testez une variante et mesurez l’écart avec votre point de départ.",
+        "sourire": "Présentez les deux scénarios avec leurs hypothèses."
       }
     };
     var carteMascotte = document.getElementById("mascotte-calcul");
@@ -219,14 +219,8 @@
         result.classList.remove("atelier-maj");
         void result.offsetWidth;
         result.classList.add("atelier-maj");
-        var low = texteRes.toLowerCase();
-        if (/(hors plafond|dépasse|obligatoire|amende|sanction|alerte|majoré|non conforme|manquant|risque élevé|ca3 mensuelle)/.test(low)) {
-          reagirMascotte("attention");
-        } else if (/(conforme|plus élevé|éligible|exonéré|avantageux|économi|aucune obligation)/.test(low)) {
-          reagirMascotte("approuve");
-        } else {
-          reagirMascotte("explique");
-        }
+        var alerte = result.querySelector('[role="alert"]:not([hidden]), [aria-invalid="true"]');
+        reagirMascotte(alerte ? "attention" : "explique");
       }
     }
     new MutationObserver(syncEtat).observe(details, { childList: true, subtree: true, characterData: true });

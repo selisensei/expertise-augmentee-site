@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulateur Micro-entreprise vs Régime réel (point de bascule)</title>
+<title>Micro ou réel, calcul du point de bascule, L’Expertise Augmentée</title>
 <meta name="description" content="Comparez micro-entreprise et régime réel (BIC, BNC) : abattement forfaitaire ou frais réels, IR 2026 ou versement libératoire, point de bascule et plafonds.">
 <link rel="canonical" href="https://expertise-augmentee.fr/outils/micro-vs-reel.html">
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -11,7 +11,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulateur comparatif Micro-entreprise vs Régime réel", "url": "https://expertise-augmentee.fr/outils/micro-vs-reel.html", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "fr", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "L’Expertise Augmentée", "url": "https://expertise-augmentee.fr"}, "description": "Comparaison détaillée micro-entreprise et régime réel : base imposable, barème IR 2026 ou versement libératoire, cotisations sociales, point de bascule en pourcentage de charges et alertes plafonds."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quels sont les plafonds de chiffre d’affaires de la micro-entreprise ?", "acceptedAnswer": {"@type": "Answer", "text": "Le régime fiscal de la micro-entreprise s’applique jusqu’à 203 100 € de chiffre d’affaires annuel HT pour les activités de vente de marchandises et d’hébergement, et jusqu’à 83 600 € HT pour les prestations de services (BIC) et les professions libérales (BNC)."}}, {"@type": "Question", "name": "À partir de quel niveau de charges le régime réel devient-il plus intéressant que la micro-entreprise ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur le plan strictement fiscal, le régime réel réduit la base imposable dès que les charges réelles dépassent l’abattement forfaitaire (71 % en ventes, 50 % en services BIC, 34 % en BNC). En intégrant les cotisations sociales déductibles au réel, le point de bascule en revenu net disponible intervient souvent plus tôt."}}, {"@type": "Question", "name": "Le versement libératoire de l’impôt sur le revenu est-il toujours avantageux ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Le versement libératoire (1 % en ventes, 1,7 % en services BIC, 2,2 % en BNC) prélève l’impôt dès le premier euro encaissé. Pour un foyer faiblement imposé ou non imposable au barème progressif, le barème classique reste généralement plus favorable."}}, {"@type": "Question", "name": "Quels sont les seuils de franchise en base de TVA à surveiller en micro-entreprise ?", "acceptedAnswer": {"@type": "Answer", "text": "Les seuils de franchise en base de TVA sont inférieurs aux plafonds de la micro-entreprise : 37 500 € (seuil majoré à 41 250 €) pour les prestations de services et professions libérales, et 85 000 € (seuil majoré à 93 500 €) pour les ventes de marchandises."}}]}</script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Simulateur Micro-entreprise vs Régime réel (point de bascule)">
+<meta property="og:title" content="Micro ou réel, calcul du point de bascule">
 <meta property="og:description" content="Comparez micro-entreprise et régime réel (BIC, BNC) : abattement forfaitaire ou frais réels, IR 2026 ou versement libératoire, point de bascule et plafonds.">
 <meta property="og:url" content="https://expertise-augmentee.fr/outils/micro-vs-reel.html">
 <meta property="og:image" content="https://expertise-augmentee.fr/og/outils/micro-vs-reel.png">
@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="alternate" type="application/atom+xml" title="L’Expertise Augmentée" href="../flux.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://expertise-augmentee.fr/", "name": "Accueil", "position": 1}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/outils/index.html", "name": "Outils", "position": 2}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/outils/micro-vs-reel.html", "name": "Simulateur Micro-entreprise vs Régime réel (point de bascule)", "position": 3}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://expertise-augmentee.fr/", "name": "Accueil", "position": 1}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/outils/index.html", "name": "Outils", "position": 2}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/outils/micro-vs-reel.html", "name": "Micro ou réel, calcul du point de bascule", "position": 3}]}</script>
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -65,7 +65,7 @@
       </div>
       <div class="champ">
         <label for="ca">Chiffre d’affaires annuel HT (€)</label>
-        <input id="ca" name="ca" type="number" inputmode="decimal" min="0" step="500" value="65000" required>
+        <input id="ca" name="ca" type="number" inputmode="decimal" min="0" step="0.01" value="65000" required>
       </div>
       <div class="champ">
         <label for="mode_charges">Saisie des charges professionnelles réelles</label>
@@ -108,7 +108,7 @@
     <div id="resultat-contenu"></div>
     <div id="verification"></div>
   </section>
-  <aside class="cta-linkedin-mascotte" aria-label="Suivre sur LinkedIn"><img src="../mascottes/expr/antoine-sourire.webp" width="48" height="48" loading="lazy" alt="Antoine, comptabilité et fiscalité"><div class="cta-linkedin-texte"><p><strong>Utile pour vos dossiers&#8239;?</strong> Suivez Antoine et l’équipe sur LinkedIn pour recevoir un outil ou un repère fiscal chaque jour ouvré.</p><a class="bouton" href="https://www.linkedin.com/company/136095639/" rel="noreferrer">S’abonner sur LinkedIn ↗</a></div></aside>
+  <aside class="cta-linkedin-mascotte" aria-label="Suivre sur LinkedIn"><img src="../mascottes/expr/antoine-sourire.webp" width="48" height="48" loading="lazy" alt="Antoine, comptabilité et fiscalité"><div class="cta-linkedin-texte"><p><strong>Utile pour vos dossiers&#8239;?</strong> Suivez Antoine et l’équipe sur LinkedIn pour recevoir un outil ou un repère fiscal chaque jour ouvré.</p><a href="../index.html#tab-antoine">Voir les outils de Antoine</a><a class="bouton" href="https://www.linkedin.com/company/136095639/" rel="noreferrer">S’abonner sur LinkedIn ↗</a></div></aside>
   </div>
 </div>
 
@@ -128,7 +128,7 @@
     <h2 id="titre-sources">Sources, vérifiées le 19&nbsp;décembre 2026</h2>
     <ul id="liste-sources" data-cles="micro_plafond_ventes micro_plafond_services micro_abattement_ventes micro_abattement_services micro_abattement_bnc micro_abattement_min micro_vl_ventes micro_vl_services micro_vl_bnc tva_seuil_ventes tva_seuil_majore_ventes tva_seuil_services tva_seuil_majore_services ir_tranche_1_max ir_tranche_2_max ir_tranche_3_max ir_tranche_4_max ir_decote_seul ir_decote_couple ir_decote_taux ir_plafond_demi_part"></ul>
   </section>
-  <section class="outils-lies" aria-labelledby="titre-outils-lies">
+<section class="ea-croise" hidden aria-labelledby="titre-croise"><h2 id="titre-croise">Après le calcul avec Antoine</h2><p data-lecture></p><div class="ea-actions"><button type="button" data-garder>Garder cette simulation</button><button type="button" data-effacer hidden>Effacer les simulations</button></div><p class="note">Jusqu’à trois résultats par outil dans cet onglet. Aucun montant envoyé au serveur.</p><p role="status" data-info></p><div data-comparaison></div><label>Étape suivante <select data-choix><option value="verifier">Vérifier un point</option><option value="comparer">Explorer une variante</option></select></label><div data-suite="verifier"><img src="../mascottes/auguste.webp" width="56" height="56" alt="Portrait de Auguste"><p><strong>Auguste</strong> · Quelles charges récurrentes peuvent déplacer le point de bascule ?</p><button type="button" data-revoir="charges">Revoir la saisie</button><span>Outil complémentaire · <a href="../outils/franchise-tva.html">Franchise en base de TVA</a></span></div><div data-suite="comparer" hidden><img src="../mascottes/auguste.webp" width="56" height="56" alt="Portrait de Auguste"><p><strong>Auguste</strong> · Pour comparer les options, examinez aussi ce second calcul.</p><span>Outil complémentaire · <a href="../outils/impot-revenu.html">Simulateur d’impôt sur le revenu 2026</a></span></div><p><a href="../cas-pratiques/micro-vs-reel.html">Voir les cas pratiques en vidéo</a></p></section>  <section class="outils-lies" aria-labelledby="titre-outils-lies">
     <h2 id="titre-outils-lies">Poursuivre le dossier</h2>
     <ul>
     <li><a href="franchise-tva.html">Franchise en base de TVA →</a></li>
@@ -157,5 +157,5 @@
 <script src="../commun.js"></script>
 <script src="../justificatif.js"></script>
 <script src="micro-vs-reel.js"></script>
-<script defer src="../atelier-simulateur.js"></script><script defer src="../partage-cabinet.js"></script></body>
+<script defer src="../dossier-croise.js"></script><script defer src="../atelier-simulateur.js"></script><script defer src="../partage-cabinet.js"></script></body>
 </html>
