@@ -66,7 +66,7 @@
       </div>
       <div class="champ">
         <label for="montant">Montant (€)</label>
-        <input id="montant" name="montant" type="number" min="0" step="100" value="42000" required>
+        <input id="montant" name="montant" type="number" min="0.01" step="0.01" value="42000" required>
       </div>
       <div class="champ">
         <label for="statut">Statut du salarié</label>
@@ -89,7 +89,7 @@
       </div>
       <div class="champ">
         <label for="avantages">Coûts complémentaires employeur mensuels (€ : mutuelle, titres-restaurant, transport 50 %)</label>
-        <input id="avantages" name="avantages" type="number" min="0" step="10" value="180">
+        <input id="avantages" name="avantages" type="number" min="0" step="0.01" value="180">
       </div>
     </fieldset>
     <button type="submit">Calculer le détail complet</button>
@@ -102,11 +102,21 @@
     <h2>Décomposition complète</h2>
     <div id="resultat-contenu"></div>
     <div id="verification"></div>
+    <a hidden id="vers-modele" href="#paie-modele">Comparer le net avant impôt avec Publicodes ↓</a>
   </section>
   <aside class="cta-linkedin-mascotte" aria-label="Suivre sur LinkedIn"><img src="../mascottes/expr/ines-sourire.webp" width="48" height="48" loading="lazy" alt="Inès, gestionnaire de paie"><div class="cta-linkedin-texte"><p><strong>Utile pour vos dossiers&#8239;?</strong> Suivez Inès et l’équipe sur LinkedIn pour les alertes paie, DSN et seuils sociaux vérifiés.</p><a href="../index.html#tab-ines">Voir les outils de Inès</a><a class="bouton" href="https://www.linkedin.com/company/136095639/" rel="noreferrer">S’abonner sur LinkedIn ↗</a></div></aside>
   </div>
-</div><section class="ea-croise" data-version="1a7b261c6b28c717" hidden aria-labelledby="titre-croise"><h2 id="titre-croise">Après le calcul avec Inès</h2><p data-lecture></p><div class="ea-actions"><button type="button" data-garder>Garder cette simulation</button><button type="button" data-effacer hidden>Effacer les simulations</button></div><p class="note">Jusqu’à trois simulations avec leurs paramètres dans cet onglet. Aucun montant envoyé au serveur.</p><p role="status" data-info></p><div data-comparaison></div><label>Étape suivante <select data-choix><option value="verifier">Vérifier un point</option><option value="comparer">Explorer une variante</option></select></label><div data-suite="verifier"><img src="../mascottes/auguste.webp" width="56" height="56" alt="Portrait de Auguste"><p><strong>Auguste</strong> · Quel montant restera-t-il au budget après prise en compte du coût employeur ?</p><button type="button" data-revoir="montant">Revoir la saisie</button><span>Outil complémentaire · <a href="../outils/seuils-sociaux.html">Simulateur de franchissement des seuils sociaux</a></span></div><div data-suite="comparer" hidden><img src="../mascottes/antoine.webp" width="56" height="56" alt="Portrait de Antoine"><p><strong>Antoine</strong> · Pour comparer les options, examinez aussi ce second calcul.</p><span>Outil complémentaire · <a href="../outils/impot-revenu.html">Simulateur d’impôt sur le revenu 2026</a></span></div><p><a href="../cas-pratiques/salaire-brut-net-employeur.html">Voir les cas pratiques en vidéo</a></p></section>
+</div><section class="ea-croise" data-version="8252ab3a8c431720" hidden aria-labelledby="titre-croise"><h2 id="titre-croise">Après le calcul avec Inès</h2><p data-lecture></p><div class="ea-actions"><button type="button" data-garder>Garder cette simulation</button><button type="button" data-effacer hidden>Effacer les simulations</button></div><p class="note">Jusqu’à trois simulations avec leurs paramètres dans cet onglet. Aucun montant envoyé au serveur.</p><p role="status" data-info></p><div data-comparaison></div><label>Étape suivante <select data-choix><option value="verifier">Vérifier un point</option><option value="comparer">Explorer une variante</option></select></label><div data-suite="verifier"><img src="../mascottes/auguste.webp" width="56" height="56" alt="Portrait de Auguste"><p><strong>Auguste</strong> · Quel montant restera-t-il au budget après prise en compte du coût employeur ?</p><button type="button" data-revoir="montant">Revoir la saisie</button><span>Outil complémentaire · <a href="../outils/seuils-sociaux.html">Simulateur de franchissement des seuils sociaux</a></span></div><div data-suite="comparer" hidden><img src="../mascottes/antoine.webp" width="56" height="56" alt="Portrait de Antoine"><p><strong>Antoine</strong> · Pour comparer les options, examinez aussi ce second calcul.</p><span>Outil complémentaire · <a href="../outils/impot-revenu.html">Simulateur d’impôt sur le revenu 2026</a></span></div><p><a href="../cas-pratiques/salaire-brut-net-employeur.html">Voir les cas pratiques en vidéo</a></p></section>
 
+  <section id="paie-modele" class="ea-atelier" hidden aria-labelledby="titre-modele">
+    <p class="ea-rubrique">Contre-calcul · Décembre 2026</p>
+    <h2 id="titre-modele">Quel net avant impôt avec le modèle social ?</h2>
+    <p>EA utilise des taux forfaitaires. Pour le même brut, comparez le résultat avec une simulation Publicodes, calculée ici sans envoi du salaire.</p>
+    <p class="note">Exemple de référence au 1er décembre 2026 · SAS à plusieurs associés, salarié non dirigeant, droit commun, sans prime ni frais professionnels. Les autres paramètres suivent les hypothèses du modèle. Les coûts complémentaires saisis dans EA sont exclus de ce calcul du net.</p>
+    <button class="bouton" type="button">Comparer les deux estimations</button>
+    <p role="status"></p><div data-estimations></div>
+    <p class="note">Comparaison indicative. Certains paramètres sont expérimentaux. Un écart appelle une vérification des hypothèses. Publicodes 1.10.4 · modele-social 12.0.0 · <a href="https://mon-entreprise.urssaf.fr/simulateurs/salaire-brut-net" rel="noreferrer">Ouvrir le simulateur Urssaf sans transmettre vos montants</a>.</p>
+  </section>
   <section aria-labelledby="titre-faq">
     <h2 id="titre-faq">Questions fréquentes</h2>
     <h3>Quelle différence entre salaire net avant impôt, net imposable et net en poche&#8239;?</h3>
@@ -151,5 +161,6 @@
 <script src="../donnees.js"></script>
 <script src="../commun.js"></script>
 <script src="salaire-brut-net-employeur.js"></script>
+<script defer src="../paie/comparaison.js"></script>
 <script defer src="../dossier-croise.js"></script><script defer src="../justificatif.js"></script><script defer src="../atelier-simulateur.js"></script><script defer src="../partage-cabinet.js"></script></body>
 </html>

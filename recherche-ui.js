@@ -207,6 +207,143 @@
     box.hidden = noms.size < 2;
   }
 
+  /* L'IA facultative ne choisit qu'un thème. Les questions et les liens sont éditoriaux. */
+  function initEntretien() {
+    "use strict";
+    const $ = id => document.getElementById(id);
+    const field = $("champ-recherche"), box = $("entretien"), menu = $("entretien-choix");
+    const step = $("entretien-etape"), next = $("entretien-suite"), ai = $("avis-local");
+    if (!field || !box || !menu || !step || !next || !ai || !window.EA_RECHERCHE_UI ||
+        typeof box.replaceChildren !== "function" || typeof window.addEventListener !== "function") return;
+    const topics = {
+      embauche: ["Embaucher", /embauch|recrut|salaire|salari[eé]|brut|paie\b|budget employeur/,
+        "Quel montant voulez-vous expliquer ?",
+        ["Le salaire ou le coût du poste", "Inès", "salaire-brut-net-employeur", "Choisissez votre point de départ, puis comparez le net et le coût complet sur la même période."],
+        ["La trésorerie disponible", "Hugo", "seuil-rentabilite-bfr", "Ajoutez le coût du poste aux charges fixes et observez le nouveau point mort."],
+        ["Le changement d’effectif", "Inès", "seuils-sociaux", "Comparez l’effectif actuel et le nouvel effectif."] ],
+      statut: ["Choisir un statut", /micro|societe|sasu|statut|eurl|regime reel|independant/,
+        "Quelles options souhaitez-vous comparer ?",
+        ["Micro ou réel", "Antoine", "micro-vs-reel", "Gardez le chiffre d’affaires fixe et faites varier vos charges."],
+        ["Micro, EURL ou SASU", "Antoine", "comparateur-statut-dirigeant", "Indiquez les charges, l’activité et la situation fiscale avant de comparer."],
+        ["Salaire ou dividendes", "Hugo", "remuneration-dividendes", "Examinez séparément le coût pour la société et le revenu du dirigeant."] ],
+      factures: ["Facturer", /factur|reglement|impaye|retard|creance|client ne paie/,
+        "À quelle étape en êtes-vous ?",
+        ["Avant l’envoi", "Claire", "controleur-mentions-facture", "Vérifiez les mentions présentes puis les exceptions propres au dossier."],
+        ["À l’échéance", "Hugo", "delai-paiement", "Vérifiez la date de départ du délai dans le contrat."],
+        ["Après un retard", "Hugo", "penalites-retard", "Relevez l’échéance et la date du règlement pour vérifier la durée du retard."],
+        ["Passage à la facture électronique", "Auguste", "diagnostic-facture-electronique", "Distinguez le profil de votre entreprise et les opérations concernées."] ],
+      tresorerie: ["Financer l’activité", /tresorerie|bfr|marge|rentab|financ|investi/,
+        "Quelle hypothèse souhaitez-vous tester ?",
+        ["Un client paie plus tard", "Hugo", "seuil-rentabilite-bfr", "Changez le délai client sans déplacer les échéances fournisseurs."],
+        ["Un achat de matériel", "Antoine", "amortissement", "Précisez le prix et la date de mise en service. Distinguez amortissement et décaissement."] ],
+      calendrier: ["Préparer les échéances", /echeance|2027|calendrier|agenda|date limite/,
+        "Quelle échéance recherchez-vous ?",
+        ["Le programme de l’entreprise", "Auguste", "feuille-de-route-2027", "Sélectionnez le profil de l’entreprise et vérifiez la première démarche."],
+        ["La facturation électronique", "Auguste", "facture-electronique", "Choisissez la taille d’entreprise et distinguez réception et émission."],
+        ["Le régime de TVA", "Antoine", "regime-tva-2027", "Vérifiez l’activité et le chiffre d’affaires des périodes demandées."] ]
+    };
+    const names = Object.keys(topics);
+    let generation = 0, available = false, session = null;
+    const options = {expectedInputs:[{type:"text",languages:["fr"]}],expectedOutputs:[{type:"text",languages:["fr"]}]};
+    const model = window.LanguageModel;
+    function button(label, fn) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.addEventListener("click", fn);
+      return b;
+    }
+    function stop() {
+      generation++;
+      if (session) session.destroy();
+      session = null;
+      ai.disabled = false;
+    }
+    function select(key, viaAI) {
+      stop();
+      const [label,,question,...choices] = topics[key];
+      step.textContent = (viaAI ? "Suggestion de l’IA locale · " : "") + label + " · " + question;
+      next.replaceChildren();
+      choices.forEach(([title,guide,slug,instruction]) => {
+        next.append(button(title, () => {
+          stop();
+          step.textContent = guide + " · " + instruction;
+          const link = document.createElement("a");
+          link.href = "outils/" + slug + ".html";
+          link.textContent = "Ouvrir l’outil · " + title + " →";
+          next.replaceChildren(link,button("Autre hypothèse", () => select(key,false)));
+          link.focus();
+        }));
+      });
+      next.firstChild.focus();
+    }
+    function refresh() {
+      stop();
+      const q = window.EA_RECHERCHE_UI.normaliser(field.value);
+      const matches = names.filter(k => topics[k][1].test(q));
+      const all = document.querySelector('[data-filtre="tout"]');
+      box.hidden = !q || (all && all.getAttribute("aria-pressed") !== "true") ||
+        (!matches.length && !available && !!document.querySelector("#resultats-recherche a"));
+      menu.replaceChildren();
+      next.replaceChildren();
+      step.textContent = "";
+      ai.hidden = !available;
+      $("entretien-situation").textContent = matches.length > 1 ? "Plusieurs sujets se croisent. Commencez par une décision." :
+        matches.length ? "Choisissez un thème pour préciser votre question." : "Choisissez le sujet le plus proche de votre situation.";
+      (matches.length ? matches : names).forEach(k => menu.append(button(topics[k][0], () => select(k,false))));
+      if (matches.length && matches.length < names.length) menu.append(button("Autre sujet", () => {
+        stop();
+        next.replaceChildren();
+        step.textContent = "Choisissez un autre thème.";
+        names.filter(k => !matches.includes(k)).forEach(k => next.append(button(topics[k][0], () => select(k,false))));
+        next.firstChild.focus();
+      }));
+    }
+    field.addEventListener("input", refresh);
+    document.querySelectorAll("[data-filtre], #exemples button").forEach(b => b.addEventListener("click", refresh));
+    window.addEventListener("pagehide", stop);
+    window.addEventListener("pageshow", e => { if (e.persisted) refresh(); });
+    ai.addEventListener("click", async () => {
+      stop();
+      const token = generation;
+      ai.disabled = true;
+      next.replaceChildren();
+      step.textContent = "Recherche d’un thème sur cet appareil…";
+      const timeout = setTimeout(() => {
+        if (token === generation) {
+          stop();
+          step.textContent = "Choisissez directement un thème ci-dessus.";
+        }
+      }, 15000);
+      try {
+        const current = await model.create(options);
+        if (token !== generation) { current.destroy(); return; }
+        session = current;
+        const prompt = "Classe la demande entre guillemets. Réponds uniquement par un identifiant parmi " +
+          names.join(", ") + ", autre. Si la demande est ambiguë, réponds autre. Demande : " + JSON.stringify(field.value.slice(0,400));
+        const key = (await current.prompt(prompt)).trim().toLowerCase();
+        if (token !== generation) return;
+        if (names.includes(key)) select(key,true);
+        else step.textContent = "Aucun thème certain. Choisissez un sujet ci-dessus.";
+      } catch (_) {
+        if (token === generation) step.textContent = "IA locale indisponible. Les choix ci-dessus restent accessibles.";
+      } finally {
+        clearTimeout(timeout);
+        if (token === generation) stop();
+      }
+    });
+    refresh();
+    if (model && typeof model.availability === "function" && typeof model.create === "function") {
+      Promise.resolve().then(() => model.availability(options)).then(state => {
+        if (state !== "available") return;
+        available = true;
+        ai.hidden = false;
+        $("entretien-note").textContent = "Sur demande, l’IA de cet appareil suggère un thème. Les parcours sont rédigés à l’avance. Évitez les informations confidentielles.";
+        if (!next.childNodes.length) refresh();
+      }).catch(() => {});
+    }
+  }
+
   function init() {
     var champ = document.getElementById("champ-recherche");
     var form = document.getElementById("form-recherche");
@@ -341,6 +478,7 @@
 
     majBoutons();
     afficher();
+    initEntretien();
   }
 
   window.EA_RECHERCHE_UI = {

@@ -55,6 +55,9 @@
     var avMensuel = Math.max(0, Number(p.avantages) || 0);
     var avAnnuel = avMensuel * 12;
 
+    if (p.sens === "cout_annuel" && p.montant <= avAnnuel) {
+      return { erreur: "Le budget annuel doit dépasser les coûts complémentaires annuels pour financer un salaire." };
+    }
     var brutAnnuel = 0;
     if (p.sens === "brut_annuel") {
       brutAnnuel = p.montant;

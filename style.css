@@ -2818,3 +2818,44 @@ main:has(.orientateur-ia) ul.outils a:hover {
   .ea-croise .ea-scenario p,.ea-croise .ea-scenario small {font-size:10pt;line-height:1.28;margin:.12cm 0}
   .ea-croise .ea-scenario summary {font-size:12pt}
 }
+
+/* Atelier de décision et contre-calcul de paie */
+.ea-atelier {
+  --bord: 1px solid var(--signal);
+  margin: 1.65rem 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-top: 3px solid var(--nuit);
+  background: var(--brume);
+  color: var(--nuit);
+}
+.ea-atelier h2 {margin: .4rem 0 .85rem; font-size:clamp(1.35rem, 3vw, 2rem);line-height:1.13;letter-spacing:-.03em;text-wrap:balance}
+.ea-atelier p {max-width:66ch;margin:.7rem 0}
+.ea-atelier p:empty {display:none}
+.ea-atelier .ea-rubrique {margin:0}
+.ea-atelier button, .ea-atelier a {min-height:44px;max-width:100%;overflow-wrap:anywhere}
+.ea-atelier button {border:1px solid var(--nuit);background:var(--blanc);color:var(--nuit);font:inherit;font-weight:650;line-height:1.32;padding:.72rem .95rem;text-align:left;border-radius:4px;cursor:pointer}
+.ea-atelier button:hover, .ea-atelier button:focus-visible, .ea-atelier button.bouton {color:var(--blanc);background:var(--nuit)}
+.ea-atelier a {color:var(--nuit);font-weight:680}
+.ea-atelier button:focus-visible,.ea-atelier a:focus-visible {outline:3px solid var(--trajectoire);outline-offset:3px}
+#entretien-choix,#entretien-suite {display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+#entretien-etape:not(:empty) {border-top:var(--bord);padding-top:1rem;margin-top:1.2rem;font-weight:650}
+#entretien-suite a {display:inline-flex;align-items:center}
+#avis-local {margin-top:.8rem}
+#paie-modele {scroll-margin-top:6rem}
+#paie-modele [data-estimations] p {display:flex;gap:.6rem;justify-content:space-between;align-items:baseline;flex-wrap:wrap;border-top:var(--bord);padding:.75rem 0;margin:0}
+#paie-modele [data-estimations] strong {font-variant-numeric:tabular-nums;font-size:1.18rem;white-space:nowrap}
+#paie-modele summary {padding-block:.8rem;cursor:pointer;font-weight:670}
+#paie-modele li {overflow-wrap:anywhere}
+#vers-modele:not([hidden]) {display:block;margin-top:1rem}
+@media print {#paie-modele button,#vers-modele,#entretien {display:none!important}}
+
+#paie-modele [data-estimations] p:nth-of-type(3) {font-weight:680}
+#paie-modele [data-estimations] strong {margin-left:auto}
+#paie-modele [data-estimations] details {background:white;padding-inline:1rem}
+#paie-modele [data-estimations] summary {font-weight:650}
+#paie-modele [data-estimations] details[open] {padding-bottom:.8rem}
+@media (max-width:520px) {
+  #paie-modele [data-estimations] p {display:grid;grid-template-columns:1fr;gap:.22rem}
+  #paie-modele [data-estimations] strong {margin-left:0;font-size:1.45rem;letter-spacing:-.03em}
+  #entretien-choix button,#entretien-suite button {flex-grow:1}
+}

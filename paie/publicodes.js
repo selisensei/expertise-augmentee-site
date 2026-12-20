@@ -1,0 +1,5236 @@
+/* publicodes · MIT License
+
+Copyright (c) 2018-2021 beta.gouv.fr
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+var __defProp = Object.defineProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+
+// src/error.ts
+var isPublicodesError = (error, name) => error instanceof PublicodesError && (name === void 0 ? true : error.name === name);
+var PublicodesError = class extends Error {
+  name;
+  info;
+  constructor(name, message, info, originalError) {
+    super(buildMessage(name, message, info, originalError));
+    this.name = name;
+    this.info = info;
+  }
+};
+var buildMessage = (name, message, info, originalError) => {
+  const types = {
+    SyntaxError: "Erreur syntaxique",
+    EvaluationError: "Erreur d'\xE9valuation",
+    SituationError: "Erreur lors de la mise \xE0 jour de la situation",
+    UnknownRule: "R\xE8gle inconnue",
+    PrivateRule: "R\xE8gle priv\xE9e"
+  };
+  const isError = /error/i.test(name);
+  return `
+[ ${types[name] ?? name} ]` + (info && "dottedName" in info && info.dottedName?.length ? `
+\u27A1\uFE0F  Dans la r\xE8gle "${info.dottedName}"` : "") + `
+${isError ? "\u2716\uFE0F" : "\u26A0\uFE0F"}  ${message}` + (originalError ? "\n" + (isError ? "    " : "\u2139\uFE0F  ") + originalError.message : "");
+};
+var PublicodesInternalError = class extends PublicodesError {
+  constructor(payload) {
+    super(
+      "InternalError",
+      `
+Erreur interne du moteur.
+
+Cette erreur est le signe d'un bug dans publicodes. Pour nous aider \xE0 le r\xE9soudre, vous pouvez copier ce texte dans un nouveau ticket : https://github.com/betagouv/mon-entreprise/issues/new.
+
+payload:
+${JSON.stringify(payload, null, 2)}
+`,
+      payload
+    );
+  }
+};
+var UnreachableCaseError = class extends PublicodesInternalError {
+  constructor(value) {
+    super({
+      type: "UNREACHABLE_CODE",
+      value
+    });
+  }
+};
+function warning(context, message, type, originalError) {
+  if (!context.warn[type]) {
+    return;
+  }
+  context.logger.warn(
+    buildMessage(
+      "Avertissement",
+      message,
+      {
+        dottedName: context.evaluatedRule ?? context.dottedName
+      },
+      originalError
+    )
+  );
+}
+function experimentalRuleWarning(context, dottedName) {
+  if (!context.warn.experimentalRules) {
+    return;
+  }
+  context.logger.warn(
+    buildMessage(
+      "Avertissement",
+      "Cette r\xE8gle est taggu\xE9e comme experimentale. \n\nCela veut dire qu'elle peut \xEAtre modifi\xE9e, renomm\xE9e, ou supprim\xE9e sans qu'il n'y ait de changement de version majeure dans l'API.\n",
+      { dottedName }
+    )
+  );
+}
+
+// src/utils.ts
+function addToMapSet(map, key, value) {
+  if (map.has(key)) {
+    map.get(key).add(value);
+    return;
+  }
+  map.set(key, /* @__PURE__ */ new Set([value]));
+}
+function mergeWithArray(obj1, obj2) {
+  return Object.entries(obj2).reduce(
+    (obj, [key, value]) => ({
+      ...obj,
+      [key]: [...obj[key] ?? [], ...value]
+    }),
+    obj1
+  );
+}
+var weakCopyObj = (obj) => {
+  const copy = {};
+  for (const key in obj) {
+    copy[key] = obj[key];
+  }
+  return copy;
+};
+
+// src/AST/index.ts
+function makeASTTransformer(fn, stopOnUpdate = true) {
+  function transform(node) {
+    const updatedNode = fn(node, transform);
+    if (updatedNode === false) {
+      return node;
+    }
+    if (updatedNode === void 0) {
+      return traverseASTNode(transform, node);
+    }
+    return stopOnUpdate ? updatedNode : traverseASTNode(transform, updatedNode);
+  }
+  return transform;
+}
+function makeASTVisitor(fn) {
+  function visit(node) {
+    switch (fn(node, visit)) {
+      case "continue":
+        traverseASTNode(transformizedVisit, node);
+        return;
+      case "stop":
+        return;
+    }
+  }
+  const transformizedVisit = (node) => {
+    visit(node);
+    return node;
+  };
+  return visit;
+}
+function reduceAST(fn, start, node) {
+  function traverseFn(acc, node2) {
+    const result = fn(acc, node2, traverseFn.bind(null, start));
+    if (result === void 0) {
+      return getChildrenNodes(node2).reduce(traverseFn, acc);
+    }
+    return result;
+  }
+  return traverseFn(start, node);
+}
+function getChildrenNodes(node) {
+  const nodes = [];
+  traverseASTNode((node2) => {
+    nodes.push(node2);
+    return node2;
+  }, node);
+  return nodes;
+}
+function traverseParsedRules(fn, parsedRules) {
+  const ret = {};
+  for (const name in parsedRules) {
+    ret[name] = fn(parsedRules[name]);
+  }
+  return ret;
+}
+var traverseASTNode = (fn, node) => {
+  node = traverseSourceMap(fn, node);
+  switch (node.nodeKind) {
+    case "rule":
+      return traverseRuleNode(fn, node);
+    case "reference":
+    case "constant":
+      return node;
+    case "arrondi":
+      return traverseArrondiNode(fn, node);
+    case "simplifier unit\xE9":
+    case "variable manquante":
+    case "est non applicable":
+    case "est non d\xE9fini":
+    case "logarithme":
+      return traverseUnaryOperationNode(fn, node);
+    case "bar\xE8me":
+    case "taux progressif":
+    case "grille":
+      return traverseNodeWithTranches(fn, node);
+    case "dur\xE9e":
+      return traverseDur\u00E9eNode(fn, node);
+    case "r\xE9soudre r\xE9f\xE9rence circulaire":
+      return traverseR\u00E9soudreR\u00E9f\u00E9renceCirculaireNode(fn, node);
+    case "inversion":
+      return traverseInversionNode(fn, node);
+    case "operation":
+      return traverseOperationNode(fn, node);
+    case "une possibilit\xE9":
+      return traverseUnePossibilit\u00E9Node(fn, node);
+    case "contexte":
+      return traverseContexteNode(fn, node);
+    case "unit\xE9":
+      return traverseUnit\u00E9Node(fn, node);
+    case "variations":
+      return traverseVariationNode(fn, node);
+    case "replacementRule":
+      return traverseReplacementNode(fn, node);
+    case "texte":
+      return traverseTextNode(fn, node);
+    case "condition":
+      return traverseConditionNode(fn, node);
+    default:
+      throw new UnreachableCaseError(node);
+  }
+};
+var traverseSourceMap = (fn, node) => {
+  if (!("sourceMap" in node) || !node.sourceMap || !node.sourceMap.args) {
+    return node;
+  }
+  const sourceMap = node.sourceMap;
+  const args = {};
+  for (const key in sourceMap.args) {
+    const value = sourceMap.args[key];
+    args[key] = Array.isArray(value) ? value.map((v) => fn(v)) : fn(value);
+  }
+  return {
+    ...node,
+    sourceMap: {
+      ...sourceMap,
+      args
+    }
+  };
+};
+var traverseRuleNode = (fn, node) => {
+  const copy = weakCopyObj(node);
+  copy.suggestions = {};
+  for (const key in node.suggestions) {
+    copy.suggestions[key] = fn(node.suggestions[key]);
+  }
+  if (copy.possibilities) {
+    copy.possibilities = fn(copy.possibilities);
+  }
+  copy.replacements = node.replacements.map(fn);
+  copy.explanation = {
+    ruleDisabledByItsParent: node.explanation.ruleDisabledByItsParent,
+    nullableParent: node.explanation.nullableParent ? fn(node.explanation.nullableParent) : void 0,
+    parents: node.explanation.parents.map(fn),
+    valeur: fn(node.explanation.valeur)
+  };
+  return copy;
+};
+var traverseReplacementNode = (fn, node) => ({
+  ...node,
+  definitionRule: fn(node.definitionRule),
+  replacedReference: fn(node.replacedReference),
+  whiteListedNames: node.whiteListedNames.map(fn),
+  blackListedNames: node.blackListedNames.map(fn)
+});
+var traverseUnaryOperationNode = (fn, node) => {
+  const copy = weakCopyObj(node);
+  copy.explanation = fn(node.explanation);
+  return copy;
+};
+function traverseTranche(fn, tranches) {
+  return tranches.map((tranche) => ({
+    ...tranche,
+    ...tranche.plafond && { plafond: fn(tranche.plafond) },
+    ..."montant" in tranche && { montant: fn(tranche.montant) },
+    ..."taux" in tranche && { taux: fn(tranche.taux) }
+  }));
+}
+var traverseNodeWithTranches = (fn, node) => {
+  const copy = weakCopyObj(node);
+  copy.explanation = {
+    assiette: fn(node.explanation.assiette),
+    multiplicateur: fn(node.explanation.multiplicateur),
+    tranches: traverseTranche(fn, node.explanation.tranches)
+  };
+  return copy;
+};
+var traverseOperationNode = (fn, node) => {
+  const copy = weakCopyObj(node);
+  copy.explanation = [fn(node.explanation[0]), fn(node.explanation[1])];
+  return copy;
+};
+var traverseDur\u00E9eNode = (fn, node) => {
+  const copy = weakCopyObj(node);
+  copy.explanation = {
+    depuis: fn(node.explanation.depuis),
+    "jusqu'\xE0": fn(node.explanation["jusqu'\xE0"])
+  };
+  return copy;
+};
+var traverseInversionNode = (fn, node) => {
+  const copy = weakCopyObj(node);
+  copy.explanation = {
+    ...node.explanation,
+    inversionCandidates: node.explanation.inversionCandidates.map(fn)
+    // TODO
+  };
+  return copy;
+};
+var traverseArrondiNode = (fn, node) => {
+  const copy = weakCopyObj(node);
+  copy.explanation = {
+    valeur: fn(node.explanation.valeur),
+    arrondi: fn(node.explanation.arrondi)
+  };
+  return copy;
+};
+var traverseR\u00E9soudreR\u00E9f\u00E9renceCirculaireNode = (fn, node) => {
+  const copy = weakCopyObj(node);
+  copy.explanation = {
+    ...node.explanation,
+    valeur: fn(node.explanation.valeur)
+  };
+  return copy;
+};
+var traverseTextNode = (fn, node) => {
+  const copy = weakCopyObj(node);
+  copy.explanation = node.explanation.map(
+    (element) => typeof element === "string" ? element : fn(element)
+  );
+  return copy;
+};
+var traverseContexteNode = (fn, node) => {
+  const copy = weakCopyObj(node);
+  copy.explanation = {
+    ...copy.explanation,
+    contexte: node.explanation.contexte.map(([name, value]) => [
+      fn(name),
+      fn(value)
+    ]),
+    valeur: fn(node.explanation.valeur)
+  };
+  return copy;
+};
+var traverseUnit\u00E9Node = (fn, node) => {
+  const copy = weakCopyObj(node);
+  copy.explanation = fn(node.explanation);
+  return copy;
+};
+var traverseVariationNode = (fn, node) => {
+  const copy = weakCopyObj(node);
+  copy.explanation = node.explanation.map(({ condition, consequence }) => ({
+    condition: fn(condition),
+    consequence: consequence && fn(consequence)
+  }));
+  return copy;
+};
+var traverseConditionNode = (fn, node) => {
+  const copy = weakCopyObj(node);
+  copy.explanation = {
+    si: fn(node.explanation.si),
+    alors: fn(node.explanation.alors),
+    sinon: fn(node.explanation.sinon)
+  };
+  return copy;
+};
+var traverseUnePossibilit\u00E9Node = (fn, node) => {
+  const copy = weakCopyObj(node);
+  copy.explanation = node.explanation.map((node2) => {
+    const copy2 = fn(node2);
+    copy2.notApplicable = fn(node2.notApplicable);
+    return copy2;
+  });
+  return copy;
+};
+
+// src/evaluationFunctions.ts
+var evaluationFunctions = {
+  constant: (node) => node
+};
+function registerEvaluationFunction(nodeKind, evaluationFunction) {
+  evaluationFunctions ??= {};
+  if (evaluationFunctions[nodeKind]) {
+    throw new PublicodesError(
+      "EvaluationError",
+      `Multiple evaluation functions registered for the nodeKind \x1B[4m${nodeKind}`,
+      { dottedName: "" }
+    );
+  }
+  evaluationFunctions[nodeKind] = evaluationFunction;
+}
+
+// src/inferNodeType.ts
+var UNDEFINED_TYPE = {
+  isNullable: void 0,
+  type: void 0
+};
+function inferNodesTypes(newRulesNames, parsedRules, nodesTypes) {
+  function inferNodeUnitAndCache(node) {
+    if (!node || typeof node !== "object") {
+      return UNDEFINED_TYPE;
+    }
+    if (nodesTypes.has(node)) {
+      return nodesTypes.get(node);
+    }
+    nodesTypes.set(node, UNDEFINED_TYPE);
+    const type = inferNodeType(node);
+    nodesTypes.set(node, type);
+    return type;
+  }
+  function inferNodeType(node) {
+    switch (node.nodeKind) {
+      case "bar\xE8me":
+      case "dur\xE9e":
+      case "grille":
+      case "taux progressif":
+      case "inversion":
+      case "r\xE9soudre r\xE9f\xE9rence circulaire":
+        return { isNullable: false, type: "number" };
+      case "est non d\xE9fini":
+      case "est non applicable":
+        return { isNullable: false, type: "boolean" };
+      case "constant":
+        return {
+          isNullable: node.isNullable ?? node.nodeValue === null,
+          type: node.type
+        };
+      case "operation":
+        return {
+          isNullable: ["<", "<=", ">", ">=", "/", "*"].includes(node.operationKind) ? inferNodeUnitAndCache(node.explanation[0]).isNullable || inferNodeUnitAndCache(node.explanation[1]).isNullable : node.operationKind === "-" ? inferNodeUnitAndCache(node.explanation[0]).isNullable : false,
+          type: ["<", "<=", ">", ">=", "=", "!=", "et", "ou"].includes(
+            node.operationKind
+          ) ? "boolean" : "number"
+        };
+      case "replacementRule":
+        return { isNullable: false, type: void 0 };
+      case "texte":
+        return { isNullable: false, type: "string" };
+      case "arrondi":
+        return {
+          type: "number",
+          isNullable: inferNodeUnitAndCache(node.explanation.valeur).isNullable
+        };
+      case "logarithme":
+        return {
+          type: "number",
+          isNullable: inferNodeUnitAndCache(node.explanation).isNullable
+        };
+      case "contexte":
+        return inferNodeUnitAndCache(node.explanation.valeur);
+      case "une possibilit\xE9":
+        return node.type === "reference" ? {
+          isNullable: node.explanation.every(
+            (n) => inferNodeUnitAndCache(n).isNullable
+          ),
+          type: "string"
+        } : {
+          isNullable: false,
+          type: node.type
+        };
+      case "rule":
+        {
+          const typeInfo = inferNodeUnitAndCache(node.explanation.valeur);
+          if (node.possibilities) {
+            const possibilityTypeInfo = inferNodeUnitAndCache(
+              node.possibilities
+            );
+            return {
+              isNullable: typeInfo.isNullable || possibilityTypeInfo.isNullable,
+              type: possibilityTypeInfo.type
+            };
+          }
+          if (typeInfo.type !== void 0) {
+            return typeInfo;
+          }
+          let type = node.rawNode.type === "nombre" ? "number" : node.rawNode.type === "texte" ? "string" : node.rawNode.type === "date" ? "date" : node.rawNode.type === "bool\xE9en" ? "boolean" : void 0;
+          if (!type && node.rawNode.question) {
+            type = "boolean";
+          }
+          return { isNullable: typeInfo.isNullable, type };
+        }
+        break;
+      case "unit\xE9":
+      case "simplifier unit\xE9":
+        return {
+          type: "number",
+          isNullable: inferNodeUnitAndCache(node.explanation).isNullable
+        };
+      case "variable manquante":
+        return inferNodeUnitAndCache(node.explanation);
+      case "condition":
+        return {
+          isNullable: [
+            node.explanation.si,
+            node.explanation.alors,
+            node.explanation.sinon
+          ].some((n) => inferNodeUnitAndCache(n).isNullable),
+          type: inferNodeUnitAndCache(node.explanation.alors).type ?? inferNodeUnitAndCache(node.explanation.sinon).type
+        };
+      case "variations": {
+        const consequencesTypes = node.explanation.map(
+          ({ consequence }) => inferNodeUnitAndCache(consequence)
+        );
+        return {
+          isNullable: consequencesTypes.some(
+            (consequence) => consequence.isNullable
+          ),
+          type: consequencesTypes.map((c) => c.type).find((type) => type !== void 0)
+        };
+      }
+      case "reference":
+        return inferNodeUnitAndCache(parsedRules[node.dottedName]);
+    }
+  }
+  newRulesNames.forEach((name) => {
+    const rule = parsedRules[name];
+    inferNodeUnitAndCache(rule);
+    rule.explanation.parents.forEach(inferNodeUnitAndCache);
+  });
+  return nodesTypes;
+}
+
+// src/evaluationUtils.ts
+var collectNodeMissing = (node) => "missingVariables" in node ? node.missingVariables : {};
+var bonus = (missings = {}) => {
+  const result = {};
+  for (const key in missings) {
+    result[key] = missings[key] + 1;
+  }
+  return result;
+};
+var addMissing = (target, source) => {
+  for (const key in source) {
+    target[key] = (target[key] ?? 0) + source[key];
+  }
+  return target;
+};
+var mergeMissing = (left = {}, right = {}) => addMissing(addMissing({}, left), right);
+var mergeAllMissing = (missings) => {
+  const result = {};
+  for (const node of missings) {
+    addMissing(result, collectNodeMissing(node));
+  }
+  return result;
+};
+var defaultNode = (nodeValue) => ({
+  nodeValue,
+  type: typeof nodeValue,
+  isDefault: true,
+  nodeKind: "constant"
+});
+var notApplicableNode = {
+  nodeKind: "constant",
+  nodeValue: null,
+  missingVariables: {},
+  type: void 0,
+  isNullable: true
+};
+var undefinedNode = {
+  nodeKind: "constant",
+  nodeValue: void 0,
+  missingVariables: {},
+  type: void 0,
+  isNullable: false
+};
+var undefinedNumberNode = {
+  ...undefinedNode,
+  type: "number"
+};
+
+// src/mecanisms/inlineMecanism.ts
+function createParseInlinedMecanism(name, args, body) {
+  let parsedBody;
+  let parsedDefaultArgs;
+  function parseInlineMecanism(providedArgs, context) {
+    parsedBody ??= parse(body, createContext({ dottedName: "INLINE_MECANISM" }));
+    parsedDefaultArgs ??= {};
+    for (const name2 in args) {
+      if ("par d\xE9faut" in args[name2]) {
+        parsedDefaultArgs[name2] = parse(
+          args[name2]["par d\xE9faut"],
+          createContext({})
+        );
+      }
+    }
+    if (Object.keys(args).length === 1 && "valeur" in args) {
+      providedArgs = {
+        valeur: providedArgs
+      };
+    }
+    const parsedProvidedArgs = {};
+    for (const name2 in providedArgs) {
+      parsedProvidedArgs[name2] = parse(providedArgs[name2], context);
+    }
+    const parsedInlineMecanism = makeASTTransformer((node) => {
+      if (node.nodeKind !== "reference" || !(node.name in args)) {
+        return;
+      }
+      const argName = node.name;
+      if (argName in parsedProvidedArgs) {
+        return parsedProvidedArgs[argName];
+      }
+      if (argName in parsedDefaultArgs) {
+        return parsedDefaultArgs[argName];
+      }
+      throw new PublicodesError(
+        "SyntaxError",
+        `Il manque la cl\xE9 '${argName} dans le m\xE9canisme ${name}`,
+        { dottedName: argName }
+      );
+    })(parsedBody);
+    parsedInlineMecanism.sourceMap = {
+      mecanismName: name,
+      args: parsedProvidedArgs
+    };
+    return parsedInlineMecanism;
+  }
+  parseInlineMecanism.nom = name;
+  return Object.assign(parseInlineMecanism, "name", {
+    value: `parse${toCamelCase(name)}Inline`
+  });
+}
+function createParseInlinedMecanismWithArray(name, args, body) {
+  function parseInlineMecanism(providedArgs, context) {
+    if (Object.keys(args).length === 1 && "valeur" in args) {
+      providedArgs = {
+        valeur: providedArgs
+      };
+    }
+    const parsedProvidedArgs = {};
+    for (const name2 in providedArgs) {
+      const value = providedArgs[name2];
+      parsedProvidedArgs[name2] = Array.isArray(value) ? value.map((v) => parse(v, context)) : parse(value, context);
+    }
+    const parsedInlineMecanism = parse(body(parsedProvidedArgs), context);
+    parsedInlineMecanism.sourceMap = {
+      mecanismName: name,
+      args: parsedProvidedArgs
+    };
+    return parsedInlineMecanism;
+  }
+  parseInlineMecanism.nom = name;
+  return Object.assign(parseInlineMecanism, "name", {
+    value: `parse${toCamelCase(name)}Inline`
+  });
+}
+function toCamelCase(str) {
+  return str.replace(/(?:^\w|[A-Z]|\b\w)/g, (ltr) => ltr.toUpperCase()).replace(/\s+/g, "");
+}
+
+// src/mecanisms/abattement.ts
+var abattement_default = createParseInlinedMecanism(
+  "abattement",
+  {
+    abattement: {},
+    valeur: {}
+  },
+  {
+    "-": ["valeur", "abattement"],
+    plancher: 0
+  }
+);
+
+// src/mecanisms/applicable.ts
+var applicable_default = createParseInlinedMecanism(
+  "applicable si",
+  {
+    "applicable si": {},
+    valeur: {}
+  },
+  {
+    condition: {
+      si: "applicable si != non",
+      alors: "valeur",
+      sinon: notApplicableNode
+    }
+  }
+);
+
+// src/units.ts
+function parseUnit(string2, getUnitKey = (x) => x) {
+  if (string2.includes("/ ")) {
+    throw new Error(
+      `L'unit\xE9 "${string2}" ne doit pas contenir d'espace apr\xE8s "/"`
+    );
+  }
+  const [a, ...b] = string2.split("/");
+  const splitUnit = (string3) => decomposePower(
+    string3.trim().split(".").filter(Boolean).map((unit2) => getUnitKey(unit2))
+  );
+  const result = {
+    numerators: splitUnit(a),
+    denominators: b.flatMap((u) => splitUnit(u))
+  };
+  return result;
+}
+var lastNumberFromString = /(\d+)(?!.*[A-Za-z])/g;
+function getUnitCounts(baseUnits) {
+  const countUnits = {};
+  baseUnits.forEach((e) => {
+    const powerMatch = e.match(lastNumberFromString);
+    if (powerMatch != null) {
+      const power = powerMatch[0];
+      const primaryUnit = e.split(power)[0];
+      countUnits[primaryUnit] = (countUnits[primaryUnit] ?? 0) + +power;
+    } else {
+      countUnits[e] = (countUnits[e] ?? 0) + 1;
+    }
+  });
+  return countUnits;
+}
+function decomposePower(baseUnits) {
+  const unitCounts = getUnitCounts(baseUnits);
+  return Object.entries(unitCounts).flatMap(
+    ([primaryUnit, power]) => Array(power).fill(primaryUnit)
+  );
+}
+function combinePower(baseUnit) {
+  const unitCounts = getUnitCounts(baseUnit);
+  return Object.entries(unitCounts).map(
+    ([primaryUnit, power]) => power > 1 ? `${primaryUnit}${power}` : primaryUnit
+  );
+}
+var printUnits = (units, count, formatUnit2 = (x) => x) => {
+  return combinePower(units.map((unit2) => formatUnit2(unit2, count))).join(".");
+};
+var plural = 2;
+function serializeUnit(rawUnit, count = plural, formatUnit2 = (x) => x) {
+  if (rawUnit === null || typeof rawUnit !== "object") {
+    return typeof rawUnit === "string" ? formatUnit2(rawUnit, count) : rawUnit;
+  }
+  const unit2 = simplify(rawUnit);
+  const { numerators = [], denominators = [] } = unit2;
+  const n = numerators.length > 0;
+  const d = denominators.length > 0;
+  const string2 = !n && !d ? "" : n && !d ? printUnits(numerators, count, formatUnit2) : !n && d ? `/${printUnits(denominators, 1, formatUnit2)}` : `${printUnits(numerators, plural, formatUnit2)}/${printUnits(
+    denominators,
+    1,
+    formatUnit2
+  )}`;
+  return string2;
+}
+var noUnit = { numerators: [], denominators: [] };
+var inferUnit = (operator, rawUnits) => {
+  if (operator === "/") {
+    if (rawUnits.length !== 2) {
+      throw new PublicodesError(
+        "InternalError",
+        "Infer units of a division with units.length !== 2)",
+        {}
+      );
+    }
+    return inferUnit("*", [
+      rawUnits[0] || noUnit,
+      {
+        numerators: (rawUnits[1] || noUnit).denominators,
+        denominators: (rawUnits[1] || noUnit).numerators
+      }
+    ]);
+  }
+  const units = rawUnits.filter(Boolean);
+  if (units.length <= 1) {
+    return units[0];
+  }
+  if (operator === "*")
+    return simplify({
+      numerators: units.flatMap((u) => u?.numerators ?? []),
+      denominators: units.flatMap((u) => u?.denominators ?? [])
+    });
+  if (operator === "-" || operator === "+") {
+    return rawUnits.find((u) => u);
+  }
+  return void 0;
+};
+var equals = (a, b) => {
+  if (Array.isArray(a) && Array.isArray(b)) {
+    return a.length === b.length && a.every((_, i) => a[i] === b[i]);
+  } else {
+    return a === b;
+  }
+};
+var removeOnce = (element, eqFn = equals) => (list) => {
+  const index = list.findIndex((e) => eqFn(e, element));
+  return list.filter((_, i) => i !== index);
+};
+var simplify = (unit2, eqFn = equals) => {
+  const simplifiedUnit = [...unit2.numerators, ...unit2.denominators].reduce(
+    ({ numerators, denominators }, next) => numerators.find((u) => eqFn(next, u)) && denominators.find((u) => eqFn(next, u)) ? {
+      numerators: removeOnce(next, eqFn)(numerators),
+      denominators: removeOnce(next, eqFn)(denominators)
+    } : { numerators, denominators },
+    unit2
+  );
+  return simplifiedUnit;
+};
+var convertTable = {
+  "mois/an": 12,
+  "jour/an": 365,
+  "jour/mois": 365 / 12,
+  "trimestre/an": 4,
+  "mois/trimestre": 3,
+  "jour/trimestre": 365 / 12 * 3,
+  "\u20AC/k\u20AC": 10 ** 3,
+  "g/kg": 10 ** 3,
+  "mg/g": 10 ** 3,
+  "mg/kg": 10 ** 6,
+  "m/km": 10 ** 3,
+  "cm/m": 10 ** 2,
+  "mm/cm": 10 ** 1,
+  "mm/m": 10 ** 3,
+  "cm/km": 10 ** 5,
+  "mm/km": 10 ** 6
+};
+function singleUnitConversionFactor(from, to) {
+  return convertTable[`${to}/${from}`] || convertTable[`${from}/${to}`] && 1 / convertTable[`${from}/${to}`];
+}
+function unitsConversionFactor(from, to) {
+  let factor = 100 ** // Factor is mutliplied or divided 100 for each '%' in units
+  (to.filter((unit2) => unit2 === "%").length - from.filter((unit2) => unit2 === "%").length);
+  [factor] = from.reduce(
+    ([value, toUnits], fromUnit) => {
+      const index = toUnits.findIndex(
+        (toUnit) => !!singleUnitConversionFactor(fromUnit, toUnit)
+      );
+      const factor2 = singleUnitConversionFactor(fromUnit, toUnits[index]) || 1;
+      return [
+        value * factor2,
+        [...toUnits.slice(0, index + 1), ...toUnits.slice(index + 1)]
+      ];
+    },
+    [factor, to]
+  );
+  return factor;
+}
+var equivalentTable = {
+  "kW.h": "kWh",
+  "mn/h": "noeud"
+};
+function areEquivalentSerializedUnit(serializedFrom, serializedTo) {
+  if (!serializedFrom || !serializedTo) return false;
+  return serializedFrom === serializedTo || serializedFrom === equivalentTable[serializedTo] || serializedTo === equivalentTable[serializedFrom];
+}
+var unitConversionsCache = /* @__PURE__ */ new WeakMap();
+function getUnitConversion(from, to) {
+  const [fromSimplified, factorTo] = simplifyUnitWithValue(from);
+  const [toSimplified, factorFrom] = simplifyUnitWithValue(to || noUnit);
+  return {
+    factorTo,
+    factorFrom,
+    numeratorsFactor: unitsConversionFactor(
+      fromSimplified.numerators,
+      toSimplified.numerators
+    ),
+    denominatorsFactor: unitsConversionFactor(
+      toSimplified.denominators,
+      fromSimplified.denominators
+    )
+  };
+}
+function convertUnit(from, to, value) {
+  let conversion = from && to && unitConversionsCache.get(from)?.get(to);
+  if (!conversion) {
+    const serializedFrom = serializeUnit(from);
+    const serializedTo = serializeUnit(to);
+    if (!areEquivalentSerializedUnit(serializedFrom, serializedTo) && !areUnitConvertible(from, to)) {
+      throw new PublicodesError(
+        "EngineError",
+        `Impossible de convertir l'unit\xE9 '${serializedFrom}' en '${serializedTo}'`,
+        {}
+      );
+    }
+    if (!value) {
+      return value;
+    }
+    if (from === void 0) {
+      return value;
+    }
+    conversion = getUnitConversion(from, to);
+    if (to) {
+      let fromCache = unitConversionsCache.get(from);
+      if (!fromCache) {
+        fromCache = /* @__PURE__ */ new WeakMap();
+        unitConversionsCache.set(from, fromCache);
+      }
+      fromCache.set(to, conversion);
+    }
+  } else if (!value) {
+    return value;
+  }
+  return round(
+    value * conversion.factorTo / conversion.factorFrom * conversion.numeratorsFactor * conversion.denominatorsFactor
+  );
+}
+var convertibleUnitClasses = unitClasses(convertTable);
+function unitClasses(convertTable2) {
+  return Object.keys(convertTable2).reduce(
+    (classes, ratio) => {
+      const [a, b] = ratio.split("/");
+      const ia = classes.findIndex((units) => units.has(a));
+      const ib = classes.findIndex((units) => units.has(b));
+      if (ia > -1 && ib > -1 && ia !== ib) {
+        throw new PublicodesError("EngineError", `Invalid ratio ${ratio}`, {});
+      } else if (ia === -1 && ib === -1) {
+        classes.push(/* @__PURE__ */ new Set([a, b]));
+      } else if (ia > -1) {
+        classes[ia].add(b);
+      } else if (ib > -1) {
+        classes[ib].add(a);
+      }
+      return classes;
+    },
+    []
+  );
+}
+function areSameClass(a, b) {
+  return a === b || convertibleUnitClasses.some(
+    (unitsClass) => unitsClass.has(a) && unitsClass.has(b)
+  );
+}
+function round(value) {
+  return +value.toFixed(16);
+}
+function simplifyUnit(unit2) {
+  const { numerators, denominators } = simplify(unit2, areSameClass);
+  if (numerators.length && numerators.every((symb) => symb === "%")) {
+    return { numerators: ["%"], denominators };
+  }
+  return removePercentages({ numerators, denominators });
+}
+function simplifyUnitWithValue(unit2, value = 1) {
+  const factor = unitsConversionFactor(unit2.numerators, unit2.denominators);
+  return [
+    simplify(removePercentages(unit2), areSameClass),
+    value ? round(value * factor) : value
+  ];
+}
+var removePercentages = (unit2) => ({
+  numerators: unit2.numerators.filter((e) => e !== "%"),
+  denominators: unit2.denominators.filter((e) => e !== "%")
+});
+function areUnitConvertible(a, b) {
+  if (a == null || b == null) {
+    return true;
+  }
+  const countByUnitClass = (units) => units.reduce((counters, unit2) => {
+    const classIndex = convertibleUnitClasses.findIndex(
+      (unitClass) => unitClass.has(unit2)
+    );
+    const key = classIndex === -1 ? unit2 : "" + classIndex;
+    return { ...counters, [key]: 1 + (counters[key] ?? 0) };
+  }, {});
+  const [numA, denomA, numB, denomB] = [
+    a.numerators,
+    a.denominators,
+    b.numerators,
+    b.denominators
+  ].map(countByUnitClass);
+  const uniq = (arr) => [...new Set(arr)];
+  const unitClasses2 = [numA, denomA, numB, denomB].map(Object.keys).flat();
+  return uniq(unitClasses2).every(
+    (unitClass) => (numA[unitClass] || 0) - (denomA[unitClass] || 0) === (numB[unitClass] || 0) - (denomB[unitClass] || 0) || unitClass === "%"
+  );
+}
+
+// src/mecanisms/arrondi.ts
+function roundWithPrecision(n, fractionDigits) {
+  return Math.round((n + Number.EPSILON) * 10 ** fractionDigits) / 10 ** fractionDigits;
+}
+var evaluate = function(node) {
+  const valeur = simplifyNodeUnit(this.evaluateNode(node.explanation.valeur));
+  const nodeValue = valeur.nodeValue;
+  let arrondi = node.explanation.arrondi;
+  if (nodeValue !== false) {
+    arrondi = this.evaluateNode(arrondi);
+    if (typeof arrondi.nodeValue === "number" && !serializeUnit(arrondi.unit)?.match(/décimales?/)) {
+      throw new PublicodesError(
+        "EvaluationError",
+        `L'unit\xE9 ${serializeUnit(
+          arrondi.unit
+        )} de l'arrondi est inconnu. Vous devez utiliser l'unit\xE9 \u201Cd\xE9cimales\u201D`,
+        { dottedName: this.cache._meta.evaluationRuleStack[0] }
+      );
+    }
+  }
+  return {
+    ...node,
+    nodeValue: typeof valeur.nodeValue !== "number" || !("nodeValue" in arrondi) ? valeur.nodeValue : typeof arrondi.nodeValue === "number" ? roundWithPrecision(valeur.nodeValue, arrondi.nodeValue) : arrondi.nodeValue === true ? roundWithPrecision(valeur.nodeValue, 0) : arrondi.nodeValue === void 0 ? void 0 : valeur.nodeValue,
+    explanation: { valeur, arrondi },
+    missingVariables: mergeAllMissing([valeur, arrondi]),
+    unit: valeur.unit
+  };
+};
+function parseArrondi(v, context) {
+  const explanation = {
+    valeur: parse(v.valeur, context),
+    arrondi: parse(v.arrondi, context)
+  };
+  return {
+    explanation,
+    nodeKind: parseArrondi.nom
+  };
+}
+parseArrondi.nom = "arrondi";
+registerEvaluationFunction(parseArrondi.nom, evaluate);
+
+// src/mecanisms/logarithme.ts
+function parseLogarithm(v, context) {
+  const explanation = parse(v, context);
+  return {
+    explanation,
+    nodeKind: "logarithme"
+  };
+}
+var evaluate2 = function(node) {
+  const value = simplifyNodeUnit(this.evaluateNode(node.explanation));
+  let y;
+  if (value.nodeValue === null || value.nodeValue === void 0) {
+    y = value.nodeValue;
+  } else if (typeof value.nodeValue === "number") {
+    y = Math.log(value.nodeValue);
+  } else {
+    throw new PublicodesError(
+      "EvaluationError",
+      `Impossible de calculer le logarithme de ${value.nodeValue}`,
+      {
+        dottedName: this.cache._meta.evaluationRuleStack[0]
+      }
+    );
+  }
+  return {
+    ...node,
+    nodeValue: y,
+    missingVariables: value.missingVariables,
+    explanation: value
+  };
+};
+registerEvaluationFunction("logarithme", evaluate2);
+
+// src/nodeUnits.ts
+function simplifyNodeUnit(node) {
+  if (!node.unit) {
+    return node;
+  }
+  const unit2 = simplifyUnit(node.unit);
+  return convertNodeToUnit(unit2, node);
+}
+function convertNodeToUnit(to, node) {
+  return {
+    ...node,
+    nodeValue: node.unit && typeof node.nodeValue === "number" ? convertUnit(node.unit, to, node.nodeValue) : node.nodeValue,
+    unit: to
+  };
+}
+
+// src/engine/isAValidOption.ts
+function isAValidOption(engine, possibilities, value) {
+  if (value.nodeValue === void 0 || value.nodeValue === null) {
+    return true;
+  }
+  switch (possibilities.type) {
+    case "number":
+      return possibilities.explanation.some((possibility) => {
+        if ("unit" in possibility) {
+          return convertNodeToUnit(possibility.unit, value).nodeValue === possibility.nodeValue;
+        }
+        return possibility.nodeValue === value.nodeValue;
+      });
+    case "string":
+      return possibilities.explanation.some(
+        (n) => n.publicodesValue === `'${value.nodeValue}'`
+      );
+    case "reference": {
+      const evaluatedPossibilit\u00E9s = engine.evaluateNode(possibilities);
+      return evaluatedPossibilit\u00E9s.explanation.some(
+        (n) => n.publicodesValue === `'${value.nodeValue}'` && n.notApplicable.nodeValue !== true
+      );
+    }
+  }
+}
+
+// src/format.ts
+var numberFormatter = ({
+  style,
+  maximumFractionDigits = 2,
+  minimumFractionDigits = 0,
+  language
+}) => (value) => {
+  const adaptedMinimumFractionDigits = style === "currency" && maximumFractionDigits >= 2 && minimumFractionDigits === 0 && !Number.isInteger(value) ? 2 : minimumFractionDigits;
+  return Intl.NumberFormat(language, {
+    style,
+    currency: "EUR",
+    maximumFractionDigits,
+    minimumFractionDigits: adaptedMinimumFractionDigits
+  }).format(value);
+};
+function formatNumber({
+  maximumFractionDigits,
+  minimumFractionDigits,
+  language,
+  formatUnit: formatUnit2,
+  unit: unit2,
+  nodeValue
+}) {
+  if (typeof nodeValue !== "number") {
+    return nodeValue;
+  }
+  const serializedUnit = unit2 ? serializeUnit(unit2, nodeValue, formatUnit2) : void 0;
+  switch (serializedUnit) {
+    case "\u20AC":
+      return numberFormatter({
+        style: "currency",
+        maximumFractionDigits,
+        minimumFractionDigits,
+        language
+      })(nodeValue);
+    case "%":
+      return numberFormatter({
+        style: "percent",
+        maximumFractionDigits,
+        language
+      })(nodeValue / 100);
+    default:
+      return numberFormatter({
+        style: "decimal",
+        minimumFractionDigits,
+        maximumFractionDigits,
+        language
+      })(nodeValue) + (typeof serializedUnit === "string" ? `\xA0${serializedUnit}` : "");
+  }
+}
+function capitalise0(name) {
+  return name && name[0].toUpperCase() + name.slice(1);
+}
+var booleanTranslations = {
+  fr: { true: "oui", false: "non" },
+  en: { true: "yes", false: "no" }
+};
+function formatValue(value, {
+  language = "fr",
+  displayedUnit,
+  formatUnit: formatUnit2,
+  precision = 2
+} = {}) {
+  let nodeValue = typeof value === "number" || typeof value === "undefined" || value === null ? value : value.nodeValue;
+  if (typeof nodeValue === "number" && Number.isNaN(nodeValue)) {
+    return "Erreur dans le calcul du nombre";
+  }
+  if (nodeValue === void 0) {
+    return "Pas encore d\xE9fini";
+  }
+  if (nodeValue === null) {
+    return "Non applicable";
+  }
+  if (typeof nodeValue === "string") {
+    return nodeValue.replace("\\n", "\n");
+  }
+  if (typeof nodeValue === "boolean")
+    return booleanTranslations[language][nodeValue];
+  if (typeof nodeValue === "number") {
+    let unit2 = typeof value === "number" || typeof value === "undefined" || !("unit" in value) ? void 0 : value.unit;
+    if (unit2) {
+      const simplifiedUnit = simplifyUnit(unit2);
+      nodeValue = convertUnit(unit2, simplifiedUnit, nodeValue);
+      unit2 = simplifiedUnit;
+    }
+    return formatNumber({
+      minimumFractionDigits: 0,
+      maximumFractionDigits: precision,
+      language,
+      formatUnit: formatUnit2,
+      nodeValue,
+      unit: displayedUnit ?? unit2
+    }).trim();
+  }
+  return void 0;
+}
+
+// src/mecanisms/est-non-applicable.ts
+function parseEstNonApplicable(v, context) {
+  const explanation = parse(v, context);
+  return {
+    explanation,
+    nodeKind: "est non applicable"
+  };
+}
+parseEstNonApplicable.nom = "est non applicable";
+var isNotApplicable = (node) => {
+  return {
+    nodeKind: "est non applicable",
+    explanation: node
+  };
+};
+var evaluateIsNotApplicable = function(node) {
+  const valeur = node.explanation;
+  if (this.context.nodesTypes.get(valeur)?.isNullable === false && valeur.nodeKind !== "rule" && valeur.nodeKind !== "reference") {
+    return { ...node, nodeValue: false, missingVariables: {} };
+  }
+  if (this.cache.nodes.has(valeur) && this.cache.nodes.get(valeur) !== void 0) {
+    return {
+      ...node,
+      nodeValue: this.cache.nodes.get(valeur)?.nodeValue === null,
+      missingVariables: this.cache.nodes.get(valeur)?.missingVariables ?? {}
+    };
+  }
+  switch (valeur.nodeKind) {
+    case "rule": {
+      const { ruleDisabledByItsParent, parentMissingVariables } = evaluateDisablingParent(this, valeur);
+      if (ruleDisabledByItsParent) {
+        return {
+          ...node,
+          nodeValue: true,
+          missingVariables: parentMissingVariables
+        };
+      }
+      const isNotApplicableEvaluation = this.evaluateNode(
+        isNotApplicable(valeur.explanation.valeur)
+      );
+      const missingVariables = mergeMissing(
+        parentMissingVariables,
+        isNotApplicableEvaluation.missingVariables
+      );
+      if (isNotApplicableEvaluation.nodeValue === false && this.context.nodesTypes.get(
+        this.context.parsedRules[`${valeur.dottedName} . $SITUATION`]
+      )?.isNullable && !Object.keys(isNotApplicableEvaluation.missingVariables).length) {
+        missingVariables[valeur.dottedName] = 1;
+      }
+      return {
+        ...node,
+        nodeValue: isNotApplicableEvaluation.nodeValue,
+        missingVariables
+      };
+    }
+    case "reference":
+      return {
+        ...this.evaluateNode(
+          isNotApplicable(this.context.parsedRules[valeur.dottedName])
+        ),
+        ...node
+      };
+    case "condition":
+      return {
+        ...this.evaluateNode({
+          ...valeur,
+          explanation: {
+            si: valeur.explanation.si,
+            alors: isNotApplicable(valeur.explanation.alors),
+            sinon: isNotApplicable(valeur.explanation.sinon)
+          }
+        }),
+        ...node
+      };
+  }
+  const evaluatedValeur = this.evaluateNode(valeur);
+  return {
+    ...node,
+    nodeValue: evaluatedValeur.nodeValue === void 0 ? void 0 : evaluatedValeur.nodeValue === null,
+    missingVariables: evaluatedValeur.missingVariables
+  };
+};
+registerEvaluationFunction("est non applicable", evaluateIsNotApplicable);
+
+// src/parsePossibilité.ts
+function parsePossibilit\u00E9(possibility, avec, context) {
+  if (typeof possibility === "object") {
+    if (Object.keys(possibility).length !== 1) {
+      throw new PublicodesError(
+        "SyntaxError",
+        `Il ne peut y avoir qu'une seule d\xE9finition de r\xE8gle par possibilit\xE9.`,
+        { dottedName: context.dottedName }
+      );
+    }
+    const [key, value] = Object.entries(possibility)[0];
+    if (key in avec) {
+      throw new PublicodesError(
+        "SyntaxError",
+        `La r\xE8gle "${key}" est d\xE9j\xE0 d\xE9finie`,
+        { dottedName: context.dottedName }
+      );
+    }
+    avec[key] = value;
+    possibility = key;
+  }
+  const node = parse(possibility, context);
+  if (node.nodeKind !== "constant" && node.nodeKind !== "reference") {
+    throw new PublicodesError(
+      "SyntaxError",
+      `"${possibility}" n'est pas une constante ou une r\xE9f\xE9rence.
+Les choix possibles doivent \xEAtre des constantes ou des r\xE9f\xE9rences.`,
+      context
+    );
+  }
+  if (node.nodeKind === "reference") {
+    return {
+      ...node,
+      type: "reference",
+      notApplicable: context.flag?.filterNotApplicablePossibilities ? parseEstNonApplicable(weakCopyObj(node), context) : falseNode,
+      nodeValue: node.name,
+      publicodesValue: `'${node.name}'`
+    };
+  }
+  if (node.type !== "string" && node.type !== "number") {
+    throw new PublicodesError(
+      "SyntaxError",
+      `Les choix possibles doivent \xEAtre des nombres ou des cha\xEEnes de caract\xE8res.`,
+      context
+    );
+  }
+  return {
+    ...node,
+    type: node.type,
+    notApplicable: falseNode,
+    publicodesValue: node.type === "string" ? `'${node.nodeValue}'` : node.rawNode,
+    nodeValue: node.nodeValue,
+    ..."unit" in node && { unit: node.unit }
+  };
+}
+var falseNode = {
+  nodeKind: "constant",
+  type: "boolean",
+  nodeValue: false
+};
+
+// src/mecanisms/unePossibilité.ts
+function parseUnePossibilit\u00E9(rawRule, context, avec) {
+  let possibilit\u00E9s = false;
+  let choixObligatoire;
+  if (rawRule.valeur && rawRule.valeur["une possibilit\xE9"]) {
+    possibilit\u00E9s = rawRule.valeur["une possibilit\xE9"];
+    warning(
+      context,
+      `La cl\xE9 'une possibilit\xE9' \xE0 l'int\xE9rieur de la cl\xE9 'valeur' est d\xE9pr\xE9ci\xE9e, veuillez la d\xE9placer
+au niveau sup\xE9rieur.`,
+      "deprecatedSyntax"
+    );
+    delete rawRule.valeur["une possibilit\xE9"];
+  }
+  if (rawRule.formule?.["une possibilit\xE9"]) {
+    possibilit\u00E9s = rawRule.formule["une possibilit\xE9"];
+    warning(
+      context,
+      `La cl\xE9 'une possibilit\xE9' \xE0 l'int\xE9rieur de la cl\xE9 'formule' est d\xE9pr\xE9ci\xE9e, veuillez la d\xE9placer au niveau sup\xE9rieur.`,
+      "deprecatedSyntax"
+    );
+    delete rawRule.formule["une possibilit\xE9"];
+  }
+  if ("une possibilit\xE9" in rawRule) {
+    if (!rawRule["une possibilit\xE9"]) {
+      throw new PublicodesError(
+        "SyntaxError",
+        `La cl\xE9 'une possibilit\xE9' ne peut pas \xEAtre vide`,
+        context
+      );
+    }
+    possibilit\u00E9s = rawRule["une possibilit\xE9"];
+  }
+  if (!possibilit\u00E9s) {
+    return null;
+  }
+  if ("possibilit\xE9s" in possibilit\u00E9s) {
+    if (possibilit\u00E9s["choix obligatoire"]) {
+      warning(
+        context,
+        `Les cl\xE9s 'choix obligatoire' et 'possibilit\xE9s' \xE0 l'int\xE9rieur de 'une possibilit\xE9' sont d\xE9pr\xE9ci\xE9es.
+
+D\xE9placez les possibilit\xE9s directement \xE0 la racine de 'une possibilit\xE9' .${possibilit\u00E9s["choix obligatoire"] === "non" ? `Pour ajouter un choix \xAB aucun \xBB, \xAB non applicable \xBB ou \xAB autre \xBB \xE0 la liste des possibilit\xE9, cr\xE9er explicitement une r\xE8gle d\xE9di\xE9e. Par exemple :
+
+\`une possibilit\xE9: [${possibilit\u00E9s.possibilit\u00E9s.join(", ")}, aucun]\`
+` : ""}`,
+        "deprecatedSyntax"
+      );
+      choixObligatoire = possibilit\u00E9s["choix obligatoire"];
+    } else {
+      warning(
+        context,
+        `La cl\xE9 'possibilit\xE9s' \xE0 l'int\xE9rieur de 'une possibilit\xE9' est d\xE9pr\xE9ci\xE9e.
+
+D\xE9placez les possibilit\xE9s directement \xE0 la racine de 'une possibilit\xE9'
+`,
+        "deprecatedSyntax"
+      );
+    }
+    possibilit\u00E9s = possibilit\u00E9s["possibilit\xE9s"];
+  }
+  if (!possibilit\u00E9s) {
+    return null;
+  }
+  if (!possibilit\u00E9s.length) {
+    throw new PublicodesError(
+      "SyntaxError",
+      `La cl\xE9 'une possibilit\xE9' doit \xEAtre un tableau contenant au moins un \xE9l\xE9ment`,
+      context
+    );
+  }
+  const node = parsePossibilit\u00E9s(possibilit\u00E9s, avec, context);
+  if (choixObligatoire) {
+    node["choix obligatoire"] = choixObligatoire;
+  }
+  let values;
+  if (node.type === "number") {
+    values = node.explanation.map(
+      (currentNode) => convertUnit(currentNode.unit, node.unit, currentNode.nodeValue)
+    );
+  } else {
+    values = node.explanation.map((n) => n.publicodesValue);
+  }
+  if (new Set(values).size !== values.length) {
+    const doublons = values.map(
+      (v, i, a) => a.indexOf(v) !== i ? node.explanation[i].publicodesValue : null
+    ).filter(Boolean);
+    throw new PublicodesError(
+      "SyntaxError",
+      `Il ne doit pas y avoir de doublons parmi les possibilit\xE9s.
+Les valeurs suivantes sont en double : ${doublons.join(", ")}.`,
+      context
+    );
+  }
+  return node;
+}
+function parsePossibilit\u00E9s(possibilities, avec, context) {
+  let referenceNode;
+  const explanation = possibilities.map((possibility) => {
+    const node = parsePossibilit\u00E9(possibility, avec, context);
+    referenceNode ??= node;
+    if (node.type !== referenceNode.type) {
+      throw new PublicodesError(
+        "SyntaxError",
+        `Les possibilit\xE9s doivent \xEAtre toutes du m\xEAme type.
+${referenceNode.publicodesValue} et ${node.publicodesValue} ne sont pas du m\xEAme type.`,
+        context
+      );
+    }
+    if (referenceNode.type === "number" && node.type === "number" && referenceNode.unit) {
+      try {
+        convertUnit(node.unit, referenceNode.unit, 0);
+      } catch (e) {
+        throw new PublicodesError(
+          "SyntaxError",
+          `Les possibilit\xE9s doivent \xEAtre toutes dans la m\xEAme classe d'unit\xE9.
+
+          ${serializeUnit(node.unit)} n'est pas convertible en ${serializeUnit(
+            referenceNode.unit
+          )}.`,
+          context
+        );
+      }
+      referenceNode = node;
+    }
+    return node;
+  });
+  referenceNode ??= explanation[0];
+  return {
+    nodeKind: "une possibilit\xE9",
+    ..."unit" in referenceNode ? { unit: referenceNode.unit } : {},
+    type: referenceNode.type,
+    explanation
+  };
+}
+registerEvaluationFunction(
+  "une possibilit\xE9",
+  function evaluate3(node) {
+    const evalNode = weakCopyObj(node);
+    if (node.type !== "reference") {
+      evalNode.missingVariables = {};
+      evalNode.nodeValue = void 0;
+      return evalNode;
+    }
+    const explanation = node.explanation.map((n) => {
+      const notApplicable = this.evaluateNode(n.notApplicable);
+      return {
+        ...n,
+        notApplicable,
+        missingVariables: notApplicable.missingVariables
+      };
+    });
+    evalNode.explanation = explanation;
+    evalNode.missingVariables = mergeAllMissing(
+      explanation.map((n) => n.notApplicable)
+    );
+    const applicableValues = explanation.filter(
+      (n) => n.notApplicable.nodeValue !== true
+    );
+    if (applicableValues.length === 0) {
+      evalNode.nodeValue = null;
+      return evalNode;
+    }
+    if (applicableValues.length === 1) {
+      evalNode.nodeValue = applicableValues[0].nodeValue;
+      return evalNode;
+    }
+    evalNode.nodeValue = void 0;
+    return evalNode;
+  }
+);
+
+// src/ruleUtils.ts
+var ruleUtils_exports = {};
+__export(ruleUtils_exports, {
+  contextNameToDottedName: () => contextNameToDottedName,
+  cyclicDependencies: () => cyclicDependencies,
+  decodeRuleName: () => decodeRuleName,
+  disambiguateReference: () => disambiguateReference,
+  disambiguateReferenceNode: () => disambiguateReferenceNode,
+  encodeRuleName: () => encodeRuleName,
+  findCommonAncestor: () => findCommonAncestor,
+  getChildrenRules: () => getChildrenRules,
+  isAccessible: () => isAccessible,
+  isExperimental: () => isExperimental,
+  nameLeaf: () => nameLeaf,
+  ruleParent: () => ruleParent,
+  ruleParents: () => ruleParents,
+  ruleWithDedicatedDocumentationPage: () => ruleWithDedicatedDocumentationPage,
+  updateReferencesMapsFromReferenceNode: () => updateReferencesMapsFromReferenceNode
+});
+
+// src/AST/findCycles.ts
+function has(obj, key) {
+  return obj != null && Object.prototype.hasOwnProperty.call(obj, key);
+}
+function constant(value) {
+  return function() {
+    return value;
+  };
+}
+var DEFAULT_EDGE_NAME = "\0";
+var EDGE_KEY_DELIM = "";
+var incrementOrInitEntry = (map, k) => {
+  if (map[k]) {
+    map[k]++;
+  } else {
+    map[k] = 1;
+  }
+};
+var decrementOrRemoveEntry = (map, k) => {
+  if (!--map[k]) {
+    delete map[k];
+  }
+};
+var edgeArgsToId = (isDirected, v_, w_, name) => {
+  let v = "" + v_;
+  let w = "" + w_;
+  if (!isDirected && v > w) {
+    const tmp = v;
+    v = w;
+    w = tmp;
+  }
+  return v + EDGE_KEY_DELIM + w + EDGE_KEY_DELIM + (name === void 0 ? DEFAULT_EDGE_NAME : name);
+};
+var edgeArgsToObj = (isDirected, v_, w_, name) => {
+  let v = "" + v_;
+  let w = "" + w_;
+  if (!isDirected && v > w) {
+    const tmp = v;
+    v = w;
+    w = tmp;
+  }
+  const edgeObj = { v, w };
+  if (name) {
+    edgeObj.name = name;
+  }
+  return edgeObj;
+};
+var edgeObjToId = (isDirected, edgeObj) => {
+  return edgeArgsToId(isDirected, edgeObj.v, edgeObj.w, edgeObj.name);
+};
+var Graph = class {
+  _nodeCount = 0;
+  _edgeCount = 0;
+  _isDirected;
+  _label;
+  _defaultNodeLabelFn;
+  _defaultEdgeLabelFn;
+  _nodes;
+  _in;
+  _preds;
+  _out;
+  _sucs;
+  _edgeObjs;
+  _edgeLabels;
+  constructor(opts = {}) {
+    this._isDirected = has(opts, "directed") ? opts.directed : true;
+    this._label = void 0;
+    this._defaultNodeLabelFn = constant(void 0);
+    this._defaultEdgeLabelFn = constant(void 0);
+    this._nodes = {};
+    this._in = {};
+    this._preds = {};
+    this._out = {};
+    this._sucs = {};
+    this._edgeObjs = {};
+    this._edgeLabels = {};
+  }
+  /* === Graph functions ========= */
+  isDirected() {
+    return this._isDirected;
+  }
+  setGraph(label) {
+    this._label = label;
+    return this;
+  }
+  graph() {
+    return this._label;
+  }
+  /* === Node functions ========== */
+  nodeCount() {
+    return this._nodeCount;
+  }
+  nodes() {
+    return Object.keys(this._nodes);
+  }
+  setNode(v, value = void 0) {
+    if (has(this._nodes, v)) {
+      if (arguments.length > 1) {
+        this._nodes[v] = value;
+      }
+      return this;
+    }
+    this._nodes[v] = arguments.length > 1 ? value : this._defaultNodeLabelFn(v);
+    this._in[v] = {};
+    this._preds[v] = {};
+    this._out[v] = {};
+    this._sucs[v] = {};
+    ++this._nodeCount;
+    return this;
+  }
+  setNodes(vs, value) {
+    vs.forEach((v) => {
+      if (value !== void 0) {
+        this.setNode(v, value);
+      } else {
+        this.setNode(v);
+      }
+    });
+    return this;
+  }
+  node(v) {
+    return this._nodes[v];
+  }
+  hasNode(v) {
+    return has(this._nodes, v);
+  }
+  successors(v) {
+    const sucsV = this._sucs[v];
+    if (sucsV) {
+      return Object.keys(sucsV);
+    }
+  }
+  /* === Edge functions ========== */
+  edgeCount() {
+    return this._edgeCount;
+  }
+  edges() {
+    return Object.values(this._edgeObjs);
+  }
+  setEdge(v, w, value = void 0, name = void 0) {
+    v = "" + v;
+    w = "" + w;
+    const e = edgeArgsToId(this._isDirected, v, w, name);
+    if (has(this._edgeLabels, e)) {
+      if (value !== void 0) {
+        this._edgeLabels[e] = value;
+      }
+      return this;
+    }
+    this.setNode(v);
+    this.setNode(w);
+    this._edgeLabels[e] = value !== void 0 ? value : this._defaultEdgeLabelFn(v, w, name);
+    const edgeObj = edgeArgsToObj(this._isDirected, v, w, name);
+    v = edgeObj.v;
+    w = edgeObj.w;
+    Object.freeze(edgeObj);
+    this._edgeObjs[e] = edgeObj;
+    incrementOrInitEntry(this._preds[w], v);
+    incrementOrInitEntry(this._sucs[v], w);
+    this._in[w][e] = edgeObj;
+    this._out[v][e] = edgeObj;
+    this._edgeCount++;
+    return this;
+  }
+  edge(v, w, name) {
+    const e = arguments.length === 1 ? edgeObjToId(this._isDirected, arguments[0]) : edgeArgsToId(this._isDirected, v, w, name);
+    return this._edgeLabels[e];
+  }
+  hasEdge(v, w, name) {
+    const e = arguments.length === 1 ? edgeObjToId(this._isDirected, arguments[0]) : edgeArgsToId(this._isDirected, v, w, name);
+    return has(this._edgeLabels, e);
+  }
+  removeEdge(v, w, name) {
+    const e = arguments.length === 1 ? edgeObjToId(this._isDirected, arguments[0]) : edgeArgsToId(this._isDirected, v, w, name);
+    const edge = this._edgeObjs[e];
+    if (edge) {
+      v = edge.v;
+      w = edge.w;
+      delete this._edgeLabels[e];
+      delete this._edgeObjs[e];
+      decrementOrRemoveEntry(this._preds[w], v);
+      decrementOrRemoveEntry(this._sucs[v], w);
+      delete this._in[w][e];
+      delete this._out[v][e];
+      this._edgeCount--;
+    }
+    return this;
+  }
+  outEdges(v, w = void 0) {
+    const outV = this._out[v];
+    if (outV) {
+      const edges = Object.values(outV);
+      if (w === void 0) {
+        return edges;
+      }
+      return edges.filter(function(edge) {
+        return edge.w === w;
+      });
+    }
+  }
+};
+function tarjan(graph) {
+  let index = 0;
+  const stack = [];
+  const visited = {};
+  const results = [];
+  function dfs(v) {
+    const entry = visited[v] = {
+      onStack: true,
+      lowlink: index,
+      index: index++
+    };
+    stack.push(v);
+    graph.successors(v).forEach(function(w) {
+      if (!Object.prototype.hasOwnProperty.call(visited, w)) {
+        dfs(w);
+        entry.lowlink = Math.min(entry.lowlink, visited[w].lowlink);
+      } else if (visited[w].onStack) {
+        entry.lowlink = Math.min(entry.lowlink, visited[w].index);
+      }
+    });
+    if (entry.lowlink === entry.index) {
+      const cmpt = [];
+      let w;
+      do {
+        w = stack.pop();
+        visited[w].onStack = false;
+        cmpt.push(w);
+      } while (v !== w);
+      results.push(cmpt);
+    }
+  }
+  graph.nodes().forEach(function(v) {
+    if (!Object.prototype.hasOwnProperty.call(visited, v)) {
+      dfs(v);
+    }
+  });
+  return results;
+}
+function findCycles(graph) {
+  return tarjan(graph).filter(function(cmpt) {
+    return cmpt.length > 1 || cmpt.length === 1 && graph.hasEdge(cmpt[0], cmpt[0]);
+  });
+}
+
+// src/AST/graph.ts
+function buildDependenciesGraph(rulesDeps) {
+  const g = new Graph();
+  [...rulesDeps.entries()].forEach(([ruleDottedName, dependencies]) => {
+    dependencies.forEach((depDottedName) => {
+      g.setEdge(ruleDottedName, depDottedName);
+    });
+  });
+  return g;
+}
+function squashCycle(rulesDependenciesObject, cycle) {
+  function* loopFrom(i) {
+    let j = i;
+    while (true) {
+      yield cycle[j++ % cycle.length];
+    }
+  }
+  const smallCycleStartingAt = [];
+  for (let i = 0; i < cycle.length; i++) {
+    const smallCycle = [];
+    let previousVertex = void 0;
+    for (const vertex of loopFrom(i)) {
+      if (previousVertex === void 0) {
+        smallCycle.push(vertex);
+        previousVertex = vertex;
+      } else if (rulesDependenciesObject.get(previousVertex)?.has(vertex)) {
+        if (smallCycle.includes(vertex)) {
+          smallCycle.splice(0, smallCycle.lastIndexOf(vertex));
+          break;
+        }
+        smallCycle.push(vertex);
+        previousVertex = vertex;
+      }
+    }
+    smallCycleStartingAt.push(smallCycle);
+  }
+  const smallest = smallCycleStartingAt.reduce(
+    (minCycle, someCycle) => someCycle.length > minCycle.length ? minCycle : someCycle
+  );
+  return smallest;
+}
+function cyclicDependencies(rawRules) {
+  const { referencesMaps } = parsePublicodes(rawRules);
+  const dependenciesGraph = buildDependenciesGraph(referencesMaps.referencesIn);
+  const cycles = findCycles(dependenciesGraph);
+  const reversedCycles = cycles.map((c) => c.reverse());
+  const smallCycles = reversedCycles.map(
+    (cycle) => squashCycle(referencesMaps.referencesIn, cycle)
+  );
+  const printableStronglyConnectedComponents = reversedCycles.map(
+    (c, i) => printInDotFormat(dependenciesGraph, c, smallCycles[i])
+  );
+  return [smallCycles, printableStronglyConnectedComponents];
+}
+var edgeIsInCycle = (cycle, v, w) => {
+  for (let i = 0; i < cycle.length + 1; i++) {
+    if (v === cycle[i] && w === cycle[(i + 1) % cycle.length]) return true;
+  }
+  return false;
+};
+function printInDotFormat(dependenciesGraph, cycle, subCycleToHighlight) {
+  const edgesSet = /* @__PURE__ */ new Set();
+  cycle.forEach((vertex) => {
+    dependenciesGraph.outEdges(vertex).filter(({ w }) => cycle.includes(w)).forEach(({ v, w }) => {
+      edgesSet.add(
+        `"${v}" -> "${w}"` + (edgeIsInCycle(subCycleToHighlight, v, w) ? " [color=red]" : "")
+      );
+    });
+  });
+  return `digraph Cycle {
+  ${[...edgesSet].join(";\n	")};
+}`;
+}
+
+// src/ruleUtils.ts
+var splitName = (str) => str.split(" . ");
+var joinName = (strs) => strs.join(" . ");
+var nameLeaf = (dottedName) => splitName(dottedName).slice(-1)?.[0];
+var encodeRuleName = (dottedName) => dottedName?.replace(/\s\.\s/g, "/").replace(/-/g, "\u2011").replace(/\s/g, "-");
+var decodeRuleName = (dottedName) => dottedName.replace(/\//g, " . ").replace(/-/g, " ").replace(/\u2011/g, "-");
+var contextNameToDottedName = (contextName) => contextName.endsWith("$SITUATION") ? ruleParent(contextName) : contextName;
+var ruleParent = (dottedName) => joinName(splitName(dottedName).slice(0, -1));
+function ruleParents(dottedName) {
+  return splitName(dottedName).slice(0, -1).map((_, i, arr) => joinName(arr.slice(0, i + 1))).reverse();
+}
+var getChildrenRules = (parsedRules, dottedName) => {
+  const childrenRules = Object.keys(parsedRules).filter(
+    (ruleDottedName) => ruleDottedName.startsWith(dottedName) && splitName(ruleDottedName).length === splitName(dottedName).length + 1
+  );
+  return childrenRules;
+};
+function findCommonAncestor(dottedName1, dottedName2) {
+  const splitDottedName1 = splitName(dottedName1);
+  const splitDottedName2 = splitName(dottedName2);
+  const index = splitDottedName1.findIndex(
+    (value, i) => splitDottedName2[i] !== value
+  );
+  return index === -1 ? dottedName1 : joinName(splitDottedName1.slice(0, index));
+}
+function isAccessible(rules, contextName, name) {
+  if (!(name in rules)) {
+    throw new PublicodesError(
+      "InternalError",
+      `La r\xE8gle "${name}" n'existe pas`,
+      { dottedName: name }
+    );
+  }
+  const commonAncestor = findCommonAncestor(contextName, name);
+  const parents = [name, ...ruleParents(name), ""];
+  const rulesToCheckForPrivacy = parents.slice(
+    0,
+    Math.max(parents.indexOf(commonAncestor) - 1, 0)
+  );
+  return rulesToCheckForPrivacy.every(
+    (dottedName) => !(dottedName in rules) || rules[dottedName].private === false
+  );
+}
+function isExperimental(rules, name) {
+  if (!(name in rules)) {
+    throw new PublicodesError(
+      "InternalError",
+      `La r\xE8gle "${name}" n'existe pas`,
+      { dottedName: name }
+    );
+  }
+  const parents = [name, ...ruleParents(name)];
+  return parents.some(
+    (dottedName) => dottedName in rules && rules[dottedName].rawNode?.experimental === "oui"
+  );
+}
+function dottedNameFromContext(context, partialName) {
+  return context ? context + " . " + partialName : partialName;
+}
+function disambiguateReference(rules, referencedFrom = "", partialName) {
+  const possibleContexts = ruleParents(referencedFrom);
+  possibleContexts.push(referencedFrom);
+  if (partialName.startsWith("^ . ")) {
+    const numberParent = partialName.match(/^(\^ \. )+/)[0].length / 4;
+    partialName = partialName.replace(/^(\^ \. )+/, "");
+    possibleContexts.splice(-numberParent);
+  }
+  const rootContext = possibleContexts.pop();
+  possibleContexts.unshift(rootContext);
+  possibleContexts.push("");
+  const context = possibleContexts.find((context2) => {
+    const dottedName = dottedNameFromContext(context2, partialName);
+    if (!(dottedName in rules)) {
+      return false;
+    }
+    if (dottedName === referencedFrom) {
+      return false;
+    }
+    return isAccessible(rules, referencedFrom, dottedName);
+  });
+  if (context !== void 0) {
+    return dottedNameFromContext(context, partialName);
+  }
+  if (referencedFrom.endsWith(partialName)) {
+    return referencedFrom;
+  }
+  const possibleDottedName = possibleContexts.map(
+    (c) => dottedNameFromContext(c, partialName)
+  );
+  if (possibleDottedName.every((dottedName) => !(dottedName in rules))) {
+    throw new PublicodesError(
+      "SyntaxError",
+      `La r\xE9f\xE9rence "${partialName}" est introuvable.
+V\xE9rifiez que l'orthographe et l'espace de nom sont corrects`,
+      { dottedName: contextNameToDottedName(referencedFrom) }
+    );
+  }
+  throw new PublicodesError(
+    "SyntaxError",
+    `La r\xE8gle "${possibleDottedName.find(
+      (dottedName) => dottedName in rules
+    )}" n'est pas accessible depuis "${referencedFrom}".
+  Cela vient du fait qu'elle est priv\xE9e ou qu'un de ses parent est priv\xE9`,
+    { dottedName: contextNameToDottedName(referencedFrom) }
+  );
+}
+function ruleWithDedicatedDocumentationPage(rule) {
+  return rule.virtualRule !== true && rule.type !== "groupe" && rule.type !== "texte" && rule.type !== "paragraphe" && rule.type !== "notification";
+}
+function updateReferencesMapsFromReferenceNode(node, referencesMaps, ruleDottedName) {
+  if (node.nodeKind === "reference") {
+    addToMapSet(
+      referencesMaps.referencesIn,
+      ruleDottedName ?? node.contextDottedName,
+      node.dottedName
+    );
+    addToMapSet(
+      referencesMaps.rulesThatUse,
+      node.dottedName,
+      ruleDottedName ?? node.contextDottedName
+    );
+  }
+}
+function disambiguateReferenceNode(node, parsedRules) {
+  if (node.nodeKind !== "reference") {
+    return;
+  }
+  if (node.dottedName) {
+    return node;
+  }
+  node.dottedName = disambiguateReference(
+    parsedRules,
+    node.contextDottedName,
+    node.name
+  );
+  node.title = parsedRules[node.dottedName].title;
+  node.acronym = parsedRules[node.dottedName].rawNode.acronyme;
+  return node;
+}
+
+// src/rule.ts
+function parseRule(nom, rawRule, context) {
+  const privateRule = rawRule.priv\u00E9 === "oui" || nom.startsWith("[priv\xE9] ");
+  nom = nom.replace(/^\[privé\] /, "");
+  const dottedName = [context.dottedName, nom].filter(Boolean).join(" . ");
+  const name = nameLeaf(dottedName);
+  const title = capitalise0(rawRule["titre"] ?? name);
+  if (context.parsedRules[dottedName]) {
+    throw new PublicodesError(
+      "EvaluationError",
+      `La r\xE9f\xE9rence '${dottedName}' a d\xE9j\xE0 \xE9t\xE9 d\xE9finie`,
+      { dottedName }
+    );
+  }
+  const currentDottedNameContext = context.dottedName;
+  context.dottedName = dottedName;
+  context.parsedRules[dottedName] = void 0;
+  const ruleValue = {};
+  ruleValue.avec = Object.assign({}, rawRule.avec);
+  const possibilities = parseUnePossibilit\u00E9(
+    rawRule,
+    context,
+    ruleValue.avec
+  );
+  for (const key in rawRule) {
+    if (mecanismKeys.includes(key)) {
+      ruleValue[key] ??= rawRule[key];
+    }
+  }
+  if ("formule" in rawRule) {
+    ruleValue.valeur = rawRule.formule;
+  }
+  if (!privateRule && !dottedName.endsWith("$SITUATION")) {
+    ruleValue["dans la situation"] = `${dottedName} . $SITUATION`;
+    const situationValue = weakCopyObj(undefinedNode);
+    situationValue.isNullable = rawRule["possiblement non applicable"] === "oui";
+    ruleValue["avec"]["[priv\xE9] $SITUATION"] = {
+      valeur: situationValue
+    };
+    if (ruleValue["par d\xE9faut"] != null) {
+      ruleValue["par d\xE9faut"] = {
+        valeur: ruleValue["par d\xE9faut"],
+        "variable manquante": dottedName
+      };
+    }
+  }
+  const explanation = {
+    valeur: parse(ruleValue, context),
+    /*
+        We include a list of references to the parents to implement the branch
+        desactivation feature. When evaluating a rule we only need to know the
+        first nullable parent, but this is something that we can't determine at
+        this stage :
+        - we need to run remplacements (which works on references in the ASTs
+          which is why we insert these “virtual” references)
+        - we need to infer unit of the rules
+
+        An alternative implementation would be possible that would colocate the
+        code related to branch desactivation (ie find the first nullable parent
+        statically after rules parsing)
+
+        Note this option can be disabled by setting the `automaticNamespaceDisabling` flag to false.
+        */
+    parents: context.flag.automaticNamespaceDisabling ? ruleParents(dottedName).map(
+      (parent) => ({
+        dottedName: parent,
+        nodeKind: "reference",
+        contextDottedName: context.dottedName
+      })
+    ) : []
+  };
+  const suggestions = {};
+  if (rawRule.suggestions) {
+    for (const name2 in rawRule.suggestions) {
+      suggestions[name2] = parse(rawRule.suggestions[name2], context);
+    }
+  }
+  context.parsedRules[dottedName] = {
+    dottedName,
+    replacements: [
+      ...parseRendNonApplicable(rawRule["rend non applicable"], context),
+      ...parseReplacements(rawRule.remplace, context)
+    ],
+    title,
+    private: privateRule,
+    suggestions,
+    nodeKind: "rule",
+    possibilities,
+    explanation,
+    rawNode: rawRule,
+    virtualRule: privateRule
+  };
+  context.dottedName = currentDottedNameContext;
+  return context.parsedRules[dottedName];
+}
+function parseRules(rules, context) {
+  for (const dottedName in rules) {
+    let rule = rules[dottedName];
+    if (typeof rule === "string" || typeof rule === "number") {
+      rule = { valeur: `${rule}` };
+    }
+    if (typeof rule !== "object") {
+      throw new PublicodesError(
+        "SyntaxError",
+        `Rule ${dottedName} is incorrectly written. Please give it a proper value.
+ ${rule}`,
+        { dottedName }
+      );
+    }
+    const copy = rule === null ? {} : weakCopyObj(rule);
+    parseRule(dottedName, copy, context);
+  }
+}
+registerEvaluationFunction("rule", function evaluate4(node) {
+  if (!node.dottedName.endsWith("$SITUATION") && !node.dottedName.includes("$INTERNAL")) {
+    this.context.evaluatedRule = node.dottedName;
+  }
+  const { ruleDisabledByItsParent, nullableParent, parentMissingVariables } = evaluateDisablingParent(this, node);
+  const explanation = {
+    ...node.explanation,
+    nullableParent,
+    ruleDisabledByItsParent
+  };
+  if (ruleDisabledByItsParent) {
+    return {
+      ...node,
+      nodeValue: null,
+      missingVariables: parentMissingVariables,
+      explanation
+    };
+  }
+  if (this.cache._meta.evaluationRuleStack.filter(
+    (dottedName) => dottedName === node.dottedName
+  ).length > 1) {
+    const cycleIndex = this.cache._meta.evaluationRuleStack.indexOf(
+      node.dottedName
+    );
+    const cycle = [
+      ...this.cache._meta.evaluationRuleStack.slice(0, cycleIndex + 1).reverse(),
+      node.dottedName
+    ];
+    const message = `
+Un cycle a \xE9t\xE9 d\xE9tect\xE9 lors de l'\xE9valuation de cette r\xE8gle:
+${cycle.join(cycle.length > 5 ? "\n \u2192 " : " \u2192 ")}
+
+Cela vient probablement d'une erreur dans votre mod\xE8le.
+
+Si le cycle est voulu, vous pouvez indiquer au moteur de r\xE9soudre la r\xE9f\xE9rence circulaire en trouvant le point fixe de la fonction. Pour cela, ajoutez l'attribut suivant niveau de la r\xE8gle :
+
+  ${node.dottedName}:
+    r\xE9soudre la r\xE9f\xE9rence circulaire: oui"
+    ...
+`;
+    if (!this.cache._meta.parentRuleStack.length || this.cache._meta.parentRuleStack.some(
+      (dottedName) => !dottedName.startsWith(node.dottedName)
+    )) {
+      if (this.context.strict.noCycleRuntime) {
+        throw new PublicodesError("EvaluationError", message, {
+          dottedName: node.dottedName
+        });
+      }
+      warning(this.context, message, "cyclicReferences");
+    }
+    return {
+      ...node,
+      nodeValue: void 0,
+      missingVariables: parentMissingVariables,
+      explanation
+    };
+  }
+  this.cache._meta.evaluationRuleStack.unshift(node.dottedName);
+  const possibilities = node.possibilities && this.evaluateNode(node.possibilities);
+  if (possibilities?.nodeValue !== void 0) {
+    return {
+      ...node,
+      ...possibilities.unit ? { unit: possibilities.unit } : {},
+      nodeValue: possibilities.nodeValue,
+      missingVariables: mergeMissing(
+        possibilities.missingVariables,
+        parentMissingVariables
+      ),
+      possibilities
+    };
+  }
+  const valeurEvaluation = this.evaluateNode(node.explanation.valeur);
+  this.cache._meta.evaluationRuleStack.shift();
+  valeurEvaluation.missingVariables ??= {};
+  updateRuleMissingVariables(this, node, valeurEvaluation);
+  if (possibilities && this.context.strict.checkPossibleValues && !isAValidOption(this, possibilities, valeurEvaluation)) {
+    throw new PublicodesError(
+      "EvaluationError",
+      `La valeur "${valeurEvaluation.nodeValue}" de la r\xE8gle ${node.dottedName} n'est pas une des possibilit\xE9s attendues`,
+      {
+        dottedName: node.dottedName
+      }
+    );
+  }
+  const unit2 = possibilities?.unit ?? valeurEvaluation.unit;
+  const missingVariables = mergeMissing(
+    mergeMissing(
+      possibilities?.missingVariables ?? {},
+      valeurEvaluation.missingVariables
+    ),
+    parentMissingVariables
+  );
+  return {
+    ...valeurEvaluation,
+    ...unit2 ? { unit: unit2 } : {},
+    missingVariables,
+    ...node,
+    possibilities,
+    explanation: {
+      parents: node.explanation.parents,
+      valeur: valeurEvaluation,
+      nullableParent,
+      ruleDisabledByItsParent
+    }
+  };
+});
+function updateRuleMissingVariables(engine, node, valeurEvaluation) {
+  if (node.private === true || !isAccessible(engine.context.parsedRules, "", node.dottedName)) {
+    return;
+  }
+  if (valeurEvaluation.nodeValue === void 0 && !Object.keys(valeurEvaluation.missingVariables).length) {
+    valeurEvaluation.missingVariables[node.dottedName] = 1;
+  }
+  return;
+}
+function evaluateDisablingParent(engine, node) {
+  if (node.dottedName.endsWith("$SITUATION")) {
+    return { ruleDisabledByItsParent: false, parentMissingVariables: {} };
+  }
+  const nodesTypes = engine.context.nodesTypes;
+  const nullableParent = node.explanation.parents.find(
+    (ref) => nodesTypes.get(ref)?.isNullable || nodesTypes.get(ref)?.type === "boolean"
+  );
+  if (!nullableParent) {
+    return { ruleDisabledByItsParent: false, parentMissingVariables: {} };
+  }
+  if (
+    // TODO: remove this condition and the associated "parentRuleStack", cycles
+    // should be detected and avoided at parse time.
+    !engine.cache._meta.parentRuleStack.includes(node.dottedName)
+  ) {
+    engine.cache._meta.parentRuleStack.unshift(node.dottedName);
+    let parentIsNotApplicable = defaultNode(false);
+    if (nodesTypes.get(nullableParent)?.isNullable) {
+      parentIsNotApplicable = engine.evaluateNode({
+        nodeKind: "est non applicable",
+        explanation: nullableParent
+      });
+    }
+    if (parentIsNotApplicable.nodeValue !== true && nodesTypes.get(nullableParent)?.type === "boolean") {
+      parentIsNotApplicable = engine.evaluateNode({
+        nodeKind: "operation",
+        operator: "=",
+        operationKind: "=",
+        explanation: [nullableParent, defaultNode(false)]
+      });
+    }
+    engine.cache._meta.parentRuleStack.shift();
+    if (parentIsNotApplicable.nodeValue === true) {
+      return {
+        ruleDisabledByItsParent: true,
+        parentMissingVariables: parentIsNotApplicable.missingVariables ?? {},
+        nullableParent
+      };
+    }
+  }
+  let parentMissingVariables = {};
+  if (nodesTypes.get(nullableParent)?.type === "boolean") {
+    const parentEvaluation = engine.evaluateNode(nullableParent);
+    parentMissingVariables = parentEvaluation.missingVariables ?? {};
+    return {
+      ruleDisabledByItsParent: parentEvaluation.nodeValue === false,
+      parentMissingVariables,
+      nullableParent
+    };
+  }
+  return {
+    ruleDisabledByItsParent: false,
+    parentMissingVariables,
+    nullableParent
+  };
+}
+
+// src/mecanisms/avec.ts
+function parseAvec(v, context) {
+  parseRules(v.avec, context);
+  const valeur = parse(v.valeur, context);
+  return valeur;
+}
+parseAvec.nom = "avec";
+
+// src/mecanisms/trancheUtils.ts
+var parseTranches = (tranches, context) => {
+  return tranches.map((node, i) => {
+    if (!node.plafond && i > tranches.length) {
+      throw new PublicodesError(
+        "SyntaxError",
+        `La tranche n\xB0${i} du bar\xE8me n'a pas de plafond pr\xE9cis\xE9. Seule la derni\xE8re tranche peut ne pas \xEAtre plafonn\xE9e`,
+        { dottedName: "" }
+      );
+    }
+    return {
+      ...node,
+      ...node.taux !== void 0 ? { taux: parse(node.taux, context) } : {},
+      ...node.montant !== void 0 ? { montant: parse(node.montant, context) } : {},
+      plafond: "plafond" in node ? parse(node.plafond, context) : {
+        nodeValue: Infinity,
+        nodeKind: "constant",
+        type: "number",
+        isNullable: false
+      }
+    };
+  });
+};
+function evaluatePlafondUntilActiveTranche({ multiplicateur, assiette, parsedTranches }) {
+  return parsedTranches.reduce(
+    ([tranches, activeTrancheFound], parsedTranche, i) => {
+      if (activeTrancheFound) {
+        return [
+          [...tranches, { ...parsedTranche, isAfterActive: true }],
+          activeTrancheFound
+        ];
+      }
+      const plafond = this.evaluateNode(parsedTranche.plafond);
+      const plancher = tranches[i - 1] ? tranches[i - 1].plafond : { nodeValue: 0 };
+      let plafondValue = plafond.nodeValue === void 0 || multiplicateur.nodeValue === void 0 ? void 0 : plafond.nodeValue * multiplicateur.nodeValue;
+      try {
+        plafondValue = plafondValue === Infinity || plafondValue === 0 ? plafondValue : convertUnit(
+          inferUnit("*", [plafond.unit, multiplicateur.unit]),
+          assiette.unit,
+          plafondValue
+        );
+      } catch (e) {
+        if (!(e instanceof Error)) {
+          throw e;
+        }
+        warning(
+          this.context,
+          `L'unit\xE9 du plafond de la tranche n\xB0${i + 1}  n'est pas compatible avec celle l'assiette`,
+          "unitConversion",
+          e
+        );
+      }
+      const plancherValue = tranches[i - 1] ? tranches[i - 1].plafondValue : 0;
+      const isAfterActive = plancherValue === void 0 || assiette.nodeValue === void 0 ? void 0 : plancherValue > assiette.nodeValue;
+      const calculationValues = [plafond, assiette, multiplicateur, plancher];
+      if (calculationValues.some((node) => node.nodeValue === void 0)) {
+        return [
+          [
+            ...tranches,
+            {
+              ...parsedTranche,
+              plafond,
+              plafondValue,
+              plancherValue,
+              nodeValue: void 0,
+              isActive: void 0,
+              isAfterActive,
+              missingVariables: mergeAllMissing(calculationValues)
+            }
+          ],
+          false
+        ];
+      }
+      if (!!tranches[i - 1] && !!plancherValue && plafondValue <= plancherValue) {
+        throw new PublicodesError(
+          "EvaluationError",
+          `Le plafond de la tranche n\xB0${i + 1} a une valeur inf\xE9rieure \xE0 celui de la tranche pr\xE9c\xE9dente`,
+          { dottedName: this.cache._meta.evaluationRuleStack[0] }
+        );
+      }
+      const tranche = {
+        ...parsedTranche,
+        plafond,
+        plancherValue,
+        plafondValue,
+        isAfterActive,
+        isActive: assiette.nodeValue >= plancherValue && assiette.nodeValue < plafondValue
+      };
+      return [[...tranches, tranche], tranche.isActive];
+    },
+    [[], false]
+  )[0];
+}
+
+// src/mecanisms/bareme.ts
+function parseBar\u00E8me(v, context) {
+  const explanation = {
+    assiette: parse(v.assiette, context),
+    multiplicateur: v.multiplicateur ? parse(v.multiplicateur, context) : defaultNode(1),
+    tranches: parseTranches(v.tranches, context)
+  };
+  return {
+    explanation,
+    nodeKind: "bar\xE8me"
+  };
+}
+function evaluateBar\u00E8me(tranches, assiette, evaluate17) {
+  return tranches.map((tranche) => {
+    if (tranche.isAfterActive) {
+      return { ...tranche, nodeValue: 0 };
+    }
+    const taux = evaluate17(tranche.taux);
+    const missingVariables = mergeAllMissing([taux, tranche]);
+    if ([
+      assiette.nodeValue,
+      taux.nodeValue,
+      tranche.plafondValue,
+      tranche.plancherValue
+    ].some((value) => value === void 0)) {
+      return {
+        ...tranche,
+        taux,
+        nodeValue: void 0,
+        missingVariables
+      };
+    }
+    return {
+      ...tranche,
+      taux,
+      ..."unit" in assiette && { unit: assiette.unit },
+      nodeValue: (Math.min(assiette.nodeValue, tranche.plafondValue) - tranche.plancherValue) * convertUnit(taux.unit, parseUnit(""), taux.nodeValue),
+      missingVariables
+    };
+  });
+}
+var evaluate5 = function(node) {
+  const evaluate17 = this.evaluateNode.bind(this);
+  const assiette = this.evaluateNode(
+    node.explanation.assiette
+  );
+  const multiplicateur = this.evaluateNode(node.explanation.multiplicateur);
+  if (multiplicateur.nodeValue === 0) {
+    throw new PublicodesError(
+      "EvaluationError",
+      `Le multiplicateur ne peut pas \xEAtre nul`,
+      { dottedName: this.cache._meta.evaluationRuleStack[0] }
+    );
+  }
+  let tranches = node.explanation.tranches;
+  let nodeValue = assiette.nodeValue;
+  if (![0, void 0, null].includes(assiette.nodeValue)) {
+    tranches = evaluateBar\u00E8me(
+      evaluatePlafondUntilActiveTranche.call(this, {
+        parsedTranches: node.explanation.tranches,
+        assiette,
+        multiplicateur
+      }),
+      assiette,
+      evaluate17
+    );
+    nodeValue = tranches.reduce(
+      (value, { nodeValue: nodeValue2 }) => nodeValue2 == void 0 ? void 0 : value + nodeValue2,
+      0
+    );
+  }
+  return {
+    ...node,
+    nodeValue,
+    missingVariables: mergeAllMissing([assiette, multiplicateur, ...tranches]),
+    explanation: {
+      assiette,
+      multiplicateur,
+      tranches
+    },
+    unit: assiette.unit
+  };
+};
+registerEvaluationFunction("bar\xE8me", evaluate5);
+
+// src/mecanisms/condition.ts
+var evaluate6 = function(node) {
+  let evaluation;
+  const condition = this.evaluateNode(node.explanation.si);
+  let alors = node.explanation.alors;
+  let sinon = node.explanation.sinon;
+  if ("unit" in condition) {
+    throw new PublicodesError(
+      "EvaluationError",
+      "La condition doit \xEAtre de type bool\xE9en",
+      { dottedName: this.cache._meta.evaluationRuleStack[0] }
+    );
+  }
+  if (condition.nodeValue === true) {
+    alors = this.evaluateNode(node.explanation.alors);
+    alors.isActive = true;
+    evaluation = alors;
+  } else if (condition.nodeValue === false) {
+    sinon = this.evaluateNode(node.explanation.sinon);
+    evaluation = sinon;
+  } else if (condition.nodeValue === null) {
+    evaluation = condition;
+  } else if (condition.nodeValue === void 0) {
+    sinon = this.evaluateNode(node.explanation.sinon);
+    alors = this.evaluateNode(node.explanation.alors);
+    evaluation = {
+      ...condition,
+      missingVariables: mergeAllMissing([sinon, alors])
+    };
+  } else {
+    throw new PublicodesError(
+      "EvaluationError",
+      "La condition doit \xEAtre de type bool\xE9en",
+      { dottedName: this.cache._meta.evaluationRuleStack[0] }
+    );
+  }
+  const unit2 = evaluation.unit ?? alors.unit;
+  return {
+    nodeValue: evaluation.nodeValue,
+    missingVariables: mergeMissing(
+      bonus(condition.missingVariables),
+      evaluation.missingVariables
+    ),
+    ...unit2 != void 0 ? { unit: unit2 } : {},
+    ...node,
+    explanation: { si: condition, alors, sinon }
+  };
+};
+function parseCondition(v, context) {
+  const explanation = {
+    si: parse(v.si, context),
+    alors: parse(v.alors, context),
+    sinon: parse(v.sinon, context)
+  };
+  return {
+    explanation,
+    nodeKind: "condition"
+  };
+}
+parseCondition.nom = "condition";
+registerEvaluationFunction("condition", evaluate6);
+
+// src/mecanisms/contexte.ts
+function parseMecanismContexte(v, context) {
+  const node = parse(v.valeur, context);
+  const contexte = Object.keys(v.contexte).map((dottedName) => [
+    parse(dottedName, context),
+    parse(v.contexte[dottedName], context)
+  ]).sort(([a], [b]) => a.name.localeCompare(b.name));
+  const contextHash = simpleHash(JSON.stringify(contexte));
+  return {
+    explanation: {
+      valeur: node,
+      contexte,
+      subEngineId: contextHash
+    },
+    nodeKind: parseMecanismContexte.nom
+  };
+}
+parseMecanismContexte.nom = "contexte";
+var evaluateContexte = function(node) {
+  const undefinedContextRules = [];
+  const amendedSituation = Object.fromEntries(
+    node.explanation.contexte.filter(([originRule, replacement]) => {
+      const originRuleEvaluation = this.evaluateNode(originRule);
+      const replacementEvaluation = this.evaluateNode(replacement);
+      if (replacementEvaluation.nodeValue === void 0) {
+        undefinedContextRules.push(originRule.dottedName);
+      }
+      return originRuleEvaluation.nodeValue !== replacementEvaluation.nodeValue || serializeUnit(originRuleEvaluation.unit) !== serializeUnit(replacementEvaluation.unit);
+    }).map(
+      ([originRule, replacement]) => [originRule.dottedName, replacement]
+    )
+  );
+  if (this.cache._meta.currentContexteSituation === JSON.stringify(amendedSituation)) {
+    return {
+      ...notApplicableNode,
+      ...node
+    };
+  }
+  let engine;
+  if (this.context.subEngines.has(node.explanation.subEngineId)) {
+    engine = this.context.subEngines.get(node.explanation.subEngineId);
+  } else {
+    engine = this.shallowCopy({
+      copyCache: !Object.keys(amendedSituation).length,
+      inherit: true
+    });
+    engine.context.warn.experimentalRules = false;
+    engine.context.subEngineId = node.explanation.subEngineId;
+    this.context.subEngines.set(node.explanation.subEngineId, engine);
+    if (Object.keys(amendedSituation).length) {
+      engine.setSituation(amendedSituation, {
+        keepPreviousSituation: true
+      });
+      Object.entries(amendedSituation).forEach(([originDottedName, value]) => {
+        const evaluation = this.cache.nodes.get(value);
+        if (!evaluation) {
+          throw new PublicodesError(
+            "InternalError",
+            "The situation should have already been evaluated",
+            {
+              dottedName: this.context.dottedName
+            }
+          );
+        }
+        const originRule = engine.context.parsedRules[originDottedName + " . $SITUATION"];
+        if (!originRule?.explanation.valeur) {
+          throw new PublicodesError(
+            "InternalError",
+            "The origin rule should be defined",
+            {
+              dottedName: this.context.dottedName
+            }
+          );
+        }
+        engine.cache.nodes.set(originRule.explanation.valeur, evaluation);
+      });
+    }
+  }
+  engine.cache._meta.currentContexteSituation = JSON.stringify(amendedSituation);
+  const evaluatedNode = engine.evaluateNode(node.explanation.valeur);
+  const contextRules = node.explanation.contexte.map(
+    ([originRule]) => {
+      return originRule.dottedName;
+    }
+  );
+  const contextRulesToKeep = contextRules.filter(
+    (rule) => undefinedContextRules.includes(rule)
+  );
+  const evaluatedMissingVariables = Object.fromEntries(
+    Object.entries(evaluatedNode.missingVariables).filter(
+      ([missingVariable]) => !contextRules.includes(missingVariable) || contextRulesToKeep.includes(missingVariable)
+    )
+  );
+  return {
+    ...node,
+    nodeValue: evaluatedNode.nodeValue,
+    explanation: {
+      ...node.explanation,
+      valeur: evaluatedNode
+    },
+    missingVariables: evaluatedMissingVariables,
+    ..."unit" in evaluatedNode && { unit: evaluatedNode.unit }
+  };
+};
+registerEvaluationFunction("contexte", evaluateContexte);
+function simpleHash(str) {
+  let hash = 0;
+  for (let i = 0, len = str.length; i < len; i++) {
+    const chr = str.charCodeAt(i);
+    hash = (hash << 5) - hash + chr;
+    hash |= 0;
+  }
+  return hash;
+}
+
+// src/date.ts
+function normalizeDateString(dateString) {
+  let [day, month, year] = dateString.split("/");
+  if (!year) {
+    ;
+    [day, month, year] = ["01", day, month];
+  }
+  return normalizeDate(+year, +month, +day);
+}
+var pad = (n) => +n < 10 ? `0${n}` : "" + n;
+function normalizeDate(year, month, day) {
+  const date2 = new Date(+year, +month - 1, +day);
+  if (Number.isNaN(+date2) || date2.getDate() !== +day) {
+    throw new PublicodesError(
+      "SyntaxError",
+      `La date ${day}/${month}/${year} n'est pas valide`,
+      { dottedName: "" }
+    );
+  }
+  return `${pad(day)}/${pad(month)}/${pad(year)}`;
+}
+function convertToDate(value) {
+  const [day, month, year] = normalizeDateString(value).split("/");
+  const result = new Date(+year, +month - 1, +day);
+  result.setMinutes(result.getMinutes() - result.getTimezoneOffset());
+  return result;
+}
+function convertToString(date2) {
+  return normalizeDate(date2.getFullYear(), date2.getMonth() + 1, date2.getDate());
+}
+function getYear(date2) {
+  return +date2.slice(-4);
+}
+function getTrimestreCivil(date2) {
+  const [, month, year] = date2.split("/");
+  const trimester = Math.floor((Number.parseInt(month, 10) - 1) / 3);
+  const startingMonth = 3 * trimester + 1;
+  return `01/${startingMonth.toString().padStart(2, "0")}/${year}`;
+}
+function getDifferenceInDays(from, to) {
+  const millisecondsPerDay = 1e3 * 60 * 60 * 24;
+  return (convertToDate(to).getTime() - convertToDate(from).getTime()) / millisecondsPerDay;
+}
+function getDifferenceInMonths(from, to) {
+  const [dayFrom, monthFrom, yearFrom] = from.split("/").map((x) => +x);
+  const [dayTo, monthTo, yearTo] = to.split("/").map((x) => +x);
+  const numberOfFullMonth = monthTo - monthFrom + 12 * (yearTo - yearFrom);
+  const numDayMonthFrom = new Date(yearFrom, monthFrom, 0).getDate();
+  const numDayMonthTo = new Date(yearTo, monthTo, 0).getDate();
+  const prorataMonthFrom = (dayFrom - 1) / numDayMonthFrom;
+  const prorataMonthTo = dayTo / numDayMonthTo;
+  return numberOfFullMonth - prorataMonthFrom + prorataMonthTo;
+}
+function getDifferenceInYears(from, to) {
+  const differenceInDays = getDifferenceInDays(from, to);
+  const isLeapYear = (year) => year % 4 === 0 && year % 100 !== 0 || year % 400 === 0;
+  const after1stMarch = (date2) => date2 >= new Date(date2.getFullYear(), 2, 1);
+  const fromDate = convertToDate(from);
+  const toDate = convertToDate(to);
+  const fromYear = fromDate.getFullYear() + (after1stMarch(fromDate) ? 1 : 0);
+  const toYear = toDate.getFullYear() + (after1stMarch(fromDate) ? 0 : -1);
+  const leapYearsCount = Array.from(
+    { length: toYear - fromYear + 1 },
+    (_, i) => fromYear + i
+  ).filter(isLeapYear).length;
+  return (differenceInDays - leapYearsCount) / 365;
+}
+function getDifferenceInTrimestreCivils(from, to) {
+  return Math.floor(
+    getDifferenceInMonths(getTrimestreCivil(from), getTrimestreCivil(to)) / 3
+  ) + 1;
+}
+function getDifferenceInYearsCivil(from, to) {
+  const fromYear = "01/" + getYear(from);
+  const toYear = "01/" + getYear(to);
+  return Math.floor(getDifferenceInYears(fromYear, toYear)) + 1;
+}
+
+// src/mecanisms/duree.ts
+var evaluate7 = function(node) {
+  const fromNode = this.evaluateNode(node.explanation.depuis);
+  const toNode = this.evaluateNode(node.explanation["jusqu'\xE0"]);
+  const from = fromNode.nodeValue;
+  const to = toNode.nodeValue;
+  let nodeValue;
+  if (from === null || to === null) {
+    nodeValue = null;
+  } else if (from === void 0 || to === void 0) {
+    nodeValue = void 0;
+  } else {
+    switch (node.unit.numerators[0]) {
+      case "jour":
+        nodeValue = getDifferenceInDays(from, to);
+        break;
+      case "mois":
+        nodeValue = getDifferenceInMonths(from, to);
+        break;
+      case "an":
+        nodeValue = getDifferenceInYears(from, to);
+        break;
+      case "trimestre":
+        nodeValue = getDifferenceInMonths(from, to) / 3;
+        break;
+      case "trimestre civil":
+        nodeValue = getDifferenceInTrimestreCivils(from, to);
+        break;
+      case "ann\xE9e civile":
+        nodeValue = getDifferenceInYearsCivil(from, to);
+        break;
+    }
+  }
+  if (typeof nodeValue === "number") {
+    nodeValue = Math.max(0, nodeValue);
+  }
+  return {
+    ...node,
+    missingVariables: mergeAllMissing([fromNode, toNode]),
+    nodeValue,
+    explanation: {
+      depuis: fromNode,
+      "jusqu'\xE0": toNode
+    }
+  };
+};
+var duree_default = (v, context) => {
+  const today = defaultNode(convertToString(/* @__PURE__ */ new Date()));
+  const explanation = {
+    depuis: parse(v.depuis ?? today, context),
+    "jusqu'\xE0": parse(v["jusqu'\xE0"] ?? today, context)
+  };
+  const unit2 = v.unit\u00E9 ? parseUnit(v.unit\u00E9) : parseUnit("jour");
+  if (unit2.denominators.length > 0 || unit2.numerators.length > 1 || !possibleUnit.includes(unit2.numerators[0])) {
+    throw new PublicodesError(
+      "SyntaxError",
+      `Seules les unit\xE9s suivantes sont accept\xE9es pour une dur\xE9e : ${possibleUnit.join(
+        ", "
+      )}.
+  L'unit\xE9 fournie est: ${unit2.numerators[0]}`,
+      {
+        dottedName: context.dottedName
+      }
+    );
+  }
+  return {
+    explanation,
+    unit: unit2,
+    nodeKind: "dur\xE9e"
+  };
+};
+registerEvaluationFunction("dur\xE9e", evaluate7);
+var possibleUnit = [
+  "mois",
+  "jour",
+  "an",
+  "trimestre",
+  "trimestre civil",
+  "ann\xE9e civile"
+];
+
+// src/mecanisms/est.ts
+function parseEstNonD\u00E9fini(v, context) {
+  const explanation = parse(v, context);
+  return {
+    explanation,
+    nodeKind: "est non d\xE9fini"
+  };
+}
+parseEstNonD\u00E9fini.nom = "est non d\xE9fini";
+var parseEstD\u00E9fini = createParseInlinedMecanism(
+  "est d\xE9fini",
+  {
+    valeur: {}
+  },
+  {
+    "=": [{ "est non d\xE9fini": "valeur" }, "non"]
+  }
+);
+var parseEstApplicable = createParseInlinedMecanism(
+  "est applicable",
+  {
+    valeur: {}
+  },
+  {
+    "=": [{ "est non applicable": "valeur" }, "non"]
+  }
+);
+var evaluate8 = function(node) {
+  const valeur = this.evaluateNode(node.explanation);
+  let nodeValue = false;
+  if (valeur.nodeValue === void 0) {
+    nodeValue = true;
+  }
+  return {
+    ...node,
+    nodeValue,
+    missingVariables: valeur.missingVariables,
+    explanation: valeur
+  };
+};
+registerEvaluationFunction("est non d\xE9fini", evaluate8);
+
+// src/mecanisms/grille.ts
+function parseGrille(v, context) {
+  const explanation = {
+    assiette: parse(v.assiette, context),
+    multiplicateur: v.multiplicateur ? parse(v.multiplicateur, context) : defaultNode(1),
+    tranches: parseTranches(v.tranches, context)
+  };
+  return {
+    explanation,
+    nodeKind: "grille"
+  };
+}
+var evaluate9 = function(node) {
+  const evaluate17 = this.evaluateNode.bind(this);
+  const assiette = this.evaluateNode(node.explanation.assiette);
+  const multiplicateur = this.evaluateNode(node.explanation.multiplicateur);
+  if (multiplicateur.nodeValue === 0) {
+    throw new PublicodesError(
+      "EvaluationError",
+      `Le multiplicateur ne peut pas \xEAtre nul`,
+      {
+        dottedName: this.cache._meta.evaluationRuleStack[0]
+      }
+    );
+  }
+  const tranches = evaluatePlafondUntilActiveTranche.call(this, {
+    parsedTranches: node.explanation.tranches,
+    assiette,
+    multiplicateur
+  }).map((tranche) => {
+    if (tranche.isActive === false) {
+      return tranche;
+    }
+    const montant = evaluate17(tranche.montant);
+    return {
+      ...tranche,
+      montant,
+      nodeValue: montant.nodeValue,
+      unit: montant.unit,
+      missingVariables: mergeAllMissing([montant, tranche])
+    };
+  });
+  let activeTranches;
+  const activeTranche = tranches.find((tranche) => tranche.isActive);
+  if (activeTranche) {
+    activeTranches = [activeTranche];
+  } else if (tranches[tranches.length - 1].isAfterActive === false) {
+    activeTranches = [{ nodeValue: false }];
+  } else {
+    activeTranches = tranches.filter(
+      (tranche) => tranche.isActive === void 0
+    );
+  }
+  const nodeValue = !activeTranches[0] ? false : activeTranches[0].isActive === void 0 ? void 0 : activeTranches[0].nodeValue;
+  return {
+    ...node,
+    nodeValue,
+    missingVariables: mergeAllMissing([
+      assiette,
+      multiplicateur,
+      ...activeTranches
+    ]),
+    explanation: {
+      ...node.explanation,
+      assiette,
+      multiplicateur,
+      tranches
+    },
+    unit: activeTranches[0]?.unit ?? void 0
+  };
+};
+registerEvaluationFunction("grille", evaluate9);
+
+// src/uniroot.ts
+function uniroot(func, lowerLimit, upperLimit, errorTol = 0, maxIter = 100, acceptableErrorTol = 0) {
+  let a = lowerLimit, b = upperLimit, c = a, fa = func(a), fb = func(b), fc = fa, actualTolerance, newStep, prevStep, p, q, fallback = void 0;
+  while (maxIter-- > 0) {
+    prevStep = b - a;
+    if (Math.abs(fc) < Math.abs(fb)) {
+      ;
+      a = b, b = c, c = a;
+      fa = fb, fb = fc, fc = fa;
+    }
+    actualTolerance = 1e-15 * Math.abs(b) + errorTol / 2;
+    newStep = (c - b) / 2;
+    if (Math.abs(newStep) <= actualTolerance || fb === 0) {
+      return b;
+    }
+    if (Math.abs(prevStep) >= actualTolerance && Math.abs(fa) > Math.abs(fb)) {
+      let t1, t2;
+      const cb = c - b;
+      if (a === c) {
+        t1 = fb / fa;
+        p = cb * t1;
+        q = 1 - t1;
+      } else {
+        ;
+        q = fa / fc, t1 = fb / fc, t2 = fb / fa;
+        p = t2 * (cb * q * (q - t1) - (b - a) * (t1 - 1));
+        q = (q - 1) * (t1 - 1) * (t2 - 1);
+      }
+      if (p > 0) {
+        q = -q;
+      } else {
+        p = -p;
+      }
+      if (p < 0.75 * cb * q - Math.abs(actualTolerance * q) / 2 && p < Math.abs(prevStep * q / 2)) {
+        newStep = p / q;
+      }
+    }
+    if (Math.abs(newStep) < actualTolerance) {
+      newStep = newStep > 0 ? actualTolerance : -actualTolerance;
+    }
+    ;
+    a = b, fa = fb;
+    b += newStep, fb = func(b);
+    if (fb > 0 && fc > 0 || fb < 0 && fc < 0) {
+      ;
+      c = a, fc = fa;
+    }
+    if (Math.abs(fb) < errorTol) {
+      return b;
+    }
+    if (Math.abs(fb) < acceptableErrorTol) {
+      fallback = b;
+    }
+  }
+  return fallback;
+}
+
+// src/mecanisms/inversion.ts
+var evaluateInversion = function(node) {
+  const inversionEngine = this.shallowCopy({ inherit: true });
+  inversionEngine.context.warn.experimentalRules = false;
+  if (this.cache._meta.evaluationRuleStack.slice(1).includes(node.explanation.ruleToInverse)) {
+    return {
+      ...undefinedNumberNode,
+      ...node
+    };
+  }
+  inversionEngine.cache._meta.parentRuleStack = [
+    ...this.cache._meta.parentRuleStack
+  ];
+  inversionEngine.cache._meta.evaluationRuleStack = [
+    ...this.cache._meta.evaluationRuleStack
+  ];
+  const inversionGoal = node.explanation.inversionCandidates.find(
+    (candidate) => {
+      if (this.cache._meta.evaluationRuleStack.includes(candidate.dottedName)) {
+        return false;
+      }
+      const evaluation = inversionEngine.evaluateNode(
+        inversionEngine.context.parsedRules[`${candidate.dottedName} . $SITUATION`]
+      );
+      return typeof evaluation.nodeValue === "number" && !(candidate.dottedName in evaluation.missingVariables);
+    }
+  );
+  if (inversionGoal === void 0) {
+    return {
+      ...node,
+      nodeValue: void 0,
+      missingVariables: {
+        ...Object.fromEntries(
+          node.explanation.inversionCandidates.map((candidate) => [
+            candidate.dottedName,
+            1
+          ])
+        ),
+        [node.explanation.ruleToInverse]: 1
+      }
+    };
+  }
+  const evaluatedInversionGoal = inversionEngine.evaluateNode(inversionGoal);
+  let numberOfIteration = 0;
+  inversionEngine.setSituation(
+    {
+      [inversionGoal.dottedName]: undefinedNumberNode
+    },
+    { keepPreviousSituation: true }
+  );
+  inversionEngine.cache.traversedVariablesStack = this.cache.traversedVariablesStack ? [] : void 0;
+  let lastEvaluation;
+  const evaluateWithValue = (n) => {
+    numberOfIteration++;
+    inversionEngine.setSituation(
+      {
+        [node.explanation.ruleToInverse]: {
+          nodeValue: n,
+          nodeKind: "constant",
+          type: "number",
+          unit: evaluatedInversionGoal.unit
+        }
+      },
+      { keepPreviousSituation: true }
+    );
+    inversionEngine.cache.traversedVariablesStack = this.cache.traversedVariablesStack ? [] : void 0;
+    lastEvaluation = inversionEngine.evaluateNode(inversionGoal);
+    return lastEvaluation;
+  };
+  const goal = evaluatedInversionGoal.nodeValue;
+  let nodeValue = void 0;
+  const x1 = goal;
+  const y1Node = evaluateWithValue(x1);
+  const y1 = y1Node.nodeValue;
+  const coeff = y1 > goal ? 0.9 : 1.2;
+  const x2 = y1 !== void 0 ? x1 * goal * coeff / y1 : 2e3;
+  const y2Node = evaluateWithValue(x2);
+  const y2 = y2Node.nodeValue;
+  const maxIterations = this.context.inversionMaxIterations ?? 10;
+  if (y1 !== void 0 || y2 !== void 0) {
+    const test = (x) => {
+      const y = x === x1 ? y1 : x === x2 ? y2 : evaluateWithValue(x).nodeValue;
+      return y - goal;
+    };
+    const nearestBelowGoal = y2 !== void 0 && y2 < goal && (y2 > y1 || y1 > goal) ? x2 : y1 !== void 0 && y1 < goal && (y1 > y2 || y2 > goal) ? x1 : node.explanation.min;
+    const nearestAboveGoal = y2 !== void 0 && y2 > goal && (y2 < y1 || y1 < goal) ? x2 : y1 !== void 0 && y1 > goal && (y1 < y2 || y2 < goal) ? x1 : node.explanation.max;
+    const errorTolerance = node.explanation.errorTolerance;
+    nodeValue = uniroot(
+      test,
+      nearestBelowGoal,
+      nearestAboveGoal,
+      errorTolerance,
+      maxIterations,
+      1
+    );
+    if (nodeValue && (nodeValue < node.explanation.min || nodeValue > node.explanation.max)) {
+      nodeValue = void 0;
+    }
+  }
+  if (nodeValue == void 0) {
+    this.cache.inversionFail = true;
+  }
+  if (this.cache.traversedVariablesStack) {
+    const traversedVariablesStack = this.cache.traversedVariablesStack[0];
+    if (traversedVariablesStack) {
+      ;
+      (lastEvaluation.traversedVariables ?? []).forEach(
+        (v) => traversedVariablesStack.add(v)
+      );
+    }
+  }
+  return {
+    ...node,
+    nodeValue,
+    unit: evaluatedInversionGoal.unit,
+    explanation: {
+      ...node.explanation,
+      inversionGoal,
+      numberOfIteration,
+      inversionFail: this.cache.inversionFail
+    },
+    missingVariables: lastEvaluation.missingVariables
+  };
+};
+var mecanismInversion = (v, context) => {
+  let avec = typeof v === "object" && "avec" in v ? v.avec : v;
+  const min = typeof v === "object" && "min" in v ? v.min : -1e6;
+  const max = typeof v === "object" && "max" in v ? v.max : 1e8;
+  const errorTolerance = typeof v === "object" && "tol\xE9rance d'erreur" in v ? v["tol\xE9rance d'erreur"] : 0.1;
+  if (v === null) {
+    throw new PublicodesError(
+      "SyntaxError",
+      "Il manque les r\xE8gles avec laquelle effectuer le calcul d'inversion dans le m\xE9canisme `inversion num\xE9rique`",
+      { dottedName: context.dottedName }
+    );
+  }
+  if (!Array.isArray(avec)) {
+    avec = [avec];
+  }
+  return {
+    explanation: {
+      ruleToInverse: context.dottedName,
+      inversionCandidates: avec.map((node) => ({
+        ...parse(node, context)
+      })),
+      min,
+      max,
+      errorTolerance
+    },
+    nodeKind: "inversion"
+  };
+};
+registerEvaluationFunction("inversion", evaluateInversion);
+
+// src/mecanisms/max-min.ts
+var parseMaximumDe = createParseInlinedMecanismWithArray(
+  "le maximum de",
+  {
+    valeur: { type: "liste" }
+  },
+  ({ valeur }) => valeur.reduce(
+    (acc, value) => ({
+      condition: {
+        si: {
+          "est non applicable": "$INTERNAL valeur"
+        },
+        alors: "$INTERNAL acc",
+        sinon: {
+          condition: {
+            si: {
+              ou: [
+                { "est non applicable": "$INTERNAL acc" },
+                { ">": ["$INTERNAL valeur", "$INTERNAL acc"] }
+              ]
+            },
+            alors: "$INTERNAL valeur",
+            sinon: "$INTERNAL acc"
+          }
+        }
+      },
+      avec: {
+        "[priv\xE9] $INTERNAL valeur": { valeur: value },
+        "[priv\xE9] $INTERNAL acc": { valeur: acc }
+      }
+    }),
+    notApplicableNode
+  )
+);
+var parseMinimumDe = createParseInlinedMecanismWithArray(
+  "le minimum de",
+  {
+    valeur: { type: "liste" }
+  },
+  ({ valeur }) => valeur.reduce(
+    (acc, value) => ({
+      condition: {
+        si: {
+          "est non applicable": "$INTERNAL valeur"
+        },
+        alors: "$INTERNAL acc",
+        sinon: {
+          condition: {
+            si: {
+              ou: [
+                { "est non applicable": "$INTERNAL acc" },
+                { "<": ["$INTERNAL valeur", "$INTERNAL acc"] }
+              ]
+            },
+            alors: "$INTERNAL valeur",
+            sinon: "$INTERNAL acc"
+          }
+        }
+      },
+      avec: {
+        "[priv\xE9] $INTERNAL valeur": { valeur: value },
+        "[priv\xE9] $INTERNAL acc": { valeur: acc }
+      }
+    }),
+    notApplicableNode
+  )
+);
+
+// src/mecanisms/somme.ts
+function reduceToSumNodes(valeurs) {
+  return valeurs.reverse().reduce((acc, value) => ({ "+": [value, acc] }), notApplicableNode);
+}
+var somme_default = createParseInlinedMecanismWithArray(
+  "somme",
+  {
+    valeur: { type: "liste" }
+  },
+  ({ valeur }) => reduceToSumNodes([...valeur])
+);
+
+// src/mecanisms/moyenne.ts
+var moyenne_default = createParseInlinedMecanismWithArray(
+  "moyenne",
+  {
+    valeur: { type: "liste" }
+  },
+  ({ valeur }) => {
+    const valeurs = [...valeur];
+    return {
+      "/": [
+        reduceToSumNodes(valeurs),
+        reduceToSumNodes(valeurs.map(oneIfApplicable))
+      ]
+    };
+  }
+);
+function oneIfApplicable(exp) {
+  return {
+    "applicable si": { "est applicable": exp },
+    valeur: 1
+  };
+}
+
+// src/mecanisms/non-applicable.ts
+var non_applicable_default = createParseInlinedMecanism(
+  "non applicable si",
+  {
+    "non applicable si": {},
+    valeur: {}
+  },
+  {
+    condition: {
+      si: "non applicable si = non",
+      alors: "valeur",
+      sinon: notApplicableNode
+    }
+  }
+);
+
+// src/mecanisms/operation.ts
+var knownOperations = {
+  "*": [(a, b) => a * b, "\xD7"],
+  "/": [(a, b) => a / b, "\u2215"],
+  "//": [(a, b) => (a - a % b) / b, "//"],
+  "**": [(a, b) => a ** b, "**"],
+  "+": [(a, b) => a + b],
+  "-": [(a, b) => a - b, "\u2212"],
+  "<": [(a, b) => a < b],
+  "<=": [(a, b) => a <= b, "\u2264"],
+  ">": [(a, b) => a > b],
+  ">=": [(a, b) => a >= b, "\u2265"],
+  "=": [(a, b) => (a ?? false) === (b ?? false)],
+  "!=": [(a, b) => (a ?? false) !== (b ?? false), "\u2260"],
+  et: [(a, b) => (a ?? false) && (b ?? false)],
+  ou: [(a, b) => (a ?? false) || (b ?? false)]
+};
+var parseOperation = (k, symbol2) => (v, context) => {
+  const explanation = v.map((node) => parse(node, context));
+  return {
+    ...v,
+    nodeKind: "operation",
+    operationKind: k,
+    operator: symbol2 || k,
+    explanation
+  };
+};
+var evaluate10 = function(node) {
+  let node1 = this.evaluateNode(node.explanation[0]);
+  let evaluatedNode = {
+    ...node,
+    missingVariables: {}
+  };
+  if (node1.nodeValue === null && ["<", ">", "<=", ">=", "/", "*", "//", "-", "et"].includes(
+    node.operationKind
+  ) || node1.nodeValue === 0 && ["/", "*"].includes(node.operationKind) || node1.nodeValue === false && node.operationKind === "et" || node1.nodeValue === true && node.operationKind === "ou") {
+    return {
+      ...evaluatedNode,
+      nodeValue: node.operationKind === "et" ? false : node1.nodeValue,
+      missingVariables: node1.missingVariables
+    };
+  }
+  let node2 = this.evaluateNode(node.explanation[1]);
+  evaluatedNode.explanation = [node1, node2];
+  if (node.operationKind === "/" && node2.nodeValue === 0) {
+    throw new PublicodesError("EvaluationError", `Division by zero`, {
+      dottedName: this.cache._meta.evaluationRuleStack[0]
+    });
+  }
+  if (node2.nodeValue === null && ["<", ">", "<=", ">=", "/", "*", "//", "et"].includes(
+    node.operationKind
+  ) || node2.nodeValue === 0 && ["*"].includes(node.operationKind) || node2.nodeValue === false && node.operationKind === "et" || node2.nodeValue === true && node.operationKind === "ou") {
+    return {
+      ...evaluatedNode,
+      nodeValue: node.operationKind === "et" ? false : node2.nodeValue,
+      missingVariables: node2.missingVariables
+    };
+  }
+  evaluatedNode.missingVariables = mergeAllMissing([node1, node2]);
+  if (node1.nodeValue === void 0 || node2.nodeValue === void 0) {
+    evaluatedNode = {
+      ...evaluatedNode,
+      nodeValue: void 0
+    };
+  }
+  const isAdditionOrSubstractionWithPercentage = ["+", "-"].includes(node.operationKind) && serializeUnit(node2.unit) === "%" && serializeUnit(node1.unit) !== "%";
+  if (!("nodeValue" in evaluatedNode) && !["/", "*", "//"].includes(node.operationKind) && !isAdditionOrSubstractionWithPercentage) {
+    try {
+      if (node1.unit && "unit" in node2) {
+        node2 = convertNodeToUnit(node1.unit, node2);
+      } else if (node2.unit) {
+        node1 = convertNodeToUnit(node2.unit, node1);
+      }
+    } catch (e) {
+      if (!(e instanceof Error)) {
+        throw e;
+      }
+      warning(
+        this.context,
+        `Dans l'expression '${node.operationKind}', la partie gauche (unit\xE9: ${serializeUnit(
+          node1.unit
+        )}) n'est pas compatible avec la partie droite (unit\xE9: ${serializeUnit(
+          node2.unit
+        )})`,
+        "unitConversion",
+        e
+      );
+    }
+  }
+  const operatorFunction = knownOperations[node.operationKind][0];
+  const a = node1.nodeValue;
+  const b = node2.nodeValue;
+  evaluatedNode.nodeValue = "nodeValue" in evaluatedNode ? evaluatedNode.nodeValue : ["<", ">", "<=", ">=", "*", "/", "//"].includes(node.operationKind) && node2.nodeValue === null ? null : [a, b].every(
+    (value) => typeof value === "string" && value.match?.(/^[\d]{2}\/[\d]{2}\/[\d]{4}$/)
+  ) ? (
+    // We convert the date objects to timestamps to support comparison with the "===" operator:
+    // new Date('2020-01-01') !== new Date('2020-01-01')
+    operatorFunction(
+      convertToDate(a).getTime(),
+      convertToDate(b).getTime()
+    )
+  ) : operatorFunction(a, b);
+  if (node.operationKind === "*" && inferUnit("*", [node1.unit, node2.unit])?.numerators.includes("%")) {
+    const unit2 = inferUnit("*", [node1.unit, node2.unit]);
+    const nodeValue = evaluatedNode.nodeValue;
+    return {
+      ...evaluatedNode,
+      nodeValue: typeof nodeValue === "number" ? nodeValue / 100 : nodeValue,
+      unit: inferUnit("*", [unit2, { numerators: [], denominators: ["%"] }])
+    };
+  }
+  if (isAdditionOrSubstractionWithPercentage) {
+    const unit2 = inferUnit("*", [node1.unit, node2.unit]);
+    return {
+      ...evaluatedNode,
+      nodeValue: typeof node1.nodeValue === "number" && typeof node2.nodeValue === "number" ? node1.nodeValue * (1 + node2.nodeValue / 100 * (node.operationKind === "-" ? -1 : 1)) : evaluatedNode.nodeValue,
+      unit: inferUnit("*", [unit2, { numerators: [], denominators: ["%"] }])
+    };
+  }
+  if (node.operationKind === "*" || node.operationKind === "/" || node.operationKind === "//" || node.operationKind === "-" || node.operationKind === "+") {
+    return {
+      ...evaluatedNode,
+      unit: inferUnit(node.operationKind, [node1.unit, node2.unit])
+    };
+  }
+  return evaluatedNode;
+};
+registerEvaluationFunction("operation", evaluate10);
+var operationDispatch = Object.fromEntries(
+  Object.entries(knownOperations).map(([k, [, symbol2]]) => [
+    k,
+    parseOperation(k, symbol2)
+  ])
+);
+var operation_default = operationDispatch;
+
+// src/mecanisms/parDefaut.ts
+var parDefaut_default = createParseInlinedMecanism(
+  "par d\xE9faut",
+  {
+    "par d\xE9faut": {},
+    valeur: {}
+  },
+  {
+    condition: {
+      si: { "est non d\xE9fini": "valeur" },
+      alors: "par d\xE9faut",
+      sinon: "valeur"
+    }
+  }
+);
+
+// src/mecanisms/plafond.ts
+var plafond_default = createParseInlinedMecanism(
+  "plafond",
+  {
+    plafond: {},
+    valeur: {}
+  },
+  {
+    condition: {
+      si: { et: ["plafond != non", "valeur > plafond"] },
+      alors: "plafond",
+      sinon: "valeur"
+    }
+  }
+);
+
+// src/mecanisms/plancher.ts
+var plancher_default = createParseInlinedMecanism(
+  "plancher",
+  {
+    plancher: {},
+    valeur: {}
+  },
+  {
+    condition: {
+      si: { et: ["plancher != non", "valeur < plancher"] },
+      alors: "plancher",
+      sinon: "valeur"
+    }
+  }
+);
+
+// src/mecanisms/product.ts
+function reduceToProduitNodes(valeurs) {
+  return valeurs.reduce((acc, value) => ({ "*": [value, acc] }), defaultNode(1));
+}
+var product_default = createParseInlinedMecanismWithArray(
+  "produit",
+  {
+    valeur: { type: "liste" }
+  },
+  ({ valeur }) => ({
+    valeur: reduceToProduitNodes([...valeur]),
+    "simplifier l'unit\xE9": "oui"
+  })
+);
+
+// src/mecanisms/resoudre-reference-circulaire.ts
+var evaluateR\u00E9soudreR\u00E9f\u00E9renceCirculaire = function(node) {
+  if (this.cache._meta.evaluationRuleStack.slice(1).includes(node.explanation.ruleToSolve)) {
+    return {
+      ...undefinedNumberNode,
+      ...node
+    };
+  }
+  let numberOfIterations = 0;
+  const calculationEngine = this.shallowCopy({
+    copyCache: false,
+    inherit: true
+  });
+  calculationEngine.context.warn.experimentalRules = false;
+  calculationEngine.cache._meta.parentRuleStack = [
+    ...this.cache._meta.parentRuleStack
+  ];
+  calculationEngine.cache._meta.evaluationRuleStack = [
+    ...this.cache._meta.evaluationRuleStack
+  ];
+  const maxIterations = this.context.inversionMaxIterations ?? 25;
+  const evaluateWithValue = (n) => {
+    numberOfIterations++;
+    calculationEngine.setSituation(
+      {
+        [node.explanation.ruleToSolve]: {
+          ...undefinedNumberNode,
+          nodeValue: n
+        }
+      },
+      { keepPreviousSituation: true }
+    );
+    return calculationEngine.evaluateNode(node.explanation.valeur);
+  };
+  const inversionFailed = Symbol("inversion failed");
+  let nodeValue = inversionFailed;
+  const x0 = 1;
+  let valeur = evaluateWithValue(x0);
+  const y0 = valeur.nodeValue;
+  const unit2 = valeur.unit;
+  if (y0 !== void 0) {
+    const test = (x) => {
+      if (x === x0) {
+        return y0 - x0;
+      }
+      valeur = evaluateWithValue(x);
+      const y = valeur.nodeValue;
+      return y - x;
+    };
+    const defaultMin = -1e6;
+    const defaultMax = 1e8;
+    nodeValue = uniroot(test, defaultMin, defaultMax, 0.5, maxIterations, 2);
+  }
+  if (nodeValue === inversionFailed) {
+    nodeValue = void 0;
+    this.cache.inversionFail = true;
+  }
+  if (nodeValue !== void 0) {
+    valeur = evaluateWithValue(nodeValue);
+  }
+  return {
+    ...node,
+    unit: unit2,
+    nodeValue,
+    explanation: {
+      ...node.explanation,
+      valeur,
+      numberOfIterations
+    },
+    missingVariables: valeur.missingVariables
+  };
+};
+function parseR\u00E9soudreR\u00E9f\u00E9renceCirculaire(v, context) {
+  return {
+    explanation: {
+      ruleToSolve: context.dottedName,
+      valeur: parse(v.valeur, context)
+    },
+    nodeKind: "r\xE9soudre r\xE9f\xE9rence circulaire"
+  };
+}
+parseR\u00E9soudreR\u00E9f\u00E9renceCirculaire.nom = "r\xE9soudre la r\xE9f\xE9rence circulaire";
+registerEvaluationFunction(
+  "r\xE9soudre r\xE9f\xE9rence circulaire",
+  evaluateR\u00E9soudreR\u00E9f\u00E9renceCirculaire
+);
+
+// src/mecanisms/simplifier-unite.ts
+function parseSimplifierUnit\u00E9(v, context) {
+  const explanation = parse(v.valeur, context);
+  return {
+    explanation,
+    nodeKind: "simplifier unit\xE9"
+  };
+}
+parseSimplifierUnit\u00E9.nom = "simplifier l'unit\xE9";
+registerEvaluationFunction("simplifier unit\xE9", function evaluate11(node) {
+  const valeur = this.evaluateNode(node.explanation);
+  const nodeValue = valeur.nodeValue;
+  const defaultReturn = {
+    ...valeur,
+    ...node,
+    explanation: valeur
+  };
+  if (nodeValue == null) {
+    return defaultReturn;
+  }
+  if (!valeur.unit) {
+    return {
+      ...defaultReturn,
+      unit: valeur.unit
+    };
+  }
+  const unit2 = simplifyUnit(valeur.unit);
+  return {
+    ...defaultReturn,
+    nodeValue: typeof nodeValue === "number" ? convertUnit(valeur.unit, unit2, nodeValue) : nodeValue,
+    unit: unit2
+  };
+});
+
+// src/mecanisms/situation.ts
+var situation_default = createParseInlinedMecanism(
+  "dans la situation",
+  {
+    valeur: {},
+    "dans la situation": {}
+  },
+  {
+    condition: {
+      si: { "est non d\xE9fini": "dans la situation" },
+      alors: "valeur",
+      sinon: "dans la situation"
+    }
+  }
+);
+
+// src/mecanisms/tauxProgressif.ts
+function parseTauxProgressif(v, context) {
+  const explanation = {
+    assiette: parse(v.assiette, context),
+    multiplicateur: v.multiplicateur ? parse(v.multiplicateur, context) : defaultNode(1),
+    tranches: parseTranches(v.tranches, context)
+  };
+  return {
+    explanation,
+    nodeKind: "taux progressif"
+  };
+}
+var evaluate12 = function(node) {
+  const evaluate17 = this.evaluateNode.bind(this);
+  const assiette = this.evaluateNode(node.explanation.assiette);
+  const multiplicateur = this.evaluateNode(node.explanation.multiplicateur);
+  if (multiplicateur.nodeValue === 0) {
+    throw new PublicodesError("EvaluationError", `Division by zero`, {
+      dottedName: ""
+    });
+  }
+  const tranches = evaluatePlafondUntilActiveTranche.call(this, {
+    parsedTranches: node.explanation.tranches,
+    assiette,
+    multiplicateur
+  });
+  const evaluatedNode = {
+    ...node,
+    explanation: {
+      tranches,
+      assiette,
+      multiplicateur
+    },
+    unit: parseUnit("%")
+  };
+  const lastTranche = tranches[tranches.length - 1];
+  if (tranches.every(({ isActive }) => isActive === false) || lastTranche.isActive && lastTranche.plafond.nodeValue === Infinity) {
+    const taux = convertNodeToUnit(parseUnit("%"), evaluate17(lastTranche.taux));
+    const { nodeValue: nodeValue2, missingVariables } = taux;
+    lastTranche.taux = taux;
+    lastTranche.nodeValue = nodeValue2;
+    lastTranche.missingVariables = missingVariables;
+    return {
+      ...evaluatedNode,
+      nodeValue: nodeValue2,
+      missingVariables
+    };
+  }
+  if (tranches.every(({ isActive }) => isActive !== true) || typeof assiette.nodeValue !== "number") {
+    return {
+      ...evaluatedNode,
+      nodeValue: void 0,
+      missingVariables: mergeAllMissing(tranches)
+    };
+  }
+  const activeTrancheIndex = tranches.findIndex(
+    ({ isActive }) => isActive === true
+  );
+  const activeTranche = tranches[activeTrancheIndex];
+  activeTranche.taux = convertNodeToUnit(
+    parseUnit("%"),
+    evaluate17(activeTranche.taux)
+  );
+  const previousTranche = tranches[activeTrancheIndex - 1];
+  if (previousTranche) {
+    previousTranche.taux = convertNodeToUnit(
+      parseUnit("%"),
+      evaluate17(previousTranche.taux)
+    );
+    previousTranche.isActive = true;
+  }
+  const previousTaux = previousTranche ? previousTranche.taux : activeTranche.taux;
+  const calculationValues = [previousTaux, activeTranche.taux];
+  if (calculationValues.some((n) => n.nodeValue === void 0)) {
+    activeTranche.nodeValue = void 0;
+    return {
+      ...evaluatedNode,
+      nodeValue: void 0,
+      missingVariables: mergeAllMissing(calculationValues)
+    };
+  }
+  const lowerTaux = previousTaux.nodeValue;
+  const upperTaux = activeTranche.taux.nodeValue;
+  const plancher = activeTranche.plancherValue;
+  const plafond = activeTranche.plafondValue;
+  const coeff = (upperTaux - lowerTaux) / (plafond - plancher);
+  const nodeValue = lowerTaux + (assiette.nodeValue - plancher) * coeff;
+  activeTranche.nodeValue = nodeValue;
+  return {
+    ...evaluatedNode,
+    nodeValue,
+    missingVariables: {}
+  };
+};
+registerEvaluationFunction("taux progressif", evaluate12);
+
+// src/mecanisms/texte.ts
+var NAME = "texte";
+function parseTexte(texte, context) {
+  const explanation = [];
+  let lastIndex = 0;
+  for (const { 0: expression, index } of texte.matchAll(/{{(.|\n)*?}}/g)) {
+    const publicodeExpression = expression.slice(2, -2).trim();
+    const parsedNode = parse(publicodeExpression, context);
+    explanation.push(texte.substring(lastIndex, index), parsedNode);
+    lastIndex = (index ?? 0) + expression.length;
+  }
+  explanation.push(texte.slice(lastIndex));
+  return {
+    nodeKind: NAME,
+    explanation
+  };
+}
+parseTexte.nom = NAME;
+registerEvaluationFunction(NAME, function evaluate13(node) {
+  const explanation = node.explanation.map(
+    (element) => typeof element === "string" ? element : this.evaluateNode(element)
+  );
+  return {
+    ...node,
+    explanation,
+    missingVariables: mergeAllMissing(
+      explanation.filter((element) => typeof element !== "string")
+    ),
+    nodeValue: explanation.map(
+      (element) => typeof element === "string" ? element : formatValue(element)
+    ).join("")
+  };
+});
+
+// src/mecanisms/toutes-ces-conditions.ts
+var toutes_ces_conditions_default = createParseInlinedMecanismWithArray(
+  "toutes ces conditions",
+  {
+    valeur: { type: "liste" }
+  },
+  ({ valeur }) => valeur.reduce(
+    (acc, value) => ({ et: [acc, value] }),
+    "oui"
+  )
+);
+
+// src/mecanisms/une-de-ces-conditions.ts
+var une_de_ces_conditions_default = createParseInlinedMecanismWithArray(
+  "une de ces conditions",
+  {
+    valeur: { type: "liste" }
+  },
+  ({ valeur }) => valeur.reduce(
+    (acc, value) => ({ ou: [acc, value] }),
+    "non"
+  )
+);
+
+// src/mecanisms/unite.ts
+function parseUnit\u00E9(v, context) {
+  const explanation = parse(v.valeur, context);
+  const unit2 = parseUnit(v.unit\u00E9, context.getUnitKey);
+  return {
+    explanation,
+    unit: unit2,
+    nodeKind: parseUnit\u00E9.nom
+  };
+}
+parseUnit\u00E9.nom = "unit\xE9";
+registerEvaluationFunction(parseUnit\u00E9.nom, function evaluate14(node) {
+  const valeur = this.evaluateNode(node.explanation);
+  let nodeValue = valeur.nodeValue;
+  if (nodeValue !== null && "unit" in node) {
+    try {
+      nodeValue = convertUnit(
+        valeur.unit,
+        node.unit,
+        valeur.nodeValue
+      );
+    } catch (e) {
+      if (!(e instanceof Error)) {
+        throw e;
+      }
+      warning(
+        this.context,
+        "Erreur lors de la conversion d'unit\xE9 explicite",
+        "unitConversion",
+        e
+      );
+    }
+  }
+  return {
+    ...node,
+    nodeValue,
+    explanation: valeur,
+    missingVariables: valeur.missingVariables
+  };
+});
+
+// src/mecanisms/variablesManquantes.ts
+function parseVariableManquante(v, context) {
+  return {
+    missingVariable: v["variable manquante"],
+    nodeKind: parseVariableManquante.nom,
+    explanation: parse(v.valeur, context)
+  };
+}
+parseVariableManquante.nom = "variable manquante";
+registerEvaluationFunction(parseVariableManquante.nom, function evaluate15(node) {
+  const valeur = this.evaluateNode(node.explanation);
+  const maxMissingScore = Object.values(
+    valeur.missingVariables ?? {}
+  ).reduce((a, b) => a > b ? a : b, 0);
+  return {
+    ...node,
+    nodeValue: valeur.nodeValue,
+    unit: valeur.unit,
+    explanation: valeur,
+    missingVariables: mergeMissing(valeur.missingVariables, {
+      [node.missingVariable]: maxMissingScore + 1
+    })
+  };
+});
+
+// src/mecanisms/variations.ts
+function parseVariations(v, context) {
+  const explanation = v.map(
+    ({ si, alors, sinon }) => sinon !== void 0 ? { consequence: parse(sinon, context), condition: defaultNode(true) } : { consequence: parse(alors, context), condition: parse(si, context) }
+  );
+  return {
+    explanation,
+    nodeKind: "variations"
+  };
+}
+var evaluate16 = function(node) {
+  const [nodeValue, explanation, unit2] = node.explanation.reduce(
+    ([evaluation, explanations, unit3, previousConditions], { condition, consequence }, i) => {
+      if (previousConditions === true) {
+        return [
+          evaluation,
+          [...explanations, { condition, consequence }],
+          unit3,
+          previousConditions
+        ];
+      }
+      const evaluatedCondition = this.evaluateNode(condition);
+      const currentCondition = previousConditions === void 0 ? previousConditions : !previousConditions && (evaluatedCondition.nodeValue === void 0 ? void 0 : evaluatedCondition.nodeValue !== false && evaluatedCondition.nodeValue !== null);
+      if (currentCondition === false || currentCondition === null) {
+        return [
+          evaluation,
+          [...explanations, { condition: evaluatedCondition, consequence }],
+          unit3,
+          previousConditions
+        ];
+      }
+      let evaluatedConsequence = void 0;
+      if (evaluatedCondition.nodeValue !== false && evaluatedCondition.nodeValue !== null) {
+        evaluatedConsequence = this.evaluateNode(consequence);
+        if (unit3) {
+          try {
+            evaluatedConsequence = convertNodeToUnit(
+              unit3,
+              evaluatedConsequence
+            );
+          } catch (e) {
+            if (!(e instanceof Error)) {
+              throw e;
+            }
+            warning(
+              this.context,
+              `L'unit\xE9 de la branche n\xB0 ${i + 1} du m\xE9canisme 'variations' n'est pas compatible avec celle d'une branche pr\xE9c\xE9dente`,
+              "unitConversion",
+              e
+            );
+          }
+        }
+      }
+      return [
+        currentCondition && evaluatedConsequence?.nodeValue,
+        [
+          ...explanations,
+          {
+            condition: evaluatedCondition,
+            consequence: evaluatedConsequence ?? consequence
+          }
+        ],
+        unit3 || evaluatedConsequence?.unit,
+        previousConditions || currentCondition
+      ];
+    },
+    [null, [], void 0, false]
+  );
+  return {
+    ...node,
+    nodeValue,
+    ...unit2 !== void 0 && { unit: unit2 },
+    explanation,
+    missingVariables: explanation.reduce(
+      (values, { condition, consequence }) => mergeMissing(
+        values,
+        mergeMissing(
+          bonus(condition.missingVariables),
+          "nodeValue" in condition && condition.nodeValue !== false && condition.nodeValue !== null ? consequence.missingVariables : {}
+        )
+      ),
+      {}
+    )
+  };
+};
+registerEvaluationFunction("variations", evaluate16);
+
+// src/parseExpression.ts
+var ParserError = class extends Error {
+  details;
+  constructor(details) {
+    const message = formatParserError(details);
+    super(message);
+    this.details = details;
+  }
+};
+var SyntaxError = class extends PublicodesError {
+  constructor(details) {
+    const message = formatParserError(details);
+    super("SyntaxError", message, details);
+  }
+};
+function formatParserError({
+  expression,
+  position,
+  expected,
+  found,
+  customMessage
+}) {
+  const pointer = " ".repeat(position) + "^";
+  const defaultMessage = `${expected} est attendu, ${found ? `mais "${found}" a \xE9t\xE9 trouv\xE9` : "hors l\u2019expression se termine pr\xE9matur\xE9ment"}`;
+  return `L'expression suivante n'est pas valide :
+
+   ${expression}
+   ${pointer}
+   ${customMessage ?? defaultMessage}
+`;
+}
+function createParser(expression) {
+  return {
+    strExpression: expression,
+    current: 0,
+    tree: null
+  };
+}
+function throwParserError(parser, expected, found, customMessage) {
+  throw new ParserError({
+    expression: parser.strExpression,
+    position: parser.current,
+    expected,
+    found,
+    customMessage
+  });
+}
+function consume(parser, expected) {
+  if (isEOL(parser)) {
+    throwParserError(parser, `'${expected}'`, "");
+  }
+  return parser.strExpression[parser.current++];
+}
+function expect(parser, expected) {
+  const char = peek(parser);
+  if (char !== expected) {
+    throwParserError(parser, `'${expected}'`, char);
+  }
+  consume(parser, expected);
+}
+function expectRegExp(parser, regexp, description, errorMessage) {
+  const match = parser.strExpression.slice(parser.current).match(regexp);
+  if (!match) {
+    throwParserError(
+      parser,
+      description ?? regexp.source,
+      peek(parser, 5),
+      errorMessage
+    );
+  }
+  parser.current += match[0].length;
+  return { parser, value: match[0] };
+}
+function parseExpression(rawNode, dottedName = "<expression>") {
+  if (typeof rawNode === "number") {
+    return numberNode(rawNode);
+  }
+  const singleLineExpression = (rawNode + "").replace(/\s*\n\s*/g, " ").trim();
+  try {
+    const parser = createParser(singleLineExpression);
+    const res = parseComparison(parser);
+    if (!isEOL(res)) {
+      if (isNextRegExp(res, operators)) {
+        throwParserError(
+          res,
+          "un op\xE9rateur entour\xE9 d\u2019espaces",
+          peek(res),
+          'Les op\xE9rateurs doivent \xEAtre entour\xE9s d\u2019espaces ("2 + 2" et non "2+2")'
+        );
+      }
+      throwParserError(res, "La fin d\u2019expression", peek(res));
+    }
+    return res.tree;
+  } catch (error) {
+    if (error instanceof ParserError) {
+      throw new SyntaxError({
+        ...error.details,
+        dottedName
+      });
+    }
+    throw error;
+  }
+}
+function parseComparison(parser) {
+  let left = parseAddition(parser);
+  while (!isEOL(left) && isNextRegExp(left, comparisonOperator)) {
+    const op = expectRegExpGroup(left, comparisonOperator);
+    const right = parseAddition(op.parser);
+    right.tree = binaryNode(op.value, left.tree, right.tree);
+    left = right;
+  }
+  return left;
+}
+function parseAddition(parser) {
+  let left = parseMultiplication(parser);
+  while (!isEOL(left) && isNextRegExp(left, additionOperator)) {
+    const op = expectRegExpGroup(left, additionOperator);
+    const right = parseMultiplication(op.parser);
+    right.tree = binaryNode(op.value, left.tree, right.tree);
+    left = right;
+  }
+  return left;
+}
+function parseMultiplication(parser) {
+  let left = parseExponentiation(parser);
+  while (!isEOL(left) && isNextRegExp(left, multiplyOperator)) {
+    const op = expectRegExpGroup(left, multiplyOperator);
+    const right = parseExponentiation(op.parser);
+    right.tree = binaryNode(op.value, left.tree, right.tree);
+    left = right;
+  }
+  return left;
+}
+function parseExponentiation(parser) {
+  let left = parsePrimary(parser);
+  while (!isEOL(left) && isNextRegExp(left, exponentiationOperator)) {
+    const op = expectRegExpGroup(left, exponentiationOperator);
+    const right = parseExponentiation(op.parser);
+    right.tree = binaryNode(op.value, left.tree, right.tree);
+    left = right;
+  }
+  return left;
+}
+function parsePrimary(parser) {
+  if (peek(parser) === "(") {
+    consume(parser, "(");
+    expectRegExp(parser, spaces);
+    const expr = parseComparison(parser);
+    expectRegExp(expr, spaces);
+    expect(expr, ")");
+    return expr;
+  } else if (peek(parser) === "-") {
+    consume(parser, "-");
+    expectRegExp(parser, spaces);
+    const expr = parsePrimary(parser);
+    expr.tree = minusNode(expr.tree);
+    return expr;
+  } else if (isNextRegExp(parser, date)) {
+    const res = expectRegExp(parser, date, "Une date");
+    return {
+      ...res.parser,
+      tree: dateNode(res.value)
+    };
+  } else if (peek(parser).match(number)) {
+    const res = expectRegExp(parser, number, "Un nombre");
+    if (isNextRegExp(res.parser, unit)) {
+      const parsedUnit = expectRegExp(res.parser, unit, "Une unit\xE9");
+      return {
+        ...parsedUnit.parser,
+        tree: {
+          constant: {
+            type: "number",
+            nodeValue: parseFloat(res.value),
+            rawUnit: parsedUnit.value.trim()
+          }
+        }
+      };
+    }
+    return {
+      ...res.parser,
+      tree: numberNode(parseFloat(res.value))
+    };
+  } else if (isNext(parser, "'") || isNext(parser, '"')) {
+    const res = expectRegExp(parser, string, "Une cha\xEEne de caract\xE8res");
+    return {
+      ...res.parser,
+      tree: { constant: { type: "string", nodeValue: res.value.slice(1, -1) } }
+    };
+  } else if (peek(parser).match(letter) || peek(parser) === "^") {
+    const res = expectRegExp(parser, dotted_name, "Un nom de r\xE8gle");
+    return {
+      ...res.parser,
+      tree: res.value === "oui" || res.value === "non" ? booleanNode(res.value) : { variable: res.value }
+    };
+  }
+  throwParserError(
+    parser,
+    "Une constante, une r\xE9f\xE9rence ou une expression entre parenth\xE8ses",
+    peek(parser)
+  );
+}
+function peek(parser, n) {
+  return n ? parser.strExpression.slice(parser.current, parser.current + n) : parser.strExpression[parser.current];
+}
+function isNext(parser, toMatch) {
+  const slice = parser.strExpression.slice(
+    parser.current,
+    parser.current + toMatch.length
+  );
+  return slice === toMatch;
+}
+function isNextRegExp(parser, regexp) {
+  return parser.strExpression.slice(parser.current).match(regexp) != null;
+}
+function expectRegExpGroup(parser, regexp) {
+  const match = parser.strExpression.slice(parser.current).match(regexp);
+  if (!match) {
+    throw new Error(`Expected '${regexp.source}' but got ${peek(parser)}`);
+  }
+  parser.current += match[0].length;
+  return { parser, value: match[1] };
+}
+function isEOL(parser) {
+  return parser.current >= parser.strExpression.length;
+}
+function minusNode(expr) {
+  return { "-": [{ constant: { type: "number", nodeValue: 0 } }, expr] };
+}
+function numberNode(value) {
+  return { constant: { type: "number", nodeValue: value } };
+}
+function booleanNode(value) {
+  return { constant: { type: "boolean", nodeValue: value === "oui" } };
+}
+function binaryNode(op, left, right) {
+  return { [op]: [left, right] };
+}
+function dateNode(value) {
+  return { constant: { type: "date", nodeValue: normalizeDateString(value) } };
+}
+var space = /[\t\u0020\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]/;
+var spaces = new RegExp(`^${space.source}*`);
+var letter = /[a-zA-Z\u00C0-\u017F$]/;
+var symbol = /[',°€$%²_'"'«»]/;
+var digit = /\d/;
+var string = /'.*'|".*"/;
+var number = /\d+(\.\d+)?/;
+var date = /^(?:(?:0?[1-9]|[12][0-9]|3[01])\/)?(?:0?[1-9]|1[012])\/\d{4}/;
+var any_char = new RegExp(
+  `(${letter.source}|${symbol.source}|${digit.source})`
+);
+var any_char_or_special_char = new RegExp(`(${any_char.source}|\\-|\\+|')`);
+var phrase_starting_with = (char) => new RegExp(
+  `(${char.source}${any_char_or_special_char.source}*)(${space.source}${any_char.source}${any_char_or_special_char.source}*)*`
+);
+var rule_name = phrase_starting_with(letter);
+var dotted_name = new RegExp(
+  `^(${rule_name.source}|\\^)( \\. ${rule_name.source})*`
+);
+var unit_symbol = /[°%\p{Sc}€$]/u;
+var unit_identifier = phrase_starting_with(
+  new RegExp(`(${unit_symbol.source}|${letter.source})`)
+);
+var unit = new RegExp(
+  `${spaces.source}(\\/)?${unit_identifier.source}(${space.source}*(\\.|\\/)${unit_identifier.source})*`
+);
+var oneOfBetweenAtLeastOneSpace = (values) => new RegExp(`^${space.source}+(${values.join("|")})${space.source}+`);
+var exponentiationOperator = oneOfBetweenAtLeastOneSpace(["\\*\\*"]);
+var multiplyOperator = oneOfBetweenAtLeastOneSpace(["\\*", "\\/", "\\/\\/"]);
+var additionOperator = oneOfBetweenAtLeastOneSpace(["-", "\\+"]);
+var comparisonOperator = oneOfBetweenAtLeastOneSpace([
+  ">",
+  "<",
+  ">=",
+  "<=",
+  "=",
+  "!="
+]);
+var operators = /(\+|-|\*|\/|\*\*|>|<|>=|<=|=|!=)/;
+
+// src/parseReference.ts
+function parseReference(v, context) {
+  if (!context.dottedName) {
+    throw new PublicodesError(
+      "InternalError",
+      "Une r\xE9f\xE9rence ne peut pas exister en dehors d'une r\xE8gle (`context.dottedName` est vide)",
+      {
+        dottedName: v
+      }
+    );
+  }
+  if (!v) {
+    throw new PublicodesError(
+      "SyntaxError",
+      "Une r\xE9f\xE9rence ne peut pas \xEAtre vide",
+      {
+        dottedName: context.dottedName
+      }
+    );
+  }
+  return {
+    nodeKind: "reference",
+    name: v,
+    contextDottedName: context.dottedName
+  };
+}
+registerEvaluationFunction("reference", function evaluateReference(node) {
+  if (!node.dottedName) {
+    throw new PublicodesInternalError(node);
+  }
+  const explanation = this.evaluateNode(
+    this.context.parsedRules[node.dottedName]
+  );
+  delete explanation.sourceMap;
+  return {
+    ...explanation,
+    ...node
+  };
+});
+
+// src/parse.ts
+function parse(rawNode, context) {
+  if (rawNode == void 0) {
+    throw new PublicodesError(
+      "SyntaxError",
+      `
+  Une des valeurs de la formule est vide.
+  V\xE9rifiez que tous les champs \xE0 droite des deux points sont remplis`,
+      { dottedName: context.dottedName }
+    );
+  }
+  if (typeof rawNode === "boolean") {
+    throw new PublicodesError(
+      "SyntaxError",
+      `
+Les valeurs bool\xE9ennes true / false ne sont accept\xE9es.
+Utilisez leur contrepartie fran\xE7aise : 'oui' / 'non'`,
+      { dottedName: context.dottedName }
+    );
+  }
+  const node = typeof rawNode === "object" ? rawNode : parseExpression(rawNode, context.dottedName);
+  if ("nodeKind" in node) {
+    return node;
+  }
+  return {
+    ...parseChainedMecanisms(node, context),
+    rawNode
+  };
+}
+function parseMecanism(rawNode, context) {
+  if (Array.isArray(rawNode)) {
+    throw new PublicodesError(
+      "SyntaxError",
+      `
+Il manque le nom du m\xE9canisme pour le tableau : [${rawNode.map((x) => `'${x}'`).join(", ")}]
+Les m\xE9canisme possibles sont : 'somme', 'le maximum de', 'le minimum de', 'toutes ces conditions', 'une de ces conditions'.
+    `,
+      { dottedName: context.dottedName }
+    );
+  }
+  const keys = Object.keys(rawNode);
+  if (keys.length > 1) {
+    throw new PublicodesError(
+      "SyntaxError",
+      `
+Les m\xE9canismes suivants se situent au m\xEAme niveau : ${keys.map((x) => `'${x}'`).join(", ")}
+Cela vient probablement d'une erreur dans l'indentation
+  `,
+      { dottedName: context.dottedName }
+    );
+  }
+  if (keys.length === 0) {
+    return { nodeKind: "constant", nodeValue: void 0 };
+  }
+  const mecanismName = keys[0];
+  const values = rawNode[mecanismName];
+  const parseFn = parseFunctions[mecanismName];
+  if (!parseFn) {
+    throw new PublicodesError(
+      "SyntaxError",
+      `Le m\xE9canisme "${mecanismName}" est inconnu.
+
+V\xE9rifiez qu'il n'y ait pas d'erreur dans l'orthographe du nom.`,
+      { dottedName: context.dottedName }
+    );
+  }
+  try {
+    return parseFn(values, context);
+  } catch (e) {
+    if (e instanceof PublicodesError || !(e instanceof Error)) {
+      throw e;
+    }
+    throw new PublicodesError(
+      "SyntaxError",
+      mecanismName ? `\u27A1\uFE0F Dans le m\xE9canisme ${mecanismName}
+${e.message}` : e.message,
+      { dottedName: context.dottedName }
+    );
+  }
+}
+var chainableMecanisms = [
+  parseMecanismContexte,
+  parseVariableManquante,
+  parseAvec,
+  applicable_default,
+  non_applicable_default,
+  parseArrondi,
+  parseUnit\u00E9,
+  parseSimplifierUnit\u00E9,
+  plancher_default,
+  plafond_default,
+  parDefaut_default,
+  situation_default,
+  parseR\u00E9soudreR\u00E9f\u00E9renceCirculaire,
+  abattement_default
+];
+function parseChainedMecanisms(rawNode, context) {
+  const parseFn = chainableMecanisms.find((fn) => fn.nom in rawNode);
+  if (!parseFn) {
+    return parseMecanism(rawNode, context);
+  }
+  const { [parseFn.nom]: param, ...valeur } = rawNode;
+  return parseMecanism(
+    {
+      [parseFn.nom]: {
+        valeur,
+        [parseFn.nom]: param
+      }
+    },
+    context
+  );
+}
+var parseFunctions = {
+  ...operation_default,
+  ...chainableMecanisms.reduce((acc, fn) => ({ [fn.nom]: fn, ...acc }), {}),
+  logarithme: parseLogarithm,
+  "inversion num\xE9rique": mecanismInversion,
+  "le maximum de": parseMaximumDe,
+  "le minimum de": parseMinimumDe,
+  "taux progressif": parseTauxProgressif,
+  "toutes ces conditions": toutes_ces_conditions_default,
+  "est non d\xE9fini": parseEstNonD\u00E9fini,
+  "est non applicable": parseEstNonApplicable,
+  "est applicable": parseEstApplicable,
+  "est d\xE9fini": parseEstD\u00E9fini,
+  "une de ces conditions": une_de_ces_conditions_default,
+  condition: parseCondition,
+  bar\u00E8me: parseBar\u00E8me,
+  dur\u00E9e: duree_default,
+  grille: parseGrille,
+  multiplication: product_default,
+  produit: product_default,
+  somme: somme_default,
+  moyenne: moyenne_default,
+  [parseTexte.nom]: parseTexte,
+  valeur: parse,
+  variable: parseReference,
+  variations: parseVariations,
+  constant: (v, context) => Object.assign(v, {
+    // In the documentation we want to display constants defined in the source
+    // with their full precision. This is especially useful for percentages like
+    // APEC 0,036 %.
+    fullPrecision: true,
+    isNullable: v.nodeValue == null,
+    missingVariables: {},
+    nodeKind: "constant",
+    dottedName: context.dottedName,
+    ...v.type === "number" && v.rawUnit ? { unit: parseUnit(v.rawUnit, context.getUnitKey) } : {}
+  })
+};
+var mecanismKeys = Object.keys(parseFunctions);
+var valueMecanismKeys = mecanismKeys.filter(
+  (name) => !chainableMecanisms.find(({ nom }) => nom === name)
+);
+
+// src/parseReplacement.ts
+var remplacementRuleId = 0;
+var cache = {};
+function parseReplacements(replacements, context) {
+  if (!replacements) {
+    return [];
+  }
+  return (Array.isArray(replacements) ? replacements : [replacements]).map(
+    (replacement) => {
+      if (typeof replacement === "string") {
+        replacement = { "r\xE9f\xE9rences \xE0": replacement };
+      }
+      const replacedReference = parse(replacement["r\xE9f\xE9rences \xE0"], context);
+      const [whiteListedNames, blackListedNames] = [
+        replacement.dans ?? [],
+        replacement["sauf dans"] ?? []
+      ].map(
+        (dottedName) => Array.isArray(dottedName) ? dottedName : [dottedName]
+      ).map((refs) => refs.map((ref) => parse(ref, context)));
+      if (replacement.priorit\u00E9 != null && (typeof replacement.priorit\u00E9 !== "number" || replacement.priorit\u00E9 < 0)) {
+        throw new PublicodesError(
+          "SyntaxError",
+          "La priorit\xE9 du remplacement doit \xEAtre un nombre positif",
+          context
+        );
+      }
+      return {
+        nodeKind: "replacementRule",
+        rawNode: replacement,
+        priority: replacement.priorit\u00E9,
+        definitionRule: parse(context.dottedName, context),
+        replacedReference,
+        replaceByNonApplicable: false,
+        whiteListedNames,
+        blackListedNames,
+        remplacementRuleId: remplacementRuleId++
+      };
+    }
+  );
+}
+function parseRendNonApplicable(rules, context) {
+  const rendNonApplicableReplacements = parseReplacements(rules, context);
+  rendNonApplicableReplacements.forEach(
+    (r) => r.replaceByNonApplicable = true
+  );
+  return rendNonApplicableReplacements;
+}
+function getReplacements(parsedRules) {
+  const ret = {};
+  for (const dottedName in parsedRules) {
+    const rule = parsedRules[dottedName];
+    for (const replacement of rule.replacements) {
+      if (!replacement.replacedReference.dottedName) {
+        throw new PublicodesInternalError(replacement);
+      }
+      const key = replacement.replacedReference.dottedName;
+      ret[key] = [...ret[key] ?? [], replacement];
+    }
+  }
+  return ret;
+}
+function inlineReplacements({
+  newRules,
+  previousReplacements,
+  parsedRules,
+  referencesMaps
+}) {
+  const newReplacements = getReplacements(newRules);
+  const ruleNamesWithNewReplacements = /* @__PURE__ */ new Set([]);
+  for (const replacedReference in newReplacements) {
+    const rulesThatUse = referencesMaps.rulesThatUse.get(replacedReference) ?? [];
+    for (const value of rulesThatUse) {
+      ruleNamesWithNewReplacements.add(value);
+    }
+  }
+  const newRuleNamesWithPreviousReplacements = new Set(
+    Object.keys(newRules).filter(
+      (ruleName) => [...referencesMaps.referencesIn.get(ruleName) ?? /* @__PURE__ */ new Set()].some(
+        (reference) => (previousReplacements[reference] ?? []).length
+      )
+    )
+  );
+  const replacements = mergeWithArray(previousReplacements, newReplacements);
+  if (!newRuleNamesWithPreviousReplacements.size && !ruleNamesWithNewReplacements.size) {
+    return [parsedRules, replacements];
+  }
+  const inlinePreviousReplacement = makeReplacementInliner(
+    previousReplacements,
+    referencesMaps
+  );
+  const inlineNewReplacement = makeReplacementInliner(
+    newReplacements,
+    referencesMaps
+  );
+  newRuleNamesWithPreviousReplacements.forEach((name) => {
+    parsedRules[name] = inlinePreviousReplacement(
+      parsedRules[name]
+    );
+  });
+  ruleNamesWithNewReplacements.forEach((name) => {
+    parsedRules[name] = inlineNewReplacement(
+      parsedRules[name]
+    );
+  });
+  return [parsedRules, replacements];
+}
+function makeReplacementInliner(replacements, referencesMaps) {
+  return makeASTTransformer((node, transform) => {
+    if (node.nodeKind === "replacementRule" || node.nodeKind === "inversion" || node.nodeKind === "une possibilit\xE9") {
+      return false;
+    }
+    if (node.nodeKind === "contexte") {
+      return {
+        ...node,
+        explanation: {
+          ...node.explanation,
+          valeur: transform(node.explanation.valeur),
+          contexte: node.explanation.contexte.map(([name, value]) => [
+            name,
+            transform(value)
+          ])
+        }
+      };
+    }
+    if (node.nodeKind === "reference") {
+      if (!node.dottedName) {
+        throw new PublicodesInternalError(node);
+      }
+      const replacedReferenceNode = replace(
+        node,
+        replacements[node.dottedName] ?? []
+      );
+      makeASTVisitor((n) => {
+        updateReferencesMapsFromReferenceNode(
+          n,
+          referencesMaps,
+          node.contextDottedName
+        );
+        return "continue";
+      })(replacedReferenceNode);
+      return replacedReferenceNode;
+    }
+  });
+}
+function replace(node, replacements) {
+  const applicableReplacements = replacements.filter(
+    ({ definitionRule }) => definitionRule.dottedName !== node.contextDottedName
+  ).filter(
+    ({ whiteListedNames }) => !whiteListedNames.length || whiteListedNames.some(
+      (name) => node.contextDottedName.startsWith(name.dottedName)
+    )
+  ).filter(
+    ({ blackListedNames }) => !blackListedNames.length || blackListedNames.every(
+      (name) => !node.contextDottedName.startsWith(name.dottedName)
+    )
+  ).reverse().sort((a, b) => {
+    const result = (b.priority ?? 0) - (a.priority ?? 0);
+    if (result !== 0) {
+      return result;
+    }
+    return b.definitionRule.dottedName.localeCompare(
+      a.definitionRule.dottedName
+    );
+  });
+  if (!applicableReplacements.length) {
+    return node;
+  }
+  const applicableReplacementsCacheKey = applicableReplacements.map((n) => n.remplacementRuleId).join("-");
+  if (cache[applicableReplacementsCacheKey]) {
+    return cache[applicableReplacementsCacheKey];
+  }
+  const replacementNode = {
+    nodeKind: "variations",
+    explanation: [
+      ...applicableReplacements.map(
+        ({ definitionRule, replaceByNonApplicable }) => replaceByNonApplicable ? {
+          condition: definitionRule,
+          consequence: notApplicableNode
+        } : {
+          condition: estApplicable(definitionRule),
+          consequence: definitionRule
+        }
+      ),
+      { condition: oui, consequence: node }
+    ]
+  };
+  replacementNode.sourceMap = {
+    mecanismName: "replacement",
+    args: {
+      applicableReplacements,
+      originalNode: node
+    }
+  };
+  cache[applicableReplacementsCacheKey] = replacementNode;
+  return cache[applicableReplacementsCacheKey];
+}
+function estApplicable(node) {
+  return {
+    nodeKind: "condition",
+    explanation: {
+      si: { nodeKind: "est non applicable", explanation: node },
+      alors: non,
+      sinon: oui
+    }
+  };
+}
+var oui = defaultNode(true);
+var non = defaultNode(false);
+
+// src/parsePublicodes.ts
+function createContext(partialContext) {
+  return {
+    evaluatedRule: void 0,
+    dottedName: "",
+    logger: console,
+    getUnitKey: (x) => x,
+    parsedRules: {},
+    referencesMaps: { referencesIn: /* @__PURE__ */ new Map(), rulesThatUse: /* @__PURE__ */ new Map() },
+    nodesTypes: /* @__PURE__ */ new WeakMap(),
+    rulesReplacements: {},
+    subEngines: /* @__PURE__ */ new Map(),
+    subEngineId: void 0,
+    ...partialContext,
+    flag: {
+      filterNotApplicablePossibilities: false,
+      automaticNamespaceDisabling: true,
+      ...partialContext.flag
+    },
+    strict: {
+      situation: true,
+      noOrphanRule: true,
+      noCycleRuntime: false,
+      checkPossibleValues: false,
+      ...partialContext.strict
+    },
+    warn: {
+      cyclicReferences: true,
+      experimentalRules: true,
+      unitConversion: true,
+      deprecatedSyntax: true,
+      situationIssues: true,
+      ...partialContext.warn
+    }
+  };
+}
+var InheritedMap = class extends Map {
+  constructor(parent) {
+    super();
+    this.parent = parent;
+  }
+  get(key) {
+    return super.has(key) ? super.get(key) : this.parent.get(key);
+  }
+  has(key) {
+    return super.has(key) || this.parent.has(key);
+  }
+  get size() {
+    let size = this.parent.size;
+    for (const key of super.keys()) {
+      if (!this.parent.has(key)) size++;
+    }
+    return size;
+  }
+  *entries() {
+    for (const [key, value] of this.parent.entries()) {
+      yield [key, super.has(key) ? super.get(key) : value];
+    }
+    for (const [key, value] of super.entries()) {
+      if (!this.parent.has(key)) yield [key, value];
+    }
+  }
+  *keys() {
+    for (const [key] of this.entries()) yield key;
+  }
+  *values() {
+    for (const [, value] of this.entries()) yield value;
+  }
+  [Symbol.iterator]() {
+    return this.entries();
+  }
+  forEach(callback, thisArg) {
+    for (const [key, value] of this.entries()) {
+      callback.call(thisArg, value, key, this);
+    }
+  }
+};
+function copyContext(context, {
+  inherit = false
+} = {}) {
+  const { referencesIn, rulesThatUse } = context.referencesMaps;
+  return Object.assign({}, context, {
+    parsedRules: inherit ? Object.create(context.parsedRules) : weakCopyObj(context.parsedRules),
+    referencesMaps: inherit ? {
+      referencesIn: new InheritedMap(referencesIn),
+      rulesThatUse: new InheritedMap(rulesThatUse)
+    } : {
+      referencesIn: new Map(referencesIn),
+      rulesThatUse: new Map(rulesThatUse)
+    },
+    subEngines: /* @__PURE__ */ new Map(),
+    warn: weakCopyObj(context.warn),
+    strict: weakCopyObj(context.strict),
+    flag: weakCopyObj(context.flag)
+  });
+}
+function parsePublicodes(rawRules, partialContext = createContext({}), {
+  mutateParsedRules = false
+} = {}) {
+  if (typeof rawRules === "string")
+    throw new PublicodesError(
+      "EngineError",
+      "Publicodes does not parse yaml rule sets itself anymore. Please provide a parsed js object. E.g. the `eemeli/yaml` package.",
+      {}
+    );
+  const rules = weakCopyObj(rawRules);
+  const context = createContext(partialContext);
+  const previousParsedRules = context.parsedRules;
+  context.parsedRules = {};
+  parseRules(rules, context);
+  let parsedRules;
+  const overwrittenRules = /* @__PURE__ */ new Map();
+  if (mutateParsedRules) {
+    parsedRules = previousParsedRules;
+    for (const dottedName in context.parsedRules) {
+      overwrittenRules.set(
+        dottedName,
+        dottedName in parsedRules ? parsedRules[dottedName] : void 0
+      );
+      parsedRules[dottedName] = context.parsedRules[dottedName];
+    }
+  } else {
+    parsedRules = {};
+    for (const dottedName in previousParsedRules) {
+      parsedRules[dottedName] = previousParsedRules[dottedName];
+    }
+    for (const dottedName in context.parsedRules) {
+      parsedRules[dottedName] = context.parsedRules[dottedName];
+    }
+  }
+  try {
+    return parseNewRules(context, parsedRules);
+  } catch (error) {
+    overwrittenRules.forEach((rule, dottedName) => {
+      if (rule === void 0) {
+        delete parsedRules[dottedName];
+      } else {
+        parsedRules[dottedName] = rule;
+      }
+    });
+    throw error;
+  }
+}
+function parseNewRules(context, parsedRules) {
+  const [newRules, referencesMaps] = disambiguateReferencesAndCollectDependencies(
+    parsedRules,
+    context.parsedRules,
+    context.referencesMaps,
+    !context.strict.noOrphanRule
+  );
+  const [inlinedRules, rulesReplacements] = inlineReplacements({
+    parsedRules,
+    newRules,
+    referencesMaps,
+    previousReplacements: context.rulesReplacements
+  });
+  const nodesTypes = inferNodesTypes(
+    Object.keys(newRules),
+    inlinedRules,
+    context.nodesTypes
+  );
+  return {
+    parsedRules: inlinedRules,
+    nodesTypes,
+    referencesMaps,
+    rulesReplacements
+  };
+}
+function disambiguateReferencesAndCollectDependencies(parsedRules, newRules, referencesMaps, allowOrphanRules) {
+  const disambiguateReference2 = makeASTTransformer(
+    (node) => disambiguateReferenceNode(node, parsedRules)
+  );
+  const disambiguateReferencesAndCollectDependencies2 = makeASTTransformer(
+    (node) => {
+      const n = disambiguateReferenceNode(node, parsedRules);
+      if (n) {
+        updateReferencesMapsFromReferenceNode(n, referencesMaps);
+      }
+      return n;
+    }
+  );
+  const disambiguatedRules = traverseParsedRules((node) => {
+    if (node.nodeKind === "replacementRule") {
+      return disambiguateReference2(node);
+    }
+    if (node.nodeKind === "rule") {
+      const parentUndefined = node.explanation.parents.find(
+        (n) => !(n.dottedName in parsedRules)
+      );
+      if (!allowOrphanRules && parentUndefined) {
+        throw new PublicodesError(
+          "SyntaxError",
+          `La r\xE8gle parente "${parentUndefined.dottedName}" n'existe pas`,
+          {
+            dottedName: node.dottedName
+          }
+        );
+      }
+    }
+    return disambiguateReferencesAndCollectDependencies2(node);
+  }, newRules);
+  return [
+    disambiguatedRules,
+    referencesMaps
+  ];
+}
+
+// src/traversedVariables.ts
+function computeTraversedVariableBeforeEval(traversedVariablesStack, parsedNode, cachedNode, publicParsedRules, isTraversedVariablesBoundary2) {
+  if (traversedVariablesStack === void 0) {
+    return;
+  }
+  if (cachedNode !== void 0) {
+    cachedNode.traversedVariables?.forEach(
+      (name) => traversedVariablesStack[0]?.add(name)
+    );
+    return;
+  }
+  if (isTraversedVariablesBoundary2) {
+    traversedVariablesStack.unshift(/* @__PURE__ */ new Set());
+  }
+  if (parsedNode.nodeKind === "reference" && parsedNode.dottedName && parsedNode.dottedName in publicParsedRules) {
+    traversedVariablesStack[0].add(parsedNode.dottedName);
+  }
+}
+function isTraversedVariablesBoundary(traversedVariablesStack, parsedNode) {
+  return !!traversedVariablesStack && (traversedVariablesStack.length === 0 || parsedNode.nodeKind === "rule");
+}
+function computeTraversedVariableAfterEval(traversedVariablesStack, evaluatedNode, isTraversedVariablesBoundary2) {
+  if (traversedVariablesStack === void 0) {
+    return;
+  }
+  if (isTraversedVariablesBoundary2) {
+    evaluatedNode.traversedVariables = Array.from(
+      traversedVariablesStack.shift() ?? []
+    );
+    if (traversedVariablesStack.length > 0) {
+      evaluatedNode.traversedVariables.forEach((name) => {
+        traversedVariablesStack[0].add(name);
+      });
+    }
+  }
+}
+
+// src/engine/index.ts
+var emptyCache = () => ({
+  _meta: {
+    evaluationRuleStack: [],
+    parentRuleStack: []
+  },
+  traversedVariablesStack: void 0,
+  nodes: /* @__PURE__ */ new Map()
+});
+var Engine = class _Engine {
+  /**@internal */
+  baseContext;
+  /**@internal */
+  context;
+  /**@internal */
+  publicParsedRules;
+  /**@internal */
+  publicSituation;
+  /**@internal */
+  cache = emptyCache();
+  /**
+     * Creates an evaluation engine with the publicode rules given as arguments.
+
+     * @param rules The publicodes model to use ({@link RawPublicodes} or {@link ParsedRules})
+     * @param options Configuration options
+     */
+  constructor(rules = {}, options = {}) {
+    const strict = options.strict;
+    const warn = options.warn;
+    const initialContext = {
+      dottedName: "",
+      ...options,
+      flag: {
+        filterNotApplicablePossibilities: options.flag?.filterNotApplicablePossibilities ?? false,
+        automaticNamespaceDisabling: options.flag?.automaticNamespaceDisabling ?? true
+      },
+      strict: typeof strict === "boolean" ? {
+        situation: strict,
+        noOrphanRule: options.allowOrphanRules === true ? false : strict,
+        checkPossibleValues: strict,
+        noCycleRuntime: strict
+      } : typeof strict === "object" ? strict : {},
+      warn: typeof warn === "boolean" ? {
+        cyclicReferences: warn,
+        experimentalRules: warn,
+        unitConversion: warn
+      } : typeof warn === "object" ? warn : {}
+    };
+    this.baseContext = createContext({
+      ...initialContext,
+      ...parsePublicodes(rules, initialContext)
+    });
+    this.context = copyContext(this.baseContext, { inherit: true });
+    this.publicParsedRules = {};
+    for (const name in this.baseContext.parsedRules) {
+      const rule = this.baseContext.parsedRules[name];
+      if (!rule.private && isAccessible(this.baseContext.parsedRules, "", name)) {
+        this.publicParsedRules[name] = rule;
+      }
+    }
+    this.publicSituation = {};
+  }
+  /**
+   * Reset the engine cache. This will clear all the cached evaluations.
+   */
+  resetCache() {
+    this.cache = emptyCache();
+    this.context.subEngines = /* @__PURE__ */ new Map();
+  }
+  /**
+   * Set the situation used for the evaluation.
+   *
+   * All subsequent evaluations will use this situation.
+   * Reset the evaluation cache to avoid inconsistencies, so it is costly to call this method frequently with the same situation.
+   */
+  setSituation(situation = {}, options = {}) {
+    this.resetCache();
+    const keepPreviousSituation = options.keepPreviousSituation ?? false;
+    const strictMode = options.strict || this.baseContext.strict.situation;
+    const previousContext = this.context;
+    const previousSituation = this.publicSituation;
+    const handleError = (error, guard) => {
+      if (!error) return true;
+      if (guard) {
+        this.context = previousContext;
+        this.publicSituation = previousSituation;
+        throw error;
+      }
+      warning(this.context, error.message, "situationIssues");
+      return false;
+    };
+    let situationRules = Object.entries(situation).filter(([dottedName]) => {
+      return handleError(
+        this.checkSituationRuleStatic(dottedName),
+        strictMode
+      );
+    });
+    if (!keepPreviousSituation) {
+      this.context = copyContext(this.baseContext, { inherit: true });
+      this.publicSituation = {};
+    }
+    if (strictMode) {
+      const error = this.parseSituationRules(situationRules);
+      if (error) {
+        this.context = previousContext;
+        throw error;
+      }
+    } else {
+      situationRules = situationRules.filter((situationRule) => {
+        const error = this.parseSituationRules([situationRule]);
+        if (error) {
+          warning(this.context, error.message, "situationIssues");
+        }
+        return !error;
+      });
+    }
+    situationRules = situationRules.filter(([dottedName, value]) => {
+      return handleError(
+        this.checkSituationRulePossibilities(
+          dottedName,
+          value
+        ),
+        this.baseContext.strict.checkPossibleValues
+      );
+    });
+    this.publicSituation = Object.assign(
+      this.publicSituation,
+      Object.fromEntries(situationRules)
+    );
+    if (this.context.warn.experimentalRules) {
+      Object.keys(this.publicSituation).forEach((nom) => {
+        if (isExperimental(this.context.parsedRules, nom)) {
+          experimentalRuleWarning(this.context, nom);
+        }
+        this.checkExperimentalRule(
+          this.context.parsedRules[`${nom} . $SITUATION`]
+        );
+      });
+    }
+    return this;
+  }
+  /**
+   *
+   * @returns true if the engine has encountered an inversion error during the last evaluation
+   */
+  inversionFail() {
+    return !!this.cache.inversionFail;
+  }
+  /**
+   * Get the rule with the given dottedName.
+   * @param dottedName
+   *
+   * @throws PublicodesError if the rule does not exist or is private
+   */
+  getRule(dottedName) {
+    if (!(dottedName in this.baseContext.parsedRules)) {
+      throw new PublicodesError(
+        "UnknownRule",
+        `La r\xE8gle '${dottedName}' n'existe pas`,
+        { dottedName }
+      );
+    }
+    if (!(dottedName in this.publicParsedRules)) {
+      throw new PublicodesError(
+        "PrivateRule",
+        `La r\xE8gle ${dottedName} est une r\xE8gle priv\xE9e.`,
+        { dottedName }
+      );
+    }
+    return this.publicParsedRules[dottedName];
+  }
+  /**
+   *
+   * @returns the parsed rules used by the engine
+   *
+   * @remarks The private rules are not included in the parsed rules
+   */
+  getParsedRules() {
+    return this.publicParsedRules;
+  }
+  /**
+   * Retrieve the current situation used for the evaluation
+   *
+   * This situation can be slightly different from the one set with
+   * {@link setSituation} if some values were filtered out because of
+   * evaluation errors.
+   *
+   * @returns {@link Situation} used by the engine
+   */
+  getSituation() {
+    return this.publicSituation;
+  }
+  /**
+   * Retrieves the list of possible values for a given rule.
+   *
+   * @param dottedName - The dotted name of the rule to get possibilities for
+   * @param options - Options object
+   * @param options.filterNotApplicable - When true, filters out possibilities that are not applicable based on the current situation. Defaults to false.
+   * @returns Array of possibility nodes if the rule has possibilities defined, null otherwise
+   *
+   * @example
+   * **Publicodes**
+   * ```yaml
+   * contrat:
+   *  une possibilité:
+   *   - "'CDI'"
+   *   - "'CDD'"
+   * ```js
+   * engine.getPossibilitiesFor('contrat')
+   *
+   * ```
+   */
+  getPossibilitiesFor(dottedName, {
+    filterNotApplicable = false
+  } = {}) {
+    if (!this.context.flag?.filterNotApplicablePossibilities && filterNotApplicable) {
+      throw new PublicodesError(
+        "EngineError",
+        "You must enable `flag.filterNotApplicablePossibilities` in engine instantiation to use the filterNotApplicable option",
+        {}
+      );
+    }
+    const rule = this.getRule(dottedName);
+    if (!rule.possibilities) {
+      return null;
+    }
+    if (filterNotApplicable) {
+      return this.evaluateNode(rule.possibilities).explanation.filter((possibility) => possibility.notApplicable?.nodeValue !== true);
+    }
+    return rule.possibilities.explanation;
+  }
+  /**
+   * Evaluate a publicodes expression.
+   *
+   * Use the current situation set by {@link setSituation}.
+   *
+   * @remarks
+   * 	To improve performance, the engine will cache the evaluation of the expression,
+   * 	and all its byproducts (intermediate evaluations).
+   * 	The cache is reset when the situation is updated with {@link setSituation}.
+   * 	You can also manually reset it with {@link resetCache}.
+   *
+   * @param value - The publicodes expression to evaluate.
+   * @returns The {@link ASTNode} of the publicodes expression decorated with evaluation results (nodeValue, unit, missingVariables, etc.)
+   *
+   */
+  evaluate(value) {
+    const cachedNode = this.cache.nodes.get(value);
+    if (cachedNode) {
+      return cachedNode;
+    }
+    this.context = Object.assign(
+      this.context,
+      parsePublicodes(
+        {
+          "[priv\xE9] $EVALUATION": value && typeof value === "object" && "nodeKind" in value ? { valeur: value } : value
+        },
+        this.context,
+        { mutateParsedRules: true }
+      )
+    );
+    this.checkExperimentalRule(this.context.parsedRules["$EVALUATION"]);
+    this.cache._meta = emptyCache()._meta;
+    const evaluation = this.evaluateNode(
+      this.context.parsedRules["$EVALUATION"].explanation.valeur
+    );
+    this.cache.nodes.set(value, evaluation);
+    return evaluation;
+  }
+  /**@internal */
+  evaluateNode(parsedNode) {
+    const cachedNode = this.cache.nodes.get(parsedNode);
+    let traversedVariableBoundary = false;
+    if (this.cache.traversedVariablesStack) {
+      traversedVariableBoundary = isTraversedVariablesBoundary(
+        this.cache.traversedVariablesStack,
+        parsedNode
+      );
+      computeTraversedVariableBeforeEval(
+        this.cache.traversedVariablesStack,
+        parsedNode,
+        cachedNode,
+        this.publicParsedRules,
+        traversedVariableBoundary
+      );
+    }
+    if (cachedNode !== void 0) {
+      return cachedNode;
+    }
+    if (!evaluationFunctions[parsedNode.nodeKind]) {
+      throw new PublicodesError(
+        "EvaluationError",
+        `Unknown "nodeKind": ${parsedNode.nodeKind}`,
+        { dottedName: "" }
+      );
+    }
+    const evaluatedNode = evaluationFunctions[parsedNode.nodeKind].call(
+      this,
+      parsedNode
+    );
+    if (this.cache.traversedVariablesStack) {
+      computeTraversedVariableAfterEval(
+        this.cache.traversedVariablesStack,
+        evaluatedNode,
+        traversedVariableBoundary
+      );
+    }
+    this.cache.nodes.set(parsedNode, evaluatedNode);
+    return evaluatedNode;
+  }
+  /**
+   * Shallow Engine instance copy. Useful to evaluate the same rules with different situations.
+   *
+   * @returns a new Engine instance with the same baseContext, context, publicParsedRules, publicSituation and cache attributes.
+   */
+  shallowCopy({
+    copyCache = true,
+    inherit = false
+  } = {}) {
+    const newEngine = new _Engine();
+    newEngine.baseContext = Object.assign({}, this.baseContext, {
+      warn: weakCopyObj(this.baseContext.warn),
+      strict: weakCopyObj(this.baseContext.strict),
+      flag: weakCopyObj(this.baseContext.flag),
+      subEngines: /* @__PURE__ */ new Map()
+    });
+    newEngine.context = copyContext(this.context, { inherit });
+    newEngine.publicParsedRules = this.publicParsedRules;
+    newEngine.publicSituation = weakCopyObj(this.publicSituation);
+    newEngine.cache = {
+      ...emptyCache(),
+      nodes: copyCache ? new Map(this.cache.nodes) : /* @__PURE__ */ new Map()
+    };
+    return newEngine;
+  }
+  checkExperimentalRule = makeASTVisitor((node) => {
+    if (node.nodeKind === "reference" && isExperimental(this.context.parsedRules, node.dottedName)) {
+      experimentalRuleWarning(this.baseContext, node.dottedName);
+    }
+    return "continue";
+  });
+  checkSituationRuleStatic(dottedName) {
+    if (!(dottedName in this.baseContext.parsedRules)) {
+      const errorMessage = `'${dottedName}' n'existe pas dans la base de r\xE8gle.`;
+      return new PublicodesError("SituationError", errorMessage, {
+        dottedName
+      });
+    }
+    const rule = this.baseContext.parsedRules[dottedName];
+    if (rule.private) {
+      const errorMessage = `La r\xE8gle ${dottedName} est une r\xE8gle priv\xE9e.`;
+      return new PublicodesError("SituationError", errorMessage, { dottedName });
+    }
+    return false;
+  }
+  checkSituationRulePossibilities(dottedName, value) {
+    const rule = this.baseContext.parsedRules[dottedName];
+    if (rule.possibilities && !isAValidOption(this, rule.possibilities, this.evaluate(value))) {
+      return new PublicodesError(
+        "SituationError",
+        `La valeur "${this.evaluate(value).nodeValue}" ne fait pas partie des possibilit\xE9s applicables list\xE9es pour cette r\xE8gle.`,
+        {
+          dottedName
+        }
+      );
+    }
+    return false;
+  }
+  parseSituationRules(situation) {
+    const situationToParse = Object.fromEntries(
+      situation.map(([dottedName, value]) => [
+        `[priv\xE9] ${dottedName} . $SITUATION`,
+        value && typeof value === "object" && "nodeKind" in value ? { valeur: value } : value
+      ])
+    );
+    try {
+      const newContext = parsePublicodes(situationToParse, this.context, {
+        mutateParsedRules: true
+      });
+      this.context = Object.assign(this.context, newContext);
+      return false;
+    } catch (error) {
+      let message = "";
+      let dottedName;
+      if (!(error instanceof Error)) {
+        throw error;
+      }
+      message = error.message;
+      if ("dottedName" in error) {
+        dottedName = error.dottedName;
+      }
+      return new PublicodesError("SituationError", message, {
+        dottedName: dottedName ?? ""
+      });
+    }
+  }
+};
+
+// src/serializeEvaluation.ts
+function serializeEvaluation(node) {
+  if (typeof node.nodeValue === "number") {
+    const serializedUnit = serializeUnit(node.unit);
+    return "" + node.nodeValue + (serializedUnit ? serializedUnit.replace(/\s/g, "") : "");
+  } else if (typeof node.nodeValue === "boolean") {
+    return node.nodeValue ? "oui" : "non";
+  } else if (typeof node.nodeValue === "string") {
+    return `'${node.nodeValue}'`;
+  }
+}
+
+// src/index.ts
+var index_default = Engine;
+export {
+  PublicodesError,
+  capitalise0,
+  index_default as default,
+  formatValue,
+  isPublicodesError,
+  parseExpression,
+  parsePublicodes,
+  parseUnit,
+  reduceAST,
+  serializeEvaluation,
+  serializeUnit,
+  simplifyNodeUnit,
+  makeASTTransformer as transformAST,
+  traverseASTNode,
+  ruleUtils_exports as utils
+};
