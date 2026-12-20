@@ -325,6 +325,22 @@
   }
 
   function boot() {
+    try {
+      var demo = JSON.parse(sessionStorage.getItem("ea:apercu") || "null");
+      var fields = {
+        "outils/salaire-brut-net-employeur.html": ["sens","montant","statut","parts","avantages"],
+        "outils/comparateur-statut-dirigeant.html": ["ca_ht","charges","activite","parts"]
+      };
+      if (demo && Object.prototype.hasOwnProperty.call(fields, demo.page) &&
+          location.pathname.endsWith("/" + demo.page)) {
+        sessionStorage.removeItem("ea:apercu");
+        if (!location.hash && !location.search && Date.now() - demo.at < 60000) {
+          fields[demo.page].forEach(function (id) {
+            document.getElementById(id).value = String(demo.params[id]);
+          });
+        }
+      }
+    } catch (_) { /* Le formulaire reste utilisable sans stockage. */ }
     initialiserAtelier();
     initialiserFaqAccordeon();
   }

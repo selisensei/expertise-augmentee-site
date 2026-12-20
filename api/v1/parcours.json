@@ -593,6 +593,8 @@
         "Comparez les deux bases imposables. Vérifiez ensuite les conditions d’accès au régime envisagé."
       ],
       "film": "episodes/antoine.mp4",
+      "publication": "2026-12-20T14:34:00+01:00",
+      "duree": "PT24S",
       "page": "cas-pratiques/micro-vs-reel.html",
       "reference": {
         "cle": "micro_plafond_ventes",
@@ -611,6 +613,8 @@
         "Comparez les montants sur une même période. Précisez les hypothèses avant de présenter l’estimation."
       ],
       "film": "episodes/ines.mp4",
+      "publication": "2026-12-20T14:34:00+01:00",
+      "duree": "PT24S",
       "page": "cas-pratiques/salaire-brut-net-employeur.html",
       "reference": {
         "cle": "smic_mensuel_brut",
@@ -629,6 +633,8 @@
         "Reprenez les points manquants et vérifiez les exceptions applicables avant l’envoi."
       ],
       "film": "episodes/claire.mp4",
+      "publication": "2026-12-20T14:34:00+01:00",
+      "duree": "PT24S",
       "page": "cas-pratiques/controleur-mentions-facture.html",
       "reference": {
         "cle": "facture_amende_mention_manquante",
@@ -647,6 +653,8 @@
         "Comparez le besoin en fonds de roulement avant et après. Quel montant faudra-t-il financer en plus ?"
       ],
       "film": "episodes/hugo.mp4",
+      "publication": "2026-12-20T14:34:00+01:00",
+      "duree": "PT24S",
       "page": "cas-pratiques/seuil-rentabilite-bfr.html",
       "reference": {
         "cle": "delai_max_jours",
@@ -665,6 +673,8 @@
         "Vérifiez la date à la source, puis désignez la personne chargée de la prochaine étape."
       ],
       "film": "episodes/auguste.mp4",
+      "publication": "2026-12-20T14:34:00+01:00",
+      "duree": "PT24S",
       "page": "cas-pratiques/feuille-de-route-2027.html",
       "reference": {
         "cle": "fe_reception_toutes",

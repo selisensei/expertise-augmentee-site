@@ -7,6 +7,7 @@
     outil: "Outil",
     fiche: "Fiche pratique",
     repere: "Repère",
+    video: "Cas pratique vidéo",
     glossaire: "Glossaire"
   };
 
@@ -87,6 +88,22 @@
 
   // À défaut de correspondance littérale, orienter vers des ressources éditoriales existantes.
   var parcours = [
+    [/\b(sal+aires?|embauch\w*|bulletins?|fiches? de paie|charges sociales|cout employeur)\b/,
+      ["outils/salaire-brut-net-employeur.html","cas-pratiques/salaire-brut-net-employeur.html","outils/seuils-sociaux.html"]],
+    [/\b(bfr|rentabilite|rentable|tresorerie|fonds de roulement)\b/,
+      ["outils/seuil-rentabilite-bfr.html","cas-pratiques/seuil-rentabilite-bfr.html","outils/delai-paiement.html"]],
+    [/\b(en retard|retard de (reglement|paiement)|facture impayee)\b/,
+      ["outils/penalites-retard.html","fiches/recouvrement-impayes.html","outils/delai-paiement.html"]],
+    [/\b(loyers?|ilat|ilc)\b/,["outils/revision-loyer-commercial.html"]],
+    [/\b(indemnites? de depart|quitter mon emploi|fin de contrat)\b/,
+      ["outils/rupture-conventionnelle.html","outils/indemnite-licenciement.html"]],
+    [/\b(kilomet\w*|frais de voiture|frais de trajet)\b/,["outils/indemnites-kilometriques.html"]],
+    [/\b(jours? (travaill\w*|ouvr\w*)|nombre de jours)\b/,["outils/jours-ouvres.html"]],
+    [/\b(passer en societe|choisir (mon |un )?statut|creer une societe)\b/,
+      ["outils/comparateur-statut-dirigeant.html","outils/micro-vs-reel.html"]],
+    [/\bfactures?\b.*\b(envoyer|relire|verifier)\b|\b(envoyer|relire|verifier)\b.*\bfactures?\b/,
+      ["outils/controleur-mentions-facture.html","cas-pratiques/controleur-mentions-facture.html"]],
+    [/\b(videos?|films?|cas pratiques?)\b/,["cas-pratiques/index.html"]],
     [/\b(impaye|impayes|recouvrer|relance|relancer|recouvrement|ne pai[et]|ne regl[e]|non paye|pas paye|non reglee)\b/,
       ["fiches/recouvrement-impayes.html","outils/penalites-retard.html","outils/delai-paiement.html"]],
     [/\b(bilan|cloture|cloturer|inventaire)\b/,["fiches/cloture-annuelle.html","outils/amortissement.html"]],
@@ -105,7 +122,7 @@
     var parcoursTrouve = parcours.find(function (p) { return p[0].test(requete); });
     for (var i = 0; i < index.length; i += 1) {
       var item = index[i];
-      if (filtre && filtre !== "tout" && item.type !== filtre) {
+      if (filtre && filtre !== "tout" && item.type !== filtre && !(filtre === "repere" && item.type === "video")) {
         continue;
       }
       var score = marquerScore(item, requete, jetons);
@@ -157,6 +174,37 @@
       article.appendChild(p);
     }
     return article;
+  }
+
+  // Chaque domaine contribue au plus une fois. Les résultats documentaires restent disponibles.
+  function orienter(requete, filtre) {
+    var box = document.getElementById("avis-guides");
+    if (!box) return;
+    vider(box);
+    box.hidden = true;
+    if (filtre !== "tout" || !requete.trim()) return;
+    var sujets = [
+      [/\b(micro|reel|independant|regime)\b/, "antoine", "Antoine", "Comparer les régimes selon vos charges", "micro-vs-reel"],
+      [/\b(sasu|eurl|statut|societe)\b/, "antoine", "Antoine", "Comparer les statuts du dirigeant", "comparateur-statut-dirigeant"],
+      [/\b(embauch\w*|salaires?|paie|recrut\w*|bulletin)\b/, "ines", "Inès", "Estimer le coût du poste", "salaire-brut-net-employeur"],
+      [/\b(tresorerie|bfr|rentable|rentabilite|financement|embauch\w*)\b/, "hugo", "Hugo", "Tester la marge de trésorerie", "seuil-rentabilite-bfr"],
+      [/\b(factures?|mentions?)\b/, "claire", "Claire", "Vérifier les mentions de facture", "controleur-mentions-facture"],
+      [/\b(echeances?|calendrier|2027|facturation electronique)\b/, "auguste", "Auguste", "Préparer les échéances", "feuille-de-route-2027"]
+    ];
+    var noms = new Set();
+    sujets.forEach(function (s) {
+      if (!s[0].test(normaliser(requete)) || noms.has(s[1]) || noms.size >= 4) return;
+      noms.add(s[1]);
+      var a = document.createElement("a");
+      a.href = "outils/" + s[4] + ".html";
+      var portrait = document.createElement("img");
+      portrait.src = "mascottes/" + s[1] + ".webp";
+      portrait.width = portrait.height = 42;
+      portrait.alt = "";
+      a.append(portrait, s[2] + " · " + s[3]);
+      box.appendChild(a);
+    });
+    box.hidden = noms.size < 2;
   }
 
   function init() {
@@ -242,12 +290,15 @@
       if (suivant !== true) { limite = 12; }
       if (suite) { suite.hidden = true; }
       var requete = champ.value || "";
+      orienter(requete, filtreActif);
       var resultats = rechercher(index, requete, filtreActif);
       vider(conteneur);
       if (suivant !== true) { guider(requete.trim().length > 2 && resultats[0]); }
 
       if (!resultats.length) {
-        statut.textContent = "Aucun résultat pour cette recherche. Essayez un autre terme ou affichez tous les types de contenu.";
+        statut.textContent = document.getElementById("avis-guides") && !document.getElementById("avis-guides").hidden
+          ? "Plusieurs sujets repérés. Suivez les étapes proposées ou précisez votre question."
+          : "Aucun résultat pour cette recherche. Essayez un autre terme ou affichez tous les types de contenu.";
         return;
       }
 

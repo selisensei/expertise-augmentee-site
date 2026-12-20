@@ -2780,3 +2780,41 @@ main:has(.orientateur-ia) ul.outils a:hover {
   .ea-cas small {font-size:.72rem}
   .ea-croise [data-suite] img {width:40px;height:auto;margin-right:.5rem}
 }
+
+.ea-scenario {flex:1 1 17rem;min-width:0;margin-block:.6rem}
+.ea-scenario small {display:block;margin:.5rem 0}
+.ea-scenario button {margin:0 .4rem .4rem 0}
+.ea-scenario details {margin:0}
+#avis-guides:not([hidden]) {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem;margin-block:1rem}
+#avis-guides a {display:flex;align-items:center;gap:.8rem;padding:.75rem;color:#022150;background:#E3E9F2;text-decoration:underline}
+#avis-guides img {flex:none}
+@media (max-width:640px) {
+  .ea-croise .ea-actions {gap:.5rem}
+  .ea-croise h2 {margin-top:0}
+  .ea-croise .ea-scenario {margin:0}
+  .ea-croise [data-comparaison] {gap:.8rem;margin-bottom:.8rem}
+}
+@media print {
+  body:has(.ea-scenario) main > :not(h1,.ea-croise),
+  .ea-croise > :not(h2,[data-comparaison]), .ea-croise button {display:none!important}
+  .ea-croise [data-comparaison] {display:block}
+  .ea-croise details p {max-height:none;overflow:visible}
+}
+
+.ea-saut-comparaison {display:none}
+.ea-croise {scroll-margin-top:6rem}
+@media screen and (max-width:760px) {
+  .ea-saut-comparaison:not([hidden]) {display:block;width:100%;margin-block:.75rem;min-height:44px;background:white;color:#022150;font:inherit;font-weight:650;border:1px solid #035CF0;border-radius:6px;cursor:pointer}
+}
+
+@media print {
+  body:has(.ea-scenario) main {max-width:none;padding:0}
+  body:has(.ea-scenario) h1 {font-size:17pt;margin:0 0 .4cm}
+  .ea-croise {padding:.25cm 0;margin:0}
+  .ea-croise h2 {font-size:13pt;margin:.15cm 0}
+  .ea-croise .ea-scenario {break-inside:avoid;display:block;margin:0;padding:0}
+  .ea-scenario + .ea-scenario {break-before:page}
+  .ea-croise .ea-scenario details {padding:.25cm;margin:.15cm 0}
+  .ea-croise .ea-scenario p,.ea-croise .ea-scenario small {font-size:10pt;line-height:1.28;margin:.12cm 0}
+  .ea-croise .ea-scenario summary {font-size:12pt}
+}

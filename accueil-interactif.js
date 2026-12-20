@@ -6,57 +6,50 @@
     return Math.round(n).toLocaleString("fr-FR").replace(/\s/g, "\u202f") + "\u202f€";
   }
 
-  function calculerSalaire(brutAnnuel) {
-    var brut = Math.max(20000, Math.min(120000, Number(brutAnnuel) || 42000));
-    var netAvantIr = brut * 0.75;
-    var netApresIr = netAvantIr * 0.94;
-    var coutEmployeur = brut * 1.45;
-    var max = coutEmployeur;
+  function ligne(label, montant, max, accent) {
+    return { label: label, montant: montant === null ? "Hors plafond" :
+      montant.toLocaleString("fr-FR", {style:"currency", currency:"EUR"}) + " / mois",
+      pct: Math.max(0, Math.round(100 * montant / max)), accent: accent };
+  }
+
+  function calculerSalaire(value) {
+    var brut = Number(value);
+    var params = {sens:"brut_annuel", montant:brut, statut:"cadre", parts:1, avantages:180};
+    var r = window.EA_SALAIRE.calculer(params);
+    var max = r.coutCompletMensuel;
     return {
-      valeur: euro(brut) + " brut / an",
+      params: params, valeur: euro(brut) + " brut / an",
       lignes: [
-        { label: "Net en poche estimé (après IR)", montant: euro(netApresIr / 12) + " / mois", pct: Math.round((netApresIr / max) * 100), accent: true },
-        { label: "Net avant impôt", montant: euro(netAvantIr / 12) + " / mois", pct: Math.round((netAvantIr / max) * 100), accent: false },
-        { label: "Coût total employeur", montant: euro(coutEmployeur / 12) + " / mois", pct: 100, accent: false }
+        ligne("Net estimé après impôt", r.netApresIrMensuel, max, true),
+        ligne("Net avant impôt", r.netAvantIrMensuel, max, false),
+        ligne("Coût complet employeur", max, max, false)
       ],
-      bulle: "Pour 1\u202f€ net en poche, le coût employeur ressort autour de " + (coutEmployeur / netApresIr).toFixed(2).replace(".", ",") + "\u202f€ (statut cadre indicatif).",
-      mascotte: "ines",
-      mascotteNom: "Inès · Paie & social",
-      ctaTexte: "Ouvrir la calculatrice complète et imprimer →",
-      ctaHref: "outils/salaire-brut-net-employeur.html"
+      bulle: "Cadre, une part fiscale et " + euro(params.avantages) + " d’avantages mensuels. Ajustez ces hypothèses dans la calculatrice.",
+      mascotte: "ines", mascotteNom: "Inès · Paie et social",
+      ctaTexte: "Affiner cette estimation →", ctaHref: "outils/salaire-brut-net-employeur.html"
     };
   }
 
-  function calculerStatut(caAnnuel) {
-    var ca = Math.max(25000, Math.min(200000, Number(caAnnuel) || 80000));
-    var env = ca * 0.85;
-    var eurlMois = (env * 0.62) / 12;
-    var sasuMois = (env * 0.51) / 12;
-    var microEligible = ca <= 83600;   // plafond services 2026-2028 (donnees.json : micro_plafond_services)
-    var microMois = microEligible ? ((ca * 0.744 - Math.max(0, ca * 0.66 - 11600) * 0.14) / 12) : 0;
-    var max = Math.max(eurlMois, sasuMois, microMois, 1);
-    var gagnant = microEligible && microMois >= eurlMois ? "la micro-entreprise" : "l’EURL (IS · TNS)";
+  function calculerStatut(value) {
+    var ca = Number(value);
+    var params = {ca_ht:ca, charges:Math.round(ca * 0.15), activite:"bnc", parts:1};
+    var r = window.EA_STATUTS.comparerStatuts(ca, params.charges, params.activite, params.parts, null);
+    var e = r.eurl.netDisponible / 12;
+    var m = r.micro.eligible ? r.micro.netDisponible / 12 : null;
+    var a = r.sasu.netDisponible / 12;
+    var max = Math.max(e, m, a, 1);
     return {
-      valeur: euro(ca) + " CA HT / an",
+      params: params, valeur: euro(ca) + " CA HT / an",
       lignes: [
-        { label: "EURL à l’IS (gérant TNS)", montant: euro(eurlMois) + " / mois", pct: Math.round((eurlMois / max) * 100), accent: !microEligible || eurlMois > microMois },
-        { label: "Micro-entreprise (BNC)", montant: microEligible ? euro(microMois) + " / mois" : "Hors plafond (> 83\u202f600\u202f€)", pct: microEligible ? Math.round((microMois / max) * 100) : 0, accent: microEligible && microMois >= eurlMois },
-        { label: "SASU (assimilé salarié)", montant: euro(sasuMois) + " / mois", pct: Math.round((sasuMois / max) * 100), accent: false }
+        ligne("EURL à l’IS", e, max, e === max),
+        ligne("Micro-entreprise (BNC)", m, max, m === max),
+        ligne("SASU à l’IS", a, max, a === max)
       ],
-      bulle: microEligible
-        ? "Avec 15\u202f% de frais estimés, " + gagnant + " maximise le net mensuel avant arbitrage protection sociale."
-        : "Au-delà de 83\u202f600\u202f€ de CA en prestations, la micro-entreprise sort du plafond : l’EURL laisse plus de net immédiat que la SASU.",
-      mascotte: "antoine",
-      mascotteNom: "Antoine · Comptabilité et fiscalité",
-      ctaTexte: "Comparer avec vos vraies charges et l’ACRE →",
-      ctaHref: "outils/comparateur-statut-dirigeant.html"
+      bulle: "Net estimé en BNC, une part, sans ACRE et " + euro(params.charges) + " de charges par an (15 %). Comparez aussi la protection sociale.",
+      mascotte: "antoine", mascotteNom: "Antoine · Comptabilité et fiscalité",
+      ctaTexte: "Comparer avec vos charges →", ctaHref: "outils/comparateur-statut-dirigeant.html"
     };
   }
-
-  var api = { calculerSalaire: calculerSalaire, calculerStatut: calculerStatut };
-  if (typeof module !== "undefined" && module.exports) { module.exports = api; }
-  if (typeof window !== "undefined") { window.EA_ACCUEIL = api; }
-  if (typeof document === "undefined") { return; }
 
   function initMascottes() {
     var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-mascotte-tab]"));
@@ -170,6 +163,14 @@
       });
     });
 
+    if (ctaEl) ctaEl.addEventListener("click", function () {
+      var demo = mode === "salaire" ? calculerSalaire(slider.value) : calculerStatut(slider.value);
+      try {
+        sessionStorage.setItem("ea:apercu", JSON.stringify({page:demo.ctaHref, params:demo.params, at:Date.now()}));
+      } catch (_) {
+        ctaEl.textContent = "Stockage bloqué · ressaisissez le montant dans l’outil";
+      }
+    });
     slider.addEventListener("input", rendre);
     rendre();
   }
