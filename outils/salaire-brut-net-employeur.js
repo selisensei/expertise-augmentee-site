@@ -4,7 +4,7 @@
 
   var STATUTS = {
     non_cadre: { libelle: "Salarié non-cadre", sal: 0.22, pat: 0.42 },
-    cadre: { libelle: "Salarié cadre", sal: 0.25, pat: 0.45 },
+    cadre: { libelle: "Salarié cadre", sal: 0.22, pat: 0.45 },
     smic: { libelle: "Proche Smic (réduction générale)", sal: 0.22, pat: 0.10 },
     public: { libelle: "Fonction publique", sal: 0.15, pat: 0.30 }
   };

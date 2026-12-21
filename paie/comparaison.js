@@ -3,6 +3,13 @@
   const form = document.getElementById("formulaire");
   const box = document.getElementById("paie-modele");
   if (!form || !box || window.top !== window) return;
+  // Règles embarquées : modele-social 12.0.0, situation au 01/12/2026 (moteur-local.js).
+  // Passé cette date, le contre-calcul reste masqué tant que le modèle n'est pas mis à jour.
+  const VALABLE_JUSQU_AU = "2026-12-31";
+  const now = new Date();
+  const today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" +
+    String(now.getDate()).padStart(2, "0");
+  if (today > VALABLE_JUSQU_AU) return;
   const launch = box.querySelector("button");
   const status = box.querySelector('[role="status"]');
   const view = box.querySelector("[data-estimations]");
