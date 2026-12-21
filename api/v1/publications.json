@@ -3,8 +3,27 @@
   "editeur": "L’Expertise Augmentée",
   "domaine": "expertise-augmentee.fr",
   "mention_ia": "[IA] L'IA rédige, les sources officielles font foi. Relisez la source avant de décider.",
-  "nombre": 7,
+  "nombre": 8,
   "publications": [
+    {
+      "id": "20261217-transfert-a-la-dgfip-de-l-accise-sur-les-produit",
+      "url": "https://expertise-augmentee.fr/publications/20261217-transfert-a-la-dgfip-de-l-accise-sur-les-produit.html",
+      "date": "2026-12-21T08:31:27.624000+01:00",
+      "rubrique": "Fiscalité",
+      "titre": "Vos déclarations d'accise passent à la direction générale des finances publiques (DGFiP) dès le 1er janvier 2027.",
+      "accroche": "Accise : vos déclarations passent aux services fiscaux dès le 1er janvier 2027",
+      "decision": "Décidez qui consultera le compte fiscal des professionnels, et qui vérifie l'état liquidatif dès son arrivée.",
+      "chiffres_sources": 5,
+      "sources": [
+        {
+          "editeur": "DGFiP - impots.gouv.fr",
+          "titre": "Transfert à la DGFiP de l'accise sur les produits pétroliers et assimilés",
+          "date": "2026-12-16",
+          "url": "https://www.impots.gouv.fr/actualite/transfert-la-dgfip-de-laccise-sur-les-produits-petroliers-et-assimiles",
+          "sha256": "6ac5ef53ef379dec"
+        }
+      ]
+    },
     {
       "id": "20261217-financement-des-entreprises-2026-10",
       "url": "https://expertise-augmentee.fr/publications/20261217-financement-des-entreprises-2026-10.html",

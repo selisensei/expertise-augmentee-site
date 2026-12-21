@@ -206,7 +206,14 @@
 - `tva_taux_particulier` — TVA : taux particulier : **2.1 %** ; Notamment les médicaments remboursables et la presse. ; source : [economie.gouv.fr, Entreprises : ce que vous devez savoir sur la TVA](https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/entreprises-ce-que-vous-devez-savoir-sur-la-tva) ; vérifié le 2026-12-08
 - `tva_taux_reduit` — TVA : taux réduit : **5.5 %** ; Notamment la plupart des produits alimentaires, certains travaux de rénovation énergétique. ; source : [economie.gouv.fr, Entreprises : ce que vous devez savoir sur la TVA](https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/entreprises-ce-que-vous-devez-savoir-sur-la-tva) ; vérifié le 2026-12-08
 
-## 4. Analyses publiées (7)
+## 4. Analyses publiées (8)
+
+### Vos déclarations d'accise passent à la direction générale des finances publiques (DGFiP) dès le 1er janvier 2027.
+- URL : https://expertise-augmentee.fr/publications/20261217-transfert-a-la-dgfip-de-l-accise-sur-les-produit.html
+- Date : 2026-12-21T08:31:27.624000+01:00 | Rubrique : Fiscalité
+- Synthèse : Accise : vos déclarations passent aux services fiscaux dès le 1er janvier 2027
+- À décider : Décidez qui consultera le compte fiscal des professionnels, et qui vérifie l'état liquidatif dès son arrivée.
+- Source officielle : DGFiP - impots.gouv.fr — [Transfert à la DGFiP de l'accise sur les produits pétroliers et assimilés](https://www.impots.gouv.fr/actualite/transfert-la-dgfip-de-laccise-sur-les-produits-petroliers-et-assimiles)
 
 ### Une PME paie en moyenne 0,50 point de plus qu'une grande entreprise pour emprunter.
 - URL : https://expertise-augmentee.fr/publications/20261217-financement-des-entreprises-2026-10.html

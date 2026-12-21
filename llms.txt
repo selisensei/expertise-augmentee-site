@@ -208,6 +208,7 @@
 - `tva_taux_reduit` : 5.5 % (vérifié le 2026-12-08)
 
 ## Dernières analyses publiées
+- [Vos déclarations d'accise passent à la direction générale des finances publiques (DGFiP) dès le 1er janvier 2027.](https://expertise-augmentee.fr/publications/20261217-transfert-a-la-dgfip-de-l-accise-sur-les-produit.html) (2026-12-21T08:31:27.624000+01:00 · Fiscalité)
 - [Une PME paie en moyenne 0,50 point de plus qu'une grande entreprise pour emprunter.](https://expertise-augmentee.fr/publications/20261217-financement-des-entreprises-2026-10.html) (2026-12-18T08:31:01.004000+01:00 · Financement)
 - [À partir de 1 000 €, un micro-entrepreneur ne règle plus l'Urssaf par carte bancaire.](https://expertise-augmentee.fr/publications/20261217-les-micro-entrepreneurs-ne-peuvent-pas-payer-lur.html) (2026-12-17T08:30:29.252000+01:00 · Social et paie)
 - [Avocats : avoir une adresse sécurisée ne suffit pas, il faut l'utiliser.](https://expertise-augmentee.fr/publications/20261215-adresse-electronique-securisee-le-cnb-adopte-une.html) (2026-12-15T13:31:50.353000+01:00 · Profession et déontologie)
