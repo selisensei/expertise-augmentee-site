@@ -7,7 +7,7 @@
 <rect x="0" y="0" width="12" height="400" fill="#035CF0"/>
 <rect x="12" y="0" width="3" height="400" fill="#FFFFFF"/>
 <rect x="56" y="32" width="104" height="28" rx="2" fill="#035CF0"/><text x="70" y="50.5" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.1" fill="#FFFFFF">RUBRIQUE</text>
-<rect x="174" y="32" width="320" height="28" rx="2" fill="#E3E9F2"/><text x="187" y="50.5" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="0.6" fill="#022150">ÉCHÉANCE · {&#x27;date&#x27;: datetime.date(2027…</text>
+<rect x="174" y="32" width="217" height="28" rx="2" fill="#E3E9F2"/><text x="187" y="50.5" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="0.6" fill="#022150">ÉCHÉANCE · 5 janvier 2027</text>
 <text x="912" y="50" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#92A2B6">L’Expertise Augmentée</text>
 <text x="56" y="114.0" font-family="Inter, system-ui, sans-serif" font-size="42" font-weight="800" fill="#FFFFFF">Social et paie</text>
 <text x="56" y="148.0" font-family="Inter, system-ui, sans-serif" font-size="17.5" font-weight="400" fill="#E3E9F2">Qu&#x27;est-ce qui change sur la paie, les cotisations et les déclarations</text>

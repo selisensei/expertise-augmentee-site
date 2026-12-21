@@ -52,9 +52,9 @@
       { label: "ETI · 280 salariés", valeurs: { ca_ht: "52000000", effectif: "280" } }
     ],
     "tva-ht-ttc": [
-      { label: "1 000 € HT · 20 %", valeurs: { montant: "1000", taux: "20" } },
-      { label: "12 500 € HT · 20 %", valeurs: { montant: "12500", taux: "20" } },
-      { label: "2 400 € HT · 10 %", valeurs: { montant: "2400", taux: "10" } }
+      { label: "1 000 € HT · 20 %", valeurs: { sens: "ht", montant: "1000", taux: "normal" } },
+      { label: "12 500 € HT · 20 %", valeurs: { sens: "ht", montant: "12500", taux: "normal" } },
+      { label: "2 400 € HT · 10 %", valeurs: { sens: "ht", montant: "2400", taux: "intermediaire" } }
     ],
     "penalites-retard": [
       { label: "Facture 5 000 €", valeurs: { montant: "5000" } },
@@ -87,20 +87,45 @@
     return SCENARIOS[String(slug || "").trim()] || [];
   }
 
+  function declencher(el) {
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  // Un groupe de boutons radio arrive en RadioNodeList (form.elements[nom]) : on coche celui dont la valeur correspond.
+  function appliquerRadio(groupe, val) {
+    var cible = null;
+    Array.prototype.forEach.call(groupe, function (r) {
+      if (r && r.type === "radio" && r.value === val) { cible = r; }
+    });
+    if (!cible) { return false; }
+    Array.prototype.forEach.call(groupe, function (r) { if (r && r.type === "radio") { r.checked = r === cible; } });
+    declencher(cible);
+    return true;
+  }
+
   function appliquerValeurs(form, valeurs) {
     if (!form || !valeurs) { return false; }
     var modifie = false;
     Object.keys(valeurs).forEach(function (cle) {
-      var el = document.getElementById(cle) || form.elements[cle];
-      if (!el || (typeof el.length === "number" && el.tagName !== "SELECT")) { return; }
       var val = String(valeurs[cle]);
+      var groupe = form.elements ? form.elements[cle] : null;
+      if (groupe && typeof groupe.length === "number" && groupe.tagName !== "SELECT") {
+        if (appliquerRadio(groupe, val)) { modifie = true; }
+        return;
+      }
+      var el = document.getElementById(cle) || groupe;
+      if (!el) { return; }
+      if (el.type === "radio") {
+        if (appliquerRadio([el], val)) { modifie = true; }
+        return;
+      }
       if (el.tagName === "SELECT") {
         var existe = Array.prototype.some.call(el.options, function (o) { return o.value === val; });
         if (!existe) { return; }
       }
       el.value = val;
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-      el.dispatchEvent(new Event("change", { bubbles: true }));
+      declencher(el);
       modifie = true;
     });
     return modifie;

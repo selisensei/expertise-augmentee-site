@@ -174,7 +174,11 @@
   persoGrid.append(lblCab, lblDos);
   perso.append(persoSum, persoGrid, persoNote);
   actions.append(print, share, csvBtn, perso);
-  result.after(actions, paper);
+  result.after(actions);
+  // L’impression ne garde que les enfants directs de <main> marqués .justificatif : la fiche y est donc placée,
+  // hors de .atelier-simulateur (sinon elle est masquée avec lui et la page imprimée sort vide).
+  var hote = result.closest ? result.closest("main") : null;
+  if (hote) { hote.appendChild(paper); } else { actions.after(paper); }
   function node(tag, value) {
     var el = document.createElement(tag);
     el.textContent = value;
