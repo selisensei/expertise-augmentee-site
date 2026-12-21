@@ -6,8 +6,8 @@
       "champ": null,
       "titre": "Compte à rebours de la facture électronique",
       "page": "outils/facture-electronique.html",
-      "guide": "antoine",
-      "nom": "Antoine",
+      "guide": "claire",
+      "nom": "Claire",
       "verifier": {
         "page": "outils/diagnostic-facture-electronique.html",
         "titre": "Diagnostic facture électronique et e-reporting",
@@ -17,8 +17,8 @@
       "comparer": {
         "page": "outils/regime-tva-2027.html",
         "titre": "Régime de TVA 2027 et fin du régime simplifié (RSI)",
-        "guide": "auguste",
-        "nom": "Auguste"
+        "guide": "antoine",
+        "nom": "Antoine"
       }
     },
     "penalites-retard": {
@@ -286,8 +286,8 @@
       "champ": null,
       "titre": "Diagnostic facture électronique et e-reporting",
       "page": "outils/diagnostic-facture-electronique.html",
-      "guide": "antoine",
-      "nom": "Antoine",
+      "guide": "claire",
+      "nom": "Claire",
       "verifier": {
         "page": "outils/facture-electronique.html",
         "titre": "Compte à rebours de la facture électronique",
@@ -297,8 +297,8 @@
       "comparer": {
         "page": "outils/regime-tva-2027.html",
         "titre": "Régime de TVA 2027 et fin du régime simplifié (RSI)",
-        "guide": "auguste",
-        "nom": "Auguste"
+        "guide": "antoine",
+        "nom": "Antoine"
       }
     },
     "diagnostic-ai-act": {
@@ -511,8 +511,8 @@
       "verifier": {
         "page": "outils/diagnostic-facture-electronique.html",
         "titre": "Diagnostic facture électronique et e-reporting",
-        "guide": "antoine",
-        "nom": "Antoine"
+        "guide": "claire",
+        "nom": "Claire"
       },
       "comparer": {
         "page": "outils/regime-tva-2027.html",
@@ -571,8 +571,8 @@
       "verifier": {
         "page": "outils/diagnostic-facture-electronique.html",
         "titre": "Diagnostic facture électronique et e-reporting",
-        "guide": "antoine",
-        "nom": "Antoine"
+        "guide": "auguste",
+        "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/delai-paiement.html",
