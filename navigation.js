@@ -148,9 +148,30 @@
   }
   const mobile = panneau("Menu", "volet-menu");
   const nav = menu.querySelector("nav").cloneNode(true);
+  // Le panneau ne répète pas les identifiants du menu sans script.
+  nav.querySelectorAll("[id]").forEach(e => { e.id += "-volet"; });
+  nav.querySelectorAll("label[for]").forEach(e => { e.htmlFor += "-volet"; });
   mobile.append(nav);
+  // Sur téléphone, seul l'univers de la page reste déplié (un seul à la fois) ; sur grand écran, les cinq sont ouverts.
+  const etroit = window.matchMedia("(max-width: 44rem)");
+  const univers = Array.from(nav.querySelectorAll("details.menu-bloc"));
+  function deplier() {
+    univers.forEach(d => {
+      d.removeAttribute("name");
+      d.open = !etroit.matches || d.hasAttribute("data-courant");
+      // Sur grand écran, le titre ne replie rien : il sort de l'ordre de tabulation.
+      d.querySelector("summary").tabIndex = etroit.matches ? 0 : -1;
+    });
+    if (etroit.matches) univers.forEach(d => { d.name = "menu-univers"; });
+  }
+  if (etroit.addEventListener) etroit.addEventListener("change", deplier);
+  // Sur grand écran, les cinq univers restent ouverts : leur titre ne replie rien.
+  univers.forEach(d => d.querySelector("summary").addEventListener("click", e => {
+    if (!etroit.matches) e.preventDefault();
+  }));
   menu.querySelector("summary").onclick = e => {
     e.preventDefault();
+    deplier();
     mobile.showModal();
   };
   const recherche = panneau("Recherche rapide", "volet-recherche");
