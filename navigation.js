@@ -183,7 +183,7 @@
   }
   async function preparer() {
     if (!window.EA_RECHERCHE_UI) await charger("recherche-ui.js");
-    if (!window.EA_RECHERCHE || !document.querySelector('body > script[src="recherche.js"]')) {
+    if (!window.EA_RECHERCHE || !document.querySelector('body > script[src^="recherche.js"]')) {
       await charger("recherche.js");
       for (let i = 1; i <= lots; i++) await charger("recherche-part-" + i + ".js");
     }

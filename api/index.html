@@ -23,7 +23,7 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="alternate" type="application/atom+xml" title="L’Expertise Augmentée" href="../flux.xml">
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=a52cbdfc24">
 <script type="application/ld+json">{"@context": "https://schema.org", "@id": "https://expertise-augmentee.fr/api/index.html", "@type": "DataCatalog", "dataset": [{"@type": "Dataset", "description": "Registre JSON ouvert des taux, seuils et barèmes 2026–2027 vérifiés sur sources officielles françaises et européennes.", "distribution": [{"@type": "DataDownload", "contentUrl": "https://expertise-augmentee.fr/api/v1/constantes.json", "encodingFormat": "application/json"}, {"@type": "DataDownload", "contentUrl": "https://expertise-augmentee.fr/reperes/constantes.xml", "encodingFormat": "application/atom+xml"}], "inLanguage": "fr", "isAccessibleForFree": true, "license": "https://expertise-augmentee.fr/mentions-legales.html", "name": "Constantes fiscales, sociales et réglementaires vérifiées (140 valeurs)", "url": "https://expertise-augmentee.fr/api/v1/constantes.json"}, {"@type": "Dataset", "description": "Catalogue JSON des analyses publiées avec URLs canoniques, rubriques, décisions et sources officielles horodatées.", "distribution": [{"@type": "DataDownload", "contentUrl": "https://expertise-augmentee.fr/api/v1/publications.json", "encodingFormat": "application/json"}, {"@type": "DataDownload", "contentUrl": "https://expertise-augmentee.fr/flux.xml", "encodingFormat": "application/atom+xml"}], "inLanguage": "fr", "isAccessibleForFree": true, "license": "https://expertise-augmentee.fr/mentions-legales.html", "name": "Index des publications sourcées (8 analyses)", "url": "https://expertise-augmentee.fr/api/v1/publications.json"}, {"@type": "Dataset", "description": "Échéances fiscales et sociales 2027 au format iCalendar RFC 5545 (TVA, IS, DSN, CFE, facture électronique).", "distribution": [{"@type": "DataDownload", "contentUrl": "https://expertise-augmentee.fr/reperes/calendrier-2027.ics", "encodingFormat": "text/calendar"}], "inLanguage": "fr", "isAccessibleForFree": true, "license": "https://expertise-augmentee.fr/mentions-legales.html", "name": "Calendrier fiscal et social 2027", "url": "https://expertise-augmentee.fr/reperes/calendrier-2027.ics"}, {"@type": "Dataset", "description": "Index Markdown ouvert décrivant les rubriques, constantes, outils et API de L’Expertise Augmentée.", "distribution": [{"@type": "DataDownload", "contentUrl": "https://expertise-augmentee.fr/llms.txt", "encodingFormat": "text/plain"}], "inLanguage": "fr", "isAccessibleForFree": true, "license": "https://expertise-augmentee.fr/mentions-legales.html", "name": "Guide structuré pour assistants IA (llms.txt)", "url": "https://expertise-augmentee.fr/llms.txt"}], "description": "Accès gratuit sans clé aux API JSON (constantes officielles et publications), llms.txt, flux Atom, calendrier 2027 (.ics) et widgets iframe.", "inLanguage": "fr", "isAccessibleForFree": true, "license": "https://expertise-augmentee.fr/mentions-legales.html", "name": "Données ouvertes — L’Expertise Augmentée", "publisher": {"@type": "Organization", "name": "L’Expertise Augmentée", "url": "https://expertise-augmentee.fr/"}, "url": "https://expertise-augmentee.fr/api/index.html"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://expertise-augmentee.fr/", "name": "Accueil", "position": 1}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/api/index.html", "name": "Données ouvertes", "position": 2}]}</script>
 </head>
@@ -39,9 +39,9 @@
   <details class="menu-mobile"><summary>Menu</summary><nav aria-label="Navigation principale (mobile)"><ul><li><a href="../outils/index.html">Simuler</a></li><li><a href="../dossiers/index.html">Préparer 2027</a></li><li><a href="../baremes/index.html">Vérifier</a></li><li><a href="../publications/index.html">Comprendre</a></li><li><a href="../recherche.html">Rechercher</a></li></ul><a class="mon-dossier" href="../reperes/dossiers.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 19V5h7l3 3h10v11z M2 11h20"/></svg>Mon dossier</a></nav></details>
 </div>
 </header>
-<script defer src="../navigation.js" data-racine="../"></script>
-<script defer src="../palette-recherche.js" data-racine="../"></script>
-<script defer src="../motion.js"></script>
+<script defer src="../navigation.js?v=7ff8b6b8cf" data-racine="../"></script>
+<script defer src="../palette-recherche.js?v=a108bdd532" data-racine="../"></script>
+<script defer src="../motion.js?v=ca6cd2a123"></script>
 <main id="contenu">
   <nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../index.html">Accueil</a></li><li aria-current="page">Données ouvertes et API</li></ol></nav>
   <p class="surtitre">Open Data · Sans clé · Sans inscription</p>
@@ -99,7 +99,7 @@
     <p class="renvoi"><a href="../methode.html">Consulter la méthode et la vérification IA</a> · <a href="../mentions-legales.html">Mentions légales et conditions de réutilisation</a></p>
   </section>
   <p class="avertissement">L’IA rédige, les sources officielles font foi. Relisez la source avant de décider. <a href="../methode.html">Méthode et IA</a></p>
-  <script defer src="../partage-cabinet.js"></script>
+  <script defer src="../partage-cabinet.js?v=c28327ca73"></script>
 <h2>Parcours et cas pratiques</h2><p><a href="v1/parcours.json">GET /api/v1/parcours.json</a> · Accès public en lecture seule. Le champ outils propose deux suites par simulateur, verifier et comparer. Le champ episodes contient les vidéos et leurs transcriptions. Les chemins sont relatifs à la racine du site. Aucun résultat individuel.</p>
 </main>
 <footer class="pied">
