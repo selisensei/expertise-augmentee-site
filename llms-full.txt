@@ -206,7 +206,14 @@
 - `tva_taux_particulier` — TVA : taux particulier : **2.1 %** ; Notamment les médicaments remboursables et la presse. ; source : [economie.gouv.fr, Entreprises : ce que vous devez savoir sur la TVA](https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/entreprises-ce-que-vous-devez-savoir-sur-la-tva) ; vérifié le 2026-12-08
 - `tva_taux_reduit` — TVA : taux réduit : **5.5 %** ; Notamment la plupart des produits alimentaires, certains travaux de rénovation énergétique. ; source : [economie.gouv.fr, Entreprises : ce que vous devez savoir sur la TVA](https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/entreprises-ce-que-vous-devez-savoir-sur-la-tva) ; vérifié le 2026-12-08
 
-## 4. Analyses publiées (8)
+## 4. Analyses publiées (9)
+
+### Deux réglages à contrôler sur les bulletins de janvier.
+- URL : https://expertise-augmentee.fr/publications/20261219-bulletins-de-paie-changements-a-anticiper-au-1er.html
+- Date : 2026-12-22T08:30:48.857000+01:00 | Rubrique : Social et paie
+- Synthèse : Paie dès le 1er janvier 2027 : le net social intègre les contributions patronales
+- À décider : Faire contrôler le calcul du montant net social dans le logiciel de paie, repérer les mutuelles financées en partie par le CSE et consulter le nouveau code APE de chaque établissement.
+- Source officielle : Service Public Entreprendre — [Bulletins de paie : changements à anticiper au 1er janvier 2027](https://entreprendre.service-public.gouv.fr/actualites/A19192?xtor=RSS-112)
 
 ### Vos déclarations d'accise passent à la direction générale des finances publiques (DGFiP) dès le 1er janvier 2027.
 - URL : https://expertise-augmentee.fr/publications/20261217-transfert-a-la-dgfip-de-l-accise-sur-les-produit.html

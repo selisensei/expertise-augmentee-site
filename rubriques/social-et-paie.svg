@@ -22,6 +22,6 @@
 <text x="510.0" y="312" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">6</text>
 <text x="510.0" y="336" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#E3E9F2">constantes vérifiées</text>
 <rect x="710.0" y="258" width="202.0" height="108" rx="3" fill="#022150" stroke="#92A2B6" stroke-width="1.4"/><rect x="710.0" y="258" width="202.0" height="5" fill="#035CF0"/>
-<text x="728.0" y="312" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">2</text>
+<text x="728.0" y="312" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">3</text>
 <text x="728.0" y="336" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#E3E9F2">analyses</text>
 </svg>

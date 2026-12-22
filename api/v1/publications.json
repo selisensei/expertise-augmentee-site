@@ -3,8 +3,27 @@
   "editeur": "L’Expertise Augmentée",
   "domaine": "expertise-augmentee.fr",
   "mention_ia": "[IA] L'IA rédige, les sources officielles font foi. Relisez la source avant de décider.",
-  "nombre": 8,
+  "nombre": 9,
   "publications": [
+    {
+      "id": "20261219-bulletins-de-paie-changements-a-anticiper-au-1er",
+      "url": "https://expertise-augmentee.fr/publications/20261219-bulletins-de-paie-changements-a-anticiper-au-1er.html",
+      "date": "2026-12-22T08:30:48.857000+01:00",
+      "rubrique": "Social et paie",
+      "titre": "Deux réglages à contrôler sur les bulletins de janvier.",
+      "accroche": "Paie dès le 1er janvier 2027 : le net social intègre les contributions patronales",
+      "decision": "Faire contrôler le calcul du montant net social dans le logiciel de paie, repérer les mutuelles financées en partie par le CSE et consulter le nouveau code APE de chaque établissement.",
+      "chiffres_sources": 4,
+      "sources": [
+        {
+          "editeur": "Service Public Entreprendre",
+          "titre": "Bulletins de paie : changements à anticiper au 1er janvier 2027",
+          "date": "2026-12-18",
+          "url": "https://entreprendre.service-public.gouv.fr/actualites/A19192?xtor=RSS-112",
+          "sha256": "ecad2551e606119d"
+        }
+      ]
+    },
     {
       "id": "20261217-transfert-a-la-dgfip-de-l-accise-sur-les-produit",
       "url": "https://expertise-augmentee.fr/publications/20261217-transfert-a-la-dgfip-de-l-accise-sur-les-produit.html",
