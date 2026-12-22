@@ -65,7 +65,78 @@
       penalites += g.montant;
     });
     var indemnite = EA.c("indemnite_forfaitaire").valeur;
-    return { jours: jours, lignes: groupes, penalites: penalites, indemnite: indemnite, total: penalites + indemnite, alertes: alertes };
+    return { jours: jours, lignes: groupes, penalites: penalites, indemnite: indemnite, total: penalites + indemnite, alertes: alertes,
+      parJour: p.montant * groupes[groupes.length - 1].taux / 100 / 365 };
+  }
+
+  function joursTexte(n) { return n + NBSP + "jour" + (n > 1 ? "s" : ""); }
+  /* Taux successifs, sans répéter deux semestres de même taux : « 12,15 % puis 12,40 % ». */
+  function tauxTexte(r) {
+    return r.lignes.map(function (g) { return EA.pct(g.taux); }).filter(function (t, i, l) { return i === 0 || t !== l[i - 1]; }).join(" puis ");
+  }
+
+  /* Taux du contrat inférieur au minimum légal sur au moins un semestre dont le taux légal est connu. */
+  function sousPlancher(p, r) {
+    return p.mode === "contrat" && r.lignes.some(function (g) {
+      var cle = REF_LEGAL[g.semestre];
+      return cle && p.tauxContrat < EA.c("plancher_multiple_taux_legal").valeur * EA.c(cle).valeur - 1e-9;
+    });
+  }
+
+  function origines(p, r) {
+    var lignes = [];
+    r.lignes.forEach(function (g) {
+      var s = libelleSemestre(g.semestre), cle = REF_LEGAL[g.semestre];
+      if (p.mode === "contrat") {
+        lignes.push({ libelle: "Taux du " + s, calcul: EA.pct(g.taux) + " par an", hypothese: "Taux saisi, à relire dans le contrat ou les conditions générales de vente" });
+        if (cle) {
+          var legal = EA.c(cle).valeur, multiple = EA.c("plancher_multiple_taux_legal").valeur;
+          lignes.push({ libelle: "Taux minimum du " + s, calcul: multiple + " × " + EA.pct(legal) + " = " + EA.pct(multiple * legal), cle: cle });
+        }
+      } else {
+        lignes.push({ libelle: "Taux du " + s, calcul: "Taux BCE de " + EA.pct(g.bce) + " + " + majoration() + NBSP + "points = " + EA.pct(g.taux),
+          cle: g.verifie ? REF_BCE[g.semestre] : null, hypothese: "Taux BCE saisi, à vérifier sur le site de la BCE" });
+      }
+      lignes.push({ libelle: "Pénalités du " + s, calcul: EA.euros(p.montant) + " × " + EA.pct(g.taux) + " × " + joursTexte(g.jours) + " ÷ 365 = " + EA.euros(g.montant),
+        hypothese: "Prorata sur 365 jours" + NNBSP + ": méthode usuelle, à comparer à vos conditions générales de vente" });
+    });
+    if (p.mode !== "contrat") {
+      lignes.push({ libelle: "Majoration ajoutée au taux BCE", calcul: majoration() + NBSP + "points, sauf autre taux prévu au contrat", cle: "majoration_points" });
+    }
+    lignes.push({ libelle: "Indemnité forfaitaire", calcul: EA.euros(r.indemnite) + " par facture payée en retard", cle: "indemnite_forfaitaire" });
+    lignes.push({ libelle: "Total à réclamer en plus de la facture", calcul: EA.euros(r.penalites) + " + " + EA.euros(r.indemnite) + " = " + EA.euros(r.total) });
+    return lignes;
+  }
+
+  /* Explication à remettre au client, ici le créancier : phrases fixes, montants du calcul au centime. */
+  function lectureClient(p, r) {
+    var reserve = "Calcul indicatif, d’après les dates et le montant indiqués. Il ne remplace pas l’étude de votre dossier.";
+    if (r.jours === 0) {
+      return { titre: "Vous n’avez pas de pénalités à réclamer.",
+        paragraphes: ["La facture de " + EA.euros(p.montant) + " a été réglée au plus tard le " + EA.dateTexte(p.echeance) + ", la date prévue.",
+          "Les pénalités ne commencent que le lendemain de cette date."],
+        verifier: ["La date d’échéance inscrite sur la facture et la date réelle du paiement."], reserve: reserve };
+    }
+    var contrat = p.mode === "contrat";
+    var verifier = ["Le montant réellement impayé, taxes comprises, et la date d’échéance inscrite sur la facture.",
+      contrat ? "Le taux écrit dans votre contrat. Il ne peut pas être inférieur à " + EA.c("plancher_multiple_taux_legal").valeur + " fois le taux de l’intérêt légal."
+        : "Vos conditions générales de vente" + NNBSP + ": si elles fixent un autre taux, c’est lui qui s’applique.",
+      "Vos frais de recouvrement" + NNBSP + ": s’ils dépassent " + EA.euros(r.indemnite) + ", le surplus peut être demandé avec des justificatifs.",
+      "La situation de votre client" + NNBSP + ": ces règles valent entre professionnels, et une procédure collective demande un autre examen."];
+    var bas = sousPlancher(p, r), saisi = !contrat && r.lignes.some(function (g) { return !g.verifie; });
+    if (bas) { verifier[1] = "Le taux de votre contrat, inférieur au minimum légal sur au moins une période" + NNBSP + ": le montant ci-dessus est à revoir avant toute demande."; }
+    return {
+      titre: bas ? "Le taux de votre contrat est à revoir avant de réclamer." : "Vous pouvez réclamer " + EA.euros(r.total) + " en plus de la facture.",
+      paragraphes: [
+        "Votre facture de " + EA.euros(p.montant) + " a " + joursTexte(r.jours) + " de retard. Entre professionnels, ce retard vous donne droit à deux sommes, sans avoir à envoyer de rappel.",
+        "La première" + NNBSP + ": " + EA.euros(r.penalites) + " de pénalités, comptées jour par jour au taux annuel de " + tauxTexte(r) + ". " +
+          (contrat ? "C’est le taux de votre contrat." : "C’est le taux prévu par la loi quand le contrat n’en fixe pas" + NNBSP + ": celui de la Banque centrale européenne, plus " + majoration() + NBSP + "points.") +
+          (saisi ? " Le taux de la Banque centrale européenne a été saisi à la main" + NNBSP + ": il reste à vérifier." : ""),
+        "La seconde" + NNBSP + ": " + EA.euros(r.indemnite) + " d’indemnité fixe, due une fois par facture. Avec la facture, la somme due atteint " + EA.euros(p.montant + r.total) + ".",
+        "Chaque jour de retard supplémentaire ajoute environ " + EA.euros(r.parJour) + ", tant que le taux ne change pas."
+      ],
+      verifier: verifier, reserve: reserve
+    };
   }
 
   function afficherReferences() {
@@ -123,27 +194,23 @@
     if (r.erreur) {
       noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
     } else if (r.jours === 0) {
-      noeuds.push(EA.el("p", null, "Aucun retard" + NNBSP + ": le paiement est intervenu au plus tard à l’échéance."));
+      noeuds.push(EA.el("p", { "class": "grand" }, "Aucun retard" + NNBSP + ": rien à réclamer"));
+      noeuds.push(EA.el("p", null, "Le paiement est intervenu au plus tard à l’échéance."));
     } else {
-      noeuds.push(EA.el("p", null, "Retard" + NBSP + ": ", EA.el("strong", null, r.jours + " jour" + (r.jours > 1 ? "s" : ""))));
-      noeuds.push(EA.el("p", { "class": "grand" }, EA.euros(r.total)));
-      noeuds.push(EA.el("p", null, "soit " + EA.euros(r.penalites) + " de pénalités et " + EA.euros(r.indemnite) + " d’indemnité forfaitaire."));
+      noeuds.push(EA.el("p", { "class": "grand" }, EA.euros(r.total) + (sousPlancher(p, r) ? " au taux du contrat, inférieur au minimum légal" : " à réclamer pour " + joursTexte(r.jours) + " de retard")));
+      noeuds.push(EA.el("p", null, "Soit " + EA.euros(r.penalites) + " de pénalités et " + EA.euros(r.indemnite) + " d’indemnité forfaitaire, en plus de la facture de " + EA.euros(p.montant) + "."));
       noeuds.push(EA.el("table", null,
         EA.el("caption", null, "Détail par semestre"),
         EA.el("thead", null, EA.el("tr", null,
           EA.el("th", { scope: "col" }, "Semestre"),
           EA.el("th", { scope: "col", "class": "nombre" }, "Jours"),
-          EA.el("th", { scope: "col", "class": "nombre" }, "Taux annuel"),
           EA.el("th", { scope: "col", "class": "nombre" }, "Pénalités")
         )),
         EA.el("tbody", null, r.lignes.map(function (g) {
-          var tdTaux = g.bce !== null && g.bce !== undefined
-            ? EA.el("td", { "class": "nombre" }, EA.pct(g.taux), " ", EA.el("span", { "class": "aide" }, "BCE " + EA.pct(g.bce) + (g.verifie ? ", vérifié" : ", saisi")))
-            : EA.el("td", { "class": "nombre" }, EA.pct(g.taux));
+          var taux = "à " + EA.pct(g.taux) + (g.bce !== null && g.bce !== undefined ? " (BCE " + EA.pct(g.bce) + (g.verifie ? ", vérifié)" : ", saisi)") : "");
           return EA.el("tr", null,
-            EA.el("th", { scope: "row" }, libelleSemestre(g.semestre)),
+            EA.el("th", { scope: "row" }, libelleSemestre(g.semestre), " ", EA.el("span", { "class": "aide" }, taux)),
             EA.el("td", { "class": "nombre" }, String(g.jours)),
-            tdTaux,
             EA.el("td", { "class": "nombre" }, EA.euros(g.montant))
           );
         }))
@@ -168,6 +235,9 @@
       det.append(sum, ta, btn);
       zone.appendChild(det);
     }
+    if (!r.erreur && p && window.EA_LECTURE && window.EA_LECTURE.presenter) {
+      window.EA_LECTURE.presenter(zone, { origines: r.jours ? origines(p, r) : null, client: lectureClient(p, r) });
+    }
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();
@@ -189,5 +259,6 @@
       rendre(calculer(p), p);
     });
   });
-  window.EA_PENALITES = { calculer: calculer, courrierRelance: courrierRelance };
+  window.EA_PENALITES = { calculer: calculer, courrierRelance: courrierRelance, origines: origines, lectureClient: lectureClient };
+  window.EA_CURSEURS = { "taux-contrat": function () { return [0, 20, 0.5]; } };
 })();

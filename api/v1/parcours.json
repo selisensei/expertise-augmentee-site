@@ -16,7 +16,7 @@
       },
       "comparer": {
         "page": "outils/regime-tva-2027.html",
-        "titre": "Régime de TVA 2027 et fin du régime simplifié (RSI)",
+        "titre": "Régime de TVA 2027 : fin du régime simplifié",
         "guide": "antoine",
         "nom": "Antoine"
       }
@@ -50,7 +50,7 @@
       "nom": "Antoine",
       "verifier": {
         "page": "outils/regime-tva-2027.html",
-        "titre": "Régime de TVA 2027 et fin du régime simplifié (RSI)",
+        "titre": "Régime de TVA 2027 : fin du régime simplifié",
         "guide": "auguste",
         "nom": "Auguste"
       },
@@ -236,7 +236,7 @@
       },
       "comparer": {
         "page": "outils/regime-tva-2027.html",
-        "titre": "Régime de TVA 2027 et fin du régime simplifié (RSI)",
+        "titre": "Régime de TVA 2027 : fin du régime simplifié",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -296,7 +296,7 @@
       },
       "comparer": {
         "page": "outils/regime-tva-2027.html",
-        "titre": "Régime de TVA 2027 et fin du régime simplifié (RSI)",
+        "titre": "Régime de TVA 2027 : fin du régime simplifié",
         "guide": "antoine",
         "nom": "Antoine"
       }
@@ -404,7 +404,7 @@
     "regime-tva-2027": {
       "question": "Comparez la fréquence des déclarations et le calendrier des décaissements.",
       "champ": "activite",
-      "titre": "Régime de TVA 2027 et fin du régime simplifié (RSI)",
+      "titre": "Régime de TVA 2027 : fin du régime simplifié",
       "page": "outils/regime-tva-2027.html",
       "guide": "antoine",
       "nom": "Antoine",
@@ -516,7 +516,7 @@
       },
       "comparer": {
         "page": "outils/regime-tva-2027.html",
-        "titre": "Régime de TVA 2027 et fin du régime simplifié (RSI)",
+        "titre": "Régime de TVA 2027 : fin du régime simplifié",
         "guide": "antoine",
         "nom": "Antoine"
       }

@@ -86,6 +86,12 @@
     var ratio = netApresIrAn > 0 ? coutCompletAn / netApresIrAn : 0;
 
     return {
+      sens: p.sens,
+      montant: p.montant,
+      statut: STATUTS[p.statut] ? p.statut : "cadre",
+      parts: parts,
+      abattementIr: ir.abattement,
+      rni: ir.rni,
       statutLibelle: st.libelle,
       tauxSalPct: st.sal * 100,
       tauxPatPct: st.pat * 100,
@@ -109,6 +115,96 @@
     };
   }
 
+  function entiers(x) { return EA.eurosEntiers(Math.round(x)); }
+  function partsTexte(n) { return EA.nombre(n, n % 1 ? 1 : 0) + (n >= 2 ? " parts" : " part"); }
+  function recalculer(r, brutAnnuel) {
+    return calculer({ sens: "brut_annuel", montant: brutAnnuel, statut: r.statut, parts: r.parts, avantages: r.avantagesAn / 12 });
+  }
+  function phraseReponse(r) {
+    return entiers(r.coutCompletMensuel) + " par mois pour vous, " + entiers(r.netApresIrMensuel) + " net pour le salarié";
+  }
+
+  /* Coût et net en poche par mois selon le brut annuel. Pas de courbe pour le profil proche du Smic : son taux patronal ne vaut qu’à ce niveau. */
+  function courbe(r) {
+    if (r.statut === "smic") { return null; }
+    var max = Math.max(120000, Math.ceil(r.brutAnnuel * 1.2 / 10000) * 10000), bruts = [r.brutAnnuel], net = [], cout = [];
+    for (var i = 0; i <= 40; i += 1) { bruts.push(max * i / 40); }
+    bruts.sort(function (a, b) { return a - b; });
+    bruts.forEach(function (b) {
+      var x = recalculer(r, Math.max(b, 0.01));
+      net.push([b, x.netApresIrMensuel]);
+      cout.push([b, x.coutCompletMensuel]);
+    });
+    return {
+      titre: "Ce que vous payez, ce que le salarié touche",
+      axe: "Montant par mois, selon le salaire brut annuel",
+      resume: "Courbes selon le salaire brut annuel. Pour " + entiers(r.brutAnnuel) + " brut par an\u202f: " + entiers(r.coutCompletMensuel) +
+        " de coût employeur et " + entiers(r.netApresIrMensuel) + " net en poche par mois.",
+      x: r.brutAnnuel,
+      series: [{ nom: "Net en poche", points: net }, { nom: "Coût employeur", points: cout }],
+      champ: "montant",
+      versChamp: function (b) {
+        if (r.sens === "brut_mensuel") { return Math.max(10, Math.round(b / 120) * 10); }
+        if (r.sens === "net_mensuel") { return Math.max(10, Math.round(b * (1 - r.tauxSalPct / 100) / 120) * 10); }
+        if (r.sens === "cout_annuel") { return Math.max(r.avantagesAn + 100, Math.round((b * (1 + r.tauxPatPct / 100) + r.avantagesAn) / 100) * 100); }
+        return Math.max(100, Math.round(b / 100) * 100);
+      }
+    };
+  }
+
+  function origines(r) {
+    var brut = EA.euros(r.brutAnnuel), sal = EA.nombre(r.tauxSalPct, 0) + "\u00a0%", pat = EA.nombre(r.tauxPatPct, 0) + "\u00a0%";
+    var depart = {
+      brut_mensuel: EA.euros(r.montant) + " × 12 = " + brut,
+      net_mensuel: EA.euros(r.montant) + " × 12 ÷ (1 − " + sal + ") = " + brut,
+      cout_annuel: "(" + EA.euros(r.montant) + " − " + EA.euros(r.avantagesAn) + ") ÷ (1 + " + pat + ") = " + brut
+    }[r.sens] || brut + " par an";
+    var taux = "Hypothèse\u202f: taux moyen du profil «\u00a0" + r.statutLibelle + "\u00a0», un ordre de grandeur et non un taux officiel";
+    return [
+      { libelle: "Salaire brut annuel", calcul: depart, hypothese: "À partir du montant saisi" },
+      { libelle: "Cotisations salariales", calcul: brut + " × " + sal + " = " + EA.euros(r.cotSalAn), hypothese: taux },
+      { libelle: "Salaire net avant impôt", calcul: brut + " − " + EA.euros(r.cotSalAn) + " = " + EA.euros(r.netAvantIrAn) },
+      { libelle: "Net imposable", calcul: EA.euros(r.netAvantIrAn) + " + " + EA.euros(r.netImposableAn - r.netAvantIrAn) + " de CSG et CRDS non déductibles = " + EA.euros(r.netImposableAn), cle: "csg_crds_non_deductible" },
+      { libelle: "Revenu après abattement pour frais", calcul: EA.euros(r.netImposableAn) + " − " + EA.euros(r.abattementIr) + " = " + EA.euros(r.rni), cle: "ir_abattement_10_max" },
+      { libelle: "Impôt sur le revenu", calcul: "Barème 2026 sur " + EA.euros(r.rni) + ", " + partsTexte(r.parts) + ", décote comprise = " + EA.euros(r.impotAn), cle: "ir_tranche_2_max" },
+      { libelle: "Net en poche", calcul: EA.euros(r.netAvantIrAn) + " − " + EA.euros(r.impotAn) + " = " + EA.euros(r.netApresIrAn) },
+      { libelle: "Cotisations patronales", calcul: brut + " × " + pat + " = " + EA.euros(r.cotPatAn), hypothese: taux },
+      { libelle: "Coût total employeur", calcul: brut + " + " + EA.euros(r.cotPatAn) + " + " + EA.euros(r.avantagesAn) + " de coûts complémentaires saisis = " + EA.euros(r.coutCompletAn) }
+    ];
+  }
+
+  function sousLeSmic(r) { return r.statut !== "public" && r.brutMensuel < c("smic_mensuel_brut", 1897.35) - 0.005; }
+
+  /* Le client est ici l’employeur. */
+  function lectureClient(r) {
+    var smic = EA.euros(c("smic_mensuel_brut", 1897.35));
+    var phrases = [
+      "Ce montant réunit le salaire brut, " + entiers(r.brutMensuel) + (r.avantagesAn > 0 ? ", vos cotisations d’employeur, environ " + entiers(r.cotPatAn / 12) +
+        ", et les autres frais que vous avez indiqués, " + entiers(r.avantagesAn / 12) + "." : ", et vos cotisations d’employeur, environ " + entiers(r.cotPatAn / 12) + "."),
+      "De son côté, le salarié reçoit environ " + entiers(r.netAvantIrMensuel) + " avant impôt. " + (r.impotAn > 0
+        ? "Il lui reste environ " + entiers(r.netApresIrMensuel) + " une fois l’impôt sur le revenu prélevé." : "D’après cette estimation, il ne paie pas d’impôt sur le revenu.")
+    ];
+    if (r.ratioCoutSurNetPoche > 0) {
+      phrases.push("Pour 1\u00a0€ qui arrive sur son compte, vous dépensez environ " + EA.euros(r.ratioCoutSurNetPoche) + ".");
+    }
+    if (r.statut !== "smic") {
+      var plus = recalculer(r, r.brutAnnuel + 1200);
+      phrases.push("Une augmentation de 100\u00a0€ brut par mois vous coûterait environ " + entiers(plus.coutCompletMensuel - r.coutCompletMensuel) +
+        " de plus. Le salarié en garderait environ " + entiers(plus.netApresIrMensuel - r.netApresIrMensuel) + " après impôt.");
+    }
+    var verifier = [];
+    if (sousLeSmic(r)) { verifier.push("La durée du travail\u202f: ce salaire est inférieur au Smic mensuel à temps plein, " + smic + " brut."); }
+    if (r.statut === "smic") { verifier.push("Le niveau du salaire\u202f: le coût réduit retenu ici ne vaut que près du Smic, " + smic + " brut par mois à temps plein."); }
+    verifier.push("Les cotisations réelles\u202f: elles dépendent de la convention collective, de la prévoyance et de la taille de votre entreprise.");
+    verifier.push("L’impôt du salarié\u202f: il est estimé avec ce seul salaire et " + partsTexte(r.parts) + ". Les autres revenus du foyer peuvent le changer.");
+    return {
+      titre: "Ce salaire vous coûte environ " + entiers(r.coutCompletMensuel) + " par mois.",
+      paragraphes: phrases,
+      verifier: verifier,
+      reserve: "Estimation indicative avec des taux moyens et le barème d’impôt de 2026. Un bulletin de paie réel peut donner un autre montant."
+    };
+  }
+
   function rendre(r) {
     var zone = document.getElementById("resultat-contenu");
     if (r.erreur) {
@@ -127,7 +223,13 @@
         );
       };
       EA.remplacer(zone, [
-        EA.el("p", null, "Net en poche après impôt (estimé)" + NNBSP + ": ", EA.el("strong", { "class": "grand" }, EA.euros(r.netApresIrMensuel) + " / mois")),
+        EA.el("p", { "class": "grand" }, phraseReponse(r)),
+        EA.el("ul", { "class": "chiffres" },
+          EA.el("li", null, EA.el("strong", null, entiers(r.coutCompletMensuel)), "de coût employeur par mois"),
+          EA.el("li", null, EA.el("strong", null, entiers(r.netApresIrMensuel)), "net en poche par mois, après impôt estimé")
+        ),
+        sousLeSmic(r) ? EA.el("p", { "class": "alerte" }, "Brut mensuel de " + EA.euros(r.brutMensuel) + ", sous le Smic mensuel à temps plein (" + EA.euros(c("smic_mensuel_brut", 1897.35)) + ")\u202f: vérifiez la durée du travail.") : null,
+        r.statut === "smic" ? EA.el("p", { "class": "aide" }, "Profil proche du Smic\u202f: le taux patronal réduit ne vaut qu’autour de " + EA.euros(c("smic_mensuel_brut", 1897.35)) + " brut par mois à temps plein. Ici, le brut mensuel est de " + EA.euros(r.brutMensuel) + ".") : null,
         EA.el("p", null,
           "Coût complet employeur" + NNBSP + ": ",
           EA.el("strong", null, EA.euros(r.coutCompletMensuel) + " / mois"),
@@ -148,15 +250,18 @@
             ligne("Salaire brut", EA.euros(r.brutMensuel), EA.euros(r.brutAnnuel), false),
             ligne("Cotisations salariales (~" + r.tauxSalPct.toFixed(0) + NBSP + "%)", "−" + EA.euros(r.cotSalAn / 12), "−" + EA.euros(r.cotSalAn), false),
             ligne("Salaire net avant impôt", EA.euros(r.netAvantIrMensuel), EA.euros(r.netAvantIrAn), true),
-            ligne("Net imposable (avec CSG/CRDS non déductible 2,9" + NBSP + "%)", EA.euros(r.netImposableAn / 12), EA.euros(r.netImposableAn), false),
-            ligne("Impôt sur le revenu / PAS estimé (" + EA.pct(r.tauxPas) + ")", "−" + EA.euros(r.impotMensuel), "−" + EA.euros(r.impotAn), false),
+            ligne("Net imposable (avec CSG et CRDS non déductibles, 2,9" + NBSP + "%)", EA.euros(r.netImposableAn / 12), EA.euros(r.netImposableAn), false),
+            ligne("Impôt sur le revenu estimé (" + EA.pct(r.tauxPas) + ")", "−" + EA.euros(r.impotMensuel), "−" + EA.euros(r.impotAn), false),
             ligne("Net en poche après impôt", EA.euros(r.netApresIrMensuel), EA.euros(r.netApresIrAn), true),
             ligne("Cotisations patronales (~" + r.tauxPatPct.toFixed(0) + NBSP + "%)", "+" + EA.euros(r.cotPatAn / 12), "+" + EA.euros(r.cotPatAn), false),
-            ligne("Coûts complémentaires employeur (mutuelle, titres, transport)", "+" + EA.euros(r.avantagesAn / 12), "+" + EA.euros(r.avantagesAn), false),
+            ligne("Autres coûts employeur (mutuelle, titres, transport)", "+" + EA.euros(r.avantagesAn / 12), "+" + EA.euros(r.avantagesAn), false),
             ligne("Coût total employeur", EA.euros(r.coutCompletMensuel), EA.euros(r.coutCompletAn), true)
           ])
         )
       ]);
+      if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
+        window.EA_LECTURE.presenter(zone, { courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
+      }
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
@@ -178,5 +283,18 @@
     });
   });
 
-  window.EA_SALAIRE = { calculer: calculer };
+  window.EA_SALAIRE = { calculer: calculer, courbe: courbe, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse };
+  /* Page d’accueil : le même moteur sert sans formulaire, ces curseurs n’y sont pas posés. */
+  window.EA_CURSEURS = {
+    montant: function (lire) {
+      var smic = lire("statut") === "smic", v = Number(lire("montant")) || 0;
+      var b = {
+        brut_annuel: smic ? [12000, 30000, 100] : [12000, 120000, 500],
+        brut_mensuel: smic ? [1000, 2500, 10] : [1000, 10000, 50],
+        net_mensuel: smic ? [800, 2000, 10] : [800, 8000, 50],
+        cout_annuel: smic ? [14000, 35000, 100] : [18000, 180000, 500]
+      }[lire("sens")] || [12000, 120000, 500];
+      return [Math.min(b[0], Math.max(0, Math.floor(v / b[2]) * b[2])) || b[2], Math.max(b[1], Math.ceil(v / b[2]) * b[2]), b[2]];
+    }
+  };
 })();

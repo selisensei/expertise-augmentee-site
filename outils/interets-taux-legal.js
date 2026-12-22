@@ -45,6 +45,53 @@
     return { jours: jours, lignes: groupes, interets: interets, alertes: alertes };
   }
 
+  function joursTexte(n) { return n + NBSP + "jour" + (n > 1 ? "s" : ""); }
+  function tauxTexte(r) {
+    return r.lignes.map(function (g) { return EA.pct(g.taux); }).filter(function (t, i, l) { return i === 0 || t !== l[i - 1]; }).join(" puis ");
+  }
+
+  function origines(p, r) {
+    var base = EA.c("taux_legal_base_jours").valeur, lignes = [];
+    r.lignes.forEach(function (g) {
+      lignes.push({ libelle: "Intérêts du " + libelleSemestre(g.semestre),
+        calcul: EA.euros(p.montant) + " × " + EA.pct(g.taux) + " × " + joursTexte(g.jours) + " ÷ " + base + " = " + EA.euros(g.montant),
+        cle: g.verifie ? REF[p.creancier][g.semestre] : null, hypothese: "Taux saisi, à vérifier dans l’arrêté du semestre" });
+    });
+    lignes.push({ libelle: "Nombre de jours de l’année", calcul: base + NBSP + "jours, même en année bissextile", cle: "taux_legal_base_jours" });
+    lignes.push({ libelle: "Total des intérêts", calcul: r.lignes.map(function (g) { return EA.euros(g.montant); }).join(" + ") + " = " + EA.euros(r.interets),
+      hypothese: "Somme des semestres, arrondie au centime à la fin" });
+    return lignes;
+  }
+
+  /* Explication à remettre au client, ici le créancier : phrases fixes, montants du calcul au centime. */
+  function lectureClient(p, r) {
+    var reserve = "Calcul indicatif, d’après les dates et la somme indiquées. Il ne remplace pas l’étude de votre dossier.";
+    if (r.jours === 0) {
+      return { titre: "Vous n’avez pas d’intérêts à demander.",
+        paragraphes: ["La somme de " + EA.euros(p.montant) + " a été payée au plus tard le " + EA.dateTexte(p.debut) + ", date de départ des intérêts.",
+          "Les intérêts ne commencent que le lendemain de cette date."],
+        verifier: ["Le point de départ des intérêts et la date réelle du paiement."], reserve: reserve };
+    }
+    return {
+      titre: "Vous pouvez demander " + EA.euros(r.interets) + " d’intérêts.",
+      paragraphes: [
+        "Une somme de " + EA.euros(p.montant) + " vous est due. Elle produit des intérêts après le " + EA.dateTexte(p.debut) + ", et jusqu’au " + EA.dateTexte(p.fin) + ", soit " + joursTexte(r.jours) + ".",
+        "Ces intérêts sont comptés jour par jour, au taux annuel de " + tauxTexte(r) + ". Ce taux officiel change chaque semestre." +
+          (r.lignes.some(function (g) { return !g.verifie; }) ? " Un des taux a été saisi à la main" + NNBSP + ": il reste à vérifier." : ""),
+        p.creancier === "part"
+          ? "Le taux retenu est celui des particuliers. Si la somme vous est due pour votre activité professionnelle, un autre taux s’applique."
+          : "Le taux retenu est celui des entreprises et des professionnels. Si vous réclamez cette somme à titre privé, un autre taux s’applique.",
+        "Avec la somme de départ, vous pouvez demander " + EA.euros(p.montant + r.interets) + " au total."
+      ],
+      verifier: [
+        "Le point de départ" + NNBSP + ": la date de la mise en demeure, ou celle fixée par le jugement.",
+        "Une décision de justice" + NNBSP + ": le taux augmente de " + EA.c("taux_legal_majoration_points").valeur + NBSP + "points deux mois après qu’elle est devenue exécutoire. Cette hausse n’est pas comptée ici.",
+        "Les paiements partiels déjà reçus, qui réduisent la somme de départ."
+      ].concat(p.creancier === "pro" ? ["La nature de la dette" + NNBSP + ": une facture impayée entre professionnels suit les règles des pénalités de retard."] : []),
+      reserve: reserve
+    };
+  }
+
   function afficherTaux() {
     EA.remplacer(document.getElementById("table-taux"), SEMESTRES.map(function (s) {
       return EA.el("tr", null,
@@ -91,27 +138,22 @@
     if (r.erreur) {
       noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
     } else if (r.jours === 0) {
-      noeuds.push(EA.el("p", null, "Aucun intérêt" + NNBSP + ": la date de paiement n’est pas postérieure au point de départ."));
+      noeuds.push(EA.el("p", { "class": "grand" }, "Aucun intérêt à demander"));
+      noeuds.push(EA.el("p", null, "La date de paiement n’est pas postérieure au point de départ."));
     } else {
-      noeuds.push(EA.el("p", null, "Durée" + NBSP + ": ", EA.el("strong", null, r.jours + " jour" + (r.jours > 1 ? "s" : ""))));
-      noeuds.push(EA.el("p", { "class": "grand" }, EA.euros(r.interets)));
-      noeuds.push(EA.el("p", null, "d’intérêts au taux légal sur " + EA.euros(p.montant) + ", soit " + EA.euros(p.montant + r.interets) + " au total."));
+      noeuds.push(EA.el("p", { "class": "grand" }, EA.euros(r.interets) + " d’intérêts pour " + joursTexte(r.jours)));
+      noeuds.push(EA.el("p", null, "Au taux légal, sur " + EA.euros(p.montant) + ". Total dû" + NNBSP + ": " + EA.euros(p.montant + r.interets) + "."));
       noeuds.push(EA.el("table", null,
         EA.el("caption", null, "Détail par semestre"),
         EA.el("thead", null, EA.el("tr", null,
           EA.el("th", { scope: "col" }, "Semestre"),
           EA.el("th", { scope: "col", "class": "nombre" }, "Jours"),
-          EA.el("th", { scope: "col", "class": "nombre" }, "Taux annuel"),
           EA.el("th", { scope: "col", "class": "nombre" }, "Intérêts")
         )),
         EA.el("tbody", null, r.lignes.map(function (g) {
-          var tdTaux = g.verifie
-            ? EA.el("td", { "class": "nombre" }, EA.pct(g.taux))
-            : EA.el("td", { "class": "nombre" }, EA.pct(g.taux), " ", EA.el("span", { "class": "aide" }, "saisi"));
           return EA.el("tr", null,
-            EA.el("th", { scope: "row" }, libelleSemestre(g.semestre)),
+            EA.el("th", { scope: "row" }, libelleSemestre(g.semestre), " ", EA.el("span", { "class": "aide" }, "à " + EA.pct(g.taux) + (g.verifie ? "" : " (taux saisi)"))),
             EA.el("td", { "class": "nombre" }, String(g.jours)),
-            tdTaux,
             EA.el("td", { "class": "nombre" }, EA.euros(g.montant))
           );
         }))
@@ -136,6 +178,9 @@
       det.append(sum, ta, btn);
       zone.appendChild(det);
     }
+    if (!r.erreur && p && window.EA_LECTURE && window.EA_LECTURE.presenter) {
+      window.EA_LECTURE.presenter(zone, { origines: r.jours ? origines(p, r) : null, client: lectureClient(p, r) });
+    }
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();
@@ -149,5 +194,5 @@
       rendre(calculer(p), p);
     });
   });
-  window.EA_INTERETS = { calculer: calculer, courrierMiseEnDemeure: courrierMiseEnDemeure };
+  window.EA_INTERETS = { calculer: calculer, courrierMiseEnDemeure: courrierMiseEnDemeure, origines: origines, lectureClient: lectureClient };
 })();

@@ -40,14 +40,83 @@
     if (anc < ancMin) { return { erreur: "La fin du contrat ne peut pas précéder l’envoi de la lettre." }; }
     if (!(p.moyenne12 > 0)) { return { erreur: "Indiquez la moyenne mensuelle des 12 derniers mois." }; }
     if (ancMin < v("licenciement_anciennete_min_mois")) {
-      return { droit: false, ancienneteEnvoi: ancMin, anciennete: anc, montant: 0 };
+      return { droit: false, ancienneteEnvoi: ancMin, anciennete: anc, montant: 0, saisie: p };
     }
     var ref = salaireReference(p);
     var annees = anc / v("licenciement_mois_incomplets"), seuil = v("licenciement_seuil_annees");
     var avant = Math.min(annees, seuil), apres = Math.max(annees - seuil, 0);
     var part1 = ref.montant / v("licenciement_diviseur_10_ans") * avant;
     var part2 = ref.montant / v("licenciement_diviseur_au_dela") * apres;
-    return { droit: true, ancienneteEnvoi: ancMin, anciennete: anc, reference: ref, anneesAvant: avant, anneesApres: apres, part1: part1, part2: part2, montant: part1 + part2 };
+    return { droit: true, ancienneteEnvoi: ancMin, anciennete: anc, reference: ref, anneesAvant: avant, anneesApres: apres, part1: part1, part2: part2, montant: part1 + part2, saisie: p };
+  }
+
+  function phraseReponse(r) {
+    return r.droit
+      ? "Indemnité légale\u202f: " + EA.euros(r.montant) + " pour " + dureeTexte(r.anciennete)
+      : "Pas d’indemnité légale\u202f: " + dureeTexte(r.ancienneteEnvoi) + " d’ancienneté sur " + v("licenciement_anciennete_min_mois") + " requis";
+  }
+
+  function origines(r) {
+    var p = r.saisie, min = v("licenciement_anciennete_min_mois"), an = v("licenciement_mois_incomplets");
+    var liste = [{
+      libelle: "Droit à l’indemnité",
+      calcul: "Du " + EA.dateTexte(p.entree) + " au " + EA.dateTexte(p.envoi) + ", envoi de la lettre\u202f: " + r.ancienneteEnvoi + " mois complets, pour " + min + " mois exigés",
+      cle: "licenciement_anciennete_min_mois"
+    }];
+    if (!r.droit) { return liste; }
+    var ref = r.reference, base = EA.euros(ref.montant), q1 = v("licenciement_diviseur_10_ans"), q2 = v("licenciement_diviseur_au_dela");
+    liste.push(
+      { libelle: "Ancienneté retenue", calcul: "Du " + EA.dateTexte(p.entree) + " au " + EA.dateTexte(p.fin) + " inclus\u202f: " + r.anciennete + " mois complets, soit " + dureeTexte(r.anciennete), cle: "licenciement_mois_incomplets" },
+      { libelle: "Moyenne des 12 derniers mois", calcul: EA.euros(ref.moyenne12) + ", montant saisi", cle: "licenciement_reference_12_mois" });
+    if (ref.moyenne3 !== null) {
+      liste.push({ libelle: "Moyenne des 3 derniers mois", calcul: "(" + p.mois.map(EA.euros).join(" + ") + ") ÷ " + p.mois.length +
+        (p.prime ? " + " + EA.euros(p.prime) + " ÷ " + v("licenciement_reference_12_mois") : "") + " = " + EA.euros(ref.moyenne3), cle: "licenciement_reference_3_mois" });
+    }
+    liste.push({ libelle: "Jusqu’à " + v("licenciement_seuil_annees") + " ans", calcul: base + " × 1/" + q1 + " × " + Math.round(r.anneesAvant * an) + " mois ÷ " + an + " = " + EA.euros(r.part1), cle: "licenciement_diviseur_10_ans" });
+    if (r.anneesApres > 0) {
+      liste.push(
+        { libelle: "Au-delà de " + v("licenciement_seuil_annees") + " ans", calcul: base + " × 1/" + q2 + " × " + Math.round(r.anneesApres * an) + " mois ÷ " + an + " = " + EA.euros(r.part2), cle: "licenciement_diviseur_au_dela" },
+        { libelle: "Total", calcul: EA.euros(r.part1) + " + " + EA.euros(r.part2) + " = " + EA.euros(r.montant) });
+    }
+    return liste;
+  }
+
+  /* Même dossier, contrat prolongé d’un an : l’écart est calculé par le moteur. */
+  function unAnDePlus(r) {
+    var p = r.saisie, f = parties(p.fin);
+    return calculer({ entree: p.entree, envoi: p.envoi, fin: (f.a + 1) + p.fin.slice(4), moyenne12: p.moyenne12, mois: p.mois, prime: p.prime });
+  }
+
+  /* Le client est ici l’employeur. */
+  function lectureClient(r) {
+    var convention = "Votre convention collective et le contrat de travail\u202f: s’ils prévoient une somme plus élevée, c’est elle qui est due.";
+    if (!r.droit) {
+      return {
+        titre: "La loi ne prévoit pas d’indemnité à ce stade.",
+        paragraphes: [
+          "À l’envoi de la lettre, votre salarié a " + dureeTexte(r.ancienneteEnvoi) + " d’ancienneté.",
+          "La loi en demande au moins " + EA.valeurTexte("licenciement_anciennete_min_mois") + ", sans interruption, à cette date. En dessous, l’indemnité légale n’est pas due."
+        ],
+        verifier: [convention, "La date d’entrée et la date d’envoi de la lettre\u202f: elles décident du droit à l’indemnité.",
+          "Les autres sommes de fin de contrat, comme le préavis et les congés payés, qui ne sont pas comptées ici."],
+        reserve: "Résultat indicatif d’après le Code du travail. Il ne remplace pas l’étude du dossier."
+      };
+    }
+    var plus = unAnDePlus(r);
+    return {
+      titre: "Vous devez au moins " + EA.euros(r.montant) + " d’indemnité à votre salarié.",
+      paragraphes: [
+        "À la fin de son contrat, il aura " + dureeTexte(r.anciennete) + " d’ancienneté. Le salaire retenu est de " + EA.euros(r.reference.montant) + " brut par mois" +
+          (r.reference.moyenne3 === null ? "." : "\u202f: c’est la moyenne la plus favorable pour lui."),
+        "La loi prévoit " + EA.valeurTexte("licenciement_diviseur_10_ans") + " par année jusqu’à " + EA.valeurTexte("licenciement_seuil_annees") +
+          ", puis " + EA.valeurTexte("licenciement_diviseur_au_dela") + " par année au-delà. Une année incomplète compte en proportion.",
+        "Avec un an d’ancienneté de plus et le même salaire, l’indemnité serait de " + EA.euros(plus.montant) + "."
+      ],
+      verifier: [convention, "Le motif\u202f: en cas de faute grave ou lourde, cette indemnité n’est pas due.",
+        "Les absences longues et les périodes à temps partiel, qui peuvent changer le calcul.",
+        "Les autres sommes de fin de contrat, comme le préavis et les congés payés, qui ne sont pas comptées ici."],
+      reserve: "Montant brut minimum d’après le Code du travail. Il ne remplace pas l’étude du dossier."
+    };
   }
 
   function lireNombre(id) { var x = document.getElementById(id).value.replace(",", "."); return x === "" ? NaN : Number(x); }
@@ -69,10 +138,11 @@
     if (r.erreur) {
       noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
     } else if (!r.droit) {
+      noeuds.push(EA.el("p", { "class": "grand" }, phraseReponse(r)));
       noeuds.push(EA.el("p", { "class": "alerte" }, "Ancienneté à l’envoi de la lettre" + NNBSP + ": " + dureeTexte(r.ancienneteEnvoi) + ". L’indemnité légale suppose au moins " + EA.valeurTexte("licenciement_anciennete_min_mois") + " d’ancienneté ininterrompue" + NNBSP + ": elle n’est pas due, sauf disposition plus favorable de la convention collective ou du contrat."));
     } else {
       var ref = r.reference;
-      noeuds.push(EA.el("p", { "class": "grand" }, EA.euros(r.montant)));
+      noeuds.push(EA.el("p", { "class": "grand" }, phraseReponse(r)));
       noeuds.push(EA.el("p", null, "Indemnité légale minimale pour " + dureeTexte(r.anciennete) + " d’ancienneté à la fin du contrat."));
       var lignes = [
         EA.el("tr", null, EA.el("th", { scope: "row" }, "Moyenne des 12 derniers mois"), EA.el("td", { "class": "nombre" }, EA.euros(ref.moyenne12))),
@@ -87,6 +157,9 @@
       noeuds.push(EA.el("p", { "class": "aide" }, "Montant brut. Vérifiez votre convention collective" + NNBSP + ": elle peut prévoir une indemnité plus élevée, qui s’applique alors."));
     }
     EA.remplacer(zone, noeuds);
+    if (!r.erreur && window.EA_LECTURE && window.EA_LECTURE.presenter) {
+      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+    }
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();
@@ -97,8 +170,9 @@
       e.preventDefault();
       var p = lireParametres();
       if (p.mois && p.mois.some(isNaN)) { rendre({ erreur: "Renseignez les trois derniers salaires mensuels, ou laissez-les tous vides." }); return; }
+      if (p.entree && p.envoi && p.envoi < p.entree) { rendre({ erreur: "La lettre de licenciement ne peut pas précéder l’entrée dans l’entreprise." }); return; }
       rendre(calculer(p));
     });
   });
-  window.EA_LICENCIEMENT = { calculer: calculer, moisComplets: moisComplets, salaireReference: salaireReference };
+  window.EA_LICENCIEMENT = { calculer: calculer, moisComplets: moisComplets, salaireReference: salaireReference, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse };
 })();

@@ -122,6 +122,8 @@
     var dureeCalendaires = Math.round((dateRupture - tSig) / JOUR);
 
     return {
+      saisie: p,
+      exoneree: p.exoneree,
       indemniteMin: indemniteMin,
       part1: centimes(part1),
       part2: centimes(part2),
@@ -148,24 +150,105 @@
     };
   }
 
+  /* Part exonérée non renseignée : toute l’indemnité est supposée exonérée, dans la limite de deux plafonds annuels
+     de la Sécurité sociale. L’hypothèse est annoncée partout où le montant apparaît. */
+  function calculerAvecHypothese(p) {
+    if (!Number.isNaN(p.exoneree)) { return calculer(p); }
+    function avec(exoneree) {
+      return calculer({ salaire: p.salaire, annees: p.annees, mois: p.mois, dateSignature: p.dateSignature, exoneree: exoneree, negocie: p.negocie, alsace: p.alsace });
+    }
+    var base = avec(0);
+    if (base.erreur) { return base; }
+    var r = avec(Math.min(base.montantRetenu, 2 * v("pass_2027_annuel")));
+    r.exonereeSupposee = true;
+    return r;
+  }
+
+  /* Montant exact si la part exonérée est connue, arrondi à l’euro si elle est supposée. */
+  function montantTexte(r, x) { return r.exonereeSupposee ? "environ " + EA.eurosEntiers(Math.round(x)) : EA.euros(x); }
+  function majuscule(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function phraseReponse(r) {
+    return r.sousPlancher
+      ? "Montant trop bas\u202f: au moins " + EA.euros(r.indemniteMin) + " d’indemnité"
+      : majuscule(montantTexte(r, r.coutTotal)) + " à prévoir, rupture au plus tôt le " + EA.dateTexte(r.calendrier.dateRupture);
+  }
+
+  function origines(r) {
+    var p = r.saisie, an = v("licenciement_mois_incomplets"), sal = EA.euros(p.salaire), cal = r.calendrier;
+    var liste = [{ libelle: "Indemnité minimale, jusqu’à " + v("licenciement_seuil_annees") + " ans",
+      calcul: sal + " × 1/" + v("licenciement_diviseur_10_ans") + " × " + Math.round(r.anneesAvant * an) + " mois ÷ " + an + " = " + EA.euros(r.part1), cle: "licenciement_diviseur_10_ans" }];
+    if (r.anneesApres > 0) {
+      liste.push({ libelle: "Indemnité minimale, au-delà de " + v("licenciement_seuil_annees") + " ans",
+        calcul: sal + " × 1/" + v("licenciement_diviseur_au_dela") + " × " + Math.round(r.anneesApres * an) + " mois ÷ " + an + " = " + EA.euros(r.part2), cle: "licenciement_diviseur_au_dela" });
+    }
+    liste.push(
+      { libelle: "Part exonérée", calcul: EA.euros(r.exoneree), hypothese: r.exonereeSupposee
+        ? "Hypothèse\u202f: toute l’indemnité est exonérée, dans la limite de deux plafonds annuels de la Sécurité sociale (2027). À confirmer en paie"
+        : "Montant saisi" },
+      { libelle: "Contribution patronale", calcul: EA.euros(r.exoneree) + " × " + EA.nombre(r.tauxContribution, 0) + "\u00a0% = " + EA.euros(r.contributionPatronale), cle: "rupture_contribution_patronale" },
+      { libelle: "Total à prévoir", calcul: EA.euros(r.montantRetenu) + " + " + EA.euros(r.contributionPatronale) + " = " + EA.euros(r.coutTotal) },
+      { libelle: "Fin de la rétractation", calcul: EA.valeurTexte("rupture_delai_retractation_jours") + " après le " + EA.dateTexte(cal.signature) +
+        (cal.retractationProrogee ? ", reportés au premier jour ouvrable" : "") + "\u202f: " + EA.dateTexte(cal.finRetractation), cle: "rupture_delai_retractation_jours" },
+      { libelle: "Fin de l’homologation", calcul: EA.valeurTexte("rupture_delai_homologation_jours") + " après la demande du " + EA.dateTexte(cal.envoiHomologation) +
+        (cal.homologationProrogee ? ", reportés au premier jour ouvrable" : "") + "\u202f: " + EA.dateTexte(cal.finHomologation), cle: "rupture_delai_homologation_jours" });
+    return liste;
+  }
+
+  /* Le client est ici l’employeur. */
+  function lectureClient(r) {
+    var p = r.saisie, cal = r.calendrier, duree = dureeTexte(p.annees, p.mois), taux = EA.nombre(r.tauxContribution, 0) + "\u00a0%";
+    var phrases = [];
+    if (r.sousPlancher) {
+      phrases.push("Vous prévoyez " + EA.euros(r.montantRetenu) + ". Pour " + duree + " d’ancienneté, la loi demande au moins " + EA.euros(r.indemniteMin) + "\u202f: il manque " + EA.euros(centimes(r.indemniteMin - r.montantRetenu)) + ".");
+      phrases.push("Avec un montant trop bas, l’administration refuse la convention. Le contrat ne prend alors pas fin.");
+    } else {
+      phrases.push(r.supraLegale > 0
+        ? "Vous prévoyez de verser " + EA.euros(r.montantRetenu) + " au salarié. C’est " + EA.euros(r.supraLegale) + " de plus que le minimum légal pour " + duree + " d’ancienneté."
+        : "Vous versez au salarié une indemnité de " + EA.euros(r.montantRetenu) + ". C’est le minimum légal pour " + duree + " d’ancienneté.");
+      phrases.push("Vous payez aussi une contribution de " + taux + " sur la part de l’indemnité exonérée de cotisations\u202f: " + montantTexte(r, r.contributionPatronale) + ".");
+    }
+    phrases.push("Après la signature, chacun peut changer d’avis jusqu’au " + EA.dateTexte(cal.finRetractation) + ". L’administration a ensuite jusqu’au " + EA.dateTexte(cal.finHomologation) + " pour se prononcer, si la demande part dès le " + EA.dateTexte(cal.envoiHomologation) + ".");
+    /* Au-delà de deux plafonds annuels, rien de plus n’est exonéré : la phrase serait fausse. */
+    if (!r.sousPlancher && r.exoneree + 1000 <= 2 * v("pass_2027_annuel")) {
+      var plus = calculer({ salaire: p.salaire, annees: p.annees, mois: p.mois, dateSignature: p.dateSignature, exoneree: r.exoneree + 1000, negocie: r.montantRetenu + 1000, alsace: p.alsace });
+      phrases.push("Si vous négociez 1\u202f000\u00a0€ de plus et que cette somme est exonérée, il vous en coûtera " + EA.eurosEntiers(plus.coutTotal - r.coutTotal) + ".");
+    }
+    return {
+      titre: r.sousPlancher ? "Le montant prévu est trop bas\u202f: il faut au moins " + EA.euros(r.indemniteMin) + "."
+        : "Prévoyez " + montantTexte(r, r.coutTotal) + ", pour une fin de contrat au plus tôt le " + EA.dateTexte(cal.dateRupture) + ".",
+      paragraphes: phrases,
+      verifier: [
+        r.exonereeSupposee ? "La part exonérée de cotisations\u202f: elle est supposée ici, le service paie doit la confirmer." : "La part exonérée de cotisations, " + EA.euros(r.exoneree) + "\u202f: elle fixe le montant de la contribution.",
+        "Votre convention collective\u202f: si elle prévoit une indemnité plus élevée, elle devient le minimum.",
+        "Les autres sommes de fin de contrat, comme les congés payés, qui ne sont pas comptées ici.",
+        "Le statut du salarié\u202f: pour un salarié protégé, il faut l’autorisation de l’inspection du travail."
+      ],
+      reserve: "Estimation indicative. Les dates supposent une demande reçue le jour de son envoi."
+    };
+  }
+
   function rendre(r, p) {
     var zone = document.getElementById("resultat-contenu"), noeuds = [];
     if (r.erreur) {
       noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
     } else {
-      noeuds.push(EA.el("p", { "class": "grand" }, EA.euros(r.coutTotal)));
+      noeuds.push(EA.el("p", { "class": "grand" }, phraseReponse(r)));
       noeuds.push(EA.el("p", null,
-        "pour l’indemnité et la contribution seules pour une ancienneté de " + dureeTexte(p.annees, p.mois) + ", avec une date de rupture au plus tôt le ",
+        EA.euros(r.coutTotal) + " pour l’indemnité et la contribution seules, avec une ancienneté de " + dureeTexte(p.annees, p.mois) + ". Date de rupture au plus tôt\u202f: ",
         EA.el("strong", null, EA.dateTexte(r.calendrier.dateRupture)),
         " (" + r.calendrier.dureeCalendaires + " jours calendaires après signature)."
       ));
+      if (r.exonereeSupposee) {
+        noeuds.push(EA.el("p", { "class": "alerte" }, EA.el("strong", null, "Hypothèse à confirmer\u202f: "), "la part exonérée n’est pas renseignée. Le calcul suppose que " +
+          (r.exoneree < r.montantRetenu ? EA.euros(r.exoneree) + " sont exonérés, soit deux plafonds annuels de la Sécurité sociale. Les cotisations sur le reste ne sont pas comptées." : "toute l’indemnité est exonérée.")));
+      }
       if (r.sousPlancher) {
         noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, "Montant inférieur au plancher légal" + NNBSP + ": la DREETS refuse l’homologation si l’indemnité est inférieure à " + EA.euros(r.indemniteMin) + " (écart de " + EA.euros(centimes(r.indemniteMin - r.montantRetenu)) + ")."));
       }
 
       var lignesChiffrage = [
         EA.el("tr", null,
-          EA.el("th", { scope: "row" }, "Indemnité minimale légale (" + EA.nombre(r.anneesAvant, 2) + " an(s) × 1/4" + (r.anneesApres > 0 ? " + " + EA.nombre(r.anneesApres, 2) + " an(s) × 1/3" : "") + ")"),
+          EA.el("th", { scope: "row" }, "Indemnité minimale légale (" + dureeTexte(p.annees, p.mois) + ")"),
           EA.el("td", { "class": "nombre" }, EA.euros(r.indemniteMin))
         ),
         EA.el("tr", null,
@@ -181,7 +264,7 @@
       }
       lignesChiffrage.push(
         EA.el("tr", null,
-          EA.el("th", { scope: "row" }, "Contribution patronale unique (" + EA.pct(r.tauxContribution) + ", art. L137-12 CSS)"),
+          EA.el("th", { scope: "row" }, "Contribution patronale unique (" + EA.nombre(r.tauxContribution, 0) + "\u00a0%, art. L137-12 CSS)"),
           EA.el("td", { "class": "nombre" }, EA.euros(r.contributionPatronale))
         ),
         EA.el("tr", null,
@@ -215,6 +298,9 @@
       noeuds.push(EA.el("p", { "class": "aide" }, "Vérifiez votre convention collective" + NNBSP + ": si son indemnité de licenciement dépasse " + EA.euros(r.indemniteMin) + ", ce montant conventionnel devient le plancher obligatoire."));
     }
     EA.remplacer(zone, noeuds);
+    if (!r.erreur && window.EA_LECTURE && window.EA_LECTURE.presenter) {
+      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+    }
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();
@@ -222,6 +308,9 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     var f = document.getElementById("formulaire");
+    /* La date de signature affichée à l’ouverture est un exemple : une fois passée, elle est ramenée à aujourd’hui. */
+    var j = new Date(), jour = j.getFullYear() + "-" + ("0" + (j.getMonth() + 1)).slice(-2) + "-" + ("0" + j.getDate()).slice(-2);
+    if (f.dateSignature && f.dateSignature.value && f.dateSignature.value === f.dateSignature.defaultValue && f.dateSignature.value < jour) { f.dateSignature.value = jour; }
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var negStr = f.negocie.value.replace(",", ".").trim();
@@ -234,9 +323,10 @@
         negocie: negStr === "" ? null : parseFloat(negStr),
         alsace: f.alsace.checked
       };
-      rendre(calculer(p), p);
+      if (f.exoneree.validity && f.exoneree.validity.badInput) { rendre({ erreur: "Indiquez la part exonérée en chiffres, ou laissez le champ vide." }, p); return; }
+      rendre(calculerAvecHypothese(p), p);
     });
   });
 
-  window.EA_RUPTURE = { calculer: calculer };
+  window.EA_RUPTURE = { calculer: calculer, calculerAvecHypothese: calculerAvecHypothese, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse };
 })();

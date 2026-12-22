@@ -1,7 +1,7 @@
 /* Générateur de code iframe pour intégrer les outils de L'Expertise Augmentée. Pure DOM, 0 cookie. */
 (function () {
   "use strict";
-  function construireCodeIframe(outilUrl, titre, hauteurPx) {
+  function construireCodeIframe(outilUrl, titre, hauteurPx, ancre) {
     var h = parseInt(hauteurPx, 10);
     if (!Number.isFinite(h) || h < 420) { h = 760; }
     if (h > 1800) { h = 1800; }
@@ -10,6 +10,7 @@
     if (src.indexOf("embed=1") === -1) {
       src += (src.indexOf("?") === -1 ? "?embed=1" : "&embed=1");
     }
+    src += String(ancre || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
     var safeTitre = String(titre || "Calculateur L’Expertise Augmentée").replace(/"/g, "&quot;");
     var safeCanon = canon.replace(/"/g, "&quot;");
     return (
@@ -31,6 +32,9 @@
   var btn = document.getElementById("embed-copier");
   var apercu = document.getElementById("embed-apercu");
   var statut = document.getElementById("embed-statut");
+  var cabinet = document.getElementById("embed-cabinet"), couleur = document.getElementById("embed-couleur");
+  var code = document.getElementById("embed-couleur-code"), note = document.getElementById("embed-couleur-note");
+  var DEFAUT = "#035CF0", affiche = "";
   if (!sel || !haut || !zone) { return; }
 
   function maj() {
@@ -39,16 +43,34 @@
     var slug = opt.value;
     var titre = opt.textContent || "Calculateur";
     var absUrl = "https://expertise-augmentee.fr/outils/" + slug + ".html";
+    var teinte = couleur && couleur.value.toUpperCase() !== DEFAUT ? couleur.value : "";
+    var ancre = window.EA_THEME ? window.EA_THEME.ancre(teinte, cabinet ? cabinet.value : "") : "";
     var relUrl = "../outils/" + slug + ".html?embed=1";
+    if (note) {
+      note.textContent = teinte && window.EA_THEME && window.EA_THEME.palette(teinte).ajustee
+        ? "Cette couleur est trop claire pour du texte : le simulateur en utilise une version plus foncée." : "";
+    }
     var h = parseInt(haut.value, 10) || 760;
-    zone.value = construireCodeIframe(absUrl, titre + " — L’Expertise Augmentée", h);
+    zone.value = construireCodeIframe(absUrl, titre, h, ancre);
     if (apercu) {
-      apercu.src = relUrl;
+      /* Même simulateur : seule l'ancre change, l'aperçu garde les montants déjà saisis. */
+      if (affiche === relUrl) {
+        try { apercu.contentWindow.location.replace(relUrl + (ancre || "#")); } catch (_e) { apercu.src = relUrl + ancre; }
+      } else { affiche = relUrl; apercu.src = relUrl + ancre; }
       apercu.height = String(Math.min(Math.max(h, 420), 1200));
       apercu.title = "Aperçu : " + titre;
     }
   }
   sel.addEventListener("change", maj);
+  if (cabinet) { cabinet.addEventListener("input", maj); }
+  if (couleur && code) {
+    couleur.addEventListener("input", function () { code.value = couleur.value.toUpperCase(); code.setAttribute("aria-invalid", "false"); maj(); });
+    code.addEventListener("input", function () {
+      var m = /^#?([0-9a-f]{6})$/i.exec(code.value.trim());
+      code.setAttribute("aria-invalid", String(!m));
+      if (m) { couleur.value = "#" + m[1].toLowerCase(); maj(); }
+    });
+  }
   haut.addEventListener("input", maj);
   haut.addEventListener("change", maj);
   if (btn) {

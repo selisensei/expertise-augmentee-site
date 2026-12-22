@@ -132,9 +132,11 @@
 
     var csrdCa = val("csrd_seuil_ca", 50000000);
     var csrdSal = val("csrd_seuil_salaries", 250);
-    var csrdOmnibus = val("csrd_omnibus_salaries", 1000);
+    var csrdOmnibus = val("csrd_omnibus_salaries", 1000), csrdOmnibusCa = val("csrd_omnibus_ca", 450000000);
 
     var estGeEti = profil === "eti_ge" || effectif >= s250 || caHt > csrdCa;
+    /* Sans le total du bilan, un chiffre d’affaires élevé ne suffit pas à écarter la catégorie PME : on retient la date la plus proche et on le dit. */
+    var tailleADepartager = profil !== "eti_ge" && effectif < s250 && caHt > csrdCa;
     var estCabinet = profil === "cabinet";
     var estMicro = profil === "micro";
 
@@ -153,7 +155,8 @@
         echeance: dateLisible(dFeEmissionGe),
         statutCode: "critique",
         statut: "En vigueur (critique)",
-        action: "Sécuriser la réception, l’émission B2B et l’e-reporting GE/ETI via une plateforme agréée (PA) et contrôler la piste d’audit fiable.",
+        action: "Sécuriser la réception, l’émission B2B et l’e-reporting GE/ETI via une plateforme agréée (PA) et contrôler la piste d’audit fiable." +
+          (tailleADepartager ? " À vérifier\u202f: si le total de votre bilan reste limité, vous pouvez garder la catégorie PME, et l’émission ne devient alors obligatoire que le " + dateLisible(dFeEmissionPme) + "." : ""),
         lienHref: "facture-electronique.html",
         lienLabel: "Calendrier facture électronique"
       });
@@ -242,7 +245,7 @@
         tvaStatutCode = "veille";
         tvaStatut = "Hors bascule RSI (franchise)";
         tvaAction = "Franchise en base maintenue sous " + EA.eurosEntiers(seuilFranchiseServ) + " (services) / " + EA.eurosEntiers(seuilFranchiseVent) +
-          " (ventes). Conserver la mention art. 293 B CGI et surveiller le CA cumulé en cours d’année.";
+          " (ventes). Mention à porter sur les factures\u202f: «\u202fTVA non applicable, art. L. 223 et s. du code des impositions sur les biens et services (CIBS)\u202f» (l’ancienne référence à l’article 293 B du CGI est tolérée jusqu’au 31 décembre 2027). Bien surveiller le CA cumulé en cours d’année.";
       }
       tvaLienHref = "franchise-tva.html";
       tvaLienLabel = "Simulateur Franchise TVA";
@@ -388,16 +391,16 @@
 
     // === 5. CSRD / NORME VOLONTAIRE VSME ===
     var csrdStatutCode, csrdStatut, csrdAction, csrdMode;
-    if (effectif > csrdOmnibus) {
+    if (effectif > csrdOmnibus && caHt > csrdOmnibusCa) {
       csrdMode = "csrd_direct_omnibus";
       csrdStatutCode = "critique";
-      csrdStatut = "CSRD directe (> " + EA.nombre(csrdOmnibus, 0) + " sal.)";
-      csrdAction = "Effectif supérieur au seuil Omnibus (" + EA.nombre(csrdOmnibus, 0) + " salariés) : piloter la double matérialité, l’audit durabilité CAC/OTI et plafonner les demandes fournisseurs PME au format VSME.";
+      csrdStatut = "CSRD directe (> " + EA.nombre(csrdOmnibus, 0) + " salariés et > " + EA.eurosEntiers(csrdOmnibusCa) + " de CA)";
+      csrdAction = "Les deux seuils de la directive (UE) 2026/470 sont dépassés : piloter la double matérialité, l’audit durabilité CAC/OTI et plafonner les demandes fournisseurs PME au format VSME.";
     } else if (estGeEti || effectif > csrdSal || caHt > csrdCa) {
       csrdMode = "csrd_transition_omnibus";
       csrdStatutCode = "prioritaire";
       csrdStatut = "Périmètre CSRD / Omnibus à confirmer";
-      csrdAction = "Seuils grande entreprise atteints ou approchés (" + csrdSal + " salariés / " + EA.eurosEntiers(csrdCa) + " CA) : vérifier l’impact du report/relèvement Omnibus (" + EA.nombre(csrdOmnibus, 0) + " salariés) avec le CAC et structurer un socle d’indicateurs VSME.";
+      csrdAction = "Seuils grande entreprise atteints ou approchés (" + csrdSal + " salariés / " + EA.eurosEntiers(csrdCa) + " de CA) : vérifier avec le CAC la sortie prévue par la directive (UE) 2026/470, qui réserve l’obligation au-delà de " + EA.nombre(csrdOmnibus, 0) + " salariés et " + EA.eurosEntiers(csrdOmnibusCa) + " de CA, et structurer un socle d’indicateurs VSME.";
     } else if (estCabinet) {
       csrdMode = "vsme_conseil_cabinet";
       csrdStatutCode = "a_preparer";
@@ -529,6 +532,98 @@
     };
   }
 
+  function pluriel(n, mot) { return EA.nombre(n, 0) + NBSP + mot + (n > 1 ? "s" : ""); }
+
+  /* La réponse en une phrase : la prochaine date et ce qu’elle demande. */
+  function reponse(r) {
+    var j = r.prochainJalon;
+    if (!j || j.dateIso < r.dateReference) { return "Toutes les dates de votre feuille de route sont passées"; }
+    var quoi;
+    if (j.chantierCode === "tva_2027") {
+      quoi = j.statutCode === "prioritaire"
+        ? (r.regimeTva === "franchise" ? "franchise de TVA à vérifier" : "clients au RSI à basculer")
+        : { ca3_trimestrielle: "TVA à déclarer chaque trimestre", ca3_mensuelle: "TVA à déclarer chaque mois", franchise: "franchise de TVA à suivre" }[r.synthese.tva2027.regimeCible];
+    } else if (j.chantierCode === "facture_electronique") {
+      quoi = j.dateIso === r.synthese.factureElectronique.emission ? "factures électroniques à émettre" : "factures électroniques à recevoir";
+    } else if (j.chantierCode === "seuils_sociaux") {
+      return r.effectif >= val("seuil_social_50", 50)
+        ? "Au " + dateLisible(j.dateIso) + NNBSP + ": index égalité femmes-hommes à publier"
+        : "En janvier 2027" + NNBSP + ": effectif moyen à calculer";
+    } else if (j.chantierCode === "csrd_vsme") {
+      return "D’ici fin 2027" + NNBSP + ": données de durabilité à préparer";
+    } else {
+      quoi = "usage de l’IA à encadrer";
+    }
+    return "Au " + dateLisible(j.dateIso) + NNBSP + ": " + quoi;
+  }
+
+  function origines(r) {
+    var s = r.synthese, fe = s.factureElectronique, ca = EA.eurosEntiers(r.caHt), lignes = [];
+    var seuilTrim = val("tva_ca3_trimestriel_seuil_n1", 1000000), gel = val("seuil_social_gel_annees", 5);
+    lignes.push({ libelle: "Recevoir des factures électroniques", calcul: "Depuis le " + dateLisible(fe.reception) + ", pour toutes les entreprises", cle: "fe_reception_toutes" });
+    lignes.push({ libelle: "Émettre des factures électroniques", calcul: dateLisible(fe.emission) + ", calendrier des " + (fe.estGeEti ? "grandes entreprises et ETI" : "PME et micro-entreprises"), cle: fe.estGeEti ? "fe_emission_ge_eti" : "fe_emission_pme_micro" });
+    if (r.regimeTva === "rsi") { lignes.push({ libelle: "Fin du régime simplifié de TVA", calcul: dateLisible(s.tva2027.dateFinRsi), cle: "tva_fin_rsi_date" }); }
+    if (r.regimeTva === "rsi" || r.regimeTva === "reel_trimestriel") {
+      lignes.push({ libelle: "Rythme de TVA en 2027", calcul: ca + (r.caHt > seuilTrim ? " > " : " ≤ ") + EA.eurosEntiers(seuilTrim) + NNBSP + ": déclaration chaque " + (r.caHt > seuilTrim ? "mois" : "trimestre"), cle: "tva_ca3_trimestriel_seuil_n1" });
+    }
+    if (r.regimeTva === "franchise") {
+      var seuil = val("tva_seuil_services", 37500);
+      lignes.push({ libelle: "Franchise de TVA, seuil des services", calcul: ca + (r.caHt > seuil ? " > " : " ≤ ") + EA.eurosEntiers(seuil), cle: "tva_seuil_services" });
+    }
+    if (s.seuilsSociaux.prochainSeuil !== null) {
+      lignes.push({ libelle: "Prochain seuil d’effectif", calcul: s.seuilsSociaux.prochainSeuil + " − " + EA.nombre(r.effectif, 0) + " = " + pluriel(s.seuilsSociaux.margeProchainSeuil, "salarié") + " de marge", cle: "seuil_social_" + s.seuilsSociaux.prochainSeuil });
+    }
+    lignes.push({ libelle: "Délai avant l’effet d’un seuil", calcul: gel + " années civiles de suite au-dessus du seuil", cle: "seuil_social_gel_annees" });
+    if (r.usageIa !== "aucun") { lignes.push({ libelle: "Équipe à former à l’IA", calcul: "Depuis le " + dateLisible(s.aiAct.dateArt4), cle: "ai_act_formation_date" }); }
+    if (r.usageIa === "production") { lignes.push({ libelle: "Transparence sur l’IA", calcul: "Depuis le " + dateLisible(s.aiAct.dateArt50), cle: "ai_act_art50_date" }); }
+    lignes.push({ libelle: "Niveau de priorité", calcul: pluriel(r.compteurs.critiques, "point") + " critique" + (r.compteurs.critiques > 1 ? "s" : "") + ", " + pluriel(r.compteurs.prioritaires, "point") + " prioritaire" + (r.compteurs.prioritaires > 1 ? "s" : ""), hypothese: "Classement propre à cet outil, sans valeur officielle" });
+    return lignes;
+  }
+
+  /* Explication à remettre au client : phrases fixes, dates et seuils du plan. */
+  function lectureClient(r) {
+    var s = r.synthese, fe = s.factureElectronique, fin = dateLisible(s.tva2027.dateFinRsi), phrases = [], verifier = [], j = r.prochainJalon;
+    var emissionFuture = fe.emission > r.dateReference, tvaFuture = s.tva2027.dateFinRsi > r.dateReference;
+    phrases.push("Factures" + NNBSP + ": " + (fe.emission === fe.reception
+      ? "vous devez recevoir et envoyer des factures électroniques depuis le " + dateLisible(fe.reception) + "."
+      : "vous devez pouvoir recevoir des factures électroniques depuis le " + dateLisible(fe.reception) + ". " +
+        (emissionFuture ? "Vous devrez aussi en envoyer à partir du " : "Vous devez aussi en envoyer depuis le ") + dateLisible(fe.emission) + "."));
+    var rythme = s.tva2027.regimeCible === "ca3_mensuelle" ? "chaque mois" : "chaque trimestre";
+    if (r.regimeTva === "rsi") {
+      phrases.push("TVA" + NNBSP + ": la déclaration annuelle " + (tvaFuture ? "disparaît le " : "a disparu le ") + fin + ". Avec " + EA.eurosEntiers(r.caHt) + " de chiffre d’affaires, vous " + (tvaFuture ? "déclarerez" : "déclarez") + " la TVA " + rythme + ".");
+    } else if (r.regimeTva === "franchise" && r.caHt > val("tva_seuil_services", 37500)) {
+      phrases.push("TVA" + NNBSP + ": vous n’en facturez pas aujourd’hui, mais votre chiffre d’affaires dépasse " + EA.eurosEntiers(val("tva_seuil_services", 37500)) + ", le seuil des services. Pour des ventes, il est de " + EA.eurosEntiers(val("tva_seuil_ventes", 85000)) + ". Votre situation est à vérifier sans attendre.");
+    } else if (r.regimeTva === "franchise") {
+      phrases.push("TVA" + NNBSP + ": vous n’en facturez pas aujourd’hui. Cela peut changer au-delà de " + EA.eurosEntiers(val("tva_seuil_services", 37500)) + " par an pour des services, ou de " + EA.eurosEntiers(val("tva_seuil_ventes", 85000)) + " pour des ventes.");
+    } else if (r.regimeTva === "reel_trimestriel" && s.tva2027.regimeCible === "ca3_mensuelle") {
+      phrases.push("TVA" + NNBSP + ": avec " + EA.eurosEntiers(r.caHt) + " de chiffre d’affaires, vous " + (tvaFuture ? "passerez" : "êtes passé") + " à une déclaration chaque mois au " + fin + ".");
+    } else {
+      phrases.push("TVA" + NNBSP + ": vous continuez à la déclarer " + rythme + "." + (r.profil === "cabinet" ? " Vos clients au régime simplifié, eux, " + (tvaFuture ? "changeront de rythme le " : "ont changé de rythme le ") + fin + "." : ""));
+    }
+    var soc = s.seuilsSociaux;
+    phrases.push("Équipe" + NNBSP + ": " + (r.effectif > 0 ? "vous comptez " + pluriel(r.effectif, "salarié") + ". " : "vous n’avez pas de salarié. ") +
+      (soc.prochainSeuil === null
+        ? "Tous les seuils suivis ici sont atteints."
+        : "De nouvelles obligations peuvent s’ajouter à partir de " + soc.prochainSeuil + NBSP + "salariés."));
+    if (r.usageIa !== "aucun") {
+      phrases.push("IA" + NNBSP + ": les personnes qui l’utilisent doivent être formées depuis le " + dateLisible(s.aiAct.dateArt4) + (r.usageIa === "production" ? ". Vos clients doivent aussi savoir quand ils échangent avec une IA, depuis le " + dateLisible(s.aiAct.dateArt50) + "." : "."));
+    }
+    if (r.regimeTva === "rsi" || r.regimeTva === "reel_trimestriel") {
+      verifier.push("Votre chiffre d’affaires" + NNBSP + ": au-delà de " + EA.eurosEntiers(val("tva_ca3_trimestriel_seuil_n1", 1000000)) + ", la TVA se déclare chaque mois.");
+    }
+    verifier.push("La catégorie de votre entreprise, qui fixe la date d’envoi des factures électroniques.");
+    if (soc.procheProchain) { verifier.push("Vos recrutements" + NNBSP + ": vous approchez du seuil de " + soc.prochainSeuil + NBSP + "salariés."); }
+    verifier.push("Les demandes de données environnementales de vos banques ou de vos grands clients.");
+    return {
+      titre: (j && j.dateIso >= r.dateReference
+        ? "Votre prochaine échéance" + NNBSP + ": " + (j.chantierCode === "csrd_vsme" ? "fin 2027" : (j.chantierCode === "seuils_sociaux" && r.effectif < val("seuil_social_50", 50) ? "janvier 2027" : dateLisible(j.dateIso)))
+        : reponse(r)) + ".",
+      paragraphes: phrases,
+      verifier: verifier,
+      reserve: "Plan indicatif d’après cinq réponses. Il ne remplace pas l’étude de votre dossier."
+    };
+  }
+
   function rendre(r) {
     var zone = document.getElementById("resultat-contenu");
     var res = document.getElementById("resultat");
@@ -541,33 +636,23 @@
       return;
     }
 
-    zone.appendChild(el("p", { className: "grand", textContent: r.prioriteLibelle }));
+    zone.appendChild(el("p", { className: "grand", textContent: reponse(r) }));
+    zone.appendChild(el("p", null, [el("strong", { textContent: r.prioriteLibelle + "." })]));
 
     var resumeTexte = r.profilLibelle + " · CA HT" + NNBSP + ": " + EA.eurosEntiers(r.caHt) +
       " · Effectif" + NNBSP + ": " + EA.nombre(r.effectif, 0) + NBSP + "salarié" + (r.effectif > 1 ? "s" : "") +
       " · TVA" + NNBSP + ": " + r.regimeTvaLibelle + ".";
     zone.appendChild(el("p", { textContent: resumeTexte }));
 
-    var jalonCourt = r.prochainJalon
-      ? r.prochainJalon.echeance
-      : "2027";
-    var jalonDetail = r.prochainJalon
-      ? "Prochain jalon daté (" + r.prochainJalon.chantier + ")"
-      : "Prochain jalon daté";
-
     var cartes = el("ul", { className: "chiffres" }, [
       el("li", null, [
         el("strong", { textContent: String(r.compteurs.critiques) }),
-        "Échéance(s) critique(s) 2026–2027"
+        r.compteurs.critiques > 1 ? "échéances critiques 2026–2027" : "échéance critique 2026–2027"
       ]),
       el("li", null, [
         el("strong", { textContent: String(r.compteurs.prioritaires) }),
-        "Point(s) prioritaire(s) à anticiper"
+        r.compteurs.prioritaires > 1 ? "points prioritaires à anticiper" : "point prioritaire à anticiper"
       ]),
-      el("li", null, [
-        el("strong", { textContent: jalonCourt }),
-        jalonDetail
-      ])
     ]);
     zone.appendChild(cartes);
 
@@ -578,33 +663,44 @@
       }));
     }
 
+    var MOTS_ENTIERS = "overflow-wrap:break-word;padding-inline:.35rem";
     var thead = el("thead", null, [
       el("tr", null, [
-        el("th", { scope: "col", textContent: "Échéance" }),
-        el("th", { scope: "col", textContent: "Chantier" }),
-        el("th", { scope: "col", textContent: "Statut" }),
-        el("th", { scope: "col", textContent: "Action prioritaire" }),
-        el("th", { scope: "col", textContent: "Outil ou fiche liée" })
+        el("th", { scope: "col", style: MOTS_ENTIERS, textContent: "Échéance" }),
+        el("th", { scope: "col", style: MOTS_ENTIERS, textContent: "Chantier" }),
+        el("th", { scope: "col", style: MOTS_ENTIERS, textContent: "Statut" }),
+        el("th", { scope: "col", style: MOTS_ENTIERS, textContent: "Action prioritaire" }),
+        el("th", { scope: "col", style: MOTS_ENTIERS, textContent: "Outil ou fiche liée" })
       ])
     ]);
 
+    /* Sur grand écran, les cinq colonnes sont étroites : un mot n’est coupé que s’il ne tient pas seul. */
+    /* Sur téléphone, chaque chantier devient une fiche : le nom de la colonne précède la valeur. */
+    function cellule(balise, nom, contenu, attrs) {
+      attrs = attrs || {};
+      attrs.style = (attrs.style || "") + MOTS_ENTIERS;
+      var c = el(balise, attrs, [el("span", { className: "colonne", "aria-hidden": "true", textContent: nom })]);
+      c.appendChild(typeof contenu === "string" ? document.createTextNode(contenu) : contenu);
+      return c;
+    }
     var tbody = el("tbody");
     r.jalons.forEach(function (j) {
       tbody.appendChild(el("tr", null, [
-        el("th", { scope: "row", textContent: j.echeance }),
-        el("td", null, [el("strong", { textContent: j.chantier })]),
-        el("td", { textContent: j.statut }),
-        el("td", { textContent: j.action }),
-        el("td", null, [el("a", { href: j.lienHref, textContent: j.lienLabel })])
+        cellule("th", "Échéance", j.echeance, { scope: "row" }),
+        cellule("td", "Chantier", el("strong", { textContent: j.chantier })),
+        cellule("td", "Statut", j.statut),
+        /* La feuille de style masque la 4e colonne sur téléphone ; ici c’est l’action à mener, elle reste lisible. */
+        cellule("td", "Action prioritaire", j.action, { style: "display:revert;" }),
+        cellule("td", "Outil ou fiche liée", el("a", { href: j.lienHref, textContent: j.lienLabel, style: "overflow-wrap:break-word" }))
       ]));
     });
 
-    var table = el("table", null, [
+    var table = el("table", { className: "lecture-table", style: "font-size:.8rem" }, [
       el("caption", { textContent: "Feuille de route chronologique 2026–2027 (" + r.profilLibelle + ")" }),
       thead,
       tbody
     ]);
-    zone.appendChild(table);
+    zone.appendChild(el("div", { className: "table-defilante", tabindex: "0", role: "region", "aria-label": "Feuille de route chronologique" }, [table]));
 
     zone.appendChild(el("h3", { textContent: "Outils et fiches pratiques recommandés" }));
     var listeLiens = el("ul");
@@ -615,6 +711,10 @@
       ]));
     });
     zone.appendChild(listeLiens);
+
+    if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
+      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+    }
 
     res.hidden = false;
     res.focus();
@@ -635,7 +735,11 @@
     });
   });
 
-  var api = { calculer: calculer, genererPlan: calculer };
+  var api = { calculer: calculer, genererPlan: calculer, reponse: reponse, origines: origines, lectureClient: lectureClient };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   window.EA_FEUILLE_2027 = api;
+  window.EA_CURSEURS = {
+    ca_ht: function (lire) { var ge = lire("profil") === "eti_ge", pas = ge ? 1000000 : 10000; return [0, Math.max(ge ? 100000000 : 2000000, Math.ceil((Number(lire("ca_ht")) || 0) / pas) * pas), pas]; },
+    effectif: function (lire) { return lire("profil") === "eti_ge" ? [0, 1200, 5] : [0, 300, 1]; }
+  };
 })();

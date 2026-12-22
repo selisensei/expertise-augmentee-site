@@ -53,6 +53,7 @@
   document.querySelectorAll(".agenda li").forEach(function (row) {
     var b = document.createElement("button"), title = row.querySelector("b").textContent, date = row.querySelector("time").dateTime;
     b.type = "button";
+    b.className = "secondaire";
     b.textContent = "Rappel .ics";
     b.setAttribute("aria-label",b.textContent+" · Télécharger le rappel provisoire du "+date+" · "+title);
     b.addEventListener("click", function () {

@@ -14,7 +14,7 @@
     return new Intl.NumberFormat("fr-FR", { minimumFractionDigits: decimales, maximumFractionDigits: decimales }).format(x);
   }
   function euros(x) { return nombre(x, 2) + NBSP + "€"; }
-  function eurosEntiers(x) { return nombre(x, 0) + NBSP + "€"; }
+  function eurosEntiers(x) { return nombre(Math.abs(x) < 0.5 ? 0 : x, 0) + NBSP + "€"; }
   function pct(x) { return nombre(x, 2) + NBSP + "%"; }
   function dateIso(iso) { var p = iso.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function dateTexte(d) {

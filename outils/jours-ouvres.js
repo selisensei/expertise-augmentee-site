@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var EA = window.EA, NBSP = " ";
+  var EA = window.EA;
   var JOUR = 86400000;
   var MAX_JOURS = 3660;
 
@@ -76,24 +76,94 @@
     return { jours: total, calendaires: calendaires, feries: feriesVus };
   }
 
+  var SEMAINE = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+  function jourDate(d) { return SEMAINE[new Date(utc(d)).getUTCDay()] + " " + EA.dateTexte(d); }
+  function unite(type, n) { return (n > 1 ? "jours " : "jour ") + (type === "ouvres" ? "ouvré" : "ouvrable") + (n > 1 ? "s" : ""); }
+  function semaine(type) { return type === "ouvres" ? "du lundi au vendredi" : "du lundi au samedi"; }
+  function rang(n) { return n === 1 ? "1er" : n + "e"; }
+  function entier(n) { return EA.nombre(n, 0); }
+  /* Même demande dans l’autre unité, calculée par le moteur. */
+  function autreUnite(p) {
+    var type = p.type === "ouvres" ? "ouvrables" : "ouvres";
+    return { type: type, r: calculer({ mode: p.mode, debut: p.debut, fin: p.fin, n: p.n, type: type, alsace: p.alsace }) };
+  }
+  function phraseReponse(r, p) {
+    return p.mode === "ajouter"
+      ? "Le " + rang(p.n) + " " + unite(p.type, 1) + " tombe le " + jourDate(r.date)
+      : entier(r.jours) + " " + unite(p.type, r.jours) + " du " + EA.dateTexte(p.debut) + " au " + EA.dateTexte(p.fin);
+  }
+
+  function origines(r, p) {
+    var feries = { libelle: "Jours fériés écartés", calcul: r.feries.length ? entier(r.feries.length) + ", sur des jours normalement comptés" : "Aucun sur un jour normalement compté", cle: p.alsace ? "ferie_alsace_moselle" : "ferie_liste" };
+    if (p.mode === "ajouter") {
+      return [
+        { libelle: "Départ du décompte", calcul: "Le lendemain du " + EA.dateTexte(p.debut), hypothese: "Le jour de départ n’est pas compté" },
+        { libelle: "Jours comptés", calcul: entier(p.n) + ", " + semaine(p.type), hypothese: "Unité choisie\u202f: " + unite(p.type, 2) },
+        feries,
+        { libelle: "Date obtenue", calcul: jourDate(r.date) }
+      ];
+    }
+    var repos = r.calendaires - r.jours - r.feries.length;
+    return [
+      { libelle: "Jours du calendrier", calcul: "Du " + EA.dateTexte(p.debut) + " au " + EA.dateTexte(p.fin) + "\u202f: " + entier(r.calendaires), hypothese: "Le premier et le dernier jour sont comptés" },
+      { libelle: p.type === "ouvres" ? "Samedis et dimanches" : "Dimanches", calcul: entier(repos) + (repos > 1 ? " retirés" : " retiré"), hypothese: "Unité choisie\u202f: " + unite(p.type, 2) + ", " + semaine(p.type) },
+      feries,
+      { libelle: "Résultat", calcul: entier(r.calendaires) + " − " + entier(repos) + " − " + entier(r.feries.length) + " = " + entier(r.jours) }
+    ];
+  }
+
+  function lectureClient(r, p) {
+    var autre = autreUnite(p), phrases = [], nomAutre = unite(autre.type, 2) + ", " + semaine(autre.type);
+    var noms = r.feries.length > 3 ? "" : " (" + r.feries.map(function (f) { return EA.dateTexte(f[0]); }).join(", ") + ")";
+    var feries = r.feries.length > 1 ? entier(r.feries.length) + " jours fériés" + noms : "un jour férié" + noms;
+    var pentecote = r.feries.some(function (f) { return f[1] === "Lundi de Pentecôte"; });
+    if (p.mode === "ajouter") {
+      phrases.push("Le compte commence le lendemain du " + EA.dateTexte(p.debut) + ". Il retient les jours " + semaine(p.type) + ".");
+      if (r.feries.length) { phrases.push("Il saute " + feries + "."); }
+      if (!autre.r.erreur) { phrases.push(autre.r.date === r.date ? "En " + nomAutre + ", la date serait la même." : "En " + nomAutre + ", la date serait le " + jourDate(autre.r.date) + "."); }
+    } else {
+      var repos = r.calendaires - r.jours - r.feries.length, retraits = [];
+      phrases.push(r.calendaires === 1 ? "Un seul jour est examiné, le " + jourDate(p.debut) + "."
+        : "La période va du " + EA.dateTexte(p.debut) + " au " + EA.dateTexte(p.fin) + ", premier et dernier jours compris. Elle compte " + entier(r.calendaires) + " jours sur le calendrier.");
+      if (repos) { retraits.push(entier(repos) + (p.type === "ouvres" ? (repos > 1 ? " jours de week-end" : " jour de week-end") : (repos > 1 ? " dimanches" : " dimanche"))); }
+      if (r.feries.length) { retraits.push(feries); }
+      if (retraits.length) { phrases.push("On retire " + retraits.join(" et ") + "."); }
+      if (!autre.r.erreur) { phrases.push("En " + nomAutre + ", le résultat serait de " + entier(autre.r.jours) + (autre.r.jours > 1 ? " jours." : " jour.")); }
+    }
+    var verifier = ["L’unité à utiliser\u202f: le texte, le contrat ou la convention collective dit s’il faut compter en jours ouvrés, ouvrables ou du calendrier."];
+    if (pentecote) { verifier.push("Le lundi de Pentecôte\u202f: il est retiré ici. Si votre entreprise travaille ce jour-là, le résultat change d’un jour."); }
+    verifier.push("Un délai de procédure suit ses propres règles\u202f: s’il se termine un samedi, un dimanche ou un jour férié, il peut être reporté.");
+    if (!p.alsace) { verifier.push("En Alsace-Moselle, il y a deux jours fériés de plus. Ils ne sont pas retirés ici."); }
+    return {
+      titre: p.mode === "ajouter" ? "Le " + rang(p.n) + " " + unite(p.type, 1) + " est le " + jourDate(r.date) + "."
+        : "Il y a " + entier(r.jours) + " " + unite(p.type, r.jours) + " sur cette période.",
+      paragraphes: phrases,
+      verifier: verifier,
+      reserve: "Décompte indicatif avec les jours fériés légaux. Le texte qui fixe votre délai fait foi."
+    };
+  }
+
   function rendre(r, p) {
-    var zone = document.getElementById("resultat-contenu"), noeuds = [], libelle = p.type === "ouvres" ? "ouvré" : "ouvrable";
+    var zone = document.getElementById("resultat-contenu"), noeuds = [];
     if (r.erreur) {
       noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
     } else if (p.mode === "ajouter") {
-      noeuds.push(EA.el("p", null, "Le " + p.n, EA.el("sup", null, "e"), " jour " + libelle + " après le " + EA.dateTexte(p.debut) + " tombe le" + NBSP + ":"));
-      noeuds.push(EA.el("p", { "class": "grand" }, EA.dateTexte(r.date)));
+      noeuds.push(EA.el("p", { "class": "grand" }, phraseReponse(r, p)));
+      noeuds.push(EA.el("p", null, "Décompte à partir du lendemain du " + EA.dateTexte(p.debut) + ", " + semaine(p.type) + "."));
     } else {
-      noeuds.push(EA.el("p", { "class": "grand" }, r.jours + " jour" + (r.jours > 1 ? "s " : " ") + libelle + (r.jours > 1 ? "s" : "")));
-      noeuds.push(EA.el("p", null, "du " + EA.dateTexte(p.debut) + " au " + EA.dateTexte(p.fin) + " inclus, sur " + r.calendaires + " jours calendaires."));
+      noeuds.push(EA.el("p", { "class": "grand" }, phraseReponse(r, p)));
+      noeuds.push(EA.el("p", null, "Premier et dernier jours inclus, sur " + entier(r.calendaires) + (r.calendaires > 1 ? " jours calendaires." : " jour calendaire.")));
     }
     if (!r.erreur && r.feries.length) {
-      noeuds.push(EA.el("p", null, "Jours fériés écartés" + NBSP + ":"));
+      noeuds.push(EA.el("p", null, "Jours fériés écartés\u202f:"));
       noeuds.push(EA.el("ul", null, r.feries.map(function (f) {
         return EA.el("li", null, EA.dateTexte(f[0]) + ", " + f[1]);
       })));
     }
     EA.remplacer(zone, noeuds);
+    if (!r.erreur && window.EA_LECTURE && window.EA_LECTURE.presenter) {
+      window.EA_LECTURE.presenter(zone, { origines: origines(r, p), client: lectureClient(r, p) });
+    }
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();
@@ -114,5 +184,8 @@
       rendre(calculer(p), p);
     });
   });
-  window.EA_JOURS = { calculer: calculer, feries: function (a, alsace) { return feries(a, alsace).map(function (f) { return [iso(f[0]), f[1]]; }); } };
+  window.EA_CURSEURS = {
+    n: function (lire) { return [1, Math.min(2000, Math.max(60, Number(lire("n")) || 0)), 1]; }
+  };
+  window.EA_JOURS = { calculer: calculer, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse, feries: function (a, alsace) { return feries(a, alsace).map(function (f) { return [iso(f[0]), f[1]]; }); } };
 })();

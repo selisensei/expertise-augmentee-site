@@ -32,13 +32,75 @@
       depasseL14539: depasseL14539,
       nouveauMensuelHt: nouveauMensuelHt,
       nouveauAnnuelTtc: nouveauAnnuelTtc,
-      nouveauMensuelTtc: nouveauMensuelTtc
+      nouveauMensuelTtc: nouveauMensuelTtc,
+      indiceBase: ib,
+      indiceNouveau: inouv,
+      tauxTva: tva,
+      plafondPinelPct: pinel,
+      seuilL14539Pct: seuil25
     };
   }
 
-  var api = { calculerRevision: calculerRevision };
+  var NBSP = "\u00a0", NNBSP = "\u202f";
+  function signe(n) { return (n > 0 ? "+" : (n < 0 ? "−" : "")) + window.EA.pct(Math.abs(n)); }
+
+  function reponse(r, indice) {
+    if (r.ecartAnnuel === 0) { return "Loyer inchangé" + NNBSP + ": " + window.EA.euros(r.nouveauAnnuel) + " HT par an"; }
+    return "Loyer révisé" + NNBSP + ": " + window.EA.euros(r.nouveauAnnuel) + " HT par an (" + signe(r.variationPct) + ", " + indice + ")";
+  }
+
+  function origines(r, indice) {
+    var EA = window.EA, ib = EA.nombre(r.indiceBase, 2), inouv = EA.nombre(r.indiceNouveau, 2);
+    var lignes = [
+      { libelle: "Nouveau loyer annuel HT", calcul: EA.euros(r.loyerActuel) + " × " + inouv + " ÷ " + ib + " = " + EA.euros(r.nouveauAnnuel), hypothese: "Indices " + indice + " saisis, à vérifier sur insee.fr" },
+      { libelle: "Variation du loyer", calcul: inouv + " ÷ " + ib + " − 1 = " + signe(r.variationPct) },
+      { libelle: "Nouveau loyer mensuel HT", calcul: EA.euros(r.nouveauAnnuel) + " ÷ 12 = " + EA.euros(r.nouveauMensuelHt) }
+    ];
+    if (r.tauxTva) { lignes.push({ libelle: "Nouveau loyer annuel TTC", calcul: EA.euros(r.nouveauAnnuel) + " + " + EA.nombre(r.tauxTva, 0) + NBSP + "% de TVA = " + EA.euros(r.nouveauAnnuelTtc), cle: "tva_taux_normal" }); }
+    lignes.push({ libelle: "Repère si le loyer est déplafonné", calcul: EA.euros(r.loyerActuel) + " + " + EA.nombre(r.plafondPinelPct, 0) + NBSP + "% = " + EA.euros(r.plafondAnnuelPinel) + " au plus la première année", cle: "loyer_commercial_plafond_pinel_pct" });
+    lignes.push({ libelle: "Seuil de révision judiciaire", calcul: "Variation de " + signe(r.variationPct) + ", pour un seuil de " + EA.nombre(r.seuilL14539Pct, 0) + NBSP + "% en plus ou en moins", cle: "loyer_commercial_seuil_variation_l145_39" });
+    return lignes;
+  }
+
+  /* Explication à remettre au client, locataire ou propriétaire : phrases fixes, montants du calcul. */
+  function lectureClient(r, indice) {
+    var EA = window.EA, hausse = r.ecartAnnuel > 0, seuil = EA.nombre(r.seuilL14539Pct, 0) + NBSP + "%";
+    var phrases = ["Le bail suit un indice publié par l’Insee, l’" + indice + ". Il est passé de " + EA.nombre(r.indiceBase, 2) + " à " + EA.nombre(r.indiceNouveau, 2) + ", soit " + signe(r.variationPct) + ". Le loyer " + (r.ecartAnnuel === 0 ? "ne bouge donc pas." : "varie d’autant.")];
+    if (r.ecartAnnuel === 0) {
+      phrases.push("Il reste de " + EA.euros(r.nouveauAnnuel) + " hors taxes par an, soit " + EA.euros(r.nouveauMensuelHt) + " par mois.");
+    } else {
+      phrases.push("Cela fait " + EA.euros(Math.abs(r.ecartAnnuel)) + " de " + (hausse ? "plus" : "moins") + " par an. Le loyer mensuel devient " + EA.euros(r.nouveauMensuelHt) + " hors taxes" + (r.tauxTva ? ", soit " + EA.euros(r.nouveauMensuelTtc) + " avec la TVA." : "."));
+    }
+    phrases.push(r.depasseL14539
+      ? "La variation dépasse " + seuil + ". Si le bail prévoit cette indexation automatique, le locataire comme le propriétaire peut demander au juge de revoir le loyer."
+      : "Au-delà de " + seuil + " de variation, le locataire comme le propriétaire pourrait demander au juge de revoir le loyer, si le bail prévoit cette indexation automatique.");
+    if (r.depassePinel) {
+      phrases.push("Une autre limite existe en cas de déplafonnement du loyer" + NNBSP + ": la hausse ne peut pas dépasser " + EA.nombre(r.plafondPinelPct, 0) + NBSP + "% par an, soit " + EA.euros(r.plafondAnnuelPinel) + " au plus la première année.");
+    }
+    return {
+      titre: r.ecartAnnuel === 0 ? "Le loyer ne change pas." : "Le loyer passerait de " + EA.euros(r.loyerActuel) + " à " + EA.euros(r.nouveauAnnuel) + " par an, hors taxes.",
+      paragraphes: phrases,
+      verifier: [
+        "Les deux indices sur insee.fr" + NNBSP + ": même indice et même trimestre que dans le bail.",
+        "La date et les conditions de révision écrites dans le bail.",
+        "Le loyer de départ pour le seuil de " + seuil + NNBSP + ": c’est le dernier loyer fixé, qui peut être plus ancien que le loyer actuel."
+      ],
+      reserve: "Calcul indicatif d’après les indices saisis. Il ne remplace pas la lecture du bail."
+    };
+  }
+
+  var api = { calculerRevision: calculerRevision, reponse: reponse, origines: origines, lectureClient: lectureClient };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
-  if (typeof window !== "undefined") { window.EA_LOYER = api; }
+  if (typeof window !== "undefined") {
+    window.EA_LOYER = api;
+    /* De 30 % sous l’indice de départ à 30 % au-dessus : le seuil de 25 % se franchit des deux côtés. */
+    window.EA_CURSEURS = {
+      indice_nouveau: function (lire) {
+        var base = Number(lire("indice_base")) || 100;
+        return [Math.max(1, Math.round(base * 70) / 100), Math.round(base * 130) / 100, 0.01];
+      }
+    };
+  }
   if (typeof document === "undefined") { return; }
 
   var form = document.getElementById("formulaire");
@@ -47,10 +109,10 @@
   if (!form || !zone || !contenu) { return; }
 
   function eur(n) {
-    return n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "\u202f€";
+    return n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + NBSP + "€";
   }
   function pct(n) {
-    return (n > 0 ? "+" : "") + n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "\u202f%";
+    return signe(n);
   }
   function lireConst(cle, defaut) {
     var c = window.EA_DONNEES && window.EA_DONNEES.constantes && window.EA_DONNEES.constantes[cle];
@@ -90,8 +152,8 @@
     }
 
     var resume = document.createElement("p");
-    resume.className = "chiffre-fort";
-    resume.textContent = "Nouveau loyer annuel HT : " + eur(r.nouveauAnnuel) + " (" + pct(r.variationPct) + " selon " + typeIdx + ")";
+    resume.className = "grand";
+    resume.textContent = reponse(r, typeIdx);
 
     var table = document.createElement("table");
     var cap = document.createElement("caption");
@@ -99,12 +161,12 @@
     var tbody = document.createElement("tbody");
     tbody.append(
       ligne("Loyer actuel annuel HT", eur(r.loyerActuel)),
-      ligne("Nouveau loyer annuel HT", eur(r.nouveauAnnuel)),
+      ligne("Nouveau loyer annuel HT", eur(r.nouveauAnnuel) + " (" + pct(r.variationPct) + ")"),
       ligne("Écart annuel HT", (r.ecartAnnuel >= 0 ? "+" : "") + eur(r.ecartAnnuel)),
       ligne("Nouveau loyer mensuel HT", eur(r.nouveauMensuelHt) + " (" + (r.ecartMensuel >= 0 ? "+" : "") + eur(r.ecartMensuel) + "/mois)"),
-      ligne("Nouveau loyer annuel TTC (TVA " + tva + " %)", eur(r.nouveauAnnuelTtc)),
+      ligne("Nouveau loyer annuel TTC (TVA " + tva + NBSP + "%)", eur(r.nouveauAnnuelTtc)),
       ligne("Nouveau loyer mensuel TTC", eur(r.nouveauMensuelTtc)),
-      ligne("Repère lissage Pinel (+" + pinel + " % max/an si déplafonnement)", eur(r.plafondAnnuelPinel))
+      ligne("Repère lissage Pinel (+" + pinel + NBSP + "% par an au plus, en cas de déplafonnement)", eur(r.plafondAnnuelPinel))
     );
     table.append(cap, tbody);
     contenu.append(resume, table);
@@ -114,13 +176,16 @@
       alerte.className = "carte";
       var msgs = [];
       if (r.depassePinel) {
-        msgs.push("Variation supérieure au lissage annuel Pinel de " + pinel + " % (art. L.145-34 C. com. en cas de déplafonnement).");
+        msgs.push("Variation supérieure au lissage annuel Pinel de " + pinel + NBSP + "% (art. L.145-34 C. com. en cas de déplafonnement).");
       }
       if (r.depasseL14539) {
-        msgs.push("Variation supérieure au seuil de " + seuil25 + " % ouvrant droit à révision judiciaire en cas de clause d’échelle mobile (art. L.145-39 C. com.).");
+        msgs.push("Variation supérieure au seuil de " + seuil25 + NBSP + "% ouvrant droit à révision judiciaire en cas de clause d’échelle mobile (art. L.145-39 C. com.).");
       }
       alerte.textContent = msgs.join(" ");
       contenu.appendChild(alerte);
+    }
+    if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
+      window.EA_LECTURE.presenter(contenu, { origines: origines(r, typeIdx), client: lectureClient(r, typeIdx) });
     }
     zone.hidden = false;
   });

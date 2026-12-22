@@ -137,20 +137,20 @@
   actions.className = "actions-calcul";
   var print = document.createElement("button");
   print.type = "button";
-  print.textContent = "Imprimer le calcul et ses sources";
+  print.textContent = "Imprimer";
   var share = document.createElement("button");
   share.type = "button";
   share.className = "secondaire";
-  share.textContent = "Copier le lien de cette simulation";
+  share.textContent = "Copier le lien";
   var csvBtn = document.createElement("button");
   csvBtn.type = "button";
   csvBtn.className = "secondaire";
-  csvBtn.textContent = "Exporter en CSV (Excel)";
+  csvBtn.textContent = "Exporter (Excel)";
   csvBtn.hidden = true;
   var perso = document.createElement("details");
   perso.className = "perso-cabinet";
   var persoSum = document.createElement("summary");
-  persoSum.textContent = "Personnaliser l’en-tête PDF (nom du cabinet / dossier)";
+  persoSum.textContent = "Ajouter le nom du cabinet ou du dossier";
   var persoGrid = document.createElement("div");
   persoGrid.className = "perso-cabinet-grille";
   var lblCab = document.createElement("label");
@@ -160,6 +160,7 @@
   inpCab.maxLength = 90;
   inpCab.placeholder = "Ex. Cabinet Martin & Associés";
   inpCab.autocomplete = "organization";
+  if (window.EA_THEME && document.body.classList.contains("mode-embed")) { inpCab.value = window.EA_THEME.lire(window.location.hash).cabinet; }
   lblCab.appendChild(inpCab);
   var lblDos = document.createElement("label");
   lblDos.textContent = "Référence client ou dossier (facultatif)";
@@ -184,11 +185,17 @@
     el.textContent = value;
     return el;
   }
+  /* Un champ est inscrit dans le lien sous son identifiant, à défaut sous son nom ; des cases qui partagent
+     le même nom, sous « nom:valeur ». */
+  function cleChamp(f) {
+    var groupe = !f.id && f.type === "checkbox" && Array.from(form.elements).filter(function (x) { return x.name === f.name; }).length > 1;
+    return f.id || (groupe && f.name ? f.name + ":" + f.value : f.name);
+  }
   function encodeScenario() {
     var params = new URLSearchParams();
     Array.from(form.elements).forEach(function (field) {
       if (!field.matches("input,select") || field.type === "hidden" || field.disabled || field.closest("[hidden]")) { return; }
-      var key = field.id || field.name;
+      var key = cleChamp(field);
       if (!key) { return; }
       if (field.type === "radio") {
         if (field.checked && field.name) { params.set(field.name, field.value); }
@@ -198,18 +205,20 @@
         params.set(key, field.checked ? "1" : "0");
         return;
       }
-      if (field.value !== "") { params.set(key, field.value); }
+      /* Un champ vidé reste vide à l’ouverture du lien, au lieu de reprendre sa valeur d’exemple. */
+      params.set(key, field.value);
     });
     return params.toString();
   }
-  function restoreScenario() {
-    var hash = window.location.hash || "";
+  function restoreScenario(ancre) {
+    var hash = ancre || window.location.hash || "";
     if (!hash.startsWith("#s=")) { return; }
     var params = new URLSearchParams(hash.slice(3));
     var applied = false;
+    function champ(key) { return Array.from(form.elements).find(function (f) { return cleChamp(f) === key; }); }
     params.forEach(function (val, key) {
-      var byId = document.getElementById(key);
-      if (byId && form.contains(byId) && byId.matches("input,select") && byId.type !== "radio") {
+      var byId = champ(key);
+      if (byId && byId.matches("input,select") && byId.type !== "radio") {
         if (byId.type === "checkbox") { byId.checked = val === "1" || val === "true"; }
         else { byId.value = val; }
         byId.dispatchEvent(new Event("change", { bubbles: true }));
@@ -226,6 +235,14 @@
         }
       });
     });
+    /* Changer un mode (euros ou pourcentage) convertit parfois un autre champ : les montants du lien ont le dernier mot. */
+    params.forEach(function (val, key) {
+      var n = champ(key);
+      if (n && n.matches("input,select") && !/^(radio|checkbox)$/.test(n.type) && n.value !== val) {
+        n.value = val;
+        n.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
     if (applied) {
       var submit = form.querySelector('button[type="submit"]');
       if (submit) {
@@ -233,6 +250,8 @@
       }
     }
   }
+  api.scenario = encodeScenario;
+  api.restaurer = restoreScenario;
   function copyText(text, btn) {
     function done() {
       var orig = btn.getAttribute("data-label") || btn.textContent;
@@ -261,9 +280,12 @@
     actions.hidden = true;
     csvBtn.hidden = true;
     paper.replaceChildren();
-    if (!initial) { result.hidden = true; }
+    /* Dans l’atelier, le calcul suit la saisie : le résultat reste à l’écran, sans actions, jusqu’au suivant.
+       Une saisie invalide le masque (atelier-simulateur.js). */
+    if (!initial && !form.closest(".atelier-simulateur")) { result.hidden = true; }
   }
   function ready() {
+    var client = window.EA_LIEN_CLIENT && window.EA_LIEN_CLIENT.entete ? window.EA_LIEN_CLIENT.entete() : null;
     if (result.hidden || !details.textContent.trim() || details.querySelector('[role="alert"]')) {
       actions.hidden = true;
       csvBtn.hidden = true;
@@ -274,10 +296,10 @@
     var now = new Date().toLocaleDateString("fr-FR");
     var entete = formaterEnteteCabinet(inpCab.value, inpDos.value, now);
     paper.replaceChildren(node("p", entete),
-      node("h2",document.querySelector("main h1").textContent), node("h3","Hypothèses saisies"));
+      node("h2",document.querySelector("main h1").textContent), client || "", node("h3","Hypothèses saisies"));
     var list = document.createElement("ul");
     Array.from(form.elements).forEach(function (field) {
-      if (!field.matches("input,select") || field.type === "hidden" || field.disabled || field.closest("[hidden]") ||
+      if (!field.matches("input,select") || field.type === "hidden" || field.type === "range" && field.dataset.curseurDe || field.disabled || field.closest("[hidden]") ||
           !field.value || (field.type === "radio" && !field.checked)) { return; }
       var label = field.labels && field.labels[0];
       var name = label ? label.textContent.trim() : field.name || field.id;
@@ -292,6 +314,14 @@
     paper.append(list, node("h3","Résultat"));
     var copy = details.cloneNode(true);
     copy.removeAttribute("id");
+    copy.querySelectorAll("[data-hors-impression]").forEach(function (el) { el.remove(); });
+    /* Les deux lectures vont dans la fiche, quel que soit l’onglet ouvert à l’écran. */
+    copy.querySelectorAll(".lecture-vue").forEach(function (el) {
+      el.hidden = false;
+      if (el.closest(".detail-calcul")) { return; }
+      el.prepend(node("h4", el.classList.contains("lecture-client") ? "Explication pour le client" : "Détail du calcul"));
+    });
+    copy.querySelectorAll("details").forEach(function (el) { el.open = true; });
     copy.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
     paper.appendChild(copy);
     var sources = document.getElementById("liste-sources");
@@ -307,7 +337,7 @@
   form.addEventListener("input", clear);
   form.addEventListener("change", function () { if (!initial) { clear(); } });
   form.addEventListener("reset", clear);
-  new MutationObserver(ready).observe(details,{childList:true,subtree:true,characterData:true});
+  new MutationObserver(ready).observe(details,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["hidden"]});
   print.addEventListener("click", function () {
     document.body.classList.add("impression-calcul");
     window.print();
@@ -315,9 +345,11 @@
   share.addEventListener("click", function () {
     var q = encodeScenario();
     var base = window.location.href.split("#")[0];
-    var url = q ? base + "#s=" + q : base;
+    /* Dans le cadre d'un cabinet, son nom et sa couleur suivent le lien copié. */
+    var theme = window.EA_THEME ? window.EA_THEME.courante.replace(/^#/, "&") : "";
+    var url = q ? base + "#s=" + q + theme : base;
     if (q && window.history && window.history.replaceState) {
-      try { window.history.replaceState(null, "", "#s=" + q); } catch (_e) {}
+      try { window.history.replaceState(null, "", "#s=" + q + theme); } catch (_e) {}
     }
     copyText(url, share);
   });
@@ -335,9 +367,13 @@
     window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   });
   window.addEventListener("afterprint", function () { document.body.classList.remove("impression-calcul"); });
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { restoreScenario(); ready(); });
-  } else {
-    window.setTimeout(function () { restoreScenario(); ready(); }, 0);
+  function ouvrir() {
+    restoreScenario();
+    if (window.EA_LIEN_CLIENT && window.EA_LIEN_CLIENT.ouvert) { window.EA_LIEN_CLIENT.ouvert(); }
+    ready();
   }
+  /* Les moteurs s’abonnent au formulaire sur DOMContentLoaded, parfois après ce fichier : un lien se rejoue juste ensuite. */
+  var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+  if (document.readyState === "complete" || (nav && nav.domContentLoadedEventEnd > 0)) { window.setTimeout(ouvrir, 0); }
+  else { document.addEventListener("DOMContentLoaded", function () { window.setTimeout(ouvrir, 0); }); }
 })();

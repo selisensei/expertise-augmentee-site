@@ -14,8 +14,8 @@
   }
 
   sections.forEach(function (section) {
-    section.querySelectorAll("li[data-texte]").forEach(function (li) {
-      li.setAttribute("data-norme", normaliser(li.getAttribute("data-texte")));
+    section.querySelectorAll(".plan-liens > li").forEach(function (li) {
+      li.setAttribute("data-norme", normaliser(li.getAttribute("data-texte") || li.textContent));
     });
   });
 

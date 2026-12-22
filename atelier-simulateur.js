@@ -14,9 +14,9 @@
       { label: "Proche SMIC · 23 k€", valeurs: { sens: "brut_annuel", montant: "23000", statut: "smic", parts: "1", avantages: "100" } }
     ],
     "impot-revenu": [
-      { label: "Célibataire · 38 k€", valeurs: { revenu: "38000", parts: "1", supplement: "0" } },
-      { label: "Couple · 78 k€ (2 parts)", valeurs: { revenu: "78000", parts: "2", supplement: "0" } },
-      { label: "Prime +10 k€ · 65 k€", valeurs: { revenu: "65000", parts: "1", supplement: "10000" } }
+      { label: "Célibataire · 38 k€", valeurs: { situation: "seul", revenu2: "0", revenu: "38000", parts: "1", supplement: "0" } },
+      { label: "Couple · 78 k€ (2 parts)", valeurs: { situation: "couple", revenu2: "0", revenu: "78000", parts: "2", supplement: "0" } },
+      { label: "Prime +10 k€ · 65 k€", valeurs: { situation: "seul", revenu2: "0", revenu: "65000", parts: "1", supplement: "10000" } }
     ],
     "remuneration-dividendes": [
       { label: "SASU · 80 k€ (50/50)", valeurs: { benefice: "80000", statut: "sasu", partRemuneration: "50" } },
@@ -47,9 +47,9 @@
       { label: "PME · 1,4 M€", valeurs: { ca_n1: "1400000", ca_n: "1500000" } }
     ],
     "feuille-de-route-2027": [
-      { label: "TPE · 8 salariés", valeurs: { ca_ht: "450000", effectif: "8" } },
-      { label: "PME · 48 salariés", valeurs: { ca_ht: "4800000", effectif: "48" } },
-      { label: "ETI · 280 salariés", valeurs: { ca_ht: "52000000", effectif: "280" } }
+      { label: "TPE · 8 salariés", valeurs: { profil: "pme", ca_ht: "450000", effectif: "8" } },
+      { label: "PME · 48 salariés", valeurs: { profil: "pme", ca_ht: "4800000", effectif: "48" } },
+      { label: "ETI · 280 salariés", valeurs: { profil: "eti_ge", ca_ht: "52000000", effectif: "280" } }
     ],
     "tva-ht-ttc": [
       { label: "1 000 € HT · 20 %", valeurs: { sens: "ht", montant: "1000", taux: "normal" } },
@@ -69,8 +69,8 @@
       { label: "Moyenne · 85 sal.", valeurs: { bilan: "11000000", ca: "19000000", salaries: "85" } }
     ],
     "revision-loyer-commercial": [
-      { label: "Boutique · 24 k€ (ILC)", valeurs: { indice_type: "ILC", loyer: "24000", indice_base: "131.67", indice_nouveau: "137.71" } },
-      { label: "Bureaux · 60 k€ (ILAT)", valeurs: { indice_type: "ILAT", loyer: "60000", indice_base: "130.00", indice_nouveau: "136.50" } }
+      { label: "Boutique · 24 k€ (ILC)", valeurs: { indice_type: "ILC", loyer: "24000", indice_base: "133.66", indice_nouveau: "138.50" } },
+      { label: "Bureaux · 60 k€ (ILAT)", valeurs: { indice_type: "ILAT", loyer: "60000", indice_base: "132.15", indice_nouveau: "138.82" } }
     ],
     "comparateur-statut-dirigeant": [
       { label: "Consultant · 60 k€", valeurs: { activite: "bnc", ca_ht: "60000", charges: "8000", parts: "1" } },
@@ -239,11 +239,12 @@
       var texteRes = details.textContent.trim();
       var actif = !result.hidden && Boolean(texteRes);
       if (attente) { attente.hidden = actif; }
+      /* Sans résultat (champ vide ou refusé), le bouton revient : lui seul fait dire au navigateur ce qui manque. */
+      if (atelier) { atelier.classList.toggle("est-direct", actif); }
       if (actif) {
+        /* L’entrée ne se joue qu’au premier calcul : pendant la saisie, le résultat ne clignote pas. */
+        if (!dejaCalcule) { result.classList.add("atelier-maj"); }
         dejaCalcule = true;
-        result.classList.remove("atelier-maj");
-        void result.offsetWidth;
-        result.classList.add("atelier-maj");
         var alerte = result.querySelector('[role="alert"]:not([hidden]), [aria-invalid="true"]');
         reagirMascotte(alerte ? "attention" : "explique");
       }
@@ -258,13 +259,61 @@
     }
     syncEtat();
 
+    /* Champ vide ou hors limites : le motif s’écrit sous le champ, et aucun calcul ne part avec un zéro que personne n’a saisi. */
+    function motif(champ) {
+      var v = champ.validity;
+      if (v.badInput) { return "Saisissez un nombre, par exemple 12500,50."; }
+      if (v.valueMissing) { return champ.type !== "number" ? "Complétez ce champ." : champ.min === "0" ? "Indiquez une valeur, 0 si elle est nulle." : "Indiquez une valeur."; }
+      if (v.rangeUnderflow) { return "Valeur trop petite : minimum " + String(champ.min).replace(".", ",") + "."; }
+      if (v.rangeOverflow) { return "Valeur trop grande : maximum " + String(champ.max).replace(".", ",") + "."; }
+      if (v.stepMismatch) { return champ.step === "0.01" ? "Deux chiffres après la virgule au maximum." : champ.step === "0.5" ? "Par demi : 1, 1,5, 2…" : "Saisissez un nombre entier."; }
+      return "Vérifiez cette valeur.";
+    }
+    function signaler() {
+      var fautes = [];
+      Array.prototype.slice.call(form.querySelectorAll("input, select, textarea")).forEach(function (champ) {
+        if (!champ.id || !champ.validity || champ.type === "range") { return; }
+        var visible = champ.getClientRects().length > 0 && !champ.disabled;
+        var note = document.getElementById("motif-" + champ.id);
+        if (visible && !champ.validity.valid) {
+          fautes.push(champ);
+          if (!note) {
+            note = document.createElement("p");
+            note.id = "motif-" + champ.id;
+            note.className = "champ-motif";
+            note.setAttribute("role", "alert");
+            (champ.closest(".champ") || champ.parentNode).appendChild(note);
+            champ.setAttribute("aria-describedby", ((champ.getAttribute("aria-describedby") || "") + " " + note.id).trim());
+          }
+          var texte = motif(champ);
+          if (note.textContent !== texte) { note.textContent = texte; }
+          champ.setAttribute("aria-invalid", "true");
+        } else if (note) {
+          note.parentNode.removeChild(note);
+          champ.removeAttribute("aria-invalid");
+          var reste = (champ.getAttribute("aria-describedby") || "").replace("motif-" + champ.id, "").trim();
+          if (reste) { champ.setAttribute("aria-describedby", reste); } else { champ.removeAttribute("aria-describedby"); }
+        }
+      });
+      return fautes;
+    }
+    document.addEventListener("submit", function (e) {
+      if (e.target !== form) { return; }
+      var fautes = signaler();
+      if (!fautes.length) { return; }
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      result.hidden = true;
+      if (e.isTrusted) { fautes[0].focus(); }
+    }, true);
+
     // 3. Recalcul réactif doux (debounce 240 ms) + calcul initial sans voler le focus ni faire scroller
     if (submitBtn) {
       function soumettreSilencieusement(estInitial) {
-        if (typeof form.checkValidity === "function" && !form.checkValidity()) { return; }
+        if (signaler().length) { result.hidden = true; return; }
         var actifAvant = document.activeElement;
         var sx = window.scrollX || 0;
-        var sy = estInitial ? 0 : (window.scrollY || 0);
+        var sy = window.scrollY || 0;
         var selStart = null;
         var selEnd = null;
         if (actifAvant && (actifAvant.tagName === "INPUT" || actifAvant.tagName === "TEXTAREA")) {
@@ -273,9 +322,14 @@
             selEnd = actifAvant.selectionEnd;
           } catch (_e) {}
         }
+        /* Au premier calcul, le résultat ne prend pas le focus : la première tabulation reste sur « Aller au contenu ». */
+        if (estInitial) { result.focus = function () {}; }
         form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+        if (estInitial) { delete result.focus; }
+        /* Personne n’était dans un champ (lien ouvert) : le résultat ne prend pas le focus. */
+        var sansFocus = estInitial || !actifAvant || actifAvant === document.body;
         var restaurer = function () {
-          if (estInitial) {
+          if (sansFocus) {
             if (document.activeElement && (document.activeElement === result || result.contains(document.activeElement))) {
               document.activeElement.blur();
             }
@@ -291,19 +345,27 @@
         window.requestAnimationFrame(restaurer);
       }
       var chrono = null;
+      var glisse = 0;
       var planifierRecalcul = function () {
-        if (!dejaCalcule) { return; }
-        reagirMascotte("reflechit");
+        /* Curseur : le résultat suit le geste. Clavier : on attend la fin de la frappe. */
+        if (form.hasAttribute("data-glisse")) {
+          if (glisse) { return; }
+          glisse = window.requestAnimationFrame(function () { glisse = 0; soumettreSilencieusement(false); });
+          return;
+        }
         window.clearTimeout(chrono);
         chrono = window.setTimeout(function () { soumettreSilencieusement(false); }, 240);
       };
       form.addEventListener("change", planifierRecalcul);
       form.addEventListener("input", planifierRecalcul);
       if (!dejaCalcule) {
-        window.setTimeout(function () {
-          if (dejaCalcule) { return; }
-          soumettreSilencieusement(true);
-        }, 0);
+        /* Les moteurs s’abonnent au formulaire sur DOMContentLoaded : calculer avant laisserait la page sans résultat. */
+        var premierCalcul = function () {
+          window.setTimeout(function () { if (!dejaCalcule) { soumettreSilencieusement(true); } }, 0);
+        };
+        var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+        if (document.readyState === "complete" || (nav && nav.domContentLoadedEventEnd > 0)) { premierCalcul(); }
+        else { document.addEventListener("DOMContentLoaded", premierCalcul); }
       }
     }
   }
@@ -354,6 +416,7 @@
       var demo = JSON.parse(sessionStorage.getItem("ea:apercu") || "null");
       var fields = {
         "outils/salaire-brut-net-employeur.html": ["sens","montant","statut","parts","avantages"],
+        "outils/remuneration-dividendes.html": ["benefice","partRemuneration","tmi"],
         "outils/comparateur-statut-dirigeant.html": ["ca_ht","charges","activite","parts"]
       };
       if (demo && Object.prototype.hasOwnProperty.call(fields, demo.page) &&

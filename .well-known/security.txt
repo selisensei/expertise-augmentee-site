@@ -1,0 +1,4 @@
+Contact: mailto:contact@expertise-augmentee.fr
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: fr
+Canonical: https://expertise-augmentee.fr/.well-known/security.txt

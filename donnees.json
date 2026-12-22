@@ -1011,14 +1011,47 @@
       "verifie_le": "2026-12-11"
     },
     "csrd_omnibus_salaries": {
-      "libelle": "CSRD : seuil d’effectif proposé dans le paquet de simplification européen Omnibus",
+      "libelle": "CSRD : seuil d’effectif de la directive Omnibus I",
       "valeur": 1000,
       "unite": "salariés",
       "texte": "1 000 salariés",
-      "precision": "Proposition européenne de relèvement du champ direct CSRD et de recours à la norme volontaire VSME en dessous.",
-      "source_url": "https://eur-lex.europa.eu/eli/dir/2025/794/oj/fra",
-      "source_titre": "EUR-Lex, Directive (UE) 2025/794 (report Omnibus « Stop-the-Clock »)",
-      "verifie_le": "2026-12-11"
+      "precision": "À dépasser en même temps que le seuil de chiffre d’affaires. Directive publiée le 26 février 2026, à transposer en droit français.",
+      "source_url": "https://eur-lex.europa.eu/eli/dir/2026/470/oj/fra",
+      "source_titre": "EUR-Lex, Directive (UE) 2026/470 du 24 février 2026 (Omnibus I)",
+      "verifie_le": "2026-12-21"
+    },
+    "csrd_omnibus_ca": {
+      "libelle": "CSRD : seuil de chiffre d’affaires net de la directive Omnibus I",
+      "valeur": 450000000,
+      "unite": "€",
+      "precision": "À dépasser en même temps que le seuil d’effectif.",
+      "source_url": "https://eur-lex.europa.eu/eli/dir/2026/470/oj/fra",
+      "source_titre": "EUR-Lex, Directive (UE) 2026/470 du 24 février 2026 (Omnibus I)",
+      "verifie_le": "2026-12-21"
+    },
+    "csrd_omnibus_transposition_date": {
+      "libelle": "CSRD : date limite de transposition de la directive Omnibus I",
+      "valeur": "2027-03-19",
+      "unite": "date",
+      "source_url": "https://eur-lex.europa.eu/eli/dir/2026/470/oj/fra",
+      "source_titre": "EUR-Lex, Directive (UE) 2026/470 du 24 février 2026 (Omnibus I), article 5",
+      "verifie_le": "2026-12-21"
+    },
+    "csrd_plafond_chaine_valeur_date": {
+      "libelle": "CSRD : plafond des demandes aux fournisseurs, exercices ouverts à partir de cette date",
+      "valeur": "2027-01-01",
+      "unite": "date",
+      "source_url": "https://eur-lex.europa.eu/eli/reg_del/2026/1560/oj/fra",
+      "source_titre": "EUR-Lex, Règlement délégué (UE) 2026/1560 (norme volontaire), articles 3 et 4",
+      "verifie_le": "2026-12-21"
+    },
+    "ai_act_haut_risque_annexe3_date": {
+      "libelle": "AI Act : obligations des systèmes à haut risque de l’annexe III",
+      "valeur": "2027-12-02",
+      "unite": "date",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/fra",
+      "source_titre": "EUR-Lex, Règlement (UE) 2026/1744, article 113 modifié",
+      "verifie_le": "2026-12-21"
     },
     "ir_tranche_1_max": {
       "libelle": "Impôt sur le revenu 2026 (revenus 2025) : plafond de la tranche à 0 %",

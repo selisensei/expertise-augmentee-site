@@ -10,7 +10,7 @@
 - Flux Atom : https://expertise-augmentee.fr/flux.xml
 - LinkedIn : https://www.linkedin.com/company/136095639/
 - TikTok : https://www.tiktok.com/@expertise.augmentee
-- Dernière vérification des constantes : 2026-12-20
+- Dernière vérification des constantes : 2026-12-21
 
 ## 1. Calculateurs gratuits (29 outils sans inscription)
 - [Compte à rebours de la facture électronique](https://expertise-augmentee.fr/outils/facture-electronique.html) — thèmes : facture electronique, facturation electronique, factures electroniques
@@ -33,7 +33,7 @@
 - [Générateur de Clause IA et Charte interne pour cabinets](https://expertise-augmentee.fr/outils/generateur-clause-ia.html) — thèmes : clause ia, charte ia, lettre de mission, convention d'honoraires, secret professionnel
 - [Calculatrice Salaire Brut, Net, Coût Employeur et Impôt](https://expertise-augmentee.fr/outils/salaire-brut-net-employeur.html) — thèmes : salaire brut, salaire net, cout employeur, super-brut, cotisations patronales, smic
 - [Simulateur d’impôt sur le revenu 2026](https://expertise-augmentee.fr/outils/impot-revenu.html) — thèmes : impot sur le revenu, bareme progressif, tranche marginale, quotient familial, decote, prelevement a la source
-- [Régime de TVA 2027 et fin du régime simplifié (RSI)](https://expertise-augmentee.fr/outils/regime-tva-2027.html) — thèmes : regime simplifie de tva, suppression du rsi, ca3 trimestrielle, ca3 mensuelle, tva 2027
+- [Régime de TVA 2027 : fin du régime simplifié](https://expertise-augmentee.fr/outils/regime-tva-2027.html) — thèmes : regime simplifie de tva, suppression du rsi, ca3 trimestrielle, ca3 mensuelle, tva 2027
 - [Simulateur de franchissement des seuils sociaux](https://expertise-augmentee.fr/outils/seuils-sociaux.html) — thèmes : seuils sociaux, seuil social, 50 salaries, 11 salaries, 20 salaries, gel 5 ans
 - [Simulateur Micro-entreprise vs Régime réel](https://expertise-augmentee.fr/outils/micro-vs-reel.html) — thèmes : micro-entreprise, micro entreprise, micro-bic, micro-bnc, versement liberatoire, regime reel
 - [Calculateur Seuil de rentabilité, Point mort et BFR](https://expertise-augmentee.fr/outils/seuil-rentabilite-bfr.html) — thèmes : seuil de rentabilite, point mort, besoin en fonds de roulement, bfr, marge sur couts variables
@@ -64,11 +64,12 @@
 - [Dossier Contrôles & risques](https://expertise-augmentee.fr/dossiers/controles-risques.html)
 - [Dossier IA au cabinet](https://expertise-augmentee.fr/dossiers/ia-au-cabinet.html)
 
-## 3. Registre complet des constantes vérifiées (140 entrées)
+## 3. Registre complet des constantes vérifiées (144 entrées)
 - `acre_taux_exoneration_micro` — ACRE micro, exonération pour une création ou reprise à compter du 1er juillet 2026 : **25 %** ; Pour les bénéficiaires, sur les encaissements éligibles jusqu’à la fin du troisième trimestre civil suivant le début d’activité. Le taux de cotisations réduit est arrondi au dixième de point supérieur. ; source : [Entreprendre.Service-Public, Aide à la création ou à la reprise d’une entreprise](https://entreprendre.service-public.gouv.fr/vosdroits/F11677) ; vérifié le 2026-12-20
 - `acre_taux_exoneration_micro_anterieur` — ACRE micro, exonération pour une création ou reprise avant le 1er juillet 2026 : **50 %** ; Pour les bénéficiaires, sur les encaissements éligibles jusqu’à la fin du troisième trimestre civil suivant le début d’activité. Le taux de cotisations réduit est arrondi au dixième de point supérieur. ; source : [Entreprendre.Service-Public, Acre, changement du dispositif pour les micro-entreprises](https://entreprendre.service-public.gouv.fr/actualites/A18795) ; vérifié le 2026-12-20
 - `ai_act_art50_date` — AI Act : entrée en application des obligations de transparence (article 50) : **2026-08-02 date** ; source : [EUR-Lex, Règlement (UE) 2024/1689 sur l’intelligence artificielle, articles 50 et 113](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra) ; vérifié le 2026-12-11
 - `ai_act_formation_date` — AI Act : obligation de maîtrise de l’IA du personnel (article 4) : **2025-02-02 date** ; source : [EUR-Lex, Règlement (UE) 2024/1689 sur l’intelligence artificielle, articles 4 et 113](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra) ; vérifié le 2026-12-11
+- `ai_act_haut_risque_annexe3_date` — AI Act : obligations des systèmes à haut risque de l’annexe III : **2027-12-02 date** ; source : [EUR-Lex, Règlement (UE) 2026/1744, article 113 modifié](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/fra) ; vérifié le 2026-12-21
 - `ai_act_interdictions_date` — AI Act : entrée en application des pratiques d’IA interdites (article 5) : **2025-02-02 date** ; source : [EUR-Lex, Règlement (UE) 2024/1689 sur l’intelligence artificielle, articles 5 et 113](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra) ; vérifié le 2026-12-11
 - `amort_coef_3_4` — Amortissement dégressif : coefficient pour une durée de 3 ou 4 ans : **1.25 coefficient** ; Article 39 A du CGI : taux dégressif = taux linéaire × coefficient. ; source : [Légifrance, Code général des impôts, article 39 A (version en vigueur depuis le 31 décembre 2018)](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037987291) ; vérifié le 2026-12-08
 - `amort_coef_5_6` — Amortissement dégressif : coefficient pour une durée de 5 ou 6 ans : **1.75 coefficient** ; source : [Légifrance, Code général des impôts, article 39 A (version en vigueur depuis le 31 décembre 2018)](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037987291) ; vérifié le 2026-12-08
@@ -86,7 +87,10 @@
 - `cession_abattement_pme_8_ans` — Plus-value mobilière au barème progressif (titres de PME de moins de 10 ans acquis avant 2018) : abattement renforcé à partir de 8 ans : **85 %** ; 50 % entre 1 et 4 ans, 65 % entre 4 et 8 ans, 85 % à partir de 8 ans (article 150-0 D, 1 quater du CGI). Non cumulable avec l’abattement fixe de 500 000 €. ; source : [DGFiP, Imposition des plus-values de cessions mobilières](https://www.impots.gouv.fr/particulier/les-cessions-mobilieres) ; vérifié le 2026-12-16
 - `cession_abattement_retraite` — Cession de titres par un dirigeant partant à la retraite : abattement fixe (article 150-0 D ter du CGI) : **500000 €** ; Applicable sous conditions au gain net soumis à l’impôt sur le revenu (au PFU comme au barème progressif), hors prélèvements sociaux. ; source : [Légifrance, Code général des impôts, article 150-0 D ter](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049022634) ; vérifié le 2026-12-16
 - `csg_crds_non_deductible` — CSG non déductible (2,4 %) + CRDS (0,5 %) sur 98,25 % du salaire brut (jusqu’à 4 PASS) : **2.9 %** ; source : [Service-Public, CSG et CRDS sur les revenus d’activité](https://www.service-public.gouv.fr/particuliers/vosdroits/F2971) ; vérifié le 2026-12-16
-- `csrd_omnibus_salaries` — CSRD : seuil d’effectif proposé dans le paquet de simplification européen Omnibus : **1000 salariés** ; Proposition européenne de relèvement du champ direct CSRD et de recours à la norme volontaire VSME en dessous. ; source : [EUR-Lex, Directive (UE) 2025/794 (report Omnibus « Stop-the-Clock »)](https://eur-lex.europa.eu/eli/dir/2025/794/oj/fra) ; vérifié le 2026-12-11
+- `csrd_omnibus_ca` — CSRD : seuil de chiffre d’affaires net de la directive Omnibus I : **450000000 €** ; À dépasser en même temps que le seuil d’effectif. ; source : [EUR-Lex, Directive (UE) 2026/470 du 24 février 2026 (Omnibus I)](https://eur-lex.europa.eu/eli/dir/2026/470/oj/fra) ; vérifié le 2026-12-21
+- `csrd_omnibus_salaries` — CSRD : seuil d’effectif de la directive Omnibus I : **1000 salariés** ; À dépasser en même temps que le seuil de chiffre d’affaires. Directive publiée le 26 février 2026, à transposer en droit français. ; source : [EUR-Lex, Directive (UE) 2026/470 du 24 février 2026 (Omnibus I)](https://eur-lex.europa.eu/eli/dir/2026/470/oj/fra) ; vérifié le 2026-12-21
+- `csrd_omnibus_transposition_date` — CSRD : date limite de transposition de la directive Omnibus I : **2027-03-19 date** ; source : [EUR-Lex, Directive (UE) 2026/470 du 24 février 2026 (Omnibus I), article 5](https://eur-lex.europa.eu/eli/dir/2026/470/oj/fra) ; vérifié le 2026-12-21
+- `csrd_plafond_chaine_valeur_date` — CSRD : plafond des demandes aux fournisseurs, exercices ouverts à partir de cette date : **2027-01-01 date** ; source : [EUR-Lex, Règlement délégué (UE) 2026/1560 (norme volontaire), articles 3 et 4](https://eur-lex.europa.eu/eli/reg_del/2026/1560/oj/fra) ; vérifié le 2026-12-21
 - `csrd_seuil_bilan` — CSRD : seuil de total du bilan d’une grande entreprise : **25000000 €** ; source : [Légifrance, Code de commerce, article D230-1 (décret n° 2024-152 du 28 février 2024)](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049216666) ; vérifié le 2026-12-11
 - `csrd_seuil_ca` — CSRD : seuil de chiffre d’affaires net d’une grande entreprise : **50000000 €** ; source : [Légifrance, Code de commerce, article D230-1 (décret n° 2024-152 du 28 février 2024)](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049216666) ; vérifié le 2026-12-11
 - `csrd_seuil_eip_salaries` — CSRD : seuil d’effectif des grandes entreprises cotées de la vague 1 : **500 salariés** ; source : [EUR-Lex, Directive (UE) 2022/2464 (CSRD)](https://eur-lex.europa.eu/eli/dir/2022/2464/oj/fra) ; vérifié le 2026-12-11
@@ -215,58 +219,58 @@
 - À décider : Faire contrôler le calcul du montant net social dans le logiciel de paie, repérer les mutuelles financées en partie par le CSE et consulter le nouveau code APE de chaque établissement.
 - Source officielle : Service Public Entreprendre — [Bulletins de paie : changements à anticiper au 1er janvier 2027](https://entreprendre.service-public.gouv.fr/actualites/A19192?xtor=RSS-112)
 
-### Vos déclarations d'accise passent à la direction générale des finances publiques (DGFiP) dès le 1er janvier 2027.
+### Accise sur les carburants : contrôler l’état mensuel avant de valider la TVA
 - URL : https://expertise-augmentee.fr/publications/20261217-transfert-a-la-dgfip-de-l-accise-sur-les-produit.html
 - Date : 2026-12-21T08:31:27.624000+01:00 | Rubrique : Fiscalité
-- Synthèse : Accise : vos déclarations passent aux services fiscaux dès le 1er janvier 2027
-- À décider : Décidez qui consultera le compte fiscal des professionnels, et qui vérifie l'état liquidatif dès son arrivée.
+- Synthèse : Le 1er janvier 2027, l’accise pétrolière passe de la douane à la DGFiP. La déclaration mensuelle produit un état qui sert ensuite à pré-remplir la TVA : une erreur de volume peut donc se propager d’un impôt à l’autre.
+- À décider : Désigner qui contrôlera l’état liquidatif à sa réception, avant la validation de la TVA.
 - Source officielle : DGFiP - impots.gouv.fr — [Transfert à la DGFiP de l'accise sur les produits pétroliers et assimilés](https://www.impots.gouv.fr/actualite/transfert-la-dgfip-de-laccise-sur-les-produits-petroliers-et-assimiles)
 
-### Une PME paie en moyenne 0,50 point de plus qu'une grande entreprise pour emprunter.
+### Crédit : en un an, les PME ont perdu leur avantage de taux sur les ETI
 - URL : https://expertise-augmentee.fr/publications/20261217-financement-des-entreprises-2026-10.html
 - Date : 2026-12-18T08:31:01.004000+01:00 | Rubrique : Financement
-- Synthèse : Crédit : une PME emprunte à 3,84 % en moyenne, 0,50 point de plus qu'une grande entreprise
-- À décider : Comparer le taux de chaque crédit en cours au taux moyen des PME d'octobre, puis interroger sa banque sur le taux de son prochain besoin d'ici la fin du mois.
+- Synthèse : En octobre 2026, une PME emprunte en moyenne à 3,84 %, pratiquement comme une entreprise de taille intermédiaire. Un an plus tôt, elle payait 0,22 point de moins. Le commentaire officiel ne relève pas ce rapprochement. L’écart avec les grandes entreprises, plus visible, varie trop d’un mois à l’autre pour servir de repère.
+- À décider : Rapprocher votre prochain crédit du dernier prêt comparable obtenu par l’entreprise, puis demander à la banque ce qui explique l’écart.
 - Source officielle : Banque de France — [Financement des entreprises - 2026-10](https://www.banque-france.fr/fr/statistiques/credit/financement-des-entreprises-2026-10)
 
-### À partir de 1 000 €, un micro-entrepreneur ne règle plus l'Urssaf par carte bancaire.
+### Urssaf : dès 1 580 € par mois, un prestataire qui paie au trimestre ne peut plus utiliser sa carte
 - URL : https://expertise-augmentee.fr/publications/20261217-les-micro-entrepreneurs-ne-peuvent-pas-payer-lur.html
 - Date : 2026-12-17T08:30:29.252000+01:00 | Rubrique : Social et paie
-- Synthèse : Pour régler une cotisation ou une dette de 1 000 € ou plus, la carte bancaire ne passe plus. Pour les micro-entrepreneurs (auto-entrepreneurs), la règle vaut depuis le 9 décembre 2026.
-- À décider : Passer les paiements de cotisations ou dettes de 1 000 € ou plus par le virement sécurisé PIS depuis votre espace personnel, et non par carte bancaire.
+- Synthèse : Les micro-entrepreneurs ne peuvent plus régler l’Urssaf par carte à partir de 1 000 €. Ramené au chiffre d’affaires, ce plafond atteint des activités modestes dès qu’un paiement couvre trois mois.
+- À décider : Repérer les clients dont une échéance Urssaf peut atteindre 1 000 € et préparer leur passage au virement sécurisé (PIS).
 - Source officielle : Service Public Entreprendre — [Les micro-entrepreneurs ne peuvent pas payer l’Urssaf par carte bancaire au-delà de 1 000 euros](https://entreprendre.service-public.gouv.fr/actualites/A19190?xtor=RSS-112)
 
-### Avocats : avoir une adresse sécurisée ne suffit pas, il faut l'utiliser.
+### Messagerie des avocats : la nouvelle règle vise les habitudes autant que l’adresse
 - URL : https://expertise-augmentee.fr/publications/20261215-adresse-electronique-securisee-le-cnb-adopte-une.html
 - Date : 2026-12-15T13:31:50.353000+01:00 | Rubrique : Profession et déontologie
-- Synthèse : Avocats : adresse sécurisée imposée, annoncée le 8 déc. 2026
-- À décider : Vérifier cette semaine les adresses qui envoient les messages professionnels du cabinet, et décider avec vos associés si elles répondent aux trois plans du texte.
+- Synthèse : Le Conseil national des barreaux impose une adresse électronique sécurisée et son usage pour tous les échanges professionnels. Aucun outil n’est prescrit. À la date de l’annonce, la publication au Journal officiel restait à venir ; l’obligation de protéger ces échanges existe déjà.
+- À décider : Recenser toutes les adresses qui envoient des messages professionnels et choisir avec vos associés une messagerie qui réponde à la règle pour chaque avocat.
 - Source officielle : Conseil national des barreaux — [Adresse électronique sécurisée : le CNB adopte une nouvelle obligation dans le RIN](https://cnb.avocat.fr/actualite/adresse-electronique-securisee-le-cnb-adopte-une-nouvelle-obligation-dans-le-rin)
 
-### Un outil d'intelligence artificielle est déjà là chez la plupart des avocats.
+### IA chez les avocats : trois pourcentages à lire avant de les citer
 - URL : https://expertise-augmentee.fr/publications/20261214-barometre-des-usages-de-lia-dans-la-profession-d.html
 - Date : 2026-12-15T11:30:51.799000+01:00 | Rubrique : Profession et déontologie
-- Synthèse : Mardi matin, un collaborateur vous remet la note de consultation d'un client, à signer. Une première version vient-elle d'un outil d'IA ? Vous ne le savez pas.
-- À décider : Recenser les outils d'IA utilisés au cabinet, désigner qui relit avant envoi, puis choisir entre une formation pour tous et un référent IA.
+- Synthèse : Le premier baromètre du Conseil national des barreaux sera largement cité. Certains de ses résultats se comparent mal entre eux. Le plus parlant résiste à l’examen : presque aucun avocat ne laisse l’IA produire un texte sans le relire.
+- À décider : Mesurer dans votre cabinet qui utilise l’IA, qui est formé et combien de temps prend la relecture.
 - Source officielle : Conseil national des barreaux — [Baromètre des usages de l’IA dans la profession d’avocat](https://cnb.avocat.fr/actualite/barometre-des-usages-de-l-ia-dans-la-profession-d-avocat)
 
-### Activité partielle : le délai court depuis le placement, parfois déjà écoulé.
+### Commerces endommagés en octobre : ce qui est acquis, ce qu’il faudra rendre ou payer
 - URL : https://expertise-augmentee.fr/publications/20261214-quelles-sont-les-mesures-pour-preserver-l-emploi.html
 - Date : 2026-12-15T08:30:41.185000+01:00 | Rubrique : Social et paie
-- Synthèse : Activité partielle : 30 jours depuis le placement, peut-être déjà écoulés
-- À décider : Choisir le motif de la demande d'activité partielle, calculer la date limite à partir du placement, et demander à l'Urssaf le report ou la baisse des cotisations.
+- Synthèse : Après les violences des 17 et 18 octobre, l’État prend en charge l’activité partielle et l’Urssaf accepte de décaler des échéances. Pour la trésorerie, ces mesures n’ont pas la même valeur : une partie de l’argent peut devoir être restituée.
+- À décider : Séparer dans la trésorerie l’aide acquise, les allocations peut-être à rembourser et les cotisations reportées.
 - Source officielle : Service Public Entreprendre — [Quelles sont les mesures pour préserver l'emploi dans les commerces impactés par les dégradations ?](https://entreprendre.service-public.gouv.fr/actualites/A19104?xtor=RSS-112)
 
-### Faut-il revoir vos délais de recrutement ?
+### 150 000 chômeurs de plus en un an, mais un « halo » qui recule
 - URL : https://expertise-augmentee.fr/publications/20261211-au-troisi-me-trimestre-2026-le-taux-de-ch-mage-s.html
 - Date : 2026-12-11T08:30:36.662000+01:00 | Rubrique : Conjoncture
-- Synthèse : Chômage à 8,2 % : 0,4 point en un an, et 0,3 point d'incertitude sur le niveau
-- À décider : Comparer ses candidatures par offre avec celles d'il y a un an, tester son budget d'embauches avec un poste vacant plus longtemps, et dater la prochaine révision.
+- Synthèse : Le taux de chômage a gagné 0,4 point en un an, à 8,2 %. Dans le même temps, le « halo », qui regroupe les inactifs désireux de travailler, a perdu 76 000 personnes. Le nombre de personnes sans emploi qui souhaitent travailler a donc beaucoup moins augmenté que le chômage seul.
+- À décider : Fonder le budget d’embauches sur vos candidatures par poste et par niveau d’expérience, sans extrapoler le taux de chômage national.
 - Source officielle : INSEE — [Au troisième trimestre 2026, le taux de chômage s’établit à 8,2 %, en hausse de 0,4 point sur un an](https://www.insee.fr/fr/statistiques/9118603)
 
-### Quelles données garder hors des outils d’IA ?
+### IA dans les TPE et PME : 40 % s’en servent, 18 % l’inscrivent dans leurs projets
 - URL : https://expertise-augmentee.fr/publications/20261206-les-r-sultats-du-barom-tre-2026-de-france-num-so.html
 - Date : 2026-12-07T08:01:02.374000+01:00 | Rubrique : IA et transformation finance
-- Synthèse : 40 % des TPE-PME utilisent déjà l'intelligence artificielle, soit 14 points de plus qu'en 2025.
-- À décider : Lister les outils d'IA déjà utilisés dans l'entreprise, et demander à son expert-comptable ou à son avocat quelles données clients peuvent y être confiées.
+- Synthèse : Le baromètre France Num enregistre une forte hausse de l’usage de l’intelligence artificielle en un an. Parmi les projets numériques des entreprises, elle n’arrive pourtant que derrière la facture électronique, les logiciels et la formation.
+- À décider : Savoir quels outils d’IA sont déjà employés dans l’entreprise, et qui a décidé de les utiliser.
 - Source officielle : Service Public Entreprendre — [Les résultats du Baromètre 2026 de France Num sont publiés](https://entreprendre.service-public.gouv.fr/actualites/A19079?xtor=RSS-112)

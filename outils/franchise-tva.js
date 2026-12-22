@@ -4,8 +4,8 @@
 
   function seuils() {
     return {
-      ventes: { base: EA.c("tva_seuil_ventes").valeur, majore: EA.c("tva_seuil_majore_ventes").valeur, nom: "ventes" },
-      services: { base: EA.c("tva_seuil_services").valeur, majore: EA.c("tva_seuil_majore_services").valeur, nom: "services" }
+      ventes: { cle: "tva_seuil_ventes", cleMajore: "tva_seuil_majore_ventes", base: EA.c("tva_seuil_ventes").valeur, majore: EA.c("tva_seuil_majore_ventes").valeur, nom: "ventes" },
+      services: { cle: "tva_seuil_services", cleMajore: "tva_seuil_majore_services", base: EA.c("tva_seuil_services").valeur, majore: EA.c("tva_seuil_majore_services").valeur, nom: "services" }
     };
   }
 
@@ -45,7 +45,76 @@
     var marges = tests.map(function (t) {
       return { quoi: t.quoi, avantSeuil: t.s.base - t.cours, avantMajore: t.s.majore - t.cours, s: t.s };
     });
-    return { code: code, verdict: verdict, marges: marges, alerte2027: N >= 2027 };
+    var t0 = depassePrec[0] || depasseMajore[0] || depasseBase[0] || null;
+    return {
+      code: code, verdict: verdict, marges: marges, alerte2027: N >= 2027, annee: N, saisie: p,
+      tests: tests.map(function (t) { return { quoi: t.quoi, prec: t.prec, cours: t.cours, base: t.s.base, majore: t.s.majore, cle: t.s.cle, cleMajore: t.s.cleMajore }; }),
+      majoresDepasses: depasseMajore.length,
+      cause: t0 ? { quoi: t0.quoi, prec: t0.prec, cours: t0.cours, base: t0.s.base, majore: t0.s.majore } : null
+    };
+  }
+
+  function premierJanvier(annee) { return "1er\u00a0janvier " + annee; }
+
+  /* La réponse dit d’abord à partir de quand la TVA est due. */
+  function reponse(r) {
+    var N = r.annee;
+    if (r.code === "pas-de-franchise") { return "Pas de franchise\u202f: TVA due dès le " + premierJanvier(N); }
+    if (r.code === "perte-en-cours" && r.majoresDepasses > 1) { return "TVA due en " + N + ", dès le premier seuil majoré dépassé"; }
+    if (r.code === "perte-en-cours") { return "TVA due en " + N + ", dès le jour où " + EA.eurosEntiers(r.cause.majore) + " sont dépassés"; }
+    if (r.code === "perte-annee-suivante") { return "Franchise conservée en " + N + ", TVA due dès le " + premierJanvier(N + 1); }
+    return "Franchise maintenue en " + N + "\u202f: pas de TVA à facturer";
+  }
+
+  function origines(r) {
+    var N = r.annee, lignes = [];
+    function compare(montant, seuil, nom) {
+      return EA.eurosEntiers(montant) + (montant > seuil ? "\u202f: au-dessus du " : "\u202f: ne dépasse pas le ") + nom + " de " + EA.eurosEntiers(seuil);
+    }
+    r.tests.forEach(function (t) {
+      var quoi = t.quoi.replace(/^(le|la) /, "").replace(/^./, function (x) { return x.toUpperCase(); });
+      lignes.push({ libelle: quoi + ", année " + (N - 1), calcul: compare(t.prec, t.base, "seuil"), cle: t.cle });
+      lignes.push({ libelle: quoi + ", année " + N + ", premier seuil", calcul: compare(t.cours, t.base, "seuil"), cle: t.cle });
+      lignes.push({ libelle: quoi + ", année " + N + ", seuil majoré", calcul: compare(t.cours, t.majore, "seuil majoré"), cle: t.cleMajore });
+    });
+    return lignes;
+  }
+
+  /* Explication à remettre au client : la date d’abord, puis ce qui la ferait changer. */
+  function lectureClient(r) {
+    var N = r.annee, S = r.saisie, k = r.cause, phrases, titre;
+    var situation = "Votre chiffre d’affaires hors taxes est de " + EA.eurosEntiers(S.caPrec) + " en " + (N - 1) + " et de " + EA.eurosEntiers(S.caCours) + " en " + N +
+      (S.activite === "mixte" ? ", dont " + EA.eurosEntiers(S.caPrecServices) + " puis " + EA.eurosEntiers(S.caCoursServices) + " de prestations de services" : "") + ".";
+    var verifier = [];
+    if (r.code === "pas-de-franchise") {
+      titre = "Vous facturez la TVA dès le " + premierJanvier(N) + ".";
+      phrases = [situation, "En " + (N - 1) + ", " + k.quoi + " dépasse " + EA.eurosEntiers(k.base) + ". La dispense de TVA ne s’applique donc pas en " + N + ".",
+        "C’est l’année précédente qui compte. Pour " + (N + 1) + ", la réponse dépendra du chiffre d’affaires de " + N + "."];
+    } else if (r.code === "perte-en-cours") {
+      titre = "Vous facturez la TVA à partir du jour où vous dépassez " + EA.eurosEntiers(k.majore) + ".";
+      phrases = [situation, "En " + N + ", " + k.quoi + " dépasse " + EA.eurosEntiers(k.majore) + ". La dispense de TVA s’arrête ce jour-là, sans attendre la fin de l’année.",
+        "Entre " + EA.eurosEntiers(k.base) + " et " + EA.eurosEntiers(k.majore) + ", la TVA n’aurait été due qu’à partir du " + premierJanvier(N + 1) + "."];
+      if (r.majoresDepasses > 1) {
+        titre = "Vous facturez la TVA à partir du jour où un premier seuil est dépassé.";
+        phrases[1] = "En " + N + ", " + r.tests.map(function (t) { return t.quoi + " dépasse " + EA.eurosEntiers(t.majore); }).join(" et ") + ". La dispense de TVA s’arrête à la première de ces deux dates.";
+        phrases.pop();
+      }
+      verifier.push("La date exacte du dépassement\u202f: c’est elle qui fixe le début de la TVA.");
+    } else if (r.code === "perte-annee-suivante") {
+      var proche = r.tests.reduce(function (a, b) { return b.majore - b.cours < a.majore - a.cours ? b : a; });
+      titre = "Pas de TVA à facturer en " + N + ", mais vous la facturez dès le " + premierJanvier(N + 1) + ".";
+      phrases = [situation, "En " + N + ", " + k.quoi + " dépasse " + EA.eurosEntiers(k.base) + ", mais pas " + EA.eurosEntiers(k.majore) + ". Vous gardez la dispense jusqu’à la fin de l’année.",
+        "Il reste " + EA.eurosEntiers(proche.majore - proche.cours) + " avant " + EA.eurosEntiers(proche.majore) + (r.tests.length > 1 ? ", pour " + proche.quoi : "") + ". Si ce montant est dépassé en " + N + ", la TVA est due tout de suite, dès ce jour."];
+    } else {
+      var m = r.marges.reduce(function (a, b) { return b.avantSeuil < a.avantSeuil ? b : a; });
+      titre = "Vous n’avez pas de TVA à facturer en " + N + ".";
+      phrases = [situation, "Vous restez sous les seuils. Il reste " + EA.eurosEntiers(m.avantSeuil) + " avant le premier seuil, " + EA.eurosEntiers(m.s.base) + ", pour " + m.quoi + ".",
+        "Si ce seuil est dépassé en " + N + ", la TVA sera due à partir du " + premierJanvier(N + 1) + ". Au-delà de " + EA.eurosEntiers(m.s.majore) + ", elle est due dès le jour du dépassement."];
+    }
+    verifier.push("Le chiffre d’affaires définitif de chaque année, hors taxes.");
+    verifier.push("Les cas particuliers\u202f: activité créée en cours d’année, avocats, auteurs et artistes-interprètes suivent d’autres règles.");
+    if (r.alerte2027) { verifier.push("Les seuils de 2027, après la publication de la loi de finances pour 2027."); }
+    return { titre: titre, paragraphes: phrases, verifier: verifier, reserve: "Réponse indicative d’après les seuils vérifiés le " + EA.dateTexte(EA.c("tva_seuil_ventes").verifie_le) + ". Elle ne remplace pas l’étude de votre dossier." };
   }
 
   function lire(id) { var v = document.getElementById(id).value.replace(",", "."); return v === "" ? NaN : Number(v); }
@@ -55,20 +124,21 @@
     if (r.erreur) {
       noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
     } else {
-      noeuds.push(EA.el("p", { "class": "grand", style: "font-size:1.25rem;font-weight:700" }, r.verdict));
+      noeuds.push(EA.el("p", { "class": "grand" }, reponse(r)));
+      noeuds.push(EA.el("p", null, r.verdict));
       if (r.code !== "pas-de-franchise") {
         noeuds.push(EA.el("table", null,
-          EA.el("caption", null, "Marge restante sur l’année en cours"),
+          EA.el("caption", null, "Marge restante en " + r.annee),
           EA.el("thead", null, EA.el("tr", null,
             EA.el("th", { scope: "col" }, "Assiette"),
-            EA.el("th", { scope: "col", "class": "nombre" }, "Avant le seuil"),
-            EA.el("th", { scope: "col", "class": "nombre" }, "Avant le seuil majoré")
+            EA.el("th", { scope: "col", "class": "nombre" }, "Avant seuil"),
+            EA.el("th", { scope: "col", "class": "nombre" }, "Avant seuil majoré")
           )),
           EA.el("tbody", null, r.marges.map(function (m) {
             return EA.el("tr", null,
               EA.el("th", { scope: "row" }, m.quoi.replace(/^(le|la) /, "").replace(/^./, function (x) { return x.toUpperCase(); })),
-              EA.el("td", { "class": "nombre" }, EA.eurosEntiers(Math.max(0, m.avantSeuil))),
-              EA.el("td", { "class": "nombre" }, EA.eurosEntiers(Math.max(0, m.avantMajore)))
+              EA.el("td", { "class": "nombre" }, m.avantSeuil < 0 ? "dépassé" : EA.eurosEntiers(m.avantSeuil)),
+              EA.el("td", { "class": "nombre" }, m.avantMajore < 0 ? "dépassé" : EA.eurosEntiers(m.avantMajore))
             );
           }))
         ));
@@ -77,7 +147,11 @@
         noeuds.push(EA.el("p", { "class": "alerte" }, "Pour 2027, le simulateur applique les seuils vérifiés le 6" + NBSP + "décembre 2026. Aucune source officielle consultée ne fixe d’autres montants pour 2027" + NNBSP + "; vérifiez-les après la loi de finances pour 2027."));
       }
     }
-    EA.remplacer(document.getElementById("resultat-contenu"), noeuds);
+    var zone = document.getElementById("resultat-contenu");
+    EA.remplacer(zone, noeuds);
+    if (window.EA_LECTURE && window.EA_LECTURE.presenter && !r.erreur) {
+      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+    }
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();
@@ -103,5 +177,9 @@
       }));
     });
   });
-  window.EA_FRANCHISE = { simuler: simuler };
+  window.EA_FRANCHISE = { simuler: simuler, reponse: reponse, origines: origines, lectureClient: lectureClient };
+  function bornes(id) {
+    return function (lire) { var x = Number(lire(id)); return [0, [120000, 300000, 1000000].filter(function (m) { return x <= m; })[0] || Math.ceil(x), 250]; };
+  }
+  window.EA_CURSEURS = { "ca-prec": bornes("ca-prec"), "ca-cours": bornes("ca-cours") };
 })();

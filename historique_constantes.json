@@ -1,0 +1,622 @@
+{
+  "schema": "ea-historique-constantes/1",
+  "ouvert_le": "2026-12-21",
+  "note": "Registre des vrais changements. « règle » : la loi ou le barème a changé. « correction » : le site s’était trompé. Les changements antérieurs à l’ouverture ne sont repris que si les deux valeurs et la date ont été lues sur la source officielle citée ; la liste n’est donc pas complète avant cette date.",
+  "valeurs_initiales": {
+    "bce_refi_2025_s1": 3.15,
+    "bce_refi_2026_s1": 2.15,
+    "majoration_points": 10,
+    "plancher_multiple_taux_legal": 3,
+    "indemnite_forfaitaire": 40,
+    "tva_seuil_ventes": 85000,
+    "tva_seuil_majore_ventes": 93500,
+    "tva_seuil_services": 37500,
+    "tva_seuil_majore_services": 41250,
+    "tva_seuils_2026_inchanges": true,
+    "fe_reception_toutes": "2026-09-01",
+    "fe_emission_ge_eti": "2026-09-01",
+    "fe_emission_pme_micro": "2027-09-01",
+    "fe_ereporting_ge_eti": "2026-09-01",
+    "fe_ereporting_pme_micro": "2027-09-01",
+    "taux_legal_part_2024_s1": 8.01,
+    "taux_legal_pro_2024_s1": 5.07,
+    "taux_legal_majoration_points": 5,
+    "taux_legal_base_jours": 365,
+    "ik_bareme_voitures": {
+      "seuils": [
+        5000,
+        20000
+      ],
+      "lignes": [
+        {
+          "libelle": "3 CV et moins",
+          "tranches": [
+            [
+              0.529,
+              0
+            ],
+            [
+              0.316,
+              1065
+            ],
+            [
+              0.37,
+              0
+            ]
+          ]
+        },
+        {
+          "libelle": "4 CV",
+          "tranches": [
+            [
+              0.606,
+              0
+            ],
+            [
+              0.34,
+              1330
+            ],
+            [
+              0.407,
+              0
+            ]
+          ]
+        },
+        {
+          "libelle": "5 CV",
+          "tranches": [
+            [
+              0.636,
+              0
+            ],
+            [
+              0.357,
+              1395
+            ],
+            [
+              0.427,
+              0
+            ]
+          ]
+        },
+        {
+          "libelle": "6 CV",
+          "tranches": [
+            [
+              0.665,
+              0
+            ],
+            [
+              0.374,
+              1457
+            ],
+            [
+              0.447,
+              0
+            ]
+          ]
+        },
+        {
+          "libelle": "7 CV et plus",
+          "tranches": [
+            [
+              0.697,
+              0
+            ],
+            [
+              0.394,
+              1515
+            ],
+            [
+              0.47,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "ik_bareme_motos": {
+      "seuils": [
+        3000,
+        6000
+      ],
+      "lignes": [
+        {
+          "libelle": "1 ou 2 CV",
+          "tranches": [
+            [
+              0.395,
+              0
+            ],
+            [
+              0.099,
+              891
+            ],
+            [
+              0.248,
+              0
+            ]
+          ]
+        },
+        {
+          "libelle": "3, 4 ou 5 CV",
+          "tranches": [
+            [
+              0.468,
+              0
+            ],
+            [
+              0.082,
+              1158
+            ],
+            [
+              0.275,
+              0
+            ]
+          ]
+        },
+        {
+          "libelle": "Plus de 5 CV",
+          "tranches": [
+            [
+              0.606,
+              0
+            ],
+            [
+              0.079,
+              1583
+            ],
+            [
+              0.343,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "ik_bareme_cyclomoteurs": {
+      "seuils": [
+        3000,
+        6000
+      ],
+      "lignes": [
+        {
+          "libelle": "Cyclomoteur",
+          "tranches": [
+            [
+              0.315,
+              0
+            ],
+            [
+              0.079,
+              711
+            ],
+            [
+              0.198,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "ik_majoration_electrique": 20,
+    "licenciement_anciennete_min_mois": 8,
+    "licenciement_diviseur_10_ans": 4,
+    "licenciement_diviseur_au_dela": 3,
+    "licenciement_seuil_annees": 10,
+    "licenciement_mois_incomplets": 12,
+    "licenciement_reference_12_mois": 12,
+    "licenciement_reference_3_mois": 3,
+    "tva_taux_normal": 20,
+    "tva_taux_intermediaire": 10,
+    "tva_taux_reduit": 5.5,
+    "tva_taux_particulier": 2.1,
+    "delai_max_jours": 60,
+    "delai_fdm_jours": 45,
+    "delai_defaut_jours": 30,
+    "delai_periodique_jours": 45,
+    "ferie_liste": 11,
+    "ferie_alsace_moselle": 2,
+    "amort_coef_3_4": 1.25,
+    "amort_coef_5_6": 1.75,
+    "amort_coef_plus_6": 2.25,
+    "is_taux_normal": 25,
+    "is_taux_reduit": 15,
+    "is_plafond_reduit": 42500,
+    "is_ca_max_reduit": 10000000,
+    "is_csb_taux": 3.3,
+    "is_csb_abattement": 763000,
+    "is_csb_ca_exoneration": 7630000,
+    "taille_micro_bilan": 450000,
+    "taille_micro_ca": 900000,
+    "taille_micro_salaries": 10,
+    "taille_petite_bilan": 7500000,
+    "taille_petite_ca": 15000000,
+    "taille_petite_salaries": 50,
+    "taille_moyenne_bilan": 25000000,
+    "taille_moyenne_ca": 50000000,
+    "taille_moyenne_salaries": 250,
+    "cac_seuil_bilan": 5000000,
+    "cac_seuil_ca": 10000000,
+    "cac_seuil_salaries": 50,
+    "pfu_taux_ps": 18.6,
+    "pfu_taux_ir": 12.8,
+    "dividendes_abattement_bareme": 40,
+    "dividendes_csg_deductible": 6.8,
+    "dividendes_tns_seuil_capital": 10,
+    "rupture_contribution_patronale": 40,
+    "rupture_delai_retractation_jours": 15,
+    "rupture_delai_homologation_jours": 15,
+    "ai_act_interdictions_date": "2025-02-02",
+    "ai_act_formation_date": "2025-02-02",
+    "ai_act_art50_date": "2026-08-02",
+    "csrd_seuil_bilan": 25000000,
+    "csrd_seuil_ca": 50000000,
+    "csrd_seuil_salaries": 250,
+    "csrd_seuil_eip_salaries": 500,
+    "csrd_omnibus_salaries": 1000,
+    "csrd_omnibus_ca": 450000000,
+    "csrd_omnibus_transposition_date": "2027-03-19",
+    "csrd_plafond_chaine_valeur_date": "2027-01-01",
+    "ai_act_haut_risque_annexe3_date": "2027-12-02",
+    "ir_tranche_1_max": 11600,
+    "ir_tranche_2_max": 29579,
+    "ir_tranche_3_max": 84577,
+    "ir_tranche_4_max": 181917,
+    "ir_abattement_10_min": 509,
+    "ir_abattement_10_max": 14555,
+    "ir_decote_seul": 897,
+    "ir_decote_couple": 1483,
+    "ir_decote_taux": 45.25,
+    "ir_plafond_demi_part": 1807,
+    "csg_crds_non_deductible": 2.9,
+    "tva_fin_rsi_date": "2027-01-01",
+    "tva_ca3_trimestriel_seuil_n1": 1000000,
+    "tva_ca3_trimestriel_seuil_n": 1100000,
+    "seuil_social_11": 11,
+    "seuil_social_20": 20,
+    "seuil_social_50": 50,
+    "seuil_social_250": 250,
+    "seuil_social_gel_annees": 5,
+    "micro_abattement_ventes": 71,
+    "micro_abattement_services": 50,
+    "micro_abattement_bnc": 34,
+    "micro_abattement_min": 305,
+    "micro_vl_ventes": 1,
+    "micro_vl_services": 1.7,
+    "micro_vl_bnc": 2.2,
+    "cession_abattement_retraite": 500000,
+    "cession_abattement_2_ans": 50,
+    "cession_abattement_8_ans": 65,
+    "cession_abattement_pme_8_ans": 85,
+    "loyer_commercial_plafond_pinel_pct": 10,
+    "loyer_commercial_revision_triennale_ans": 3,
+    "loyer_commercial_seuil_variation_l145_39": 25,
+    "statut_tns_cotisations_taux_indicatif": 45,
+    "statut_sasu_cotisations_sur_net_indicatif": 82,
+    "facture_amende_mention_manquante": 15,
+    "facture_amende_commerciale_pm": 375000,
+    "facture_nouvelles_mentions_decret_2022": 4,
+    "acre_taux_exoneration_micro_anterieur": 50,
+    "micro_cotisations_bnc": 25.6,
+    "micro_cotisations_services": 21.2,
+    "micro_cotisations_ventes": 12.3
+  },
+  "attendus": [
+    {
+      "cle": "tva_seuil_services",
+      "objet": "Franchise en base de TVA en 2027, prestations de services",
+      "a_partir_du": "2027-01-01",
+      "note": "Les seuils ont été vérifiés pour 2026 seulement, le 6 décembre 2026. Ceux de 2027 ne sont pas encore relevés ici."
+    },
+    {
+      "cle": "is_plafond_reduit",
+      "objet": "Plafond du taux réduit d’impôt sur les sociétés",
+      "a_partir_du": "2027-01-01",
+      "note": "La loi de finances pour 2027 peut le modifier. Elle n’était pas publiée lors de la vérification du 8 décembre 2026."
+    }
+  ],
+  "changements": [
+    {
+      "cle": "taux_legal_part_2024_s2",
+      "cle_avant": "taux_legal_part_2024_s1",
+      "type": "règle",
+      "objet": "Taux de l’intérêt légal, créancier particulier",
+      "ancienne_valeur": 8.01,
+      "nouvelle_valeur": 8.16,
+      "unite": "%",
+      "date_effet": "2024-07-01",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
+      "source_titre": "Service-Public, Taux de l’intérêt légal",
+      "lu_le": "2026-12-08",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "taux_legal_pro_2024_s2",
+      "cle_avant": "taux_legal_pro_2024_s1",
+      "type": "règle",
+      "objet": "Taux de l’intérêt légal, créancier professionnel",
+      "ancienne_valeur": 5.07,
+      "nouvelle_valeur": 4.92,
+      "unite": "%",
+      "date_effet": "2024-07-01",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
+      "source_titre": "Service-Public, Taux de l’intérêt légal",
+      "lu_le": "2026-12-08",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "taux_legal_part_2025_s1",
+      "cle_avant": "taux_legal_part_2024_s2",
+      "type": "règle",
+      "objet": "Taux de l’intérêt légal, créancier particulier",
+      "ancienne_valeur": 8.16,
+      "nouvelle_valeur": 7.21,
+      "unite": "%",
+      "date_effet": "2025-01-01",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
+      "source_titre": "Service-Public, Taux de l’intérêt légal",
+      "lu_le": "2026-12-08",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "taux_legal_pro_2025_s1",
+      "cle_avant": "taux_legal_pro_2024_s2",
+      "type": "règle",
+      "objet": "Taux de l’intérêt légal, créancier professionnel",
+      "ancienne_valeur": 4.92,
+      "nouvelle_valeur": 3.71,
+      "unite": "%",
+      "date_effet": "2025-01-01",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
+      "source_titre": "Service-Public, Taux de l’intérêt légal",
+      "lu_le": "2026-12-08",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "taux_legal_part_2025_s2",
+      "cle_avant": "taux_legal_part_2025_s1",
+      "type": "règle",
+      "objet": "Taux de l’intérêt légal, créancier particulier",
+      "ancienne_valeur": 7.21,
+      "nouvelle_valeur": 6.65,
+      "unite": "%",
+      "date_effet": "2025-07-01",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
+      "source_titre": "Service-Public, Taux de l’intérêt légal",
+      "lu_le": "2026-12-08",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "taux_legal_pro_2025_s2",
+      "cle_avant": "taux_legal_pro_2025_s1",
+      "type": "règle",
+      "objet": "Taux de l’intérêt légal, créancier professionnel",
+      "ancienne_valeur": 3.71,
+      "nouvelle_valeur": 2.76,
+      "unite": "%",
+      "date_effet": "2025-07-01",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
+      "source_titre": "Service-Public, Taux de l’intérêt légal",
+      "lu_le": "2026-12-08",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "taux_legal_part_2026_s1",
+      "cle_avant": "taux_legal_part_2025_s2",
+      "type": "règle",
+      "objet": "Taux de l’intérêt légal, créancier particulier",
+      "ancienne_valeur": 6.65,
+      "nouvelle_valeur": 6.67,
+      "unite": "%",
+      "date_effet": "2026-01-01",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
+      "source_titre": "Service-Public, Taux de l’intérêt légal",
+      "lu_le": "2026-12-08",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "taux_legal_pro_2026_s1",
+      "cle_avant": "taux_legal_pro_2025_s2",
+      "type": "règle",
+      "objet": "Taux de l’intérêt légal, créancier professionnel",
+      "ancienne_valeur": 2.76,
+      "nouvelle_valeur": 2.62,
+      "unite": "%",
+      "date_effet": "2026-01-01",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
+      "source_titre": "Service-Public, Taux de l’intérêt légal",
+      "lu_le": "2026-12-06",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "taux_legal_part_2026_s2",
+      "cle_avant": "taux_legal_part_2026_s1",
+      "type": "règle",
+      "objet": "Taux de l’intérêt légal, créancier particulier",
+      "ancienne_valeur": 6.67,
+      "nouvelle_valeur": 6.84,
+      "unite": "%",
+      "date_effet": "2026-07-01",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
+      "source_titre": "Service-Public, Taux de l’intérêt légal",
+      "lu_le": "2026-12-08",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "taux_legal_pro_2026_s2",
+      "cle_avant": "taux_legal_pro_2026_s1",
+      "type": "règle",
+      "objet": "Taux de l’intérêt légal, créancier professionnel",
+      "ancienne_valeur": 2.62,
+      "nouvelle_valeur": 2.75,
+      "unite": "%",
+      "date_effet": "2026-07-01",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
+      "source_titre": "Service-Public, Taux de l’intérêt légal",
+      "lu_le": "2026-12-06",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "bce_refi_2025_s2",
+      "cle_avant": "bce_refi_2025_s1",
+      "type": "règle",
+      "objet": "Taux BCE de référence du semestre (pénalités de retard)",
+      "ancienne_valeur": 3.15,
+      "nouvelle_valeur": 2.15,
+      "unite": "%",
+      "date_effet": "2025-07-01",
+      "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+      "source_titre": "BCE, Key ECB interest rates",
+      "lu_le": "2026-12-06",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "bce_refi_2026_s2",
+      "cle_avant": "bce_refi_2026_s1",
+      "type": "règle",
+      "objet": "Taux BCE de référence du semestre (pénalités de retard)",
+      "ancienne_valeur": 2.15,
+      "nouvelle_valeur": 2.4,
+      "unite": "%",
+      "date_effet": "2026-07-01",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23211",
+      "source_titre": "Entreprendre.Service-Public, Délais de paiement entre professionnels et pénalités de retard",
+      "lu_le": "2026-12-06",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "bce_refi_dernier",
+      "type": "règle",
+      "objet": "Taux de refinancement de la BCE",
+      "ancienne_valeur": 2.15,
+      "nouvelle_valeur": 2.4,
+      "unite": "%",
+      "date_effet": "2026-06-17",
+      "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+      "source_titre": "Banque centrale européenne, Key ECB interest rates",
+      "lu_le": "2026-12-21",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "bce_refi_dernier",
+      "type": "règle",
+      "objet": "Taux de refinancement de la BCE",
+      "ancienne_valeur": 2.4,
+      "nouvelle_valeur": 2.65,
+      "unite": "%",
+      "date_effet": "2026-09-16",
+      "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+      "source_titre": "Banque centrale européenne, Key ECB interest rates",
+      "lu_le": "2026-12-21",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "bce_refi_dernier",
+      "type": "règle",
+      "objet": "Taux de refinancement de la BCE",
+      "ancienne_valeur": 2.65,
+      "nouvelle_valeur": 2.9,
+      "unite": "%",
+      "date_effet": "2026-12-23",
+      "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+      "source_titre": "Banque centrale européenne, Key ECB interest rates",
+      "lu_le": "2026-12-21",
+      "consigne_le": "2026-12-21",
+      "precision": "Il servira de référence aux pénalités de retard du 1er semestre 2027 s’il est toujours en vigueur au 1er janvier 2027."
+    },
+    {
+      "cle": "acre_taux_exoneration_micro",
+      "cle_avant": "acre_taux_exoneration_micro_anterieur",
+      "type": "règle",
+      "objet": "Acre des micro-entrepreneurs, taux d’exonération",
+      "ancienne_valeur": 50,
+      "nouvelle_valeur": 25,
+      "unite": "%",
+      "date_effet": "2026-07-01",
+      "source_url": "https://entreprendre.service-public.gouv.fr/actualites/A18795",
+      "source_titre": "Entreprendre.Service-Public, Acre, changement du dispositif pour les micro-entreprises",
+      "lu_le": "2026-12-21",
+      "consigne_le": "2026-12-21",
+      "precision": "Pour une création ou une reprise à compter de cette date."
+    },
+    {
+      "cle": "smic_horaire_brut",
+      "type": "règle",
+      "objet": "Smic horaire brut",
+      "ancienne_valeur": 12.31,
+      "nouvelle_valeur": 12.51,
+      "unite": "€",
+      "date_effet": "2026-12-01",
+      "source_url": "https://entreprendre.service-public.gouv.fr/actualites/A16528",
+      "source_titre": "Entreprendre.Service-Public, Smic au 1er décembre 2026 (décret n° 2026-1082)",
+      "lu_le": "2026-12-21",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "smic_mensuel_brut",
+      "type": "règle",
+      "objet": "Smic mensuel brut, 35 heures par semaine",
+      "ancienne_valeur": 1867.02,
+      "nouvelle_valeur": 1897.35,
+      "unite": "€",
+      "date_effet": "2026-12-01",
+      "source_url": "https://entreprendre.service-public.gouv.fr/actualites/A16528",
+      "source_titre": "Entreprendre.Service-Public, Smic au 1er décembre 2026 (décret n° 2026-1082)",
+      "lu_le": "2026-12-21",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "pass_2027_annuel",
+      "type": "règle",
+      "objet": "Plafond annuel de la Sécurité sociale",
+      "ancienne_valeur": 48060,
+      "nouvelle_valeur": 48900,
+      "unite": "€",
+      "date_effet": "2027-01-01",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A15386",
+      "source_titre": "Service-Public, Plafond de la Sécurité sociale 2027 (arrêté du 18 novembre 2026)",
+      "lu_le": "2026-12-21",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "micro_plafond_ventes",
+      "type": "règle",
+      "objet": "Micro-entreprise, plafond de chiffre d’affaires des ventes",
+      "ancienne_valeur": 188700,
+      "nouvelle_valeur": 203100,
+      "unite": "€",
+      "date_effet": "2026-01-01",
+      "source_url": "https://entreprendre.service-public.gouv.fr/actualites/A18813",
+      "source_titre": "Entreprendre.Service-Public, plafonds de la micro-entreprise 2026-2028 (arrêté du 27 janvier 2026)",
+      "lu_le": "2026-12-21",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "micro_plafond_services",
+      "type": "règle",
+      "objet": "Micro-entreprise, plafond de chiffre d’affaires des services",
+      "ancienne_valeur": 77700,
+      "nouvelle_valeur": 83600,
+      "unite": "€",
+      "date_effet": "2026-01-01",
+      "source_url": "https://entreprendre.service-public.gouv.fr/actualites/A18813",
+      "source_titre": "Entreprendre.Service-Public, plafonds de la micro-entreprise 2026-2028 (arrêté du 27 janvier 2026)",
+      "lu_le": "2026-12-21",
+      "consigne_le": "2026-12-21"
+    },
+    {
+      "cle": "pfu_taux_global",
+      "type": "règle",
+      "objet": "Prélèvement forfaitaire unique sur les dividendes",
+      "ancienne_valeur": 30,
+      "nouvelle_valeur": 31.4,
+      "unite": "%",
+      "date_effet": "2026-01-01",
+      "source_url": "https://entreprendre.service-public.gouv.fr/actualites/A18796",
+      "source_titre": "Entreprendre.Service-Public, Évolution du prélèvement forfaitaire unique (PFU)",
+      "lu_le": "2026-12-21",
+      "consigne_le": "2026-12-21"
+    }
+  ]
+}

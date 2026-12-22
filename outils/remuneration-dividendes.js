@@ -26,7 +26,9 @@
       remBrute = remNetteAvantIR;
     }
 
-    var baseIrRem = centimes(remNetteAvantIR * (1 - ABATTEMENT_FRAIS_PRO));
+    // Déduction de 10 % bornée par personne, comme au simulateur d'impôt sur le revenu.
+    var fraisPro = centimes(Math.min(remNetteAvantIR, Math.max(v("ir_abattement_10_min"), Math.min(v("ir_abattement_10_max"), remNetteAvantIR * ABATTEMENT_FRAIS_PRO))));
+    var baseIrRem = centimes(remNetteAvantIR - fraisPro);
     var irRem = centimes(baseIrRem * p.tmi / 100);
     var remNetteApresIR = centimes(remNetteAvantIR - irRem);
 
@@ -66,6 +68,7 @@
       remBrute: remBrute,
       cotisRem: cotisRem,
       remNetteAvantIR: remNetteAvantIR,
+      fraisPro: fraisPro,
       irRem: irRem,
       remNetteApresIR: remNetteApresIR,
       beneficeAvantIS: beneficeAvantIS,
@@ -109,9 +112,94 @@
       capital: capital
     };
     return {
+      parametres: param,
       choix: simuler(param, p.partRemuneration),
       toutRemuneration: simuler(param, 100),
       toutDividendes: simuler(param, 0)
+    };
+  }
+
+  function entiers(x) { return EA.eurosEntiers(Math.round(x)); }
+  function part(x) { return EA.nombre(x, x % 1 ? 1 : 0) + NBSP + "%"; }
+
+  /* Net du dirigeant quand la rémunération passe de 0 à 100 % de l’enveloppe, pour les deux options fiscales. */
+  function courbe(r) {
+    var p = r.parametres, choisie = r.choix.partRemuneration;
+    if (p.benefice <= 0) { return null; }
+    var pfu = [], bareme = [], xs = [choisie], meilleur = r.toutDividendes, k;
+    for (var i = 0; i <= 40; i += 1) { xs.push(i * 2.5); }
+    xs.sort(function (a, b) { return a - b; });
+    xs.forEach(function (x) {
+      pfu.push([x, simuler(Object.assign({}, p, { optionFiscale: "pfu" }), x).netDisponible]);
+      bareme.push([x, simuler(Object.assign({}, p, { optionFiscale: "bareme" }), x).netDisponible]);
+    });
+    for (k = 1; k <= 100; k += 1) {
+      var s = simuler(p, k);
+      if (s.netDisponible > meilleur.netDisponible) { meilleur = s; }
+    }
+    return {
+      titre: "Ce qui reste selon la part de rémunération",
+      axe: "Net par an, selon la part de l’enveloppe versée en rémunération",
+      resume: "Net disponible selon la part de rémunération. Avec " + part(choisie) + " de rémunération" + NNBSP + ": " + entiers(r.choix.netDisponible) + ".",
+      x: choisie,
+      formatX: part,
+      series: [{ nom: "Dividendes au PFU", points: pfu }, { nom: "Dividendes au barème", points: bareme }],
+      /* Un maximum aux extrémités se lit sur la courbe : aucune ligne à tracer. */
+      bascule: meilleur.partRemuneration > 0 && meilleur.partRemuneration < 100 ? {
+        x: meilleur.partRemuneration,
+        texte: "Avec l’option choisie, le net le plus élevé est à " + part(meilleur.partRemuneration) + " de rémunération, soit " + entiers(meilleur.netDisponible) + "."
+      } : null,
+      champ: "partRemuneration",
+      versChamp: function (x) { return Math.round(x); }
+    };
+  }
+
+  function origines(r) {
+    var p = r.parametres, c = r.choix, l = [];
+    var indicatif = "Hypothèse" + NNBSP + ": taux moyen, un ordre de grandeur et non un taux officiel";
+    l.push({ libelle: "Coût de la rémunération", calcul: EA.euros(p.benefice) + " × " + part(c.partRemuneration) + " = " + EA.euros(c.coutRemuneration), hypothese: "Enveloppe et répartition saisies" });
+    if (c.coutRemuneration > 0) {
+      l.push(p.statut === "sasu"
+        ? { libelle: "Rémunération nette avant impôt", calcul: EA.euros(c.coutRemuneration) + " ÷ " + EA.nombre(1 + TAUX_PATRONAL_SASU, 2) + " = " + EA.euros(c.remBrute) + " brut, moins " + part(Math.round(TAUX_SALARIAL_SASU * 100)) + " = " + EA.euros(c.remNetteAvantIR), hypothese: indicatif }
+        : { libelle: "Rémunération nette avant impôt", calcul: EA.euros(c.coutRemuneration) + " ÷ " + EA.nombre(1 + TAUX_TNS_EURL, 2) + " = " + EA.euros(c.remNetteAvantIR), hypothese: indicatif });
+      l.push({ libelle: "Impôt sur la rémunération", calcul: EA.euros(c.remNetteAvantIR) + " − " + EA.euros(c.fraisPro) + " de frais (" + (c.fraisPro === v("ir_abattement_10_max") ? "plafond de l’abattement de 10" + NBSP + "%" : c.fraisPro === Math.min(c.remNetteAvantIR, v("ir_abattement_10_min")) ? "minimum de l’abattement de 10" + NBSP + "%" : part(Math.round(ABATTEMENT_FRAIS_PRO * 100))) + "), × " + part(p.tmi) + " = " + EA.euros(c.irRem), hypothese: "Hypothèse" + NNBSP + ": tranche choisie appliquée à toute la rémunération" });
+    }
+    if (c.base15 > 0) { l.push({ libelle: "Impôt sur les sociétés au taux réduit", calcul: EA.euros(c.base15) + " × " + EA.pct(v("is_taux_reduit")) + " = " + EA.euros(c.is15), cle: "is_plafond_reduit" }); }
+    if (c.base25 > 0) { l.push({ libelle: "Impôt sur les sociétés au taux normal", calcul: EA.euros(c.base25) + " × " + EA.pct(v("is_taux_normal")) + " = " + EA.euros(c.is25), cle: "is_taux_normal" }); }
+    if (c.dividendesBruts > 0) {
+      l.push({ libelle: "Dividendes versés", calcul: EA.euros(c.beneficeAvantIS) + " − " + EA.euros(c.is) + " = " + EA.euros(c.dividendesBruts) });
+      if (c.divPS > 0) { l.push({ libelle: "Prélèvements sociaux sur les dividendes", calcul: EA.euros(c.divPS) + " × " + EA.pct(v("pfu_taux_ps")) + " = " + EA.euros(c.psDiv), cle: "pfu_taux_ps" }); }
+      if (c.divTNS > 0) {
+        l.push({ libelle: "Dividendes au-delà du seuil de " + part(v("dividendes_tns_seuil_capital")), calcul: EA.euros(c.dividendesBruts) + " − " + EA.euros(c.divPS) + " = " + EA.euros(c.divTNS), cle: "dividendes_tns_seuil_capital" });
+        l.push({ libelle: "Cotisations sur cette part", calcul: EA.euros(c.divTNS) + " × " + part(Math.round(TAUX_TNS_EURL * 100)) + " = " + EA.euros(c.cotisTnsDiv), hypothese: indicatif });
+      }
+      l.push(p.optionFiscale === "pfu"
+        ? { libelle: "Impôt sur les dividendes au PFU", calcul: EA.euros(c.dividendesBruts) + " × " + EA.pct(v("pfu_taux_ir")) + " = " + EA.euros(c.irDiv), cle: "pfu_taux_ir" }
+        : { libelle: "Impôt sur les dividendes au barème", calcul: "Après abattement de " + part(v("dividendes_abattement_bareme")) + " et CSG déductible, × " + part(p.tmi) + " = " + EA.euros(c.irDiv), cle: "dividendes_abattement_bareme" });
+    }
+    l.push({ libelle: "Net disponible", calcul: EA.euros(c.remNetteApresIR) + " de rémunération + " + EA.euros(c.divNetApresIR) + " de dividendes = " + EA.euros(c.netDisponible) });
+    return l;
+  }
+
+  /* Explication à remettre au client, le dirigeant : phrases fixes, montants du calcul arrondis à l’euro. */
+  function lectureClient(r) {
+    var p = r.parametres, c = r.choix, sasu = p.statut === "sasu";
+    var phrases = ["Votre société peut consacrer " + entiers(p.benefice) + " à votre rémunération et à vos dividendes. " +
+      (c.partRemuneration === 100 ? "Ici, tout part en rémunération." : (c.partRemuneration === 0 ? "Ici, tout part en dividendes, une fois l’impôt de la société payé."
+        : "Ici, " + part(c.partRemuneration) + " partent en rémunération. Le reste est versé en dividendes, une fois l’impôt de la société payé.")),
+    "Cotisations et impôts en prennent environ " + entiers(c.totalPrelevements) + ". Il vous reste environ " + entiers(c.netDisponible) + "."];
+    phrases.push("Avec la même somme, tout en rémunération vous laisserait environ " + entiers(r.toutRemuneration.netDisponible) + ", et tout en dividendes environ " + entiers(r.toutDividendes.netDisponible) + ".");
+    phrases.push(sasu ? "Le montant net ne dit pas tout" + NNBSP + ": vos dividendes ne vous donnent ni trimestre de retraite ni indemnités en cas d’arrêt de travail."
+      : (c.divTNS > 0 ? "Une partie de vos dividendes, " + entiers(c.divTNS) + ", supporte des cotisations sociales, car elle dépasse " + part(v("dividendes_tns_seuil_capital")) + " de votre capital et des sommes laissées en compte courant."
+        : "Vos dividendes supporteraient des cotisations sociales s’ils dépassaient " + part(v("dividendes_tns_seuil_capital")) + " de votre capital et des sommes laissées en compte courant."));
+    var verifier = ["Votre impôt réel" + NNBSP + ": le calcul applique " + part(p.tmi) + " à toute la rémunération, alors que l’impôt augmente par paliers et dépend de votre foyer.",
+      "Vos cotisations réelles, estimées ici avec un taux moyen."];
+    verifier.push(sasu && c.partRemuneration === 0 ? "Votre protection sociale sans rémunération, et la cotisation maladie qui peut alors vous être demandée." : "Votre protection sociale" + NNBSP + ": retraite, arrêt de travail, prévoyance.");
+    if (c.base15 > 0) { verifier.push("Le droit de votre société au taux réduit d’impôt de " + part(v("is_taux_reduit")) + ", retenu dans ce calcul."); }
+    return {
+      titre: "Avec cette répartition, il vous resterait environ " + entiers(c.netDisponible) + ".",
+      paragraphes: phrases, verifier: verifier,
+      reserve: "Estimation indicative, avec des taux de cotisations moyens. Elle ne remplace pas l’étude de votre dossier."
     };
   }
 
@@ -123,40 +211,44 @@
       var c = r.choix, sRem = r.toutRemuneration, sDiv = r.toutDividendes;
       var libStatut = p.statut === "sasu" ? "SASU (assimilé salarié)" : "EURL (gérant majoritaire TNS)";
       var libOpt = p.optionFiscale === "pfu" ? "PFU à " + EA.pct(v("pfu_taux_global")) : "barème progressif (TMI " + p.tmi + NBSP + "%)";
-      var ligne = function (libelle, a, b, d, gras) {
-        return EA.el("tr", null,
-          EA.el("th", { scope: "row" }, gras ? EA.el("strong", null, libelle) : libelle),
-          EA.el("td", { "class": "nombre" }, gras ? EA.el("strong", null, a) : a),
-          EA.el("td", { "class": "nombre" }, gras ? EA.el("strong", null, b) : b),
-          EA.el("td", { "class": "nombre" }, gras ? EA.el("strong", null, d) : d)
+      var tableau = function (titre, colonnes, scenarios) {
+        var ligne = function (libelle, champ, format, gras) {
+          return EA.el("tr", null,
+            EA.el("th", { scope: "row" }, gras ? EA.el("strong", null, libelle) : libelle),
+            scenarios.map(function (s) {
+              var t = format(s[champ]);
+              return EA.el("td", { "class": "nombre" }, gras ? EA.el("strong", null, t) : t);
+            })
+          );
+        };
+        return EA.el("table", null,
+          EA.el("caption", null, titre),
+          EA.el("thead", null, EA.el("tr", null,
+            EA.el("th", { scope: "col" }, "Poste"),
+            colonnes.map(function (t) { return EA.el("th", { scope: "col", "class": "nombre" }, t); })
+          )),
+          EA.el("tbody", null, [
+            ligne("Cotisations sur la rémunération (indicatif)", "cotisRem", EA.euros),
+            ligne("Rémunération nette avant impôt", "remNetteAvantIR", EA.euros),
+            ligne("Impôt sur la rémunération, estimé", "irRem", EA.euros),
+            ligne("Impôt sur les sociétés", "is", EA.euros),
+            ligne("Dividendes bruts", "dividendesBruts", EA.euros),
+            ligne("Prélèvements sur dividendes", "prelevementsDiv", EA.euros),
+            ligne("Net disponible", "netDisponible", EA.euros, true),
+            ligne("Taux de prélèvement global", "tauxPrelevementGlobal", EA.pct)
+          ])
         );
       };
-      noeuds.push(EA.el("p", { "class": "grand" }, EA.euros(c.netDisponible)));
+      noeuds.push(EA.el("p", { "class": "grand" }, "Environ " + entiers(c.netDisponible) + " nets d’impôt sur " + entiers(p.benefice)));
       noeuds.push(EA.el("p", null,
-        "de net disponible estimé pour le dirigeant (" + libStatut + ", " + libOpt + "), soit un taux de prélèvement global de ",
+        "Net disponible estimé pour le dirigeant (" + libStatut + ", " + libOpt + "), soit un taux de prélèvement global de ",
         EA.el("strong", null, EA.pct(c.tauxPrelevementGlobal)),
         " sur " + EA.euros(p.benefice) + "."
       ));
 
-      noeuds.push(EA.el("table", null,
-        EA.el("caption", null, "Tableau comparatif des scénarios"),
-        EA.el("thead", null, EA.el("tr", null,
-          EA.el("th", { scope: "col" }, "Poste"),
-          EA.el("th", { scope: "col", "class": "nombre" }, "100" + NBSP + "% rémunération"),
-          EA.el("th", { scope: "col", "class": "nombre" }, "Votre répartition (" + EA.nombre(c.partRemuneration, 0) + NBSP + "% / " + EA.nombre(100 - c.partRemuneration, 0) + NBSP + "%)"),
-          EA.el("th", { scope: "col", "class": "nombre" }, "100" + NBSP + "% dividendes")
-        )),
-        EA.el("tbody", null, [
-          ligne("Cotisations sociales rémunération (indicatif)", EA.euros(sRem.cotisRem), EA.euros(c.cotisRem), EA.euros(sDiv.cotisRem), false),
-          ligne("Rémunération nette avant IR", EA.euros(sRem.remNetteAvantIR), EA.euros(c.remNetteAvantIR), EA.euros(sDiv.remNetteAvantIR), false),
-          ligne("Impôt sur les sociétés (15" + NBSP + "% / 25" + NBSP + "%)", EA.euros(sRem.is), EA.euros(c.is), EA.euros(sDiv.is), false),
-          ligne("Dividendes bruts distribués", EA.euros(sRem.dividendesBruts), EA.euros(c.dividendesBruts), EA.euros(sDiv.dividendesBruts), false),
-          ligne("Prélèvements sur dividendes (PS, TNS, IR)", EA.euros(sRem.prelevementsDiv), EA.euros(c.prelevementsDiv), EA.euros(sDiv.prelevementsDiv), false),
-          ligne("Impôt sur le revenu estimé (rémunération)", EA.euros(sRem.irRem), EA.euros(c.irRem), EA.euros(sDiv.irRem), false),
-          ligne("Net disponible dirigeant", EA.euros(sRem.netDisponible), EA.euros(c.netDisponible), EA.euros(sDiv.netDisponible), true),
-          ligne("Taux de prélèvement global", EA.pct(sRem.tauxPrelevementGlobal), EA.pct(c.tauxPrelevementGlobal), EA.pct(sDiv.tauxPrelevementGlobal), false)
-        ])
-      ));
+      /* Deux tableaux de deux et trois colonnes : tout se lit sur un téléphone sans défiler. */
+      noeuds.push(tableau("Votre répartition" + NNBSP + ": " + part(c.partRemuneration) + " de rémunération", ["Montant"], [c]));
+      noeuds.push(tableau("Les deux extrêmes", ["Tout en rémunération", "Tout en dividendes"], [sRem, sDiv]));
 
       if (p.statut === "eurl" && c.divTNS > 0) {
         noeuds.push(EA.el("p", { "class": "alerte" }, "En EURL, " + EA.euros(c.divTNS) + " de dividendes dépassent 10" + NBSP + "% de votre capital et compte courant" + NNBSP + ": cette fraction supporte les cotisations sociales TNS (estimées à " + EA.euros(c.cotisTnsDiv) + ") au lieu des " + EA.pct(v("pfu_taux_ps")) + " de prélèvements sociaux."));
@@ -167,6 +259,9 @@
       noeuds.push(EA.el("p", { "class": "aide" }, "Estimation indicative à tranche marginale constante (" + p.tmi + NBSP + "%), hors quotient familial, progressivité du barème et autres revenus du foyer."));
     }
     EA.remplacer(zone, noeuds);
+    if (!r.erreur && window.EA_LECTURE && window.EA_LECTURE.presenter) {
+      window.EA_LECTURE.presenter(zone, { courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
+    }
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();
@@ -174,8 +269,11 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     var f = document.getElementById("formulaire");
+    if (!f) { return; }   // moteur chargé seul par l’accueil
     function basculeCapital() {
-      document.getElementById("champ-capital").hidden = f.statut.value !== "eurl";
+      var eurl = f.statut.value === "eurl";
+      document.getElementById("champ-capital").hidden = !eurl;
+      f.capital.required = eurl;   // vidé, il donnerait un seuil de 10 % nul
     }
     Array.prototype.forEach.call(f.statut, function (el) { el.addEventListener("change", basculeCapital); });
     basculeCapital();
@@ -194,5 +292,9 @@
     });
   });
 
-  window.EA_REM_DIV = { calculer: calculer };
+  window.EA_REM_DIV = { calculer: calculer, courbe: courbe, origines: origines, lectureClient: lectureClient };
+  window.EA_CURSEURS = {
+    benefice: function (lire) { return [0, Math.max(300000, Math.ceil(Number(lire("benefice")) / 100000) * 100000 || 0), 1000]; },
+    partRemuneration: function () { return [0, 100, 1]; }
+  };
 })();

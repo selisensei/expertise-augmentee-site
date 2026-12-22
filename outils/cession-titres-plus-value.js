@@ -126,9 +126,13 @@
     var pmeMoins10Ans = Boolean(p.pmeMoins10Ans);
     var departRetraite = Boolean(p.departRetraite);
     var couple = p.situation === "couple";
+    /* Saisie reprise telle quelle : la courbe et les explications relancent le calcul avec les mêmes données. */
+    var saisie = { prixCession: p.prixCession, prixAcquisition: p.prixAcquisition, frais: p.frais, avant2018: avant2018, dureeDetention: p.dureeDetention,
+      pmeMoins10Ans: pmeMoins10Ans, departRetraite: departRetraite, autresRevenus: p.autresRevenus, situation: p.situation, parts: parts };
 
     if (pvBrute <= 0) {
       return {
+        saisie: saisie,
         estMoinsValue: true,
         pvBrute: pvBrute,
         moinsValue: Math.abs(pvBrute),
@@ -198,6 +202,7 @@
     var alerteCehr = (p.autresRevenus + pvBrute) > seuilCehr;
 
     return {
+      saisie: saisie,
       estMoinsValue: false,
       pvBrute: pvBrute,
       tauxPfuGlobal: tauxPfuGlobal,
@@ -218,7 +223,10 @@
       bareme: {
         abattement: abattementBareme,
         typeAbattement: typeAbattement,
+        tauxAbattement: abattementBareme > 0 && retenu.type.indexOf("retraite") < 0 ? tauxProp : 0,
         csgDeductible: csgDeductible,
+        irAvecCession: irAvecCession,
+        irHorsCession: irHorsCession,
         baseIr: baseIrBareme,
         ir: irBareme,
         ps: ps,
@@ -231,6 +239,101 @@
       seuilCehr: seuilCehr,
       alerteCehr: alerteCehr
     };
+  }
+
+  function entiers(x) { return EA.eurosEntiers(Math.round(x)); }
+
+  /* Impôt total des deux options quand les autres revenus du foyer varient : eux seuls déplacent le barème. */
+  function courbe(r) {
+    if (r.estMoinsValue) { return null; }
+    var x0 = r.saisie.autresRevenus, max = Math.max(250000, Math.ceil(x0 * 1.25 / 50000) * 50000), xs = [x0];
+    function a(x) { return calculer(Object.assign({}, r.saisie, { autresRevenus: x })); }
+    for (var i = 0; i <= 40; i += 1) { xs.push(max * i / 40); }
+    xs.sort(function (m, n) { return m - n; });
+    var pfu = [], bareme = [], croisements = [];
+    xs.forEach(function (x, k) {
+      var s = a(x);
+      pfu.push([x, s.pfu.totalImpot]);
+      bareme.push([x, s.bareme.totalImpot]);
+      if (k && (bareme[k - 1][1] < pfu[k - 1][1]) !== (bareme[k][1] < pfu[k][1])) { croisements.push([xs[k - 1], x]); }
+    });
+    var bascule = null;
+    /* Un seul croisement, du barème vers le PFU : sinon, aucune phrase simple ne serait juste. */
+    if (croisements.length === 1 && bareme[0][1] < pfu[0][1]) {
+      var bas = croisements[0][0], haut = croisements[0][1];
+      for (var j = 0; j < 30; j += 1) {
+        var mid = (bas + haut) / 2, sm = a(mid);
+        if (sm.bareme.totalImpot < sm.pfu.totalImpot) { bas = mid; } else { haut = mid; }
+      }
+      bascule = { x: haut, texte: "Le PFU devient moins cher à partir d’environ " + entiers(Math.round(haut / 100) * 100) + " d’autres revenus imposables." };
+    }
+    return {
+      titre: "Ce que coûte la vente selon vos autres revenus",
+      axe: "Impôt et prélèvements sociaux, selon le revenu imposable hors cession",
+      resume: "Coût fiscal selon les autres revenus. Avec " + entiers(x0) + NNBSP + ": " + entiers(r.pfu.totalImpot) + " au PFU, " + entiers(r.bareme.totalImpot) + " au barème.",
+      x: x0,
+      series: [{ nom: "PFU", points: pfu }, { nom: "Barème", points: bareme }],
+      bascule: bascule,
+      champ: "autres_revenus",
+      versChamp: function (x) { return Math.round(x / 1000) * 1000; }
+    };
+  }
+
+  function origines(r) {
+    var s = r.saisie, foyer = EA.nombre(s.parts, s.parts % 1 ? 1 : 0) + (s.parts >= 2 ? " parts" : " part");
+    var lignes = [{ libelle: r.estMoinsValue ? "Résultat de la vente" : "Plus-value", calcul: EA.euros(s.prixCession) + " − " + EA.euros(s.prixAcquisition) + " − " + EA.euros(s.frais) + " = " + EA.euros(r.pvBrute), hypothese: "Prix et frais saisis" }];
+    if (r.estMoinsValue) { return lignes; }
+    lignes.push({ libelle: "Prélèvements sociaux, dans les deux options", calcul: EA.euros(r.pvBrute) + " × " + EA.pct(r.tauxPs) + " = " + EA.euros(r.pfu.ps), cle: "pfu_taux_ps" });
+    if (r.pfu.abattement > 0) {
+      lignes.push({ libelle: "Abattement de départ à la retraite au PFU", calcul: EA.euros(r.pfu.abattement) + ", dans la limite de " + EA.eurosEntiers(r.plafondRetraite), cle: "cession_abattement_retraite" });
+    }
+    lignes.push({ libelle: "Impôt au PFU", calcul: EA.euros(r.pfu.baseIr) + " × " + EA.pct(r.tauxPfuIr) + " = " + EA.euros(r.pfu.ir), cle: "pfu_taux_ir" });
+    if (r.bareme.abattement > 0) {
+      var t = r.bareme.tauxAbattement;
+      lignes.push({ libelle: "Abattement au barème", calcul: t ? EA.euros(r.pvBrute) + " × " + EA.pct(t) + " = " + EA.euros(r.bareme.abattement) : EA.euros(r.bareme.abattement) + ", départ à la retraite",
+        cle: !t ? "cession_abattement_retraite" : (t === val("cession_abattement_pme_8_ans", 85) ? "cession_abattement_pme_8_ans" : (t === val("cession_abattement_8_ans", 65) ? "cession_abattement_8_ans" : "cession_abattement_2_ans")) });
+    }
+    lignes.push({ libelle: "CSG déductible au barème", calcul: EA.euros(r.bareme.csgDeductible) + " au taux de " + EA.pct(r.tauxCsgDed), cle: "dividendes_csg_deductible" });
+    lignes.push({ libelle: "Impôt au barème dû à la vente", calcul: EA.euros(r.bareme.irAvecCession) + " avec la vente − " + EA.euros(r.bareme.irHorsCession) + " sans elle = " + EA.euros(r.bareme.ir) + " (" + foyer + ", décote comprise)", cle: "ir_tranche_2_max" });
+    lignes.push({ libelle: "Total au PFU", calcul: EA.euros(r.pfu.ir) + " + " + EA.euros(r.pfu.ps) + " = " + EA.euros(r.pfu.totalImpot) });
+    lignes.push({ libelle: "Total au barème", calcul: EA.euros(r.bareme.ir) + " + " + EA.euros(r.bareme.ps) + " = " + EA.euros(r.bareme.totalImpot) });
+    return lignes;
+  }
+
+  /* Explication à remettre au client, le vendeur : phrases fixes, montants du calcul arrondis à l’euro. */
+  function lectureClient(r) {
+    var s = r.saisie, reserve = "Estimation indicative d’après les règles de 2026. Elle ne remplace pas l’étude de votre dossier.";
+    if (r.estMoinsValue) {
+      return {
+        titre: r.moinsValue ? "Cette vente vous fait perdre " + entiers(r.moinsValue) + ", sans impôt à payer." : "Cette vente ne produit ni gain ni perte.",
+        paragraphes: ["Vous vendez vos titres " + entiers(s.prixCession) + ". Ils vous ont coûté " + entiers(s.prixAcquisition) + ", plus " + entiers(s.frais) + " de frais.",
+          r.moinsValue ? "La perte n’est pas perdue pour l’impôt" + NNBSP + ": elle peut réduire vos gains de même nature de l’année, puis ceux des 10 années suivantes." : "Sans gain, il n’y a ni impôt ni prélèvements sociaux à payer."],
+        verifier: ["Le prix d’achat et les frais, avec leurs justificatifs."].concat(r.moinsValue ? ["La déclaration de cette perte, pour pouvoir l’utiliser plus tard."] : []),
+        reserve: reserve
+      };
+    }
+    var egal = Math.round(r.economie) === 0, bareme = r.optionOptimale === "bareme", choix = bareme ? r.bareme : r.pfu;
+    var phrases = ["Vous vendez vos titres " + entiers(s.prixCession) + ". Après le prix d’achat et les frais, votre gain est de " + entiers(r.pvBrute) + "."];
+    phrases.push("Vous avez le choix entre deux calculs. L’impôt forfaitaire coûterait environ " + entiers(r.pfu.totalImpot) + ", prélèvements sociaux compris. Le barème, celui qui s’applique à vos autres revenus, coûterait environ " + entiers(r.bareme.totalImpot) + ".");
+    phrases.push(egal ? "Les deux vous laissent la même somme, environ " + entiers(choix.netApresImpot) + " de gain après impôt."
+      : (bareme ? "Le barème" : "L’impôt forfaitaire") + " vous laisse donc environ " + entiers(choix.netApresImpot) + " de gain après impôt, soit " + entiers(r.economie) + " de plus.");
+    var c = courbe(r);
+    if (c.bascule) { phrases.push("La réponse dépend de vos autres revenus" + NNBSP + ": au-delà d’environ " + entiers(Math.round(c.bascule.x / 100) * 100) + " imposables dans l’année, l’impôt forfaitaire deviendrait moins cher."); }
+    var verifier = ["Vos dividendes, intérêts et autres ventes de titres de l’année" + NNBSP + ": choisir le barème s’applique à tous à la fois."];
+    if (s.departRetraite) { verifier.push("Les conditions de l’abattement de départ à la retraite, à réunir toutes."); }
+    if (r.bareme.tauxAbattement) { verifier.push("La date d’achat des titres" + NNBSP + ": la réduction pour durée de détention est réservée à ceux acquis avant 2018."); }
+    if (r.alerteCehr) { verifier.push("La contribution sur les hauts revenus, qui peut s’ajouter au-delà de " + EA.eurosEntiers(r.seuilCehr) + " de revenus et n’est pas comptée ici."); }
+    if (verifier.length < 4) { verifier.push("Le prix d’achat et les frais, avec leurs justificatifs."); }
+    return {
+      titre: egal ? "Les deux façons d’imposer votre gain se valent." : (bareme ? "Le barème de l’impôt" : "L’impôt forfaitaire") + " vous coûte moins cher pour cette vente.",
+      paragraphes: phrases, verifier: verifier, reserve: reserve
+    };
+  }
+
+  function presenter(zone, r) {
+    if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
+      window.EA_LECTURE.presenter(zone, { courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
+    }
   }
 
   function rendre(r) {
@@ -248,7 +351,7 @@
     if (r.estMoinsValue) {
       zone.appendChild(el("p", {
         className: "grand",
-        textContent: "Moins-value de " + EA.euros(r.moinsValue) + " (0,00" + NBSP + "€ d’impôt)"
+        textContent: r.moinsValue ? "Moins-value de " + EA.euros(r.moinsValue) + NNBSP + ": aucun impôt à payer" : "Ni gain ni perte" + NNBSP + ": aucun impôt à payer"
       }));
       zone.appendChild(el("p", {
         textContent: "Aucune imposition n’est due sur cette opération. En application de l’article 150-0 D, 11 du CGI, la moins-value mobilière est imputable sur les plus-values de même nature de l’année et reportable pendant 10 ans."
@@ -272,18 +375,19 @@
           ])
         ])
       ]));
+      presenter(zone, r);
       res.hidden = false;
       res.focus();
       return;
     }
 
     var titre;
-    if (r.optionOptimale === "bareme") {
-      titre = "Option Barème progressif recommandée" + NNBSP + ": " + EA.euros(r.economie) + " d’économie";
-    } else if (r.optionOptimale === "pfu") {
-      titre = "Option PFU (" + EA.pct(r.tauxPfuGlobal) + ") recommandée" + NNBSP + ": " + EA.euros(r.economie) + " d’économie";
+    if (Math.round(r.economie) === 0) {
+      titre = "Le PFU et le barème coûtent la même somme";
+    } else if (r.optionOptimale === "bareme") {
+      titre = "Le barème coûte " + entiers(r.economie) + " de moins que le PFU";
     } else {
-      titre = "Équivalence exacte entre PFU et barème progressif";
+      titre = "Le PFU coûte " + entiers(r.economie) + " de moins que le barème";
     }
     zone.appendChild(el("p", { className: "grand", textContent: titre }));
 
@@ -356,13 +460,13 @@
     ]);
 
     var table = el("table", null, [
-      el("caption", { textContent: "Comparaison fiscale de la cession de titres : PFU vs Barème progressif 2026" }),
+      el("caption", { textContent: "Détail des deux options, barème 2026" }),
       el("thead", null, [
         el("tr", null, [
           el("th", { scope: "col", textContent: "Poste" }),
-          el("th", { scope: "col", className: "nombre", textContent: "PFU (" + EA.pct(r.tauxPfuGlobal) + ")" }),
-          el("th", { scope: "col", className: "nombre", textContent: "Barème progressif 2026" }),
-          el("th", { scope: "col", className: "nombre", textContent: "Écart (Barème − PFU)" })
+          el("th", { scope: "col", className: "nombre", textContent: "PFU" }),
+          el("th", { scope: "col", className: "nombre", textContent: "Barème" }),
+          el("th", { scope: "col", className: "nombre", textContent: "Écart" })
         ])
       ]),
       tbody
@@ -375,6 +479,7 @@
         NBSP + "%) est déduite du revenu global de l’année de son paiement (N+1) ; son effet fiscal est ici intégré pour comparer les deux options à périmètre équivalent."
     }));
 
+    presenter(zone, r);
     res.hidden = false;
     res.focus();
   }
@@ -399,7 +504,11 @@
     });
   });
 
-  var api = { calculer: calculer };
+  var api = { calculer: calculer, courbe: courbe, origines: origines, lectureClient: lectureClient };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   window.EA_CESSION_TITRES = api;
+  window.EA_CURSEURS = {
+    prix_cession: function (lire) { return [0, Math.max(1000000, Math.ceil(Number(lire("prix_cession")) / 500000) * 500000 || 0), 5000]; },
+    autres_revenus: function () { return [0, 250000, 1000]; }
+  };
 })();

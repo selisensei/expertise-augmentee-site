@@ -34,7 +34,7 @@
         vnc = centimes(vnc - dot);
         lignes.push({ annee: annee + i - 1, dotation: dot, vnc: vnc, lineaire: bascule || restantes === 1 });
       }
-      return { mode: "degressif", coefficient: coef, taux: centimes(taux * 10000) / 100, lignes: lignes };
+      return { mode: "degressif", coefficient: coef, taux: centimes(taux * 10000) / 100, lignes: lignes, mois: 13 - d.m, saisie: p };
     }
     if (p.mode !== "lineaire") { return { erreur: "Choisissez le mode d’amortissement." }; }
     var jours = (12 - d.m) * 30 + (30 - Math.min(d.j, 30) + 1);
@@ -45,7 +45,78 @@
       vnc = centimes(vnc - dot);
       lignes.push({ annee: annee + i, dotation: dot, vnc: vnc });
     }
-    return { mode: "lineaire", taux: centimes(10000 / p.duree) / 100, prorataJours: jours, lignes: lignes };
+    return { mode: "lineaire", taux: centimes(10000 / p.duree) / 100, prorataJours: jours, lignes: lignes, saisie: p };
+  }
+
+  function ans(n) { return n + (n > 1 ? " ans" : " an"); }
+
+  /* Même bien dans l’autre mode, s’il est possible : sert à comparer la première dotation. */
+  function autreMode(r) {
+    var p = r.saisie, autre = calculer({ valeur: p.valeur, duree: p.duree, debut: p.debut, mode: r.mode === "lineaire" ? "degressif" : "lineaire" });
+    return autre.erreur ? null : autre;
+  }
+
+  function reponse(r) {
+    var l = r.lignes, premiere = EA.euros(l[0].dotation), fin = l[l.length - 1].annee;
+    if (l.length === 1) { return premiere + " amortis en " + l[0].annee + ", en une seule fois"; }
+    if (r.mode === "degressif") { return premiere + " amortis en " + l[0].annee + ", plan dégressif jusqu’en " + fin; }
+    if (l.length === 2) { return premiere + " amortis en " + l[0].annee + ", puis " + EA.euros(l[1].dotation) + " en " + fin; }
+    return l[0].dotation === l[1].dotation ? premiere + " amortis par an, de " + l[0].annee + " à " + fin
+      : premiere + " amortis en " + l[0].annee + ", puis " + EA.euros(l[1].dotation) + " par an";
+  }
+
+  function cleCoefficient(duree) { return duree <= 4 ? "amort_coef_3_4" : (duree <= 6 ? "amort_coef_5_6" : "amort_coef_plus_6"); }
+
+  function origines(r) {
+    var p = r.saisie, l = r.lignes, valeur = EA.euros(p.valeur), derniere = l[l.length - 1];
+    var duree = "Durée d’utilisation saisie\u202f: " + ans(p.duree);
+    if (r.mode === "lineaire") {
+      return [
+        { libelle: "Dotation d’une année entière", calcul: valeur + " ÷ " + ans(p.duree) + " = " + EA.euros(centimes(p.valeur / p.duree)), hypothese: duree },
+        { libelle: "Dotation de " + l[0].annee, calcul: valeur + " ÷ " + ans(p.duree) + " × " + r.prorataJours + " ÷ 360 = " + EA.euros(l[0].dotation),
+          hypothese: "Mois de 30 jours et année de 360 jours, à partir du " + EA.dateTexte(p.debut) },
+        { libelle: "Dotation de " + derniere.annee, calcul: EA.euros(derniere.dotation), hypothese: "La dernière dotation solde le plan" }
+      ];
+    }
+    var lignes = [
+      { libelle: "Taux dégressif", calcul: "Coefficient " + EA.nombre(r.coefficient, 2) + " ÷ " + ans(p.duree) + " = " + EA.pct(r.taux), cle: cleCoefficient(p.duree) },
+      { libelle: "Dotation de " + l[0].annee, calcul: valeur + " × " + EA.nombre(r.coefficient, 2) + " ÷ " + p.duree + " × " + r.mois + " ÷ 12 = " + EA.euros(l[0].dotation),
+        hypothese: "Mois comptés à partir du premier jour du mois d’acquisition" }
+    ];
+    for (var i = 1; i < l.length; i += 1) {
+      if (l[i].lineaire) {
+        lignes.push({ libelle: "Passage au linéaire en " + l[i].annee, calcul: EA.euros(l[i - 1].vnc) + " ÷ " + ans(l.length - i) + " = " + EA.euros(l[i].dotation),
+          hypothese: "Appliqué dès que ce montant atteint l’annuité dégressive" });
+        break;
+      }
+    }
+    return lignes;
+  }
+
+  /* Explication à remettre au client : montants exacts du plan. */
+  function lectureClient(r) {
+    var p = r.saisie, l = r.lignes, autre = autreMode(r), phrases = [], fin = l[l.length - 1].annee;
+    var lineaire = r.mode === "lineaire";
+    phrases.push("Le coût du bien, " + EA.euros(p.valeur) + ", est réparti sur " + ans(p.duree) + " d’utilisation" + (l.length > 1 ? ", de " + l[0].annee + " à " + fin : "") + ".");
+    if (lineaire && l.length > 1 && l[0].dotation !== l[1].dotation) {
+      phrases.push("En " + l[0].annee + ", la part est de " + EA.euros(l[0].dotation) + ", car le bien n’est utilisé qu’à partir du " + EA.dateTexte(p.debut) +
+        (l.length > 2 ? ". Ensuite, elle est de " + EA.euros(l[1].dotation) + " par an, et la dernière année solde le plan." : ". Le solde, " + EA.euros(l[1].dotation) + ", passe en " + fin + "."));
+    } else if (lineaire) {
+      phrases.push(l.length > 1 ? "La part est de " + EA.euros(l[0].dotation) + " par an" + (l[l.length - 1].dotation === l[0].dotation ? "." : ", et la dernière année solde le plan.") : "Tout le coût est compté en " + l[0].annee + ".");
+    } else {
+      phrases.push("En " + l[0].annee + ", la part est de " + EA.euros(l[0].dotation) + ". Elle est de " + EA.euros(l[1].dotation) + " en " + l[1].annee + ". Les années suivantes, elle ne remonte pas.");
+    }
+    var plusLong = calculer({ valeur: p.valeur, duree: p.duree + 1, debut: p.debut, mode: p.mode });
+    if (!plusLong.erreur) { phrases.push("Sur " + ans(p.duree + 1) + " au lieu de " + ans(p.duree) + ", la part de " + l[0].annee + " serait de " + EA.euros(plusLong.lignes[0].dotation) + "."); }
+    if (autre) {
+      phrases.push((lineaire ? "Si le bien a droit au mode dégressif, " : "En mode linéaire, avec des parts égales, ") + "la part de " + l[0].annee + " serait de " + EA.euros(autre.lignes[0].dotation) + " au lieu de " + EA.euros(l[0].dotation) + ".");
+    }
+    var verifier = ["La durée d’utilisation retenue\u202f: " + ans(p.duree) + "."];
+    if (autre) { verifier.push("Le droit au mode dégressif\u202f: tous les biens n’y ont pas droit."); }
+    verifier.push("La date de clôture\u202f: le plan suppose un exercice du 1er janvier au 31 décembre.");
+    verifier.push("La valeur de revente prévue et les pièces à remplacer séparément, qui ne sont pas comptées ici.");
+    return { titre: "En " + l[0].annee + ", " + EA.euros(l[0].dotation) + " sont amortis sur " + EA.euros(p.valeur) + ".", paragraphes: phrases, verifier: verifier,
+      reserve: "Plan indicatif. La durée et le mode relèvent de l’analyse de votre dossier." };
   }
 
   function rendre(r, p) {
@@ -53,6 +124,7 @@
     if (r.erreur) {
       noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
     } else {
+      noeuds.push(EA.el("p", { "class": "grand" }, reponse(r)));
       if (r.mode === "degressif") {
         noeuds.push(EA.el("p", null,
           "Taux dégressif" + NBSP + ": ",
@@ -67,11 +139,11 @@
         ));
       }
       noeuds.push(EA.el("table", null,
-        EA.el("caption", null, "Plan d’amortissement de " + EA.euros(p.valeur)),
+        EA.el("caption", null, "Plan d’amortissement de " + EA.euros(p.valeur) + ", valeur nette comptable en fin d’exercice"),
         EA.el("thead", null, EA.el("tr", null,
           EA.el("th", { scope: "col" }, "Exercice"),
           EA.el("th", { scope: "col", "class": "nombre" }, "Dotation"),
-          EA.el("th", { scope: "col", "class": "nombre" }, "Valeur nette comptable en fin d’exercice")
+          EA.el("th", { scope: "col", "class": "nombre" }, "Valeur nette")
         )),
         EA.el("tbody", null, r.lignes.map(function (l) {
           var th = l.lineaire
@@ -86,6 +158,9 @@
       ));
     }
     EA.remplacer(zone, noeuds);
+    if (window.EA_LECTURE && window.EA_LECTURE.presenter && !r.erreur) {
+      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+    }
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();
@@ -99,5 +174,11 @@
       rendre(calculer(p), p);
     });
   });
-  window.EA_AMORTISSEMENT = { calculer: calculer };
+  window.EA_AMORTISSEMENT = { calculer: calculer, reponse: reponse, origines: origines, lectureClient: lectureClient };
+  window.EA_CURSEURS = {
+    duree: function (lire) {
+      var mode = document.querySelector("input[name=mode]:checked"), x = Number(lire("duree"));
+      return [mode && mode.value === "degressif" ? 3 : 1, x <= 20 ? 20 : 50, 1];
+    }
+  };
 })();

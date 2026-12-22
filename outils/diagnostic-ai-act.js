@@ -52,7 +52,7 @@
     } else if (p.usage === "scoring_rh") {
       niveau = "haut_risque";
       titreNiveau = "Système d’IA à haut risque (annexe III)";
-      resume = "Le recrutement, la gestion ou l’évaluation des salariés et l’évaluation de la solvabilité de personnes physiques relèvent de la catégorie haut risque (annexe III). Les obligations spécifiques entrent en application de façon échelonnée à partir de 2027, mais la préparation et le RGPD s’imposent dès maintenant.";
+      resume = "Le recrutement, la gestion ou l’évaluation des salariés et l’évaluation de la solvabilité de personnes physiques relèvent de la catégorie haut risque (annexe III). Les obligations spécifiques s’appliquent à partir du " + EA.dateTexte(EA.c("ai_act_haut_risque_annexe3_date").valeur) + ", mais la préparation et le RGPD s’imposent dès maintenant.";
       alerte = "Exigences renforcées : vérifiez la conformité du fournisseur, assignez un contrôle humain compétent, informez les personnes concernées (salariés, candidats ou clients), réalisez une analyse d’impact RGPD (AIPD) et conservez les journaux d’activité.";
       marquageArt50 = "Si une interaction directe avec une IA a lieu ou si un contenu est généré pour les personnes concernées, informez-les clairement conformément à l’article 50 (en vigueur depuis le " + EA.dateTexte(dArt50) + ").";
     } else if (p.usage === "contenu_public") {
@@ -69,7 +69,7 @@
       marquageArt50 = "Pas de marquage public exigé pour un tri strictement interne ; documentez toutefois l’outil dans votre registre interne des usages IA.";
     } else {
       niveau = "minimal";
-      titreNiveau = "Risque minimal AI Act (cadre interne obligatoire)";
+      titreNiveau = "Risque minimal AI Act (maîtrise de l’IA à organiser)";
       resume = "La synthèse, la recherche documentaire et l’aide à la rédaction interne avec relecture humaine systématique relèvent du risque minimal. L’obligation de maîtrise de l’IA (article 4) s’applique déjà depuis le " + EA.dateTexte(dFormation) + ".";
       alerte = sensible ? "Données clients détectées : sécurisez le contrat fournisseur (zéro réutilisation, RGPD article 28) ou anonymisez systématiquement les dossiers avant saisie." : "";
       marquageArt50 = "Pas de marquage public requis tant que la production reste interne ou fait l’objet d’une révision et d’une responsabilité éditoriale humaine complète.";
@@ -78,7 +78,7 @@
     var obligations = [
       {
         titre: "Maîtrise de l’IA du personnel (article 4, AI Act)",
-        detail: "En vigueur depuis le " + EA.dateTexte(dFormation) + ". Formez les collaborateurs qui utilisent l’outil (limites, erreurs factuelles, biais, vérification des références) et gardez une trace datée des sessions."
+        detail: "En vigueur depuis le " + EA.dateTexte(dFormation) + ". Prenez des mesures pour développer la maîtrise de l’IA de vos équipes : former les personnes qui utilisent l’outil (limites, erreurs factuelles, biais, vérification des références) et garder une trace datée des sessions reste une bonne pratique."
       },
       {
         titre: "Transparence et marquage IA (article 50, AI Act)",
@@ -120,7 +120,7 @@
       } else {
         checklist.push("Imposer une relecture humaine systématique des chiffres, articles de loi, références fiscales et jurisprudences avant toute utilisation.");
       }
-      checklist.push("Former l’équipe à la maîtrise de l’IA (article 4) et conserver les attestations ou supports de sensibilisation.");
+      checklist.push("Prendre des mesures pour développer la maîtrise de l’IA dans l’équipe (article 4), par exemple une formation, et en garder une trace.");
       checklist.push(p.metier === "daf"
         ? "Faire valider la fiche outil par la direction financière, la DSI et le DPO."
         : "Mettre à jour votre modèle de lettre de mission ou de convention d’honoraires avec une clause de transparence IA.");
@@ -134,7 +134,84 @@
       alerte: alerte,
       sensible: sensible,
       obligations: obligations,
-      checklist: checklist
+      checklist: checklist,
+      codeMetier: METIERS[p.metier] ? p.metier : "ec",
+      usage: p.usage,
+      dates: { interdictions: dInterdit, formation: dFormation, art50: dArt50 }
+    };
+  }
+
+  /* La réponse en une phrase : le niveau, l’obligation et sa date. */
+  function reponse(r) {
+    if (r.niveau === "interdit") { return "Usage interdit par l’AI Act depuis le " + EA.dateTexte(r.dates.interdictions); }
+    if (r.niveau === "haut_risque") { return "Haut risque" + NNBSP + ": règles renforcées à partir du " + EA.dateTexte(EA.c("ai_act_haut_risque_annexe3_date").valeur); }
+    if (r.niveau === "transparence") { return "Transparence sur l’IA exigée depuis le " + EA.dateTexte(r.dates.art50); }
+    return "Risque minimal" + NNBSP + ": maîtrise de l’IA à organiser depuis le " + EA.dateTexte(r.dates.formation);
+  }
+
+  function origines(r) {
+    var article = { interdit: "l’article 5", haut_risque: "l’annexe III", transparence: "l’article 50" }[r.niveau];
+    var lignes = [{
+      libelle: "Niveau de risque",
+      calcul: article ? "Usage coché, comparé à " + article + " du règlement (UE) 2024/1689" : "Usage coché, hors des cas de l’article 5, de l’article 50 et de l’annexe III",
+      hypothese: "Classement d’après vos trois réponses, à confirmer sur l’outil réel"
+    }];
+    lignes.push({ libelle: "Pratiques interdites (article 5)", calcul: "En vigueur depuis le " + EA.dateTexte(r.dates.interdictions), cle: "ai_act_interdictions_date" });
+    if (r.niveau !== "interdit") {
+      lignes.push({ libelle: "Maîtrise de l’IA par l’équipe (article 4)", calcul: "En vigueur depuis le " + EA.dateTexte(r.dates.formation), cle: "ai_act_formation_date" });
+      lignes.push({ libelle: "Transparence (article 50)", calcul: "En vigueur depuis le " + EA.dateTexte(r.dates.art50), cle: "ai_act_art50_date" });
+    }
+    if (r.niveau === "haut_risque") { lignes.push({ libelle: "Obligations du haut risque (annexe III)", calcul: "À partir du " + EA.dateTexte(EA.c("ai_act_haut_risque_annexe3_date").valeur), cle: "ai_act_haut_risque_annexe3_date" }); }
+    return lignes;
+  }
+
+  /* Explication à remettre au client (ou, en entreprise, aux équipes concernées) : phrases fixes, dates du diagnostic. */
+  function lectureClient(r) {
+    var qui = { ec: "Votre cabinet comptable", avocat: "Votre cabinet d’avocats", daf: "Votre direction financière" }[r.codeMetier];
+    var formation = EA.dateTexte(r.dates.formation), art50 = EA.dateTexte(r.dates.art50);
+    var titre, phrases, verifier = [];
+    if (r.niveau === "interdit") {
+      titre = "Cet usage de l’IA est interdit.";
+      phrases = [
+        "L’Union européenne interdit depuis le " + EA.dateTexte(r.dates.interdictions) + " de reconnaître les émotions au travail, de noter les personnes selon leur comportement social et de les classer d’après des données biométriques sensibles.",
+        qui + " ne peut donc pas mettre en place cet outil.",
+        "La réponse changerait seulement si l’outil ne faisait rien de tout cela. Il faudrait alors refaire le diagnostic."
+      ];
+      verifier = ["Les outils déjà installés" + NNBSP + ": certains peuvent proposer ce type de fonction."];
+    } else {
+      if (r.niveau === "haut_risque") {
+        titre = "Cet usage de l’IA touche des personnes" + NNBSP + ": il est très encadré.";
+        phrases = [
+          "L’outil sert à évaluer des candidats, des salariés ou la capacité de personnes à rembourser. La règle européenne classe cet usage à haut risque.",
+          "Des obligations renforcées s’appliquent à partir du " + EA.dateTexte(EA.c("ai_act_haut_risque_annexe3_date").valeur) + ". Dès maintenant, les personnes évaluées doivent être informées et un humain compétent doit contrôler le résultat."
+        ];
+        verifier.push("La façon dont les personnes évaluées sont informées.", "Le nom de la personne qui contrôle les résultats de l’outil.");
+      } else if (r.niveau === "transparence") {
+        titre = "Vous devez savoir quand une IA vous répond ou a produit un contenu.";
+        phrases = [
+          "Depuis le " + art50 + ", une personne qui échange avec une IA doit en être informée. Les images, sons et vidéos créés par une IA doivent aussi être signalés.",
+          "Pour un texte relu et assumé par un professionnel, la mention reste une bonne pratique."
+        ];
+        verifier.push("L’endroit où la mention apparaît, sur le site ou sur le document.");
+      } else {
+        titre = "L’IA aide à préparer le travail. Une personne vérifie et décide.";
+        phrases = [
+          qui + (r.usage === "tri_pieces" ? " peut utiliser l’IA pour trier des pièces ou en extraire des informations." : " peut utiliser l’IA pour chercher, résumer ou aider à rédiger.") + " La règle européenne classe cet usage au niveau de risque le plus bas.",
+          "Depuis le " + formation + ", les personnes qui utilisent ces outils doivent en connaître les limites et vérifier les résultats.",
+          "La réponse changerait si l’outil servait à noter des personnes ou à publier des contenus sans relecture."
+        ];
+      }
+      phrases.push(r.sensible
+        ? (r.codeMetier === "daf" ? "Vos données restent confidentielles. Elles" : "Vos documents restent couverts par le secret professionnel. Ils") + " ne doivent pas entrer dans un outil grand public qui réutilise ce qu’on y saisit."
+        : "Aucune information permettant de vous identifier ne doit être saisie dans l’outil.");
+      if (r.sensible) { verifier.push("Le contrat avec le fournisseur de l’outil" + NNBSP + ": lieu de stockage et interdiction de réutiliser les données."); }
+      verifier.push(r.codeMetier === "daf" ? "Les données que chacun peut saisir ou non dans l’outil." : "Ce que prévoit " + (r.codeMetier === "avocat" ? "la convention d’honoraires" : "la lettre de mission") + " sur l’usage de l’IA.");
+    }
+    return {
+      titre: titre,
+      paragraphes: phrases,
+      verifier: verifier,
+      reserve: "Explication indicative, d’après l’usage décrit. Elle ne remplace pas l’étude de l’outil réel."
     };
   }
 
@@ -150,16 +227,9 @@
     var r = diagnostiquer(lireFormulaire());
     var zone = document.getElementById("resultat-contenu");
     var btnPrint = document.getElementById("imprimer-checklist");
-    var etiquette = {
-      interdit: "Interdit (art. 5)",
-      haut_risque: "Haut risque",
-      transparence: "Transparence (art. 50)",
-      minimal: "Risque minimal"
-    }[r.niveau];
-
     var noeuds = [
-      EA.el("p", { "class": "compteur" }, etiquette),
-      EA.el("p", { "class": "grand", style: "font-size:var(--step-2)" }, r.titreNiveau),
+      EA.el("p", { "class": "grand" }, reponse(r)),
+      EA.el("p", null, EA.el("strong", null, r.titreNiveau + ".")),
       EA.el("p", null, r.resume)
     ];
     if (r.alerte) {
@@ -175,7 +245,7 @@
       )),
       EA.el("tbody", null, r.obligations.map(function (o) {
         return EA.el("tr", null,
-          EA.el("th", { scope: "row" }, o.titre),
+          EA.el("th", { scope: "row", style: "overflow-wrap:break-word" }, o.titre),
           EA.el("td", null, o.detail)
         );
       }))
@@ -192,6 +262,9 @@
     noeuds.push(EA.el("p", { "class": "aide" }, "Diagnostic établi localement le " + EA.dateTexte(new Date()) + ". Cochez les points vérifiés puis imprimez votre fiche (aucune donnée n’est transmise)."));
 
     EA.remplacer(zone, noeuds);
+    if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
+      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+    }
     if (btnPrint) { btnPrint.hidden = false; }
     if (focusResultat) { document.getElementById("resultat").focus(); }
   }
@@ -208,5 +281,5 @@
     rendre(false);
   });
 
-  window.EA_DIAG_AI = { diagnostiquer: diagnostiquer };
+  window.EA_DIAG_AI = { diagnostiquer: diagnostiquer, reponse: reponse, origines: origines, lectureClient: lectureClient };
 })();

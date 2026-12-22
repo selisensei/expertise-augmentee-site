@@ -156,13 +156,13 @@
         categorie: "Cotisations sociales",
         regle: "pacte_5ans",
         regleTexte: "Gel " + gel + " années civiles consécutives",
-        reference: "Art. 1609 quinvicies CGI"
+        reference: "Art. L.6242-1 C. trav."
       },
       {
         seuil: s250,
         nom: estAssociation
           ? "Bilan des émissions de gaz à effet de serre (BEGES) — seuil 250 pour personnes morales de droit public / 500 secteur privé"
-          : "Seuil d’effectif « grande entreprise » (CSRD si bilan > 25 M€ ou CA > 50 M€) et préparation Bilan GES (obligatoire à 500 salariés privé)",
+          : "Seuil d’effectif « grande entreprise » (CSRD : seuils actuels, relevés par la directive (UE) 2026/470 une fois transposée) et préparation Bilan GES (obligatoire à 500 salariés privé)",
         categorie: "Extra-financier & conformité",
         regle: "immediat_annuel",
         regleTexte: estEI ? "Conditionné aux autres critères de taille" : "Apprécié avec le bilan et le CA (art. D.230-1 C. com.)",
@@ -292,6 +292,106 @@
     };
   }
 
+  function effectif(x) { return EA.nombre(x, x % 1 ? 1 : 0); }
+  function salaries(x) { return effectif(x) + (x >= 2 ? " salariés" : " salarié"); }
+  function enumerer(liste) {
+    return liste.length < 2 ? liste.join("") : liste.slice(0, -1).join(", ") + " et " + liste[liste.length - 1];
+  }
+  function lesSeuils(liste) { return (liste.length > 1 ? "les seuils de " : "le seuil de ") + enumerer(liste); }
+  /* Seuils quittés quand l’effectif projeté baisse. */
+  function seuilsQuittes(r) {
+    var vus = {};
+    return r.obligations.map(function (o) { return o.seuil; }).filter(function (s) {
+      if (vus[s] || r.effectifActuel < s || r.effectifCible >= s) { return false; }
+      vus[s] = true;
+      return true;
+    });
+  }
+
+  function phraseReponse(r) {
+    var debut = salaries(r.effectifCible) + "\u202f: ", quittes = seuilsQuittes(r);
+    if (r.nouveauxSeuils.length > 1) { return debut + "seuils de " + enumerer(r.nouveauxSeuils) + " franchis"; }
+    if (r.nouveauxSeuils.length) { return debut + "le seuil de " + r.nouveauxSeuils[0] + " est franchi"; }
+    if (quittes.length) { return debut + "retour sous le seuil de " + quittes[0]; }
+    if (r.seuilsAtteints.length) { return debut + "seuil de " + r.seuilsAtteints[r.seuilsAtteints.length - 1] + " déjà atteint"; }
+    return debut + "aucun seuil social atteint";
+  }
+
+  function origines(r) {
+    var liste = [11, 20, 50, 250].map(function (n) {
+      var s = val("seuil_social_" + n, n);
+      return {
+        libelle: "Seuil de " + s + " salariés",
+        calcul: "Actuel " + effectif(r.effectifActuel) + ", projeté " + effectif(r.effectifCible) + "\u202f: " +
+          (r.effectifCible >= s ? (r.effectifActuel >= s ? "déjà atteint" : "franchi par le recrutement") : (r.effectifActuel >= s ? "l’effectif repasse dessous" : "non atteint")),
+        cle: "seuil_social_" + n
+      };
+    });
+    var reste = Math.max(0, r.gelAnnees - r.anneesFranchissement);
+    liste.push({
+      libelle: "Gel de " + r.gelAnnees + " années civiles",
+      calcul: "Seuil nouveau\u202f: " + r.gelAnnees + " ans à courir. Seuil déjà atteint\u202f: " + r.gelAnnees + " − " + Math.min(r.anneesFranchissement, r.gelAnnees) + " = " + reste + (reste > 1 ? " ans" : " an"),
+      cle: "seuil_social_gel_annees"
+    });
+    return liste;
+  }
+
+  /* Ce qu’un seuil nouvellement franchi demande, en mots courants. Le rattachement au délai suit le catalogue ci-dessus. */
+  var EN_CLAIR = {
+    11: { "12_mois": ["élire un comité social et économique (CSE)"],
+      pacte_5ans: ["des cotisations plus élevées pour la formation et la prévoyance", "le versement mobilité selon votre zone"] },
+    20: { pacte_5ans: ["l’obligation d’employer 6\u00a0% de travailleurs handicapés"] },
+    50: { immediat_annuel: ["publier chaque année l’index d’égalité entre les femmes et les hommes"],
+      "12_mois": ["écrire un règlement intérieur", "donner au CSE un rôle et des informations plus larges"],
+      pacte_5ans: ["des cotisations plus élevées pour le logement"] },
+    250: { immediat_annuel: ["nommer un référent contre le harcèlement sexuel"],
+      pacte_5ans: ["une contribution pour l’apprentissage, si vous avez moins de 5\u00a0% d’alternants"] }
+  };
+  function enClair(r, regle) {
+    var sortie = [];
+    r.nouveauxSeuils.forEach(function (s) {
+      sortie = sortie.concat((EN_CLAIR[s] || {})[regle] || []);
+      if (s === 50 && regle === "pacte_5ans" && r.statut !== "association") { sortie.push("le partage des bénéfices avec les salariés (participation)"); }
+    });
+    return sortie;
+  }
+
+  function lectureClient(r) {
+    var phrases = [], titre, quittes = seuilsQuittes(r), k = r.compteurs;
+    phrases.push(r.effectifActuel === r.effectifCible
+      ? "Vous comptez " + salaries(r.effectifCible) + " en moyenne sur l’année."
+      : "Vous comptez " + salaries(r.effectifActuel) + " en moyenne sur l’année et vous prévoyez de passer à " + effectif(r.effectifCible) + ".");
+    if (r.nouveauxSeuils.length) {
+      titre = "En passant à " + salaries(r.effectifCible) + ", vous franchissez " + lesSeuils(r.nouveauxSeuils) + ".";
+      var tout = enClair(r, "immediat_annuel"), mois = enClair(r, "12_mois"), ans = enClair(r, "pacte_5ans");
+      if (tout.length) { phrases.push("Dès le franchissement, il faudra " + enumerer(tout) + "."); }
+      if (mois.length) { phrases.push("Si l’effectif reste à ce niveau pendant 12 mois de suite, il faudra aussi " + enumerer(mois) + "."); }
+      if (ans.length) { phrases.push("Le reste ne s’applique qu’après " + r.gelAnnees + " années civiles de suite au niveau du seuil ou au-dessus\u202f: " + enumerer(ans) + "."); }
+    } else if (!r.seuilsAtteints.length) {
+      titre = "Vous n’atteignez aucun seuil social.";
+      phrases.push("Aucune des obligations suivies ici ne s’applique à cet effectif.");
+    } else {
+      titre = quittes.length ? "Vous repassez sous le seuil de " + quittes[0] + " salariés." : "Vous ne franchissez pas de nouveau seuil.";
+      phrases.push("À ce niveau, " + (k.declenchees > 1 ? k.declenchees + " obligations s’appliquent" : (k.declenchees ? "une obligation s’applique" : "aucune obligation ne s’applique encore")) +
+        (k.neutralisees ? ". " + (k.neutralisees > 1 ? k.neutralisees + (k.declenchees ? " autres" : "") + " sont suspendues" : (k.declenchees ? "Une autre" : "Une") + " est suspendue") + " tant que vous n’avez pas passé " + r.gelAnnees + " années de suite au-dessus du seuil" : "") + ".");
+      if (k.delai12Mois) { phrases.push((k.delai12Mois > 1 ? k.delai12Mois + " autres sont à préparer" : "Une autre est à préparer") + " si l’effectif se maintient 12 mois de suite."); }
+    }
+    var verifier = ["Votre effectif\u202f: c’est une moyenne sur l’année, sans les apprentis ni les contrats de professionnalisation."];
+    if (r.seuilsAtteints.length) {
+      if (r.seuilsAtteints.length > r.nouveauxSeuils.length) {
+        verifier.push("Le nombre d’années passées au-dessus de chaque seuil\u202f: la même durée est retenue ici pour tous les seuils déjà atteints.");
+      }
+      verifier.push("Une baisse d’effectif\u202f: une année sous le seuil fait repartir le délai de " + r.gelAnnees + " ans à zéro.");
+    }
+    if (r.prochainSeuil !== null) { verifier.push("Le prochain seuil, " + r.prochainSeuil + " salariés\u202f: la marge est de " + salaries(r.margeProchainSeuil) + "."); }
+    return {
+      titre: titre,
+      paragraphes: phrases,
+      verifier: verifier,
+      reserve: "Liste indicative, limitée aux principales obligations aux seuils de 11, 20, 50 et 250 salariés."
+    };
+  }
+
   function rendre(r) {
     var zone = document.getElementById("resultat-contenu");
     var res = document.getElementById("resultat");
@@ -304,14 +404,11 @@
       return;
     }
 
-    var titrePrincipal = r.seuilsAtteints.length > 0
-      ? "Seuil atteint" + NNBSP + ": " + r.seuilsAtteints[r.seuilsAtteints.length - 1] + NBSP + "salariés"
-      : "Aucun seuil franchi (< 11 salariés)";
-    zone.appendChild(el("p", { className: "grand", textContent: titrePrincipal }));
+    zone.appendChild(el("p", { className: "grand", textContent: phraseReponse(r) }));
 
-    var synthese = "Effectif actuel" + NNBSP + ": " + EA.nombre(r.effectifActuel, 1) + " ETP · Effectif cible" + NNBSP + ": " + EA.nombre(r.effectifCible, 1) + " ETP";
+    var synthese = "Effectif actuel" + NNBSP + ": " + effectif(r.effectifActuel) + " ETP · Effectif cible" + NNBSP + ": " + effectif(r.effectifCible) + " ETP";
     if (r.prochainSeuil !== null) {
-      synthese += " · Prochain seuil" + NNBSP + ": " + r.prochainSeuil + " salariés (marge de " + EA.nombre(r.margeProchainSeuil, 1) + ").";
+      synthese += " · Prochain seuil" + NNBSP + ": " + r.prochainSeuil + " salariés (marge de " + effectif(r.margeProchainSeuil) + ").";
     } else {
       synthese += " · Tous les grands paliers sociaux (11, 20, 50, 250) sont atteints.";
     }
@@ -320,15 +417,15 @@
     var cartes = el("ul", { className: "chiffres" }, [
       el("li", null, [
         el("strong", { textContent: String(r.compteurs.declenchees) }),
-        "Obligation(s) active(s) ou immédiate(s)"
+        "active(s) ou immédiate(s)"
       ]),
       el("li", null, [
         el("strong", { textContent: String(r.compteurs.neutralisees) }),
-        "Neutralisée(s) par le gel 5 ans (L.130-1 CSS)"
+        "neutralisée(s) par le gel de " + r.gelAnnees + " ans (art. L.130-1 CSS)"
       ]),
       el("li", null, [
         el("strong", { textContent: String(r.compteurs.delai12Mois) }),
-        "À préparer sur 12 mois consécutifs (CSE, RI, BDESE)"
+        "à préparer sur 12 mois consécutifs (CSE, règlement intérieur, BDESE)"
       ])
     ]);
     zone.appendChild(cartes);
@@ -336,8 +433,8 @@
     if (r.nouveauxSeuils.length > 0) {
       zone.appendChild(el("p", {
         className: "alerte",
-        textContent: "Alerte recrutement" + NNBSP + ": le passage de " + EA.nombre(r.effectifActuel, 1) + " à " + EA.nombre(r.effectifCible, 1) +
-          " salariés franchit le(s) seuil(s) de " + r.nouveauxSeuils.join(", ") + " salariés. Les cotisations sociales soumises à l’article L.130-1 du CSS bénéficient du gel de " +
+        textContent: "Alerte recrutement" + NNBSP + ": le passage de " + effectif(r.effectifActuel) + " à " + effectif(r.effectifCible) +
+          " salariés franchit " + lesSeuils(r.nouveauxSeuils) + " salariés. Les cotisations sociales soumises à l’article L.130-1 du CSS bénéficient du gel de " +
           r.gelAnnees + " années civiles consécutives, mais le CSE, le règlement intérieur et la BDESE obéissent au délai distinct de 12 mois consécutifs."
       }));
     } else if (r.compteurs.neutralisees > 0) {
@@ -350,25 +447,21 @@
 
     var thead = el("thead", null, [
       el("tr", null, [
-        el("th", { scope: "col", textContent: "Seuil" }),
-        el("th", { scope: "col", textContent: "Obligation légale ou sociale" }),
-        el("th", { scope: "col", textContent: "Règle de déclenchement" }),
-        el("th", { scope: "col", textContent: "Statut projeté" }),
-        el("th", { scope: "col", textContent: "Impact du recrutement" })
+        el("th", { scope: "col", className: "nombre", textContent: "Seuil" }),
+        el("th", { scope: "col", textContent: "Obligation et délai" }),
+        el("th", { scope: "col", textContent: "Situation" })
       ])
     ]);
 
     var tbody = el("tbody");
     r.obligations.forEach(function (ob) {
       tbody.appendChild(el("tr", null, [
-        el("th", { scope: "row", textContent: ob.seuil + NBSP + "sal." }),
+        el("th", { scope: "row", className: "nombre", textContent: String(ob.seuil) }),
         el("td", null, [
           el("strong", { textContent: ob.nom }),
-          " (" + ob.reference + ")"
+          " (" + ob.reference + "). " + ob.regleTexte + "."
         ]),
-        el("td", { textContent: ob.regleTexte }),
-        el("td", { textContent: ob.etatLibelle }),
-        el("td", { textContent: ob.impact })
+        el("td", { textContent: ob.etatLibelle + (ob.nouvellementFranchi || ob.impact === "Sortie sous le seuil" ? ". " + ob.impact : "") })
       ]));
     });
 
@@ -377,7 +470,13 @@
       thead,
       tbody
     ]);
+    /* Le nombre ne se coupe pas : la feuille de style autorise sinon une coupure entre deux chiffres. */
+    Array.prototype.forEach.call(table.querySelectorAll ? table.querySelectorAll(".nombre") : [], function (n) { n.style.whiteSpace = "nowrap"; });
     zone.appendChild(table);
+
+    if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
+      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+    }
 
     res.hidden = false;
     res.focus();
@@ -397,7 +496,10 @@
     });
   });
 
-  var api = { calculer: calculer };
+  var api = { calculer: calculer, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   window.EA_SEUILS_SOCIAUX = api;
+  window.EA_CURSEURS = {
+    effectif_cible: function (lire) { return [0, Math.max(300, Math.ceil(Number(lire("effectif_cible")) || 0)), 1]; }
+  };
 })();

@@ -12,7 +12,7 @@
   const clear = get("[data-effacer]");
   const choice = get("[data-choix]");
   const key = "ea:simulation:1:" + location.pathname;
-  const controls = () => Array.from(form.querySelectorAll("select,input[type=number],input[type=date],input[type=radio],input[type=checkbox],input[type=range],input[type=month]"));
+  const controls = () => Array.from(form.querySelectorAll("select,input[type=number],input[type=date],input[type=radio],input[type=checkbox],input[type=range]:not([data-curseur-de]),input[type=month]"));
   function capture() {
     return controls().map(el => [el.name, el.id, el.type, el.value, el.checked === true]);
   }

@@ -1,6 +1,7 @@
 (function () {
   "use strict";
   var EA = window.EA;
+  var NNBSP = "\u202f";
 
   function dateConstante(cle, repli) {
     try {
@@ -77,7 +78,55 @@
       "Trame indicative générée localement sur expertise-augmentee.fr — à adapter à votre organisation."
     ].join("\n");
 
-    return { titreClause: cadre.titreClause, clause: clause, charte: charte };
+    return {
+      titreClause: cadre.titreClause,
+      clause: clause,
+      charte: charte,
+      metier: CADRES[p.metier] ? p.metier : "ec",
+      donnees: p.donnees,
+      hebergement: p.hebergement,
+      transparence: p.transparence
+    };
+  }
+
+  function reponse() { return "Votre clause et votre charte sont prêtes à relire avant signature"; }
+
+  function origines() {
+    return [
+      ["Maîtrise de l’IA (article 4), citée dans la clause", "ai_act_formation_date"],
+      ["Transparence (article 50), citée dans la clause", "ai_act_art50_date"],
+      ["Pratiques interdites (article 5), citées dans la charte", "ai_act_interdictions_date"]
+    ].map(function (o) { return { libelle: o[0], calcul: "En vigueur depuis le " + EA.dateTexte(EA.c(o[1]).valeur), cle: o[1] }; });
+  }
+
+  /* À quoi sert la clause, dit à celui qui va la signer. Elle n’est pas réécrite : seul le texte signé compte. */
+  function lectureClient(r) {
+    var qui = { ec: "votre expert-comptable", avocat: "votre avocat", daf: "l’entreprise" }[r.metier];
+    var document_ = { ec: "votre lettre de mission", avocat: "votre convention d’honoraires", daf: "votre contrat de prestation" }[r.metier];
+    var phrases = ["Cette clause complète " + document_ + ". Elle dit que " + qui + " peut s’aider de l’IA pour chercher, résumer ou classer des pièces, mais jamais pour laisser l’outil décider seul."];
+    var protegees = (r.metier === "daf" ? "Les données confiées" : "Vos informations") + " y sont protégées";
+    phrases.push({
+      anonymise: protegees + NNBSP + ": rien de ce qui permet d’identifier une personne ou une entreprise n’est saisi dans une IA sans avoir été rendu anonyme avant.",
+      dpa: protegees + NNBSP + ": elles ne passent que par des outils professionnels, dont le contrat interdit de les réutiliser pour entraîner l’IA.",
+      local: protegees + NNBSP + ": l’IA fonctionne sur une installation réservée, sans passer par un service grand public."
+    }[r.donnees] || "La clause précise comment les données sont protégées.");
+    phrases.push(r.transparence === "mention"
+      ? "Une synthèse préparée avec l’IA le signale toujours, et une personne la relit avant de vous la remettre."
+      : "Une personne relit tout ce qui vous est remis. Vous pouvez demander quels types d’outils ont été utilisés.");
+    phrases.push(r.metier === "daf"
+      ? "La direction financière contrôle les résultats obtenus avec l’IA avant de les valider."
+      : (r.metier === "avocat" ? "Votre avocat" : "Votre expert-comptable") + " reste responsable du travail, avec ou sans IA.");
+    var verifier = [
+      "Les outils réellement utilisés, et s’ils respectent ce que dit la clause.",
+      r.hebergement === "ue" ? "Le lieu de stockage des données" + NNBSP + ": la clause promet l’Union européenne uniquement." : "Le lieu de stockage des données" + NNBSP + ": la clause permet une sortie de l’Union européenne, sous contrat type."
+    ];
+    if (r.donnees === "local" && r.hebergement !== "ue") { verifier.push("La cohérence du texte" + NNBSP + ": une installation réservée et un stockage hors d’Europe vont rarement ensemble."); }
+    return {
+      titre: "Cette clause fixe les règles d’usage de l’IA dans " + (r.metier === "daf" ? "le cadre de votre contrat." : "votre dossier."),
+      paragraphes: phrases,
+      verifier: verifier,
+      reserve: "Cette explication n’a pas de valeur contractuelle" + NNBSP + ": seul le texte signé compte."
+    };
   }
 
   function lireParametres() {
@@ -111,10 +160,17 @@
       return wrap;
     }
 
+    var grand = document.createElement("p");
+    grand.className = "grand";
+    grand.textContent = reponse();
     zone.append(
+      grand,
       bloc(r.titreClause, "clause-ia-texte", r.clause, "Copier la clause"),
       bloc("Trame de charte interne collaborateurs", "charte-ia-texte", r.charte, "Copier la charte interne")
     );
+    if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
+      window.EA_LECTURE.presenter(zone, { origines: origines(), client: lectureClient(r) });
+    }
     var res = document.getElementById("resultat");
     res.hidden = false;
     res.focus();
@@ -129,5 +185,5 @@
     });
   });
 
-  window.EA_CLAUSE_IA = { generer: generer };
+  window.EA_CLAUSE_IA = { generer: generer, reponse: reponse, origines: origines, lectureClient: lectureClient };
 })();

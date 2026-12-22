@@ -137,7 +137,80 @@
       joursReception: joursReception,
       joursEmission: joursEmission,
       flux: flux,
-      etapes: etapes
+      etapes: etapes,
+      joursEreporting: joursEreporting,
+      clesDates: {
+        reception: "fe_reception_toutes",
+        emission: estGe ? "fe_emission_ge_eti" : "fe_emission_pme_micro",
+        ereporting: estGe ? "fe_ereporting_ge_eti" : "fe_ereporting_pme_micro"
+      },
+      sansPlateforme: sansPA,
+      ventesFrance: aB2B,
+      ventesParticuliers: aB2C,
+      ventesEtranger: aExport,
+      regimeTva: p.regime_tva
+    };
+  }
+
+  /* La réponse en une phrase : l’obligation et sa date. */
+  function reponse(r) {
+    if (r.sansPlateforme) {
+      return "Plateforme à choisir" + NNBSP + ": obligatoire depuis le " + EA.dateTexte(r.dateReception);
+    }
+    if (r.estGe) { return "Vos obligations sont en vigueur depuis le " + EA.dateTexte(r.dateEmission); }
+    if (r.ventesFrance) {
+      return r.joursEmission > 0
+        ? "Réception en vigueur, émission obligatoire le " + EA.dateTexte(r.dateEmission)
+        : "Réception et émission de factures électroniques obligatoires";
+    }
+    return r.joursEreporting > 0
+      ? "Réception en vigueur, e-reporting obligatoire le " + EA.dateTexte(r.dateEreporting)
+      : "Réception et e-reporting obligatoires";
+  }
+
+  function origines(r) {
+    function date(iso, jours) {
+      return EA.dateTexte(iso) + NNBSP + ": " + (jours > 0 ? "dans " + plurielJours(jours) : (jours === 0 ? "aujourd’hui" : "en vigueur depuis " + plurielJours(-jours)));
+    }
+    var lignes = [{ libelle: "Recevoir des factures électroniques", calcul: date(r.dateReception, r.joursReception), cle: r.clesDates.reception }];
+    if (r.ventesFrance) { lignes.push({ libelle: "Émettre des factures électroniques", calcul: date(r.dateEmission, r.joursEmission), cle: r.clesDates.emission }); }
+    if (r.ventesParticuliers || r.ventesEtranger || r.regimeTva !== "franchise") {
+      lignes.push({ libelle: "Transmettre les données (e-reporting)", calcul: date(r.dateEreporting, r.joursEreporting), cle: r.clesDates.ereporting });
+      lignes.push({ libelle: "Rythme de transmission", calcul: "Selon le régime de TVA coché", hypothese: "Rythme à confirmer auprès de votre plateforme agréée ou sur impots.gouv.fr" });
+    }
+    return lignes;
+  }
+
+  /* Explication à remettre au client : phrases fixes, dates du diagnostic. */
+  function lectureClient(r) {
+    var phrases = [], verifier = [];
+    var emissionFuture = r.joursEmission > 0, donneesFutures = r.joursEreporting > 0;
+    phrases.push("Depuis le " + EA.dateTexte(r.dateReception) + ", vous devez pouvoir recevoir des factures électroniques. Elles arrivent par une plateforme agréée par l’administration" + (r.sansPlateforme ? NNBSP + ": il vous reste à en choisir une." : ", que vous avez déjà choisie."));
+    if (r.ventesFrance) {
+      phrases.push(emissionFuture
+        ? "À partir du " + EA.dateTexte(r.dateEmission) + ", vos factures à des entreprises françaises devront partir par cette même voie."
+        : "Depuis le " + EA.dateTexte(r.dateEmission) + ", vos factures à des entreprises françaises doivent partir par cette même voie.");
+    } else {
+      phrases.push("Vous ne vendez pas à des entreprises françaises. Si cela arrive, votre facture " + (emissionFuture ? "devra être électronique à partir du " : "doit être électronique depuis le ") + EA.dateTexte(r.dateEmission) + ".");
+    }
+    if (r.ventesParticuliers || r.ventesEtranger) {
+      var ventes = r.ventesParticuliers && r.ventesEtranger ? "Vos ventes à des particuliers et à l’étranger" : (r.ventesParticuliers ? "Vos ventes à des particuliers" : "Vos ventes à l’étranger");
+      var rythme = r.regimeTva === "reel_mensuel" ? "tous les dix jours" : (r.regimeTva === "reel_trimestriel" ? "une fois par mois" : "tous les deux mois, seulement s’il y a eu des ventes");
+      phrases.push(ventes + " suivent une autre règle" + NNBSP + ": " + (donneesFutures ? "à partir du " : "depuis le ") + EA.dateTexte(r.dateEreporting) + ", leurs données sont à transmettre à l’administration, " + rythme + ".");
+    }
+    if (r.regimeTva !== "franchise") {
+      phrases.push("Si vous vendez des services, les paiements reçus sont aussi à déclarer par cette voie, une fois par mois, " + (donneesFutures ? "à partir du " : "depuis le ") + EA.dateTexte(r.dateEreporting) + ".");
+      verifier.push("L’option pour payer la TVA dès la facture (TVA sur les débits), qui change la déclaration des paiements.");
+    } else {
+      verifier.push("Votre franchise de TVA" + NNBSP + ": si vous en sortez, les paiements reçus pour des services seront aussi à déclarer.");
+    }
+    verifier.unshift("La taille de votre entreprise" + NNBSP + ": c’est elle qui fixe la date d’envoi.");
+    if (r.ventesFrance) { verifier.push("Le numéro SIREN et l’adresse de livraison de chacun de vos clients professionnels."); }
+    return {
+      titre: r.sansPlateforme ? "Vous devez choisir une plateforme agréée dès maintenant." : (r.estGe || !(emissionFuture || donneesFutures) ? "Vos obligations s’appliquent déjà." : "Votre plateforme est choisie. Il reste à préparer la suite."),
+      paragraphes: phrases,
+      verifier: verifier,
+      reserve: "Explication établie d’après vos réponses et les dates officielles vérifiées le " + EA.dateTexte(EA.c(r.clesDates.emission).verifie_le) + ". Elle ne remplace pas l’étude de votre dossier."
     };
   }
 
@@ -160,26 +233,29 @@
     }
 
     var noeuds = [
-      EA.el("p", { "class": "compteur" }, !r.estGe && r.joursEmission > 0 ? "J-" + r.joursEmission : "En vigueur"),
-      EA.el("p", { "class": "grand", style: "font-size:var(--step-2)" }, r.titreStatut)
+      EA.el("p", { "class": "grand" }, reponse(r)),
+      EA.el("p", null, EA.el("strong", null, r.titreStatut + "."))
     ];
     if (r.alerte) {
       noeuds.push(EA.el("p", { "class": "alerte", role: "status" }, r.alerte));
     }
 
     noeuds.push(EA.el("h3", null, "Ce qui s’applique à votre entreprise"));
-    noeuds.push(EA.el("table", null,
+    /* Sur téléphone, chaque flux devient une fiche : le nom de la colonne précède la valeur. */
+    var MOTS_ENTIERS = "overflow-wrap:break-word";
+    var colonne = function (nom) { return EA.el("span", { "class": "colonne", "aria-hidden": "true" }, nom); };
+    noeuds.push(EA.el("table", { "class": "lecture-table" },
       EA.el("caption", null, "Synthèse des flux et échéances"),
       EA.el("thead", null, EA.el("tr", null,
-        EA.el("th", { scope: "col" }, "Flux"),
-        EA.el("th", { scope: "col" }, "Statut"),
-        EA.el("th", { scope: "col" }, "Ce que cela implique")
+        EA.el("th", { scope: "col", style: MOTS_ENTIERS }, "Flux"),
+        EA.el("th", { scope: "col", style: MOTS_ENTIERS }, "Statut"),
+        EA.el("th", { scope: "col", style: MOTS_ENTIERS }, "Ce que cela implique")
       )),
       EA.el("tbody", null, r.flux.map(function (f) {
         return EA.el("tr", null,
-          EA.el("th", { scope: "row" }, f.nom),
-          EA.el("td", null, EA.el("strong", null, f.statut)),
-          EA.el("td", null, f.detail)
+          EA.el("th", { scope: "row", style: MOTS_ENTIERS }, colonne("Flux"), f.nom),
+          EA.el("td", { style: MOTS_ENTIERS }, colonne("Statut"), EA.el("strong", null, f.statut)),
+          EA.el("td", { style: MOTS_ENTIERS }, colonne("Ce que cela implique"), f.detail)
         );
       }))
     ));
@@ -195,6 +271,9 @@
     noeuds.push(EA.el("p", { "class": "aide" }, "Diagnostic calculé localement le " + EA.dateTexte(new Date()) + ". Cochez vos étapes puis imprimez la fiche client (aucune donnée n’est envoyée)."));
 
     EA.remplacer(zone, noeuds);
+    if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
+      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+    }
     if (btnPrint) { btnPrint.hidden = false; }
     if (focusResultat) { document.getElementById("resultat").focus(); }
   }
@@ -211,5 +290,5 @@
     rendre(false);
   });
 
-  window.EA_DIAG_FE = { diagnostiquer: diagnostiquer };
+  window.EA_DIAG_FE = { diagnostiquer: diagnostiquer, reponse: reponse, origines: origines, lectureClient: lectureClient };
 })();

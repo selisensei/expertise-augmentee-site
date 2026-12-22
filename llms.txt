@@ -6,8 +6,8 @@
 - [Portail Open Data et documentation API](https://expertise-augmentee.fr/api/index.html) : endpoints JSON, flux Atom, calendrier .ics et intégration iframe gratuite.
 - [Tableau de bord Barèmes & Indices en vigueur](https://expertise-augmentee.fr/baremes/index.html) : les valeurs de référence filtrables en 1 page.
 - [Comparateur factuel PA/PDP & Outils IA](https://expertise-augmentee.fr/comparateur/index.html) : grille pondérée sur critères DGFiP, ISO 27001, AI Act et CNIL.
-- [Kits opérationnels 2027 (emails clients & check-lists)](https://expertise-augmentee.fr/kits/index.html) : Facture électronique 2026–2027 et Fin du RSI TVA.
-- [Simulations chiffrées prêtes à lire (brut/net, micro, dividendes, IS PME, IK)](https://expertise-augmentee.fr/simulations/index.html) : 30 cas calculés sur barèmes officiels.
+- [Kits opérationnels 2027 (emails clients & check-lists)](https://expertise-augmentee.fr/kits/index.html) : Facture électronique 2026–2027 et Fin du régime simplifié de TVA.
+- [Simulations chiffrées prêtes à lire (brut/net, micro, dividendes, IS PME, IK)](https://expertise-augmentee.fr/simulations/index.html) : 11 pages calculées sur barèmes officiels.
 - [Comparatifs fiscaux et juridiques 2027](https://expertise-augmentee.fr/comparatifs/index.html) : SASU vs EURL, PFU vs barème progressif, Micro vs Réel.
 - [Intégrer gratuitement les calculateurs (iframe)](https://expertise-augmentee.fr/integrer/index.html) : code HTML prêt à coller pour les sites de cabinets.
 - [Registre JSON des constantes officielles](https://expertise-augmentee.fr/api/v1/constantes.json) : seuils TVA, taux légaux, indemnités et barèmes sourcés et datés.
@@ -40,7 +40,7 @@
 - [Générateur de Clause IA et Charte interne pour cabinets](https://expertise-augmentee.fr/outils/generateur-clause-ia.html)
 - [Calculatrice Salaire Brut, Net, Coût Employeur et Impôt](https://expertise-augmentee.fr/outils/salaire-brut-net-employeur.html)
 - [Simulateur d’impôt sur le revenu 2026](https://expertise-augmentee.fr/outils/impot-revenu.html)
-- [Régime de TVA 2027 et fin du régime simplifié (RSI)](https://expertise-augmentee.fr/outils/regime-tva-2027.html)
+- [Régime de TVA 2027 : fin du régime simplifié](https://expertise-augmentee.fr/outils/regime-tva-2027.html)
 - [Simulateur de franchissement des seuils sociaux](https://expertise-augmentee.fr/outils/seuils-sociaux.html)
 - [Simulateur Micro-entreprise vs Régime réel](https://expertise-augmentee.fr/outils/micro-vs-reel.html)
 - [Calculateur Seuil de rentabilité, Point mort et BFR](https://expertise-augmentee.fr/outils/seuil-rentabilite-bfr.html)
@@ -65,11 +65,12 @@
 - [Contrôles Fiscal, Urssaf, Seuils sociaux et Impayés](https://expertise-augmentee.fr/dossiers/controles-risques.html)
 - [IA au Cabinet : Conformité AI Act, Clause IA et Déontologie](https://expertise-augmentee.fr/dossiers/ia-au-cabinet.html)
 
-## Constantes suivies (140 valeurs vérifiées)
+## Constantes suivies (144 valeurs vérifiées)
 - `acre_taux_exoneration_micro` : 25 % (vérifié le 2026-12-20)
 - `acre_taux_exoneration_micro_anterieur` : 50 % (vérifié le 2026-12-20)
 - `ai_act_art50_date` : 2026-08-02 date (vérifié le 2026-12-11)
 - `ai_act_formation_date` : 2025-02-02 date (vérifié le 2026-12-11)
+- `ai_act_haut_risque_annexe3_date` : 2027-12-02 date (vérifié le 2026-12-21)
 - `ai_act_interdictions_date` : 2025-02-02 date (vérifié le 2026-12-11)
 - `amort_coef_3_4` : 1.25 coefficient (vérifié le 2026-12-08)
 - `amort_coef_5_6` : 1.75 coefficient (vérifié le 2026-12-08)
@@ -87,7 +88,10 @@
 - `cession_abattement_pme_8_ans` : 85 % (vérifié le 2026-12-16)
 - `cession_abattement_retraite` : 500000 € (vérifié le 2026-12-16)
 - `csg_crds_non_deductible` : 2.9 % (vérifié le 2026-12-16)
-- `csrd_omnibus_salaries` : 1000 salariés (vérifié le 2026-12-11)
+- `csrd_omnibus_ca` : 450000000 € (vérifié le 2026-12-21)
+- `csrd_omnibus_salaries` : 1000 salariés (vérifié le 2026-12-21)
+- `csrd_omnibus_transposition_date` : 2027-03-19 date (vérifié le 2026-12-21)
+- `csrd_plafond_chaine_valeur_date` : 2027-01-01 date (vérifié le 2026-12-21)
 - `csrd_seuil_bilan` : 25000000 € (vérifié le 2026-12-11)
 - `csrd_seuil_ca` : 50000000 € (vérifié le 2026-12-11)
 - `csrd_seuil_eip_salaries` : 500 salariés (vérifié le 2026-12-11)
@@ -209,11 +213,11 @@
 
 ## Dernières analyses publiées
 - [Deux réglages à contrôler sur les bulletins de janvier.](https://expertise-augmentee.fr/publications/20261219-bulletins-de-paie-changements-a-anticiper-au-1er.html) (2026-12-22T08:30:48.857000+01:00 · Social et paie)
-- [Vos déclarations d'accise passent à la direction générale des finances publiques (DGFiP) dès le 1er janvier 2027.](https://expertise-augmentee.fr/publications/20261217-transfert-a-la-dgfip-de-l-accise-sur-les-produit.html) (2026-12-21T08:31:27.624000+01:00 · Fiscalité)
-- [Une PME paie en moyenne 0,50 point de plus qu'une grande entreprise pour emprunter.](https://expertise-augmentee.fr/publications/20261217-financement-des-entreprises-2026-10.html) (2026-12-18T08:31:01.004000+01:00 · Financement)
-- [À partir de 1 000 €, un micro-entrepreneur ne règle plus l'Urssaf par carte bancaire.](https://expertise-augmentee.fr/publications/20261217-les-micro-entrepreneurs-ne-peuvent-pas-payer-lur.html) (2026-12-17T08:30:29.252000+01:00 · Social et paie)
-- [Avocats : avoir une adresse sécurisée ne suffit pas, il faut l'utiliser.](https://expertise-augmentee.fr/publications/20261215-adresse-electronique-securisee-le-cnb-adopte-une.html) (2026-12-15T13:31:50.353000+01:00 · Profession et déontologie)
-- [Un outil d'intelligence artificielle est déjà là chez la plupart des avocats.](https://expertise-augmentee.fr/publications/20261214-barometre-des-usages-de-lia-dans-la-profession-d.html) (2026-12-15T11:30:51.799000+01:00 · Profession et déontologie)
-- [Activité partielle : le délai court depuis le placement, parfois déjà écoulé.](https://expertise-augmentee.fr/publications/20261214-quelles-sont-les-mesures-pour-preserver-l-emploi.html) (2026-12-15T08:30:41.185000+01:00 · Social et paie)
-- [Faut-il revoir vos délais de recrutement ?](https://expertise-augmentee.fr/publications/20261211-au-troisi-me-trimestre-2026-le-taux-de-ch-mage-s.html) (2026-12-11T08:30:36.662000+01:00 · Conjoncture)
-- [Quelles données garder hors des outils d’IA ?](https://expertise-augmentee.fr/publications/20261206-les-r-sultats-du-barom-tre-2026-de-france-num-so.html) (2026-12-07T08:01:02.374000+01:00 · IA et transformation finance)
+- [Accise sur les carburants : contrôler l’état mensuel avant de valider la TVA](https://expertise-augmentee.fr/publications/20261217-transfert-a-la-dgfip-de-l-accise-sur-les-produit.html) (2026-12-21T08:31:27.624000+01:00 · Fiscalité)
+- [Crédit : en un an, les PME ont perdu leur avantage de taux sur les ETI](https://expertise-augmentee.fr/publications/20261217-financement-des-entreprises-2026-10.html) (2026-12-18T08:31:01.004000+01:00 · Financement)
+- [Urssaf : dès 1 580 € par mois, un prestataire qui paie au trimestre ne peut plus utiliser sa carte](https://expertise-augmentee.fr/publications/20261217-les-micro-entrepreneurs-ne-peuvent-pas-payer-lur.html) (2026-12-17T08:30:29.252000+01:00 · Social et paie)
+- [Messagerie des avocats : la nouvelle règle vise les habitudes autant que l’adresse](https://expertise-augmentee.fr/publications/20261215-adresse-electronique-securisee-le-cnb-adopte-une.html) (2026-12-15T13:31:50.353000+01:00 · Profession et déontologie)
+- [IA chez les avocats : trois pourcentages à lire avant de les citer](https://expertise-augmentee.fr/publications/20261214-barometre-des-usages-de-lia-dans-la-profession-d.html) (2026-12-15T11:30:51.799000+01:00 · Profession et déontologie)
+- [Commerces endommagés en octobre : ce qui est acquis, ce qu’il faudra rendre ou payer](https://expertise-augmentee.fr/publications/20261214-quelles-sont-les-mesures-pour-preserver-l-emploi.html) (2026-12-15T08:30:41.185000+01:00 · Social et paie)
+- [150 000 chômeurs de plus en un an, mais un « halo » qui recule](https://expertise-augmentee.fr/publications/20261211-au-troisi-me-trimestre-2026-le-taux-de-ch-mage-s.html) (2026-12-11T08:30:36.662000+01:00 · Conjoncture)
+- [IA dans les TPE et PME : 40 % s’en servent, 18 % l’inscrivent dans leurs projets](https://expertise-augmentee.fr/publications/20261206-les-r-sultats-du-barom-tre-2026-de-france-num-so.html) (2026-12-07T08:01:02.374000+01:00 · IA et transformation finance)

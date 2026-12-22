@@ -70,7 +70,13 @@
       decote: Math.min(impotBrut, decote),
       impotNet: impotNet,
       mensualite: impotNet / 12,
-      tauxMoyen: tauxMoyen
+      tauxMoyen: tauxMoyen,
+      revenu: revenu,
+      parts0: baseParts,
+      impotSansPlafond: impotSansPlafond,
+      impotBase: impotBase,
+      plafondGain: plafondGain,
+      decoteForfait: forfait
     };
   }
 
@@ -84,6 +90,7 @@
       return { erreur: "Indiquez un nombre de parts valide (au moins 1)." };
     }
     var res = calculCore(p.revenu, p.frais || "abattement10", couple, parts, p.revenu2);
+    res.saisie = p;
     var supp = Math.max(0, Number(p.supplement) || 0);
     if (supp > 0) {
       var apres = calculCore(p.revenu + supp, p.frais || "abattement10", couple, parts, p.revenu2);
@@ -97,6 +104,111 @@
     return res;
   }
 
+  function entiers(x) { return EA.eurosEntiers(Math.round(x)); }
+  function nbParts(n) { return EA.nombre(n, n % 1 ? (n * 2 % 1 ? 2 : 1) : 0) + (n >= 2 ? " parts" : " part"); }
+
+  /* Même foyer, autre revenu : c’est toujours le moteur qui répond. */
+  function avec(r, revenu) {
+    var s = r.saisie;
+    return calculer({ revenu: revenu, frais: s.frais, situation: s.situation, parts: s.parts, revenu2: s.revenu2, supplement: 0 });
+  }
+
+  /* Échelle commune au curseur et à la courbe : elle ne bouge pas pendant que l’on fait glisser. */
+  function echelle(revenu) { return [120000, 320000, 520000, 1100000].filter(function (m) { return revenu <= m; })[0] || Math.ceil(revenu); }
+
+  /* Premier revenu, à l’euro près, où la dernière tranche atteinte change. Sans changement avant max : null. */
+  function trancheSuivante(r, max) {
+    var lo = r.revenu, hi = max;
+    if (!(avec(r, max).tmi > r.tmi)) { return null; }
+    while (hi - lo > 1) {
+      var m = Math.floor((lo + hi) / 2);
+      if (avec(r, m).tmi > r.tmi) { hi = m; } else { lo = m; }
+    }
+    return { revenu: hi, taux: avec(r, hi).tmi };
+  }
+
+  function reponse(r) {
+    return r.impotNet > 0 ? entiers(r.impotNet) + " d’impôt pour " + entiers(r.revenu) + " de revenu, barème 2026"
+      : "Aucun impôt pour " + entiers(r.revenu) + " de revenu, barème 2026";
+  }
+
+  /* Impôt et revenu restant selon le revenu du foyer. */
+  function courbe(r) {
+    var max = echelle(r.revenu), impot = [], reste = [];
+    if (max > 520000) { return null; }
+    for (var i = 0; i <= 60; i += 1) {
+      var x = max * i / 60, n = avec(r, x).impotNet;
+      impot.push([x, n]);
+      reste.push([x, x - n]);
+    }
+    /* Le point exact du dossier : la légende lit alors le montant du moteur, sans interpolation. */
+    [impot, reste].forEach(function (s, k) {
+      s.push([r.revenu, k ? r.revenu - r.impotNet : r.impotNet]);
+      s.sort(function (a, b) { return a[0] - b[0]; });
+    });
+    var suite = trancheSuivante(r, max);
+    return {
+      titre: "Impôt et revenu restant",
+      axe: "Montants par an, selon le revenu du foyer",
+      resume: "Courbes selon le revenu. Pour " + entiers(r.revenu) + "\u202f: " + entiers(r.impotNet) + " d’impôt, " + entiers(r.revenu - r.impotNet) + " restants.",
+      x: r.revenu,
+      series: [{ nom: "Impôt", points: impot }, { nom: "Reste", points: reste }],
+      bascule: suite ? { x: suite.revenu, texte: "La tranche suivante, à " + suite.taux + "\u00a0%, commence vers " + entiers(suite.revenu) + " de revenu pour ce foyer." } : null,
+      champ: "revenu",
+      versChamp: function (x) { return Math.round(x / 500) * 500; }
+    };
+  }
+
+  function origines(r) {
+    var lignes = [], abMin = c("ir_abattement_10_min", 509), abMax = c("ir_abattement_10_max", 14555), s = r.saisie;
+    if (r.abattement > 0) {
+      var dix = Math.abs(r.abattement - r.revenu * 0.10) < 0.005;
+      lignes.push({ libelle: "Abattement de 10\u00a0%", calcul: dix ? EA.euros(r.revenu) + " × 10\u00a0% = " + EA.euros(r.abattement)
+        : "10\u00a0% par déclarant, entre " + EA.euros(abMin) + " et " + EA.euros(abMax) + " chacun\u202f: " + EA.euros(r.abattement),
+      cle: !dix && r.abattement < r.revenu * 0.10 ? "ir_abattement_10_max" : "ir_abattement_10_min" });
+    }
+    lignes.push({ libelle: "Revenu imposable", calcul: EA.euros(r.revenu) + " − " + EA.euros(r.abattement) + " = " + EA.euros(r.rni),
+      hypothese: s.frais === "aucun" ? "Aucun abattement, selon votre saisie" : undefined });
+    lignes.push({ libelle: "Quotient familial", calcul: EA.euros(r.rni) + " ÷ " + nbParts(r.parts) + " = " + EA.euros(r.quotient), hypothese: "Nombre de parts saisi par vous" });
+    lignes.push({ libelle: "Impôt selon le barème", calcul: "Barème 2026 sur " + EA.euros(r.quotient) + ", multiplié par " + nbParts(r.parts) + " = " + EA.euros(r.impotSansPlafond), cle: "ir_tranche_2_max" });
+    if (r.plafonne) {
+      lignes.push({ libelle: "Plafonnement du quotient familial", calcul: "Impôt avec " + nbParts(r.parts0) + ", " + EA.euros(r.impotBase) + " − " + EA.euros(r.plafondGain) + " = " + EA.euros(r.impotBrut), cle: "ir_plafond_demi_part" });
+    }
+    if (r.decote > 0) {
+      lignes.push({ libelle: "Décote", calcul: r.decote < r.impotBrut
+        ? EA.euros(r.decoteForfait) + " − " + EA.euros(r.impotBrut) + " × " + EA.pct(c("ir_decote_taux", 45.25)) + " = " + EA.euros(r.decote)
+        : "Limitée au montant de l’impôt\u202f: " + EA.euros(r.decote), cle: s.situation === "couple" ? "ir_decote_couple" : "ir_decote_seul" });
+    }
+    lignes.push({ libelle: "Impôt à payer", calcul: EA.euros(r.impotBrut) + " − " + EA.euros(r.decote) + " = " + entiers(r.impotNet), hypothese: "Arrondi à l’euro" });
+    return lignes;
+  }
+
+  /* Explication à remettre au client : montants du moteur, arrondis à l’euro. */
+  function lectureClient(r) {
+    var plus = r.supplement ? r.supplement.montant : 1000;
+    var hausse = r.supplement ? r.supplement.impotEnPlus : avec(r, r.revenu + plus).impotNet - r.impotNet;
+    var phrases = [];
+    if (r.impotNet > 0) {
+      phrases.push("Cela représente " + entiers(r.mensualite) + " par mois. Il vous reste " + entiers(r.revenu - r.impotNet) + " sur " + entiers(r.revenu) + " de revenu.");
+      phrases.push("Votre dernière tranche est à " + r.tmi + "\u00a0%. Ce taux ne touche que la partie la plus haute de votre revenu. En moyenne, vous payez " + EA.pct(r.tauxMoyen) + " de votre revenu imposable.");
+    } else {
+      phrases.push("Avec " + entiers(r.revenu) + " de revenu et " + nbParts(r.parts) + ", le calcul ne laisse aucun impôt à payer.");
+    }
+    phrases.push(hausse > 0 ? "Avec " + entiers(plus) + " de revenu en plus, vous paieriez " + entiers(hausse) + " d’impôt de plus et vous garderiez " + entiers(plus - hausse) + "."
+      : "Avec " + entiers(plus) + " de revenu en plus, votre impôt ne changerait pas.");
+    if (r.plafonne) { phrases.push("L’avantage lié à vos parts supplémentaires est limité à " + entiers(r.plafondGain) + ". Cette limite est atteinte."); }
+    var verifier = ["Le nombre de parts du foyer\u202f: ici, " + nbParts(r.parts) + "."];
+    if (r.abattement > 0) { verifier.push("Vos frais professionnels réels\u202f: s’ils dépassent " + entiers(r.abattement) + ", les déclarer peut être plus intéressant."); }
+    verifier.push("Les réductions et crédits d’impôt, qui ne sont pas comptés ici.");
+    verifier.push("Les sommes déjà prélevées à la source, qui ne sont pas déduites ici.");
+    return {
+      titre: r.impotNet > 0 ? "Votre impôt serait d’environ " + entiers(r.impotNet) + " pour l’année." : "Vous n’auriez pas d’impôt sur le revenu à payer.",
+      paragraphes: phrases,
+      verifier: verifier,
+      reserve: "Estimation indicative avec le barème 2026, qui porte sur les revenus de 2025. Elle ne remplace pas l’étude de votre dossier."
+    };
+  }
+
   function rendre(r) {
     var zone = document.getElementById("resultat-contenu");
     if (r.erreur) {
@@ -108,10 +220,10 @@
       zone.appendChild(p);
     } else {
       var noeuds = [
-        EA.el("p", null, "Impôt net à payer (barème 2026)" + NNBSP + ": ", EA.el("strong", { "class": "grand" }, EA.euros(r.impotNet))),
+        EA.el("p", { "class": "grand" }, reponse(r)),
         EA.el("p", null,
           "Soit ",
-          EA.el("strong", null, EA.euros(r.mensualite) + " / mois"),
+          EA.el("strong", null, entiers(r.mensualite) + " par mois"),
           " · Tranche marginale (TMI)" + NNBSP + ": ",
           EA.el("strong", null, r.tmi + NBSP + "%"),
           " · Taux moyen" + NNBSP + ": ",
@@ -136,15 +248,13 @@
         EA.el("caption", null, "Détail par tranche (pour 1 part, multiplié par " + r.parts + " part" + (r.parts > 1 ? "s" : "") + ")"),
         EA.el("thead", null, EA.el("tr", null,
           EA.el("th", { scope: "col" }, "Tranche"),
-          EA.el("th", { scope: "col", "class": "nombre" }, "Taux"),
           EA.el("th", { scope: "col", "class": "nombre" }, "Base (1 part)"),
           EA.el("th", { scope: "col", "class": "nombre" }, "Impôt foyer")
         )),
         EA.el("tbody", null, r.tranches.map(function (t) {
-          var borne = t.max === Infinity ? "Au-delà de " + EA.euros(t.min) : "De " + EA.euros(t.min) + " à " + EA.euros(t.max);
+          var borne = t.taux + (t.max === Infinity ? "\u00a0% au-delà de " + EA.eurosEntiers(t.min) : "\u00a0% jusqu’à " + EA.eurosEntiers(t.max));
           return EA.el("tr", null,
             EA.el("th", { scope: "row" }, borne),
-            EA.el("td", { "class": "nombre" }, t.taux + NBSP + "%"),
             EA.el("td", { "class": "nombre" }, EA.euros(t.base)),
             EA.el("td", { "class": "nombre" }, EA.euros(t.impot * r.parts))
           );
@@ -162,6 +272,9 @@
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
+    if (window.EA_LECTURE && window.EA_LECTURE.presenter && !r.erreur) {
+      window.EA_LECTURE.presenter(zone, { courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
+    }
     res.focus();
   }
 
@@ -185,5 +298,9 @@
     });
   });
 
-  window.EA_IR = { calculer: calculer };
+  window.EA_IR = { calculer: calculer, reponse: reponse, courbe: courbe, origines: origines, lectureClient: lectureClient };
+  window.EA_CURSEURS = {
+    revenu: function (lire) { return [0, echelle(Number(lire("revenu"))), 500]; },
+    supplement: function (lire) { var x = Number(lire("supplement")); return [0, x <= 30000 ? 30000 : Math.ceil(x), 500]; }
+  };
 })();
