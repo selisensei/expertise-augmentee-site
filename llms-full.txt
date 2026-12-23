@@ -210,7 +210,14 @@
 - `tva_taux_particulier` — TVA : taux particulier : **2.1 %** ; Notamment les médicaments remboursables et la presse. ; source : [economie.gouv.fr, Entreprises : ce que vous devez savoir sur la TVA](https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/entreprises-ce-que-vous-devez-savoir-sur-la-tva) ; vérifié le 2026-12-08
 - `tva_taux_reduit` — TVA : taux réduit : **5.5 %** ; Notamment la plupart des produits alimentaires, certains travaux de rénovation énergétique. ; source : [economie.gouv.fr, Entreprises : ce que vous devez savoir sur la TVA](https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/entreprises-ce-que-vous-devez-savoir-sur-la-tva) ; vérifié le 2026-12-08
 
-## 4. Analyses publiées (9)
+## 4. Analyses publiées (10)
+
+### Entreprise neuve : l'attestation fiscale s'assouplit.
+- URL : https://expertise-augmentee.fr/publications/20261219-entreprises-nouvelles-la-delivrance-de-lattestat.html
+- Date : 2026-12-23T08:30:52.167000+01:00 | Rubrique : Fiscalité
+- Synthèse : Vous décidez si votre jeune entreprise candidate à un marché public. Depuis l'annonce du 8 juillet 2026, son manque d'historique fiscal ne doit plus la freiner.
+- À décider : Décider si une candidature à un marché public est envisageable pour votre jeune entreprise, relever les pièces fiscales demandées et vous renseigner sur la démarche auprès de l'administration fiscale.
+- Source officielle : Service Public Entreprendre — [Entreprises nouvelles : la délivrance de l’attestation de régularité fiscale est assouplie](https://entreprendre.service-public.gouv.fr/actualites/A18999?xtor=RSS-112)
 
 ### Deux réglages à contrôler sur les bulletins de janvier.
 - URL : https://expertise-augmentee.fr/publications/20261219-bulletins-de-paie-changements-a-anticiper-au-1er.html

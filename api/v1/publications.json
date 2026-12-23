@@ -3,8 +3,27 @@
   "editeur": "L’Expertise Augmentée",
   "domaine": "expertise-augmentee.fr",
   "mention_ia": "[IA] L'IA rédige, les sources officielles font foi. Relisez la source avant de décider.",
-  "nombre": 9,
+  "nombre": 10,
   "publications": [
+    {
+      "id": "20261219-entreprises-nouvelles-la-delivrance-de-lattestat",
+      "url": "https://expertise-augmentee.fr/publications/20261219-entreprises-nouvelles-la-delivrance-de-lattestat.html",
+      "date": "2026-12-23T08:30:52.167000+01:00",
+      "rubrique": "Fiscalité",
+      "titre": "Entreprise neuve : l'attestation fiscale s'assouplit.",
+      "accroche": "Vous décidez si votre jeune entreprise candidate à un marché public. Depuis l'annonce du 8 juillet 2026, son manque d'historique fiscal ne doit plus la freiner.",
+      "decision": "Décider si une candidature à un marché public est envisageable pour votre jeune entreprise, relever les pièces fiscales demandées et vous renseigner sur la démarche auprès de l'administration fiscale.",
+      "chiffres_sources": 1,
+      "sources": [
+        {
+          "editeur": "Service Public Entreprendre",
+          "titre": "Entreprises nouvelles : la délivrance de l’attestation de régularité fiscale est assouplie",
+          "date": "2026-07-20",
+          "url": "https://entreprendre.service-public.gouv.fr/actualites/A18999?xtor=RSS-112",
+          "sha256": "23e8b29e49afad60"
+        }
+      ]
+    },
     {
       "id": "20261219-bulletins-de-paie-changements-a-anticiper-au-1er",
       "url": "https://expertise-augmentee.fr/publications/20261219-bulletins-de-paie-changements-a-anticiper-au-1er.html",
