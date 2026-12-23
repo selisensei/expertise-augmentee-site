@@ -4,19 +4,19 @@
     "facture-electronique": {
       "question": "Distinguez la date de réception de celle de l’émission.",
       "champ": null,
-      "titre": "Compte à rebours de la facture électronique",
+      "titre": "Facture électronique : vos dates",
       "page": "outils/facture-electronique.html",
       "guide": "claire",
       "nom": "Claire",
       "verifier": {
         "page": "outils/diagnostic-facture-electronique.html",
-        "titre": "Diagnostic facture électronique et e-reporting",
+        "titre": "Facture électronique : ce qu’il vous reste à préparer",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/regime-tva-2027.html",
-        "titre": "Régime de TVA 2027 : fin du régime simplifié",
+        "titre": "Votre rythme de déclaration de TVA en 2027",
         "guide": "antoine",
         "nom": "Antoine"
       }
@@ -24,13 +24,13 @@
     "penalites-retard": {
       "question": "Quelle échéance figure sur la facture et quand le paiement a-t-il été reçu ?",
       "champ": "echeance",
-      "titre": "Pénalités de retard de paiement",
+      "titre": "Pénalités pour une facture payée en retard",
       "page": "outils/penalites-retard.html",
       "guide": "hugo",
       "nom": "Hugo",
       "verifier": {
         "page": "outils/delai-paiement.html",
-        "titre": "Date limite de paiement",
+        "titre": "Date limite pour payer une facture",
         "guide": "auguste",
         "nom": "Auguste"
       },
@@ -44,19 +44,19 @@
     "franchise-tva": {
       "question": "Contrôlez séparément les recettes par activité et par année.",
       "champ": "annee",
-      "titre": "Franchise en base de TVA",
+      "titre": "Franchise de TVA : êtes-vous sous les seuils ?",
       "page": "outils/franchise-tva.html",
       "guide": "antoine",
       "nom": "Antoine",
       "verifier": {
         "page": "outils/regime-tva-2027.html",
-        "titre": "Régime de TVA 2027 : fin du régime simplifié",
+        "titre": "Votre rythme de déclaration de TVA en 2027",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/micro-vs-reel.html",
-        "titre": "Simulateur Micro-entreprise vs Régime réel",
+        "titre": "Micro-entreprise ou régime réel",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -70,13 +70,13 @@
       "nom": "Antoine",
       "verifier": {
         "page": "outils/micro-vs-reel.html",
-        "titre": "Simulateur Micro-entreprise vs Régime réel",
+        "titre": "Micro-entreprise ou régime réel",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/impot-revenu.html",
-        "titre": "Simulateur d’impôt sur le revenu 2026",
+        "titre": "Impôt sur le revenu 2026",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -84,19 +84,19 @@
     "indemnite-licenciement": {
       "question": "Quelle période de salaire avez-vous utilisée pour la référence ?",
       "champ": "moyenne12",
-      "titre": "Indemnité légale de licenciement",
+      "titre": "Indemnité de licenciement",
       "page": "outils/indemnite-licenciement.html",
       "guide": "ines",
       "nom": "Inès",
       "verifier": {
         "page": "outils/rupture-conventionnelle.html",
-        "titre": "Simulateur de rupture conventionnelle",
+        "titre": "Rupture conventionnelle",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/seuils-sociaux.html",
-        "titre": "Simulateur de franchissement des seuils sociaux",
+        "titre": "Nombre de salariés : vos obligations",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -110,13 +110,13 @@
       "nom": "Hugo",
       "verifier": {
         "page": "outils/penalites-retard.html",
-        "titre": "Pénalités de retard de paiement",
+        "titre": "Pénalités pour une facture payée en retard",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/delai-paiement.html",
-        "titre": "Date limite de paiement",
+        "titre": "Date limite pour payer une facture",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -124,19 +124,19 @@
     "impot-societes": {
       "question": "Vérifiez la durée de l’exercice et l’accès au taux réduit.",
       "champ": "mois",
-      "titre": "Simulateur d’impôt sur les sociétés",
+      "titre": "Impôt sur les sociétés",
       "page": "outils/impot-societes.html",
       "guide": "antoine",
       "nom": "Antoine",
       "verifier": {
         "page": "outils/remuneration-dividendes.html",
-        "titre": "Arbitrage rémunération dirigeant ou dividendes",
+        "titre": "Salaire ou dividendes pour le dirigeant",
         "guide": "hugo",
         "nom": "Hugo"
       },
       "comparer": {
         "page": "outils/cession-titres-plus-value.html",
-        "titre": "Simulateur de plus-value sur cession de titres",
+        "titre": "Vendre ses parts ou ses actions",
         "guide": "hugo",
         "nom": "Hugo"
       }
@@ -144,19 +144,19 @@
     "delai-paiement": {
       "question": "Quel événement fixe le départ du délai dans le contrat ?",
       "champ": "emission",
-      "titre": "Date limite de paiement",
+      "titre": "Date limite pour payer une facture",
       "page": "outils/delai-paiement.html",
       "guide": "hugo",
       "nom": "Hugo",
       "verifier": {
         "page": "outils/penalites-retard.html",
-        "titre": "Pénalités de retard de paiement",
+        "titre": "Pénalités pour une facture payée en retard",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/seuil-rentabilite-bfr.html",
-        "titre": "Calculateur Seuil de rentabilité, Point mort et BFR",
+        "titre": "À partir de quand êtes-vous rentable ?",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -170,13 +170,13 @@
       "nom": "Antoine",
       "verifier": {
         "page": "outils/impot-societes.html",
-        "titre": "Simulateur d’impôt sur les sociétés",
+        "titre": "Impôt sur les sociétés",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/seuil-rentabilite-bfr.html",
-        "titre": "Calculateur Seuil de rentabilité, Point mort et BFR",
+        "titre": "À partir de quand êtes-vous rentable ?",
         "guide": "hugo",
         "nom": "Hugo"
       }
@@ -190,13 +190,13 @@
       "nom": "Claire",
       "verifier": {
         "page": "outils/seuils-sociaux.html",
-        "titre": "Simulateur de franchissement des seuils sociaux",
+        "titre": "Nombre de salariés : vos obligations",
         "guide": "ines",
         "nom": "Inès"
       },
       "comparer": {
         "page": "outils/diagnostic-csrd.html",
-        "titre": "Diagnostic CSRD et norme volontaire PME (VSME)",
+        "titre": "Rapport de durabilité : êtes-vous concerné ?",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -210,13 +210,13 @@
       "nom": "Inès",
       "verifier": {
         "page": "outils/delai-paiement.html",
-        "titre": "Date limite de paiement",
+        "titre": "Date limite pour payer une facture",
         "guide": "hugo",
         "nom": "Hugo"
       },
       "comparer": {
         "page": "outils/rupture-conventionnelle.html",
-        "titre": "Simulateur de rupture conventionnelle",
+        "titre": "Rupture conventionnelle",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -224,19 +224,19 @@
     "tva-ht-ttc": {
       "question": "Le taux choisi correspond-il à la nature de la vente ?",
       "champ": "montant",
-      "titre": "Convertisseur HT, TVA et TTC",
+      "titre": "Passer du HT au TTC, et l’inverse",
       "page": "outils/tva-ht-ttc.html",
       "guide": "antoine",
       "nom": "Antoine",
       "verifier": {
         "page": "outils/franchise-tva.html",
-        "titre": "Franchise en base de TVA",
+        "titre": "Franchise de TVA : êtes-vous sous les seuils ?",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/regime-tva-2027.html",
-        "titre": "Régime de TVA 2027 : fin du régime simplifié",
+        "titre": "Votre rythme de déclaration de TVA en 2027",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -244,19 +244,19 @@
     "remuneration-dividendes": {
       "question": "Comparez le coût pour la société et le montant disponible pour le dirigeant.",
       "champ": "partRemuneration",
-      "titre": "Arbitrage rémunération dirigeant ou dividendes",
+      "titre": "Salaire ou dividendes pour le dirigeant",
       "page": "outils/remuneration-dividendes.html",
       "guide": "hugo",
       "nom": "Hugo",
       "verifier": {
         "page": "outils/cession-titres-plus-value.html",
-        "titre": "Simulateur de plus-value sur cession de titres",
+        "titre": "Vendre ses parts ou ses actions",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/impot-societes.html",
-        "titre": "Simulateur d’impôt sur les sociétés",
+        "titre": "Impôt sur les sociétés",
         "guide": "antoine",
         "nom": "Antoine"
       }
@@ -264,19 +264,19 @@
     "rupture-conventionnelle": {
       "question": "Vérifiez le montant négocié et la fraction exonérée séparément.",
       "champ": "exoneree",
-      "titre": "Simulateur de rupture conventionnelle",
+      "titre": "Rupture conventionnelle",
       "page": "outils/rupture-conventionnelle.html",
       "guide": "ines",
       "nom": "Inès",
       "verifier": {
         "page": "outils/indemnite-licenciement.html",
-        "titre": "Indemnité légale de licenciement",
+        "titre": "Indemnité de licenciement",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/salaire-brut-net-employeur.html",
-        "titre": "Calculatrice Salaire Brut, Net, Coût Employeur et Impôt",
+        "titre": "Salaire brut, net et coût pour l’employeur",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -284,19 +284,19 @@
     "diagnostic-facture-electronique": {
       "question": "Distinguez les opérations nationales et les opérations internationales.",
       "champ": null,
-      "titre": "Diagnostic facture électronique et e-reporting",
+      "titre": "Facture électronique : ce qu’il vous reste à préparer",
       "page": "outils/diagnostic-facture-electronique.html",
       "guide": "claire",
       "nom": "Claire",
       "verifier": {
         "page": "outils/facture-electronique.html",
-        "titre": "Compte à rebours de la facture électronique",
+        "titre": "Facture électronique : vos dates",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/regime-tva-2027.html",
-        "titre": "Régime de TVA 2027 : fin du régime simplifié",
+        "titre": "Votre rythme de déclaration de TVA en 2027",
         "guide": "antoine",
         "nom": "Antoine"
       }
@@ -304,19 +304,19 @@
     "diagnostic-ai-act": {
       "question": "L’entreprise fournit-elle le système ou l’utilise-t-elle pour son activité ?",
       "champ": null,
-      "titre": "Diagnostic AI Act et gouvernance IA en cabinet",
+      "titre": "Utiliser l’IA au travail : vos obligations",
       "page": "outils/diagnostic-ai-act.html",
       "guide": "claire",
       "nom": "Claire",
       "verifier": {
         "page": "outils/generateur-clause-ia.html",
-        "titre": "Générateur de Clause IA et Charte interne pour cabinets",
+        "titre": "Clause sur l’IA pour vos contrats",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/diagnostic-csrd.html",
-        "titre": "Diagnostic CSRD et norme volontaire PME (VSME)",
+        "titre": "Rapport de durabilité : êtes-vous concerné ?",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -324,7 +324,7 @@
     "diagnostic-csrd": {
       "question": "Les effectifs et les comptes couvrent-ils le même périmètre ?",
       "champ": "salaries",
-      "titre": "Diagnostic CSRD et norme volontaire PME (VSME)",
+      "titre": "Rapport de durabilité : êtes-vous concerné ?",
       "page": "outils/diagnostic-csrd.html",
       "guide": "claire",
       "nom": "Claire",
@@ -336,7 +336,7 @@
       },
       "comparer": {
         "page": "outils/seuils-sociaux.html",
-        "titre": "Simulateur de franchissement des seuils sociaux",
+        "titre": "Nombre de salariés : vos obligations",
         "guide": "ines",
         "nom": "Inès"
       }
@@ -344,19 +344,19 @@
     "generateur-clause-ia": {
       "question": "Les données autorisées sont-elles définies dans la lettre de mission ?",
       "champ": "donnees",
-      "titre": "Générateur de Clause IA et Charte interne pour cabinets",
+      "titre": "Clause sur l’IA pour vos contrats",
       "page": "outils/generateur-clause-ia.html",
       "guide": "claire",
       "nom": "Claire",
       "verifier": {
         "page": "outils/diagnostic-ai-act.html",
-        "titre": "Diagnostic AI Act et gouvernance IA en cabinet",
+        "titre": "Utiliser l’IA au travail : vos obligations",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/diagnostic-csrd.html",
-        "titre": "Diagnostic CSRD et norme volontaire PME (VSME)",
+        "titre": "Rapport de durabilité : êtes-vous concerné ?",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -364,19 +364,19 @@
     "salaire-brut-net-employeur": {
       "question": "Quel montant restera-t-il au budget après prise en compte du coût employeur ?",
       "champ": "montant",
-      "titre": "Calculatrice Salaire Brut, Net, Coût Employeur et Impôt",
+      "titre": "Salaire brut, net et coût pour l’employeur",
       "page": "outils/salaire-brut-net-employeur.html",
       "guide": "ines",
       "nom": "Inès",
       "verifier": {
         "page": "outils/seuils-sociaux.html",
-        "titre": "Simulateur de franchissement des seuils sociaux",
+        "titre": "Nombre de salariés : vos obligations",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/impot-revenu.html",
-        "titre": "Simulateur d’impôt sur le revenu 2026",
+        "titre": "Impôt sur le revenu 2026",
         "guide": "antoine",
         "nom": "Antoine"
       }
@@ -384,19 +384,19 @@
     "impot-revenu": {
       "question": "Vérifiez le nombre de parts et l’année des revenus déclarés.",
       "champ": "parts",
-      "titre": "Simulateur d’impôt sur le revenu 2026",
+      "titre": "Impôt sur le revenu 2026",
       "page": "outils/impot-revenu.html",
       "guide": "antoine",
       "nom": "Antoine",
       "verifier": {
         "page": "outils/micro-vs-reel.html",
-        "titre": "Simulateur Micro-entreprise vs Régime réel",
+        "titre": "Micro-entreprise ou régime réel",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/cession-titres-plus-value.html",
-        "titre": "Simulateur de plus-value sur cession de titres",
+        "titre": "Vendre ses parts ou ses actions",
         "guide": "hugo",
         "nom": "Hugo"
       }
@@ -404,19 +404,19 @@
     "regime-tva-2027": {
       "question": "Comparez la fréquence des déclarations et le calendrier des décaissements.",
       "champ": "activite",
-      "titre": "Régime de TVA 2027 : fin du régime simplifié",
+      "titre": "Votre rythme de déclaration de TVA en 2027",
       "page": "outils/regime-tva-2027.html",
       "guide": "antoine",
       "nom": "Antoine",
       "verifier": {
         "page": "outils/franchise-tva.html",
-        "titre": "Franchise en base de TVA",
+        "titre": "Franchise de TVA : êtes-vous sous les seuils ?",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/micro-vs-reel.html",
-        "titre": "Simulateur Micro-entreprise vs Régime réel",
+        "titre": "Micro-entreprise ou régime réel",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -424,7 +424,7 @@
     "seuils-sociaux": {
       "question": "Quand le seuil a-t-il été atteint pour la première fois ?",
       "champ": "annees_franchissement",
-      "titre": "Simulateur de franchissement des seuils sociaux",
+      "titre": "Nombre de salariés : vos obligations",
       "page": "outils/seuils-sociaux.html",
       "guide": "ines",
       "nom": "Inès",
@@ -436,7 +436,7 @@
       },
       "comparer": {
         "page": "outils/salaire-brut-net-employeur.html",
-        "titre": "Calculatrice Salaire Brut, Net, Coût Employeur et Impôt",
+        "titre": "Salaire brut, net et coût pour l’employeur",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -444,19 +444,19 @@
     "micro-vs-reel": {
       "question": "Quelles charges récurrentes peuvent déplacer le point de bascule ?",
       "champ": "charges",
-      "titre": "Simulateur Micro-entreprise vs Régime réel",
+      "titre": "Micro-entreprise ou régime réel",
       "page": "outils/micro-vs-reel.html",
       "guide": "antoine",
       "nom": "Antoine",
       "verifier": {
         "page": "outils/franchise-tva.html",
-        "titre": "Franchise en base de TVA",
+        "titre": "Franchise de TVA : êtes-vous sous les seuils ?",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/impot-revenu.html",
-        "titre": "Simulateur d’impôt sur le revenu 2026",
+        "titre": "Impôt sur le revenu 2026",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -464,19 +464,19 @@
     "seuil-rentabilite-bfr": {
       "question": "Que devient le besoin de financement si les clients règlent plus tard ?",
       "champ": "delai_clients",
-      "titre": "Calculateur Seuil de rentabilité, Point mort et BFR",
+      "titre": "À partir de quand êtes-vous rentable ?",
       "page": "outils/seuil-rentabilite-bfr.html",
       "guide": "hugo",
       "nom": "Hugo",
       "verifier": {
         "page": "outils/delai-paiement.html",
-        "titre": "Date limite de paiement",
+        "titre": "Date limite pour payer une facture",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/penalites-retard.html",
-        "titre": "Pénalités de retard de paiement",
+        "titre": "Pénalités pour une facture payée en retard",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -484,19 +484,19 @@
     "cession-titres-plus-value": {
       "question": "Avez-vous tenu compte des frais et des moins-values disponibles ?",
       "champ": "frais",
-      "titre": "Simulateur de plus-value sur cession de titres",
+      "titre": "Vendre ses parts ou ses actions",
       "page": "outils/cession-titres-plus-value.html",
       "guide": "hugo",
       "nom": "Hugo",
       "verifier": {
         "page": "outils/remuneration-dividendes.html",
-        "titre": "Arbitrage rémunération dirigeant ou dividendes",
+        "titre": "Salaire ou dividendes pour le dirigeant",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/impot-revenu.html",
-        "titre": "Simulateur d’impôt sur le revenu 2026",
+        "titre": "Impôt sur le revenu 2026",
         "guide": "antoine",
         "nom": "Antoine"
       }
@@ -504,19 +504,19 @@
     "feuille-de-route-2027": {
       "question": "Quelle échéance impose de préparer des pièces dès maintenant ?",
       "champ": "profil",
-      "titre": "Feuille de route 2027 en 60 secondes",
+      "titre": "Vos obligations de 2027 en 60 secondes",
       "page": "outils/feuille-de-route-2027.html",
       "guide": "hugo",
       "nom": "Hugo",
       "verifier": {
         "page": "outils/diagnostic-facture-electronique.html",
-        "titre": "Diagnostic facture électronique et e-reporting",
+        "titre": "Facture électronique : ce qu’il vous reste à préparer",
         "guide": "claire",
         "nom": "Claire"
       },
       "comparer": {
         "page": "outils/regime-tva-2027.html",
-        "titre": "Régime de TVA 2027 : fin du régime simplifié",
+        "titre": "Votre rythme de déclaration de TVA en 2027",
         "guide": "antoine",
         "nom": "Antoine"
       }
@@ -524,19 +524,19 @@
     "revision-loyer-commercial": {
       "question": "Quels indice et trimestre le bail prévoit-il ?",
       "champ": "indice_type",
-      "titre": "Révision de loyer commercial (ILC / ILAT)",
+      "titre": "Révision d’un loyer commercial",
       "page": "outils/revision-loyer-commercial.html",
       "guide": "claire",
       "nom": "Claire",
       "verifier": {
         "page": "outils/seuil-rentabilite-bfr.html",
-        "titre": "Calculateur Seuil de rentabilité, Point mort et BFR",
+        "titre": "À partir de quand êtes-vous rentable ?",
         "guide": "hugo",
         "nom": "Hugo"
       },
       "comparer": {
         "page": "outils/tva-ht-ttc.html",
-        "titre": "Convertisseur HT, TVA et TTC",
+        "titre": "Passer du HT au TTC, et l’inverse",
         "guide": "antoine",
         "nom": "Antoine"
       }
@@ -544,19 +544,19 @@
     "comparateur-statut-dirigeant": {
       "question": "Les scénarios prévoient-ils le même revenu disponible et la même protection sociale ?",
       "champ": "charges",
-      "titre": "Comparateur Micro-entreprise vs EURL vs SASU",
+      "titre": "Micro-entreprise, EURL ou SASU",
       "page": "outils/comparateur-statut-dirigeant.html",
       "guide": "antoine",
       "nom": "Antoine",
       "verifier": {
         "page": "outils/remuneration-dividendes.html",
-        "titre": "Arbitrage rémunération dirigeant ou dividendes",
+        "titre": "Salaire ou dividendes pour le dirigeant",
         "guide": "hugo",
         "nom": "Hugo"
       },
       "comparer": {
         "page": "outils/micro-vs-reel.html",
-        "titre": "Simulateur Micro-entreprise vs Régime réel",
+        "titre": "Micro-entreprise ou régime réel",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -564,21 +564,101 @@
     "controleur-mentions-facture": {
       "question": "Le destinataire est-il un professionnel ou un particulier ?",
       "champ": "m_identite",
-      "titre": "Contrôleur des mentions obligatoires de facture",
+      "titre": "Votre facture est-elle complète ?",
       "page": "outils/controleur-mentions-facture.html",
       "guide": "claire",
       "nom": "Claire",
       "verifier": {
         "page": "outils/diagnostic-facture-electronique.html",
-        "titre": "Diagnostic facture électronique et e-reporting",
+        "titre": "Facture électronique : ce qu’il vous reste à préparer",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/delai-paiement.html",
-        "titre": "Date limite de paiement",
+        "titre": "Date limite pour payer une facture",
         "guide": "hugo",
         "nom": "Hugo"
+      }
+    },
+    "numero-tva-siren": {
+      "question": "Le nom de l’entreprise correspond-il à celui de votre client ?",
+      "champ": "numeros",
+      "titre": "Numéro de TVA et contrôle SIREN ou SIRET",
+      "page": "outils/numero-tva-siren.html",
+      "guide": "claire",
+      "nom": "Claire",
+      "verifier": {
+        "page": "outils/controleur-mentions-facture.html",
+        "titre": "Votre facture est-elle complète ?",
+        "guide": "auguste",
+        "nom": "Auguste"
+      },
+      "comparer": {
+        "page": "outils/diagnostic-facture-electronique.html",
+        "titre": "Facture électronique : ce qu’il vous reste à préparer",
+        "guide": "auguste",
+        "nom": "Auguste"
+      }
+    },
+    "facture-impayee": {
+      "question": "La facture est-elle contestée, même en partie ?",
+      "champ": "montant",
+      "titre": "Facture impayée : que faire et quoi écrire",
+      "page": "outils/facture-impayee.html",
+      "guide": "claire",
+      "nom": "Claire",
+      "verifier": {
+        "page": "outils/penalites-retard.html",
+        "titre": "Pénalités pour une facture payée en retard",
+        "guide": "hugo",
+        "nom": "Hugo"
+      },
+      "comparer": {
+        "page": "outils/delai-paiement.html",
+        "titre": "Date limite pour payer une facture",
+        "guide": "hugo",
+        "nom": "Hugo"
+      }
+    },
+    "mentions-tva-2027": {
+      "question": "Avez-vous changé la mention sur vos devis et vos factures récurrentes ?",
+      "champ": "situation",
+      "titre": "Mentions de TVA sur les factures en 2027",
+      "page": "outils/mentions-tva-2027.html",
+      "guide": "claire",
+      "nom": "Claire",
+      "verifier": {
+        "page": "outils/controleur-mentions-facture.html",
+        "titre": "Votre facture est-elle complète ?",
+        "guide": "auguste",
+        "nom": "Auguste"
+      },
+      "comparer": {
+        "page": "outils/franchise-tva.html",
+        "titre": "Franchise de TVA : êtes-vous sous les seuils ?",
+        "guide": "antoine",
+        "nom": "Antoine"
+      }
+    },
+    "controle-fec": {
+      "question": "Le fichier couvre-t-il tout l’exercice, écritures de clôture comprises ?",
+      "champ": null,
+      "titre": "Contrôle du fichier des écritures comptables (FEC)",
+      "page": "outils/controle-fec.html",
+      "guide": "antoine",
+      "nom": "Antoine",
+      "verifier": {
+        "page": "outils/amortissement.html",
+        "titre": "Plan d’amortissement",
+        "guide": "auguste",
+        "nom": "Auguste"
+      },
+      "comparer": {
+        "page": "outils/taille-entreprise.html",
+        "titre": "Taille de la société et commissaire aux comptes",
+        "guide": "claire",
+        "nom": "Claire"
       }
     }
   },

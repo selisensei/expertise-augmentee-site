@@ -4,8 +4,8 @@
 
   var BADGES = {
     constante: "Chiffre officiel",
-    outil: "Outil",
-    dossier: "Dossier 2027",
+    outil: "Simulateur",
+    dossier: "Synthèse 2027",
     publication: "Analyse",
     fiche: "Fiche",
     repere: "Repère",

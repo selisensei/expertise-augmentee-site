@@ -152,21 +152,21 @@
   nav.querySelectorAll("[id]").forEach(e => { e.id += "-volet"; });
   nav.querySelectorAll("label[for]").forEach(e => { e.htmlFor += "-volet"; });
   mobile.append(nav);
-  // Sur téléphone, seul l'univers de la page reste déplié (un seul à la fois) ; sur grand écran, les cinq sont ouverts.
+  // Sur téléphone, seule l'entrée de la page reste dépliée (une à la fois) ; sur grand écran, les cinq sont ouvertes.
   const etroit = window.matchMedia("(max-width: 44rem)");
-  const univers = Array.from(nav.querySelectorAll("details.menu-bloc"));
+  const entrees = Array.from(nav.querySelectorAll("details.menu-bloc"));
   function deplier() {
-    univers.forEach(d => {
+    entrees.forEach(d => {
       d.removeAttribute("name");
       d.open = !etroit.matches || d.hasAttribute("data-courant");
       // Sur grand écran, le titre ne replie rien : il sort de l'ordre de tabulation.
       d.querySelector("summary").tabIndex = etroit.matches ? 0 : -1;
     });
-    if (etroit.matches) univers.forEach(d => { d.name = "menu-univers"; });
+    if (etroit.matches) entrees.forEach(d => { d.name = "menu-entrees"; });
   }
   if (etroit.addEventListener) etroit.addEventListener("change", deplier);
-  // Sur grand écran, les cinq univers restent ouverts : leur titre ne replie rien.
-  univers.forEach(d => d.querySelector("summary").addEventListener("click", e => {
+  // Sur grand écran, les cinq entrées restent ouvertes : leur titre ne replie rien.
+  entrees.forEach(d => d.querySelector("summary").addEventListener("click", e => {
     if (!etroit.matches) e.preventDefault();
   }));
   menu.querySelector("summary").onclick = e => {
@@ -188,9 +188,9 @@
   plus.href = up + "recherche.html";
   recherche.append(champ, info, liste, plus);
   const raccourcis = [
-    {titre:"Préparer ou reprendre un dossier", url:"reperes/dossiers.html"},
-    {titre:"Consulter l’agenda fiscal et social", url:"reperes/agenda.html"},
-    {titre:"Trouver un calculateur", url:"outils/index.html"}
+    {titre:"Cocher une liste d’étapes", url:"reperes/dossiers.html"},
+    {titre:"Voir les dates de 2027", url:"reperes/agenda.html"},
+    {titre:"Trouver un simulateur", url:"outils/index.html"}
   ];
   let index, attente;
   function charger(nom) {

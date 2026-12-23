@@ -300,7 +300,8 @@
     "acre_taux_exoneration_micro_anterieur": 50,
     "micro_cotisations_bnc": 25.6,
     "micro_cotisations_services": 21.2,
-    "micro_cotisations_ventes": 12.3
+    "micro_cotisations_ventes": 12.3,
+    "amende_fec": 5000
   },
   "attendus": [
     {

@@ -131,7 +131,21 @@
     return modifie;
   }
 
-  var api = { SCENARIOS: SCENARIOS, scenariosPour: scenariosPour, appliquerValeurs: appliquerValeurs };
+  /* « Préciser ma situation » : une valeur qui n’est plus celle de l’exemple ne reste jamais dans un volet fermé. */
+  function champModifie(champ) {
+    if (champ.type === "checkbox" || champ.type === "radio") { return champ.checked !== champ.defaultChecked; }
+    if (champ.tagName === "SELECT") {
+      var origine = Array.prototype.filter.call(champ.options, function (o) { return o.defaultSelected; })[0] || champ.options[0];
+      return Boolean(origine) && champ.value !== origine.value;
+    }
+    return champ.type !== "range" && champ.value !== champ.defaultValue;
+  }
+  function ouvrirPrecisions(volet) {
+    var champs = Array.prototype.slice.call(volet.querySelectorAll("input, select, textarea"));
+    if (champs.some(function (c) { return champModifie(c) || Boolean(c.validity && !c.validity.valid); })) { volet.open = true; }
+  }
+
+  var api = { SCENARIOS: SCENARIOS, champModifie: champModifie, ouvrirPrecisions: ouvrirPrecisions, scenariosPour: scenariosPour, appliquerValeurs: appliquerValeurs };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof window !== "undefined") { window.EA_ATELIER = api; }
   if (typeof document === "undefined") { return; }
@@ -146,6 +160,14 @@
     var slug = atelier ? atelier.getAttribute("data-outil") : "";
     var listeScenarios = scenariosPour(slug);
     var submitBtn = form.querySelector('button[type="submit"]');
+
+    var volet = form.querySelector("details.precisions");
+    if (volet) {
+      var surveiller = function () { ouvrirPrecisions(volet); };
+      volet.addEventListener("input", surveiller);
+      volet.addEventListener("change", surveiller);
+      surveiller();
+    }
 
     // 1. Scénarios types cabinet en 1 clic au-dessus du formulaire
     if (listeScenarios.length && !form.querySelector(".atelier-scenarios")) {
@@ -205,6 +227,13 @@
         "sourire": "Présentez les deux scénarios avec leurs hypothèses."
       }
     };
+    /* Outils sans montant à faire varier : une phrase juste pour chacun. */
+    var VOIX_OUTIL = {
+      "controle-fec": "Corrigez dans le logiciel comptable, puis exportez de nouveau le fichier.",
+      "facture-impayee": "Joignez toujours la copie de la facture à votre courrier.",
+      "mentions-tva-2027": "Pensez aussi à vos devis et à vos factures récurrentes.",
+      "numero-tva-siren": "Un numéro cohérent peut désigner une autre entreprise. Vérifiez le nom."
+    };
     var carteMascotte = document.getElementById("mascotte-calcul");
     var imgMascotte = carteMascotte ? carteMascotte.querySelector(".mascotte-calcul-img") : null;
     var bulleMascotte = document.getElementById("mascotte-calcul-bulle");
@@ -213,6 +242,7 @@
     function reagirMascotte(etat) {
       if (!carteMascotte || !imgMascotte || !bulleMascotte) { return; }
       var voix = VOIX_CALC[slugMascotte] || VOIX_CALC.antoine;
+      if (VOIX_OUTIL[slug]) { voix = { attention: VOIX_OUTIL[slug], approuve: VOIX_OUTIL[slug], reflechit: VOIX_OUTIL[slug], explique: VOIX_OUTIL[slug], sourire: VOIX_OUTIL[slug] }; }
       var cible = "../mascottes/expr/" + slugMascotte + "-" + etat + ".webp";
       carteMascotte.classList.remove("est-alerte", "est-approuve", "est-reflechit");
       if (etat === "attention") { carteMascotte.classList.add("est-alerte"); }
@@ -235,10 +265,15 @@
 
     var attente = document.querySelector(".atelier-attente");
     var dejaCalcule = !result.hidden && Boolean(details.textContent.trim());
+    /* L’avis « exemple » reste tant que le lecteur n’a rien saisi. Un lien partagé apporte déjà ses propres chiffres. */
+    var chiffresDuLecteur = /[#&]s=/.test(location.hash);
+    form.addEventListener("input", function (e) {
+      if (e.isTrusted) { chiffresDuLecteur = true; syncEtat(); }
+    });
     function syncEtat() {
       var texteRes = details.textContent.trim();
       var actif = !result.hidden && Boolean(texteRes);
-      if (attente) { attente.hidden = actif; }
+      if (attente) { attente.hidden = chiffresDuLecteur || !actif; }
       /* Sans résultat (champ vide ou refusé), le bouton revient : lui seul fait dire au navigateur ce qui manque. */
       if (atelier) { atelier.classList.toggle("est-direct", actif); }
       if (actif) {
@@ -271,6 +306,8 @@
     }
     function signaler() {
       var fautes = [];
+      /* Un champ refusé dans un volet fermé ne se verrait pas : le volet s’ouvre d’abord. */
+      if (volet && !volet.open && volet.querySelector(":invalid")) { volet.open = true; }
       Array.prototype.slice.call(form.querySelectorAll("input, select, textarea")).forEach(function (champ) {
         if (!champ.id || !champ.validity || champ.type === "range") { return; }
         var visible = champ.getClientRects().length > 0 && !champ.disabled;

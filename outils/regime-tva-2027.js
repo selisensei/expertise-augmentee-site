@@ -31,7 +31,7 @@
       titre = "Régime réel normal, déclaration CA3 trimestrielle";
       resume = "Avec un CA HT inférieur ou égal à " + EA.eurosEntiers(seuilTrimN1) + " en N-1 (et " + EA.eurosEntiers(seuilTrimN) + " en N), vous basculez automatiquement au 1er janvier 2027 sur la déclaration CA3 trimestrielle (l’ancien critère des 4\u202f000\u00a0€ de TVA due est abrogé).";
       actions = [
-        "Aucune démarche pour la bascule initiale\u202f: la DGFiP passe automatiquement les anciens dossiers RSI en CA3 trimestrielle au 1er janvier 2027.",
+        "Aucune démarche pour la bascule initiale\u202f: la DGFiP passe automatiquement les anciens dossiers au régime simplifié en CA3 trimestrielle au 1er janvier 2027.",
         "Adaptez votre rythme de tenue comptable\u202f: 4 déclarations CA3 par an (avril, juillet, octobre, janvier) au lieu de la CA12 annuelle.",
         p.creditTva
           ? "Conseil trésorerie\u202f: puisque vous êtes régulièrement en crédit de TVA, demandez l’option pour la CA3 mensuelle via votre messagerie sécurisée impots.gouv.fr afin d’accélérer vos remboursements."

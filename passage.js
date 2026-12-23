@@ -13,7 +13,7 @@
       progression.max = cases.length;
       progression.value = n;
       barre.querySelector("span").textContent = n + " sur " + cases.length;
-      barre.querySelector("a").textContent = n ? "Reprendre dans Mon dossier →" : "Ouvrir Mon dossier →";
+      barre.querySelector("a").textContent = n ? "Reprendre dans vos listes d’étapes →" : "Ouvrir la liste d’étapes →";
     });
   }
   barres.forEach(barre => {

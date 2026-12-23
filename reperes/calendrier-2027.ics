@@ -6,11 +6,11 @@ METHOD:PUBLISH
 X-WR-CALNAME:Calendrier fiscal et social 2027 — L’Expertise Augmentée
 X-WR-TIMEZONE:Europe/Paris
 BEGIN:VEVENT
-UID:ea-20270101-853bcab6d2b6@expertise-augmentee.fr
+UID:ea-20270101-f23dd1ee11db@expertise-augmentee.fr
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
-SUMMARY:Fin du régime simplifié de TVA (RSI)
+SUMMARY:Fin du régime simplifié de TVA
 DESCRIPTION:Le régime réel simplifié de TVA est supprimé au 1er janvier
   2027 (loi de finances pour 2025\, article 38). Bascule automatique au ré
  el normal mensuel ou trimestriel.\nSource officielle : https://www.impots.
@@ -28,14 +28,15 @@ UID:ea-20270105-ca9213d0af2b@expertise-augmentee.fr
 DTSTAMP:20270105T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
-SUMMARY:DSN · échéance habituelle du 5 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de décembre · employeurs de 50 salari
+ és ou plus
+DESCRIPTION:Déclaration sociale nominative des salaires de décembre\, à 
+ envoyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autr
+ e date.\nSource officielle : https://entreprendre.service-public.gouv.fr/v
+ osdroits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -77,14 +78,15 @@ UID:ea-20270115-bc5779a7d090@expertise-augmentee.fr
 DTSTAMP:20270115T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
-SUMMARY:DSN · échéance habituelle du 15 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de décembre · employeurs de moins de 5
+ 0 salariés
+DESCRIPTION:Déclaration sociale nominative des salaires de décembre\, à 
+ envoyer au plus tard le 15 du mois suivant. Le paiement peut avoir une aut
+ re date.\nSource officielle : https://entreprendre.service-public.gouv.fr/
+ vosdroits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -92,14 +94,15 @@ UID:ea-20270205-f30b555f0e4d@expertise-augmentee.fr
 DTSTAMP:20270205T000000Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
-SUMMARY:DSN · échéance habituelle du 5 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de janvier · employeurs de 50 salariés
+  ou plus
+DESCRIPTION:Déclaration sociale nominative des salaires de janvier\, à en
+ voyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autre 
+ date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vos
+ droits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -107,14 +110,15 @@ UID:ea-20270215-8f1af097d289@expertise-augmentee.fr
 DTSTAMP:20270215T000000Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
-SUMMARY:DSN · échéance habituelle du 15 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de janvier · employeurs de moins de 50 
+ salariés
+DESCRIPTION:Déclaration sociale nominative des salaires de janvier\, à en
+ voyer au plus tard le 15 du mois suivant. Le paiement peut avoir une autre
+  date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vo
+ sdroits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -138,14 +142,15 @@ UID:ea-20270305-8ec89ac5a2c9@expertise-augmentee.fr
 DTSTAMP:20270305T000000Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
-SUMMARY:DSN · échéance habituelle du 5 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de février · employeurs de 50 salarié
+ s ou plus
+DESCRIPTION:Déclaration sociale nominative des salaires de février\, à e
+ nvoyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autre
+  date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vo
+ sdroits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -153,14 +158,15 @@ UID:ea-20270315-5afb346d3f93@expertise-augmentee.fr
 DTSTAMP:20270315T000000Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
-SUMMARY:DSN · échéance habituelle du 15 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de février · employeurs de moins de 50
+  salariés
+DESCRIPTION:Déclaration sociale nominative des salaires de février\, à e
+ nvoyer au plus tard le 15 du mois suivant. Le paiement peut avoir une autr
+ e date.\nSource officielle : https://entreprendre.service-public.gouv.fr/v
+ osdroits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -184,14 +190,15 @@ UID:ea-20270405-0498ed1bca24@expertise-augmentee.fr
 DTSTAMP:20270405T000000Z
 DTSTART;VALUE=DATE:20270405
 DTEND;VALUE=DATE:20270406
-SUMMARY:DSN · échéance habituelle du 5 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de mars · employeurs de 50 salariés ou
+  plus
+DESCRIPTION:Déclaration sociale nominative des salaires de mars\, à envoy
+ er au plus tard le 5 du mois suivant. Le paiement peut avoir une autre dat
+ e.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdro
+ its/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -215,14 +222,15 @@ UID:ea-20270415-57c792aeb9b9@expertise-augmentee.fr
 DTSTAMP:20270415T000000Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
-SUMMARY:DSN · échéance habituelle du 15 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de mars · employeurs de moins de 50 sal
+ ariés
+DESCRIPTION:Déclaration sociale nominative des salaires de mars\, à envoy
+ er au plus tard le 15 du mois suivant. Le paiement peut avoir une autre da
+ te.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdr
+ oits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -321,14 +329,15 @@ UID:ea-20270505-ffc19dc4ffc0@expertise-augmentee.fr
 DTSTAMP:20270505T000000Z
 DTSTART;VALUE=DATE:20270505
 DTEND;VALUE=DATE:20270506
-SUMMARY:DSN · échéance habituelle du 5 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) d’avril · employeurs de 50 salariés 
+ ou plus
+DESCRIPTION:Déclaration sociale nominative des salaires d’avril\, à env
+ oyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autre d
+ ate.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosd
+ roits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -336,14 +345,17 @@ UID:ea-20270515-6ebdf062ac02@expertise-augmentee.fr
 DTSTAMP:20270518T000000Z
 DTSTART;VALUE=DATE:20270518
 DTEND;VALUE=DATE:20270519
-SUMMARY:DSN · échéance habituelle du 15 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) d’avril · employeurs de moins de 50 s
+ alariés
+DESCRIPTION:Déclaration sociale nominative des salaires d’avril\, à env
+ oyer au plus tard le 15 du mois suivant. Le 15 n’est pas un jour ouvré
+  : la date est reportée au jour ouvré suivant. Le paiement peut avoir 
+ une autre date.\nSource officielle : https://entreprendre.service-public.g
+ ouv.fr/vosdroits/F34059\nL’IA rédige\, les sources officielles font foi
+ .
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -368,14 +380,16 @@ UID:ea-20270605-ecea3719774a@expertise-augmentee.fr
 DTSTAMP:20270607T000000Z
 DTSTART;VALUE=DATE:20270607
 DTEND;VALUE=DATE:20270608
-SUMMARY:DSN · échéance habituelle du 5 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de mai · employeurs de 50 salariés ou 
+ plus
+DESCRIPTION:Déclaration sociale nominative des salaires de mai\, à envoye
+ r au plus tard le 5 du mois suivant. Le 5 n’est pas un jour ouvré : l
+ a date est reportée au jour ouvré suivant. Le paiement peut avoir une au
+ tre date.\nSource officielle : https://entreprendre.service-public.gouv.fr
+ /vosdroits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -383,14 +397,15 @@ UID:ea-20270615-09db38ffe69c@expertise-augmentee.fr
 DTSTAMP:20270615T000000Z
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
-SUMMARY:DSN · échéance habituelle du 15 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de mai · employeurs de moins de 50 sala
+ riés
+DESCRIPTION:Déclaration sociale nominative des salaires de mai\, à envoye
+ r au plus tard le 15 du mois suivant. Le paiement peut avoir une autre dat
+ e.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdro
+ its/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -450,14 +465,15 @@ UID:ea-20270705-223ce81a1355@expertise-augmentee.fr
 DTSTAMP:20270705T000000Z
 DTSTART;VALUE=DATE:20270705
 DTEND;VALUE=DATE:20270706
-SUMMARY:DSN · échéance habituelle du 5 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de juin · employeurs de 50 salariés ou
+  plus
+DESCRIPTION:Déclaration sociale nominative des salaires de juin\, à envoy
+ er au plus tard le 5 du mois suivant. Le paiement peut avoir une autre dat
+ e.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdro
+ its/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -482,14 +498,15 @@ UID:ea-20270715-cc821e136333@expertise-augmentee.fr
 DTSTAMP:20270715T000000Z
 DTSTART;VALUE=DATE:20270715
 DTEND;VALUE=DATE:20270716
-SUMMARY:DSN · échéance habituelle du 15 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de juin · employeurs de moins de 50 sal
+ ariés
+DESCRIPTION:Déclaration sociale nominative des salaires de juin\, à envoy
+ er au plus tard le 15 du mois suivant. Le paiement peut avoir une autre da
+ te.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdr
+ oits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -497,14 +514,15 @@ UID:ea-20270805-9700dfdcfa12@expertise-augmentee.fr
 DTSTAMP:20270805T000000Z
 DTSTART;VALUE=DATE:20270805
 DTEND;VALUE=DATE:20270806
-SUMMARY:DSN · échéance habituelle du 5 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de juillet · employeurs de 50 salariés
+  ou plus
+DESCRIPTION:Déclaration sociale nominative des salaires de juillet\, à en
+ voyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autre 
+ date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vos
+ droits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -512,14 +530,17 @@ UID:ea-20270815-7afbc6249c33@expertise-augmentee.fr
 DTSTAMP:20270816T000000Z
 DTSTART;VALUE=DATE:20270816
 DTEND;VALUE=DATE:20270817
-SUMMARY:DSN · échéance habituelle du 15 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de juillet · employeurs de moins de 50 
+ salariés
+DESCRIPTION:Déclaration sociale nominative des salaires de juillet\, à en
+ voyer au plus tard le 15 du mois suivant. Le 15 n’est pas un jour ouvré
+  : la date est reportée au jour ouvré suivant. Le paiement peut avoir 
+ une autre date.\nSource officielle : https://entreprendre.service-public.g
+ ouv.fr/vosdroits/F34059\nL’IA rédige\, les sources officielles font foi
+ .
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -558,14 +579,16 @@ UID:ea-20270905-6e9c606a1484@expertise-augmentee.fr
 DTSTAMP:20270906T000000Z
 DTSTART;VALUE=DATE:20270906
 DTEND;VALUE=DATE:20270907
-SUMMARY:DSN · échéance habituelle du 5 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) d’août · employeurs de 50 salariés 
+ ou plus
+DESCRIPTION:Déclaration sociale nominative des salaires d’août\, à env
+ oyer au plus tard le 5 du mois suivant. Le 5 n’est pas un jour ouvré 
+ : la date est reportée au jour ouvré suivant. Le paiement peut avoir une
+  autre date.\nSource officielle : https://entreprendre.service-public.gouv
+ .fr/vosdroits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -607,14 +630,15 @@ UID:ea-20270915-ac87ec17bffb@expertise-augmentee.fr
 DTSTAMP:20270915T000000Z
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270916
-SUMMARY:DSN · échéance habituelle du 15 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) d’août · employeurs de moins de 50 s
+ alariés
+DESCRIPTION:Déclaration sociale nominative des salaires d’août\, à env
+ oyer au plus tard le 15 du mois suivant. Le paiement peut avoir une autre 
+ date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vos
+ droits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -622,14 +646,15 @@ UID:ea-20271005-f100bb37e88c@expertise-augmentee.fr
 DTSTAMP:20271005T000000Z
 DTSTART;VALUE=DATE:20271005
 DTEND;VALUE=DATE:20271006
-SUMMARY:DSN · échéance habituelle du 5 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de septembre · employeurs de 50 salari
+ és ou plus
+DESCRIPTION:Déclaration sociale nominative des salaires de septembre\, à 
+ envoyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autr
+ e date.\nSource officielle : https://entreprendre.service-public.gouv.fr/v
+ osdroits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -670,14 +695,15 @@ UID:ea-20271015-307bd70fd2d8@expertise-augmentee.fr
 DTSTAMP:20271015T000000Z
 DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271016
-SUMMARY:DSN · échéance habituelle du 15 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de septembre · employeurs de moins de 5
+ 0 salariés
+DESCRIPTION:Déclaration sociale nominative des salaires de septembre\, à 
+ envoyer au plus tard le 15 du mois suivant. Le paiement peut avoir une aut
+ re date.\nSource officielle : https://entreprendre.service-public.gouv.fr/
+ vosdroits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -685,14 +711,15 @@ UID:ea-20271105-0ce256551509@expertise-augmentee.fr
 DTSTAMP:20271105T000000Z
 DTSTART;VALUE=DATE:20271105
 DTEND;VALUE=DATE:20271106
-SUMMARY:DSN · échéance habituelle du 5 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) d’octobre · employeurs de 50 salarié
+ s ou plus
+DESCRIPTION:Déclaration sociale nominative des salaires d’octobre\, à e
+ nvoyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autre
+  date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vo
+ sdroits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -700,14 +727,15 @@ UID:ea-20271115-24ddedd34159@expertise-augmentee.fr
 DTSTAMP:20271115T000000Z
 DTSTART;VALUE=DATE:20271115
 DTEND;VALUE=DATE:20271116
-SUMMARY:DSN · échéance habituelle du 15 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) d’octobre · employeurs de moins de 50
+  salariés
+DESCRIPTION:Déclaration sociale nominative des salaires d’octobre\, à e
+ nvoyer au plus tard le 15 du mois suivant. Le paiement peut avoir une autr
+ e date.\nSource officielle : https://entreprendre.service-public.gouv.fr/v
+ osdroits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -731,14 +759,17 @@ UID:ea-20271205-91615a56372c@expertise-augmentee.fr
 DTSTAMP:20271206T000000Z
 DTSTART;VALUE=DATE:20271206
 DTEND;VALUE=DATE:20271207
-SUMMARY:DSN · échéance habituelle du 5 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de novembre · employeurs de 50 salarié
+ s ou plus
+DESCRIPTION:Déclaration sociale nominative des salaires de novembre\, à e
+ nvoyer au plus tard le 5 du mois suivant. Le 5 n’est pas un jour ouvré
+  : la date est reportée au jour ouvré suivant. Le paiement peut avoir 
+ une autre date.\nSource officielle : https://entreprendre.service-public.g
+ ouv.fr/vosdroits/F34059\nL’IA rédige\, les sources officielles font foi
+ .
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -779,14 +810,15 @@ UID:ea-20271215-d0ff3cbd72f6@expertise-augmentee.fr
 DTSTAMP:20271215T000000Z
 DTSTART;VALUE=DATE:20271215
 DTEND;VALUE=DATE:20271216
-SUMMARY:DSN · échéance habituelle du 15 à vérifier
-DESCRIPTION:Vérifiez votre échéance déclarative et les particularités 
- de votre établissement. Le paiement peut relever d’une autre échéance
- .\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdroi
- ts/F34059\nL’IA rédige\, les sources officielles font foi.
+SUMMARY:Déclaration sociale (DSN) de novembre · employeurs de moins de 50
+  salariés
+DESCRIPTION:Déclaration sociale nominative des salaires de novembre\, à e
+ nvoyer au plus tard le 15 du mois suivant. Le paiement peut avoir une autr
+ e date.\nSource officielle : https://entreprendre.service-public.gouv.fr/v
+ osdroits/F34059\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

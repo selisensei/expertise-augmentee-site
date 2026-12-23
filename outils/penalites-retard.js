@@ -272,6 +272,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    /* Le calcul sert aussi à facture-impayee.html, qui a son propre formulaire. */
+    if (!document.getElementById("table-references")) { return; }
     afficherReferences();
     Array.prototype.forEach.call(document.querySelectorAll("input[name=mode]"), function (el) { el.addEventListener("change", basculer); });
     document.getElementById("formulaire").addEventListener("submit", function (e) {
@@ -281,6 +283,6 @@
       rendre(calculer(p), p);
     });
   });
-  window.EA_PENALITES = { calculer: calculer, courrierRelance: courrierRelance, origines: origines, lectureClient: lectureClient, figures: figures };
+  window.EA_PENALITES = { calculer: calculer, sousPlancher: sousPlancher, courrierRelance: courrierRelance, origines: origines, lectureClient: lectureClient, figures: figures };
   window.EA_CURSEURS = { "taux-contrat": function () { return [0, 20, 0.5]; } };
 })();

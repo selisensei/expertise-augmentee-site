@@ -194,7 +194,7 @@
   function encodeScenario() {
     var params = new URLSearchParams();
     Array.from(form.elements).forEach(function (field) {
-      if (!field.matches("input,select") || field.type === "hidden" || field.disabled || field.closest("[hidden]")) { return; }
+      if (!field.matches("input,select") || field.type === "hidden" || field.type === "file" || field.disabled || field.closest("[hidden]")) { return; }
       var key = cleChamp(field);
       if (!key) { return; }
       if (field.type === "radio") {
@@ -299,7 +299,7 @@
       node("h2",document.querySelector("main h1").textContent), client || "", node("h3","Hypothèses saisies"));
     var list = document.createElement("ul");
     Array.from(form.elements).forEach(function (field) {
-      if (!field.matches("input,select") || field.type === "hidden" || field.type === "range" && field.dataset.curseurDe || field.disabled || field.closest("[hidden]") ||
+      if (!field.matches("input,select") || field.type === "hidden" || field.type === "file" || field.type === "range" && field.dataset.curseurDe || field.disabled || field.closest("[hidden]") ||
           !field.value || (field.type === "radio" && !field.checked)) { return; }
       var label = field.labels && field.labels[0];
       var name = label ? label.textContent.trim() : field.name || field.id;
@@ -341,6 +341,8 @@
   form.addEventListener("reset", clear);
   new MutationObserver(ready).observe(details,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["hidden"]});
   print.addEventListener("click", function () {
+    /* Une lettre complétée après le calcul part avec son texte, pas avec celui du départ. */
+    ready();
     document.body.classList.add("impression-calcul");
     window.print();
   });

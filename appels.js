@@ -20,7 +20,7 @@
   }
   if (typeof module !== "undefined" && module.exports) { module.exports = { adresse: adresse, dater: dater }; }
   if (typeof document === "undefined") { return; }
-  document.querySelectorAll(".appel-choix a[data-scenario]").forEach(function (a) { a.hash = "s=" + a.getAttribute("data-scenario"); });
+  document.querySelectorAll("a[data-scenario]").forEach(function (a) { a.hash = "s=" + a.getAttribute("data-scenario"); });
   document.querySelectorAll("form[data-appel]").forEach(function (form) {
     var lien = form.parentNode.querySelector("a.bouton");
     form.hidden = false;

@@ -24,7 +24,7 @@
     ta.rows = 3;
     ta.setAttribute("readonly", "");
     ta.setAttribute("aria-label", "Résultat à partager avec votre équipe");
-    ta.value = "Quiz veille vérifiée — Score " + score + "/" + total + " sur L’Expertise Augmentée (" + window.location.href.split("#")[0] + ")";
+    ta.value = "Quiz sur les règles 2026-2027 : score " + score + "/" + total + " sur L’Expertise Augmentée (" + window.location.href.split("#")[0] + ")";
     var btn = document.createElement("button");
     btn.type = "button";
     btn.setAttribute("data-copier-cible", "quiz-partage-texte");

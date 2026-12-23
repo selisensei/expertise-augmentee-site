@@ -12,7 +12,7 @@
   };
 
   var REGIMES_TVA = {
-    rsi: "Régime réel simplifié (RSI — CA12)",
+    rsi: "Régime simplifié (une déclaration de TVA par an)",
     reel_mensuel: "Réel normal mensuel (CA3 mensuelle)",
     reel_trimestriel: "Réel normal trimestriel (CA3 trimestrielle)",
     franchise: "Franchise en base de TVA"
@@ -158,7 +158,7 @@
         action: "Sécuriser la réception, l’émission B2B et l’e-reporting GE/ETI via une plateforme agréée (PA) et contrôler la piste d’audit fiable." +
           (tailleADepartager ? " À vérifier\u202f: si le total de votre bilan reste limité, vous pouvez garder la catégorie PME, et l’émission ne devient alors obligatoire que le " + dateLisible(dFeEmissionPme) + "." : ""),
         lienHref: "facture-electronique.html",
-        lienLabel: "Calendrier facture électronique"
+        lienLabel: "Facture électronique : vos dates"
       });
     } else {
       jalons.push({
@@ -189,11 +189,11 @@
             ? "Planifier la bascule d’émission B2B et d’e-reporting de tous les clients PME/TPE avant le " + dateLisible(dFeEmissionPme) + " (mentions obligatoires, statuts de cycle de vie)."
             : "Déployer l’émission au format structuré (Factur-X / UBL / CII) et les flux d’e-reporting B2C/international avant le " + dateLisible(dFeEmissionPme) + "."),
         lienHref: "facture-electronique.html",
-        lienLabel: "Calendrier facture électronique"
+        lienLabel: "Facture électronique : vos dates"
       });
     }
-    ajouterLienUnique(liens, liensVus, "facture-electronique.html", "Calendrier de la facture électronique", "Décompte exact des dates 2026–2027");
-    ajouterLienUnique(liens, liensVus, "diagnostic-facture-electronique.html", "Diagnostic facture électronique", "Identifier flux B2B, B2C et e-reporting");
+    ajouterLienUnique(liens, liensVus, "facture-electronique.html", "Facture électronique : vos dates", "Décompte exact des dates 2026–2027");
+    ajouterLienUnique(liens, liensVus, "diagnostic-facture-electronique.html", "Facture électronique : ce qu’il vous reste à préparer", "Identifier flux B2B, B2C et e-reporting");
     ajouterLienUnique(liens, liensVus, "../fiches/facture-electronique-guide-2026-2027.html", "Fiche : Guide facture électronique 2026–2027", "Préparation plateforme agréée et formats");
 
     // === 2. FIN DU RSI TVA AU 1ER JANVIER 2027 ===
@@ -210,16 +210,16 @@
         tvaStatutCode = "critique";
         tvaStatut = "Bascule critique (CA3 trimestrielle)";
         tvaAction = "Fin de la CA12 et des acomptes semestriels : bascule automatique en CA3 trimestrielle (CA HT ≤ " + EA.eurosEntiers(seuilCa3TrimN1) + "). Caler 4 arrêtés TVA/an" +
-          (estCabinet ? " et réorganiser le planning de production des dossiers RSI du cabinet." : " (option CA3 mensuelle conseillée en cas de crédit de TVA).");
+          (estCabinet ? " et réorganiser le planning de production des dossiers au régime simplifié de TVA du cabinet." : " (option CA3 mensuelle conseillée en cas de crédit de TVA).");
       } else {
         tvaCible = "ca3_mensuelle";
         tvaStatutCode = "critique";
         tvaStatut = "Bascule critique (CA3 mensuelle)";
-        tvaAction = "Suppression du RSI avec CA HT > " + EA.eurosEntiers(seuilCa3TrimN1) + " : passage obligatoire en CA3 mensuelle dès le " + dateLisible(dFinRsi) +
+        tvaAction = "Suppression du régime simplifié de TVA avec CA HT > " + EA.eurosEntiers(seuilCa3TrimN1) + " : passage obligatoire en CA3 mensuelle dès le " + dateLisible(dFinRsi) +
           ". Mettre en place une clôture comptable mensuelle et vérifier la trésorerie TVA.";
       }
       tvaLienHref = "../fiches/fin-rsi-tva-2027.html";
-      tvaLienLabel = "Fiche : Fin du RSI TVA 2027";
+      tvaLienLabel = "Fiche : Fin du régime simplifié de TVA 2027";
     } else if (regimeTva === "reel_trimestriel") {
       if (caHt > seuilCa3TrimN1) {
         tvaCible = "ca3_mensuelle";
@@ -232,18 +232,18 @@
         tvaStatutCode = "a_preparer";
         tvaStatut = "Maintien CA3 trimestrielle";
         tvaAction = "Maintien en CA3 trimestrielle (CA HT ≤ " + EA.eurosEntiers(seuilCa3TrimN1) + " en N-1 et ≤ " + EA.eurosEntiers(seuilCa3TrimN) + " en N). Vérifier la cohérence des dates d’exigibilité" +
-          (estCabinet ? " et accompagner les clients encore au RSI." : ".");
+          (estCabinet ? " et accompagner les clients encore au régime simplifié de TVA." : ".");
       }
     } else if (regimeTva === "franchise") {
       tvaCible = "franchise";
       if (caHt > seuilFranchiseServ) {
         tvaStatutCode = "prioritaire";
         tvaStatut = "Vigilance seuils franchise";
-        tvaAction = "Non concerné par la fin du RSI tant que la franchise s’applique, mais CA déclaré > " + EA.eurosEntiers(seuilFranchiseServ) +
+        tvaAction = "Non concerné par la fin du régime simplifié de TVA tant que la franchise s’applique, mais CA déclaré > " + EA.eurosEntiers(seuilFranchiseServ) +
           " (seuil services ; " + EA.eurosEntiers(seuilFranchiseVent) + " ventes) : vérifier immédiatement le risque de sortie vers la CA3 trimestrielle.";
       } else {
         tvaStatutCode = "veille";
-        tvaStatut = "Hors bascule RSI (franchise)";
+        tvaStatut = "Non concerné (franchise de TVA)";
         tvaAction = "Franchise en base maintenue sous " + EA.eurosEntiers(seuilFranchiseServ) + " (services) / " + EA.eurosEntiers(seuilFranchiseVent) +
           " (ventes). Mention à porter sur les factures à partir du 1er janvier 2027\u202f: «\u202fTVA non applicable, art. L. 233-3 du code des impositions sur les biens et services (CIBS)\u202f» (l’ancienne référence à l’article 293 B du CGI reste possible jusqu’au 30 juin 2028). Bien surveiller le CA cumulé en cours d’année.";
       }
@@ -252,15 +252,15 @@
     } else {
       tvaCible = "ca3_mensuelle";
       tvaStatutCode = estCabinet ? "prioritaire" : "veille";
-      tvaStatut = estCabinet ? "Accompagnement portefeuille RSI" : "Déjà conforme (CA3 mensuelle)";
+      tvaStatut = estCabinet ? "Accompagnement des clients au régime simplifié de TVA" : "Déjà conforme (CA3 mensuelle)";
       tvaAction = estCabinet
-        ? "Le cabinet déclare déjà en CA3 mensuelle : prioriser la migration des dossiers clients RSI vers la CA3 trimestrielle ou mensuelle au " + dateLisible(dFinRsi) + "."
+        ? "Le cabinet déclare déjà en CA3 mensuelle : prioriser la migration des dossiers clients au régime simplifié de TVA vers la CA3 trimestrielle ou mensuelle au " + dateLisible(dFinRsi) + "."
         : "Régime déjà aligné en CA3 mensuelle ; préparer la piste d’audit fiable et le rapprochement TVA avec les flux de facturation électronique.";
     }
 
     jalons.push({
       chantierCode: "tva_2027",
-      chantier: "Fin du RSI TVA & bascule CA3",
+      chantier: "Fin du régime simplifié de TVA & bascule CA3",
       dateIso: dFinRsi,
       echeance: dateLisible(dFinRsi),
       statutCode: tvaStatutCode,
@@ -269,12 +269,12 @@
       lienHref: tvaLienHref,
       lienLabel: tvaLienLabel
     });
-    ajouterLienUnique(liens, liensVus, "regime-tva-2027.html", "Régime de TVA 2027 (fin du RSI)", "Déterminer franchise, CA3 trimestrielle ou mensuelle");
+    ajouterLienUnique(liens, liensVus, "regime-tva-2027.html", "Régime de TVA 2027 (fin du régime simplifié)", "Déterminer franchise, CA3 trimestrielle ou mensuelle");
     if (regimeTva === "rsi" || estCabinet) {
-      ajouterLienUnique(liens, liensVus, "../fiches/fin-rsi-tva-2027.html", "Fiche : Fin du RSI TVA au 1er janvier 2027", "Calendrier, trésorerie et organisation comptable");
+      ajouterLienUnique(liens, liensVus, "../fiches/fin-rsi-tva-2027.html", "Fiche : Fin du régime simplifié de TVA au 1er janvier 2027", "Calendrier, trésorerie et organisation comptable");
     }
     if (regimeTva === "franchise" || estMicro) {
-      ajouterLienUnique(liens, liensVus, "franchise-tva.html", "Simulateur Franchise en base de TVA", "Suivre les seuils N-1 et seuils majorés N");
+      ajouterLienUnique(liens, liensVus, "franchise-tva.html", "Franchise de TVA : êtes-vous sous les seuils ?", "Suivre les seuils N-1 et seuils majorés N");
     }
 
     // === 3. SEUILS SOCIAUX (11 / 20 / 50 / 250 SALARIÉS) ===
@@ -351,7 +351,7 @@
         ? "Obligations art. 4 (maîtrise IA) et art. 50 (transparence depuis le " + dateLisible(dAiArt50) + ") en vigueur : insérer la clause IA dans les lettres de mission / conventions d’honoraires, signer les contrats RGPD art. 28 zéro réentraînement et tracer la formation des équipes."
         : "Obligations art. 4 (formation équipes) et art. 50 (transparence et marquage depuis le " + dateLisible(dAiArt50) + ") en vigueur : tenir le registre des outils IA, vérifier les contrats fournisseurs (zéro réentraînement) et afficher les mentions de transparence client.";
       aiLienHref = estCabinet ? "generateur-clause-ia.html" : "diagnostic-ai-act.html";
-      aiLienLabel = estCabinet ? "Générateur de clause IA" : "Diagnostic AI Act";
+      aiLienLabel = estCabinet ? "Clause sur l’IA pour vos contrats" : "Utiliser l’IA au travail : vos obligations";
     } else if (usageIa === "ponctuel") {
       aiDateIso = dAiFormation;
       aiStatutCode = "prioritaire";
@@ -360,14 +360,14 @@
         ? "L’obligation de maîtrise IA (art. 4) s’applique depuis le " + dateLisible(dAiFormation) + " : adopter une charte interne (zéro pièce client identifiable hors contrat sécurisé), former l’équipe et préparer la clause IA lettre de mission."
         : "L’obligation de maîtrise IA (art. 4) s’applique depuis le " + dateLisible(dAiFormation) + " : diffuser une charte d’usage IA, sensibiliser les utilisateurs aux risques de confidentialité et préparer le cadre art. 50 avant tout usage client.";
       aiLienHref = "diagnostic-ai-act.html";
-      aiLienLabel = "Diagnostic AI Act";
+      aiLienLabel = "Utiliser l’IA au travail : vos obligations";
     } else {
       aiDateIso = dAiFormation;
       aiStatutCode = "veille";
       aiStatut = "Prévention shadow IA";
       aiAction = "Même sans déploiement officiel, encadrer les usages spontanés par une note interne interdisant la saisie de données confidentielles sur des services grand public et anticiper la formation art. 4 avant tout projet IA.";
       aiLienHref = "diagnostic-ai-act.html";
-      aiLienLabel = "Diagnostic AI Act";
+      aiLienLabel = "Utiliser l’IA au travail : vos obligations";
     }
 
     jalons.push({
@@ -381,9 +381,9 @@
       lienHref: aiLienHref,
       lienLabel: aiLienLabel
     });
-    ajouterLienUnique(liens, liensVus, "diagnostic-ai-act.html", "Diagnostic AI Act", "Qualifier les usages et risques (art. 4, 5 et 50)");
+    ajouterLienUnique(liens, liensVus, "diagnostic-ai-act.html", "Utiliser l’IA au travail : vos obligations", "Qualifier les usages et risques (art. 4, 5 et 50)");
     if (usageIa !== "aucun" || estCabinet) {
-      ajouterLienUnique(liens, liensVus, "generateur-clause-ia.html", "Générateur de clause IA & charte", "Rédiger clause lettre de mission et charte interne");
+      ajouterLienUnique(liens, liensVus, "generateur-clause-ia.html", "Clause sur l’IA pour vos contrats", "Rédiger clause lettre de mission et charte interne");
     }
     if (estCabinet) {
       ajouterLienUnique(liens, liensVus, "../fiches/ia-au-cabinet.html", "Fiche : IA au cabinet", "Gouvernance, secret professionnel et déontologie");
@@ -427,9 +427,9 @@
       statut: csrdStatut,
       action: csrdAction,
       lienHref: "diagnostic-csrd.html",
-      lienLabel: "Diagnostic CSRD & VSME"
+      lienLabel: "Rapport de durabilité : êtes-vous concerné ?"
     });
-    ajouterLienUnique(liens, liensVus, "diagnostic-csrd.html", "Diagnostic CSRD et norme volontaire VSME", "Vérifier les seuils et préparer le module VSME");
+    ajouterLienUnique(liens, liensVus, "diagnostic-csrd.html", "Rapport de durabilité : êtes-vous concerné ?", "Vérifier les seuils et préparer le module VSME");
 
     // Tri chronologique strict, puis par sévérité
     jalons.sort(function (a, b) {
@@ -538,7 +538,7 @@
   function quoiFaire(r, j) {
     if (j.chantierCode === "tva_2027") {
       return j.statutCode === "prioritaire"
-        ? (r.regimeTva === "franchise" ? "franchise de TVA à vérifier" : "clients au RSI à basculer")
+        ? (r.regimeTva === "franchise" ? "franchise de TVA à vérifier" : "clients au régime simplifié de TVA à basculer")
         : { ca3_trimestrielle: "TVA à déclarer chaque trimestre", ca3_mensuelle: "TVA à déclarer chaque mois", franchise: "franchise de TVA à suivre" }[r.synthese.tva2027.regimeCible];
     }
     if (j.chantierCode === "facture_electronique") { return j.dateIso === r.synthese.factureElectronique.emission ? "factures électroniques à émettre" : "factures électroniques à recevoir"; }

@@ -20,7 +20,7 @@
   const questions = {
     factures: ["Qui vérifie la réception et qui peut le remplacer ?", "Comment retrouver une facture rejetée ?", "Quel test confirme le passage en comptabilité ?"],
     impayes: ["Quelles pièces établissent la créance et son échéance ?", "Quels échanges ont déjà eu lieu ?", "Qui décide de la prochaine relance ?"],
-    "tva-2027": ["Quels clients relèvent encore du RSI (CA12) avant le 1er janvier 2027 ?", "Quels dossiers dépassent 1 000 000 € de CA HT ou ont intérêt à opter pour la CA3 mensuelle ?", "Le nouveau régime TVA est-il mis à jour dans l’outil comptable et sur la plateforme agréée ?"],
+    "tva-2027": ["Quels clients déclarent encore la TVA une fois par an (régime simplifié, CA12) avant le 1er janvier 2027 ?", "Quels dossiers dépassent 1 000 000 € de CA HT ou ont intérêt à opter pour la CA3 mensuelle ?", "Le nouveau régime TVA est-il mis à jour dans l’outil comptable et sur la plateforme agréée ?"],
     "ai-act": ["Quels outils d’IA sont utilisés au cabinet et à quel niveau de risque ?", "Les collaborateurs sont-ils formés à la maîtrise de l’IA exigée par l’article 4 ?", "La charte interne et les lettres de mission encadrent-elles le secret professionnel et le RGPD ?"],
     cloture: ["Quelles pièces manquent encore ?", "Quels comptes demandent une justification ?", "Qui valide les derniers arbitrages ?"],
     ia: ["Quels usages sont réellement pratiqués ?", "Quelles données doivent rester au cabinet ?", "Qui vérifie les résultats avant leur utilisation ?"],
@@ -318,9 +318,9 @@
       modifier(d.mission, false);
       choisir(d.mission);
       history.replaceState(null, "", "#" + d.mission);
-      message.textContent = "Dossier repris · " + p.querySelector("h2").textContent;
+      message.textContent = "Liste reprise · " + p.querySelector("h2").textContent;
     } catch {
-      message.textContent = "Copie illisible ou version incompatible. Choisissez un fichier JSON créé depuis Mon dossier.";
+      message.textContent = "Copie illisible ou version incompatible. Choisissez un fichier enregistré depuis cette page.";
     }
   };
 })();

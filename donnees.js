@@ -1167,7 +1167,7 @@ window.EA_DONNEES = {
       "verifie_le": "2026-12-16"
     },
     "tva_fin_rsi_date": {
-      "libelle": "Suppression du régime réel simplifié de TVA (RSI)",
+      "libelle": "Suppression du régime simplifié de TVA",
       "valeur": "2027-01-01",
       "unite": "date",
       "source_url": "https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la-tva-est-supprime-compter-du-1er-janvier-2027",
@@ -1468,6 +1468,15 @@ window.EA_DONNEES = {
       "source_titre": "Entreprendre.Service-Public, Régime micro-social",
       "verifie_le": "2026-12-20",
       "valable_du": "2026-01-01"
+    },
+    "amende_fec": {
+      "libelle": "Amende pour un fichier des écritures comptables (FEC) absent ou non conforme",
+      "valeur": 5000,
+      "unite": "€",
+      "precision": "10 % des droits rappelés s’ils dépassent 50 000 €. Une seule amende par contrôle (article 1729 D du CGI).",
+      "source_url": "https://bofip.impots.gouv.fr/doctrine/BOI-CF-IOR-60-40-10",
+      "source_titre": "BOFiP, BOI-CF-IOR-60-40-10, § 275 et 290",
+      "verifie_le": "2026-12-23"
     }
   }
 };
