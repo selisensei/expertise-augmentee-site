@@ -139,6 +139,29 @@
     };
   }
 
+  /* Dernier jour de chaque taux avant le suivant : les écarts de la frise sont alors les jours du tableau.
+     Aucun repère s’il y en a trop pour une frise lisible. */
+  function changements(r) {
+    var liste = r.lignes.filter(function (g, i) { return i < r.lignes.length - 1 && g.taux !== r.lignes[i + 1].taux; }).map(function (g) {
+      var s = g.semestre.split("-");
+      return { date: s[0] + (s[1] === "1" ? "-06-30" : "-12-31"), nom: "Dernier jour à " + EA.pct(g.taux) };
+    });
+    return liste.length > 3 ? [] : liste;
+  }
+
+  /* La facture n’entre pas dans la figure : elle écraserait les pénalités. Sa part est dite dans la note. */
+  function figures(p, r) {
+    if (r.erreur || !r.jours) { return null; }
+    var parts = [{ nom: "Pénalités de retard", valeur: r.penalites }, { nom: "Indemnité forfaitaire", valeur: r.indemnite }];
+    var petite = Math.min(r.penalites, r.indemnite) / r.total;
+    var somme = { titre: sousPlancher(p, r) ? "Ce que donne le taux du contrat, à revoir" : "Ce que vous pouvez réclamer en plus de la facture", format: EA.euros,
+      note: "Avec la facture de " + EA.euros(p.montant) + ", la somme due atteint " + EA.euros(p.montant + r.total) + "." };
+    /* Sous 1 %, une part ne se voit plus dans une répartition et s’écrirait « 0 % » : des barres séparées restent justes. */
+    if (petite < 0.01) { somme.type = "barres"; somme.lignes = parts; } else { somme.type = "repartition"; somme.parts = parts; }
+    return [somme, { type: "frise", titre: joursTexte(r.jours) + " de retard",
+      jalons: [{ date: p.echeance, nom: "Échéance de la facture" }].concat(changements(r), [{ date: p.paiement, nom: "Paiement, ou jour du calcul", cle: true }]) }];
+  }
+
   function afficherReferences() {
     var corps = document.getElementById("table-references");
     EA.remplacer(corps, Object.keys(REF_BCE).map(function (s) {
@@ -198,7 +221,6 @@
       noeuds.push(EA.el("p", null, "Le paiement est intervenu au plus tard à l’échéance."));
     } else {
       noeuds.push(EA.el("p", { "class": "grand" }, EA.euros(r.total) + (sousPlancher(p, r) ? " au taux du contrat, inférieur au minimum légal" : " à réclamer pour " + joursTexte(r.jours) + " de retard")));
-      noeuds.push(EA.el("p", null, "Soit " + EA.euros(r.penalites) + " de pénalités et " + EA.euros(r.indemnite) + " d’indemnité forfaitaire, en plus de la facture de " + EA.euros(p.montant) + "."));
       noeuds.push(EA.el("table", null,
         EA.el("caption", null, "Détail par semestre"),
         EA.el("thead", null, EA.el("tr", null,
@@ -236,7 +258,7 @@
       zone.appendChild(det);
     }
     if (!r.erreur && p && window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { origines: r.jours ? origines(p, r) : null, client: lectureClient(p, r) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(p, r), origines: r.jours ? origines(p, r) : null, client: lectureClient(p, r) });
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
@@ -259,6 +281,6 @@
       rendre(calculer(p), p);
     });
   });
-  window.EA_PENALITES = { calculer: calculer, courrierRelance: courrierRelance, origines: origines, lectureClient: lectureClient };
+  window.EA_PENALITES = { calculer: calculer, courrierRelance: courrierRelance, origines: origines, lectureClient: lectureClient, figures: figures };
   window.EA_CURSEURS = { "taux-contrat": function () { return [0, 20, 0.5]; } };
 })();

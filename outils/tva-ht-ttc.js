@@ -30,6 +30,18 @@
     return r.saisie.sens === "ttc" ? EA.euros(r.ht) + " HT pour " + EA.euros(r.ttc) + " TTC" : EA.euros(r.ttc) + " TTC pour " + EA.euros(r.ht) + " HT";
   }
 
+  /* Ce que contient le prix payé. La TVA y pèse moins que son taux : on le dit. */
+  function figure(r) {
+    if (!(r.tva > 0)) { return null; }
+    return {
+      type: "repartition",
+      titre: "Ce que contient le prix TTC",
+      parts: [{ nom: "Hors taxes", valeur: r.ht }, { nom: "TVA à " + taux(r.taux), valeur: r.tva }],
+      format: EA.euros,
+      note: "Le taux de " + taux(r.taux) + " se calcule sur le prix hors taxes, pas sur le total de " + EA.euros(r.ttc) + "."
+    };
+  }
+
   function origines(r) {
     if (r.saisie.sens === "ttc") {
       return [
@@ -67,26 +79,35 @@
     };
   }
 
+  /* La figure a déjà répondu : le détail se déplie, et le reste au recalcul. La vue client a déjà son volet. */
+  var detailOuvert = false;
+  function plier(noeuds) {
+    if (window.EA_LIEN_CLIENT && window.EA_LIEN_CLIENT.vue) { return noeuds; }
+    var volet = window.EA.el("details", { "class": "origines" }, window.EA.el("summary", null, "Le détail du calcul"), noeuds);
+    volet.open = detailOuvert;
+    volet.addEventListener("toggle", function () { if (volet.isConnected) { detailOuvert = volet.open; } });
+    return volet;
+  }
+
   function rendre(r) {
     var zone = document.getElementById("resultat-contenu"), noeuds = [];
     if (r.erreur) {
       noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
     } else {
       noeuds.push(EA.el("p", { "class": "grand" }, reponse(r)));
-      noeuds.push(EA.el("p", null, "TVA à " + EA.pct(r.taux) + "\u202f: ", EA.el("strong", null, EA.euros(r.tva)), "."));
-      noeuds.push(EA.el("table", null,
+      noeuds.push(EA.el("p", { "class": "aide" }, "Arrondi au centime. Sur une facture, la TVA se calcule en principe sur le total hors taxes de chaque taux" + NBSP + ": ligne par ligne, les arrondis peuvent différer de quelques centimes."));
+      noeuds.push(plier(EA.el("table", null,
         EA.el("caption", null, "Détail"),
         EA.el("tbody", null,
           EA.el("tr", null, EA.el("th", { scope: "row" }, "Montant hors taxes"), EA.el("td", { "class": "nombre" }, EA.euros(r.ht))),
           EA.el("tr", null, EA.el("th", { scope: "row" }, "TVA à " + EA.pct(r.taux)), EA.el("td", { "class": "nombre" }, EA.euros(r.tva))),
           EA.el("tr", null, EA.el("th", { scope: "row" }, "Montant toutes taxes comprises"), EA.el("td", { "class": "nombre" }, EA.euros(r.ttc)))
         )
-      ));
-      noeuds.push(EA.el("p", { "class": "aide" }, "Arrondi au centime. Sur une facture, la TVA se calcule en principe sur le total hors taxes de chaque taux" + NBSP + ": ligne par ligne, les arrondis peuvent différer de quelques centimes."));
+      )));
     }
     EA.remplacer(zone, noeuds);
     if (window.EA_LECTURE && window.EA_LECTURE.presenter && !r.erreur) {
-      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figure(r), origines: origines(r), client: lectureClient(r) });
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
@@ -101,5 +122,5 @@
       rendre(calculer(p));
     });
   });
-  window.EA_TVA = { calculer: calculer, reponse: reponse, origines: origines, lectureClient: lectureClient };
+  window.EA_TVA = { calculer: calculer, reponse: reponse, figure: figure, origines: origines, lectureClient: lectureClient };
 })();

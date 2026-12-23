@@ -57,6 +57,20 @@
       return;
     }
 
+    /* « Partager le résumé » mène à un bloc replié : l'ouvrir, sinon le lien semble ne rien faire. */
+    if (cible.closest('a[href="#kit-client"]')) {
+      var kit = document.getElementById("kit-client");
+      if (kit) { kit.open = true; }
+      return;
+    }
+
+    var boutonPartage = cible.closest("[data-partager-cible]");
+    if (boutonPartage) {
+      var resume = document.getElementById(boutonPartage.getAttribute("data-partager-cible"));
+      if (resume && navigator.share) { navigator.share({ text: resume.value }).catch(function () { /* partage annulé */ }); }
+      return;
+    }
+
     var bouton = cible.closest("[data-copier-cible]");
     if (!bouton) return;
     var id = bouton.getAttribute("data-copier-cible");
@@ -68,12 +82,18 @@
     }
   });
 
+  if (navigator.share) {
+    document.querySelectorAll("[data-partager-cible]").forEach(function (b) { b.hidden = false; });
+  }
+
   var barres = document.querySelectorAll(".filtres-rubriques");
   barres.forEach(function (barre) {
     var boutons = Array.prototype.slice.call(barre.querySelectorAll("[data-filtre-rubrique]"));
     var grille = document.querySelector(".grille.archives");
     if (!boutons.length || !grille) return;
-    var elements = Array.prototype.slice.call(grille.children);
+    /* L'appel placé après la une n'est pas une analyse : il ne se compte pas et s'efface quand on filtre. */
+    var horsFiltre = Array.prototype.slice.call(grille.querySelectorAll("[data-hors-filtre]"));
+    var elements = Array.prototype.slice.call(grille.children).filter(function (el) { return horsFiltre.indexOf(el) < 0; });
     var compteur = barre.querySelector(".filtres-compteur");
 
     function slugElement(el) {
@@ -90,6 +110,7 @@
         el.hidden = !ok;
         if (ok) visibles += 1;
       });
+      horsFiltre.forEach(function (el) { el.hidden = Boolean(slug); });
       boutons.forEach(function (b) {
         var actif = (b.getAttribute("data-filtre-rubrique") || "") === slug;
         b.setAttribute("aria-pressed", actif ? "true" : "false");

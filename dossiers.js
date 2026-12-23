@@ -24,7 +24,7 @@
     "ai-act": ["Quels outils d’IA sont utilisés au cabinet et à quel niveau de risque ?", "Les collaborateurs sont-ils formés à la maîtrise de l’IA exigée par l’article 4 ?", "La charte interne et les lettres de mission encadrent-elles le secret professionnel et le RGPD ?"],
     cloture: ["Quelles pièces manquent encore ?", "Quels comptes demandent une justification ?", "Qui valide les derniers arbitrages ?"],
     ia: ["Quels usages sont réellement pratiqués ?", "Quelles données doivent rester au cabinet ?", "Qui vérifie les résultats avant leur utilisation ?"],
-    "controle-fiscal": ["Le FEC conforme aux 18 champs obligatoires peut-il être remis sous 15 jours ?", "Les rapprochements CA, TVA et liasse fiscale sont-ils documentés ?", "Quels justificatifs sensibles restent à réunir avant la première intervention ?"],
+    "controle-fiscal": ["Le FEC conforme aux 18 champs obligatoires est-il prêt à être remis dès la première intervention, ou sous 15 jours en examen de comptabilité ?", "Les rapprochements CA, TVA et liasse fiscale sont-ils documentés ?", "Quels justificatifs sensibles restent à réunir avant la première intervention ?"],
     "controle-urssaf": ["Quels exercices entrent dans la prescription de 3 ans plus l’année en cours ?", "Les frais professionnels, indemnités kilométriques et avantages en nature sont-ils justifiés ?", "Les seuils de 11, 20 et 50 salariés ont-ils été recalculés sur cinq années civiles ?"]
   };
   function ordreDuJour(id, titre, reste) {

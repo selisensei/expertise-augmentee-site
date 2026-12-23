@@ -181,6 +181,33 @@
     };
   }
 
+  /* Deux questions, deux figures : à partir de quel chiffre d’affaires on gagne, et combien d’argent les délais bloquent. */
+  function figures(r) {
+    var seuil = r.seuilRentabilite > 0 ? {
+      type: "jauge",
+      titre: "Votre chiffre d’affaires face au seuil de rentabilité",
+      nom: "Prévu sur l’année",
+      valeur: r.ca,
+      seuils: [{ x: r.seuilRentabilite, nom: "Seuil de rentabilité" }],
+      format: entiers,
+      note: r.pointMortJours > 0 && r.pointMortJours <= 365 ? "Avec des ventes régulières, vous gagnez de l’argent à partir du " + r.datePointMort + "."
+        : "Sous ce seuil, l’activité perd de l’argent."
+    } : null;
+    var bfr = Math.max(r.creancesClients, r.stocks, r.dettesFournisseurs) > 0 ? {
+      type: "barres",
+      titre: "L’argent bloqué par les délais de paiement",
+      lignes: [
+        { nom: "Vos clients vous doivent", valeur: r.creancesClients },
+        { nom: "Votre stock", valeur: r.stocks },
+        { nom: "Vous devez à vos fournisseurs", valeur: r.dettesFournisseurs, cle: true }
+      ].filter(function (l) { return l.valeur > 0; }),
+      note: Math.round(r.bfr) === 0 ? "Les montants s’équilibrent" + NNBSP + ": rien à avancer."
+        : r.bfr > 0 ? "Il reste " + entiers(r.bfr) + " à avancer" + NNBSP + ": c’est le besoin en fonds de roulement. Il monte à " + entiers(r.stress.bfrStress) + " si vos clients paient " + r.stress.retardJours + NBSP + "jours plus tard."
+        : "Vos fournisseurs financent " + entiers(-r.bfr) + " de votre trésorerie."
+    } : null;
+    return [seuil, bfr].filter(Boolean);
+  }
+
   function origines(r) {
     var ttc = " × " + EA.nombre(1 + r.tauxTva / 100, r.tauxTva % 1 ? 3 : 2);
     var tva = { "20": "tva_taux_normal", "10": "tva_taux_intermediaire", "5.5": "tva_taux_reduit" }[String(r.tauxTva)];
@@ -220,6 +247,16 @@
       paragraphes: phrases, verifier: verifier,
       reserve: "Estimation indicative d’après les chiffres donnés. Elle ne remplace pas l’étude de votre dossier."
     };
+  }
+
+  /* La figure a déjà répondu : le détail se déplie, et le reste au recalcul. La vue client a déjà son volet. */
+  var detailOuvert = false;
+  function plier(noeuds) {
+    if (window.EA_LIEN_CLIENT && window.EA_LIEN_CLIENT.vue) { return noeuds; }
+    var volet = window.EA.el("details", { "class": "origines" }, window.EA.el("summary", null, "Le détail du calcul"), noeuds);
+    volet.open = detailOuvert;
+    volet.addEventListener("toggle", function () { if (volet.isConnected) { detailOuvert = volet.open; } });
+    return volet;
   }
 
   function rendre(r) {
@@ -283,14 +320,14 @@
       }));
     }
 
-    zone.appendChild(el("p", {
+    var stress = el("p", {
       className: "carte",
       textContent: "Scénario de stress trésorerie (+15 jours de retard client, DSO porté à " + r.stress.delaiClientsStress +
         " jours)" + NNBSP + ": les créances clients passent de " + EA.euros(r.creancesClients) + " à " +
         EA.euros(r.stress.creancesStress) + ", ce qui mobilise " + EA.euros(r.stress.impactCash) +
         " de cash supplémentaire et porte le BFR à " + EA.euros(r.stress.bfrStress) + " (" +
         EA.nombre(r.stress.bfrStressJoursCa, 1) + " jours de CA HT)."
-    }));
+    });
 
     function ligne(lib, valeur, detail, gras) {
       return el("tr", null, [
@@ -327,10 +364,10 @@
       ]),
       tbody
     ]);
-    zone.appendChild(table);
+    [].concat(plier([table, stress])).forEach(function (n) { zone.appendChild(n); });
 
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(r), courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
     }
 
     res.hidden = false;
@@ -374,7 +411,7 @@
     });
   });
 
-  var api = { calculer: calculer, courbe: courbe, origines: origines, lectureClient: lectureClient };
+  var api = { calculer: calculer, figures: figures, courbe: courbe, origines: origines, lectureClient: lectureClient };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   window.EA_SR_BFR = api;
   window.EA_CURSEURS = {

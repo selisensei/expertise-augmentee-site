@@ -95,6 +95,27 @@
     };
   }
 
+  /* Trois unités différentes : chaque chiffre est montré en part de son plafond. */
+  function partTexte(x) {
+    var signe = Math.round(x) !== 100 || x === 100 ? "" : (x > 100 ? ">\u00a0" : "<\u00a0");
+    return signe + EA.nombre(x, 0) + "\u00a0%";
+  }
+  function figures(r) {
+    if (r.erreur) { return null; }
+    function face(titre, plafond, seuils, note) {
+      return { type: "barres", titre: titre, note: note, format: partTexte, lignes: CRITERES.map(function (c) {
+        var x = r.saisie[c[0]], s = seuils[c[0]];
+        return { nom: c[1] + (x > s ? " (dépassé)" : ""), valeur: x / s * 100, cle: x > s };
+      }).concat([{ nom: plafond, valeur: 100 }]) };
+    }
+    var nb = ["Aucun seuil n’est dépassé", "Un seul seuil est dépassé", "Deux seuils sont dépassés", "Les trois seuils sont dépassés"][r.depassesCac];
+    return [
+      face("Vos chiffres face aux plafonds des " + PLURIEL[r.reference], "Plafond", r.plafonds,
+        r.categorie === "grande" ? "Au moins deux plafonds sont dépassés\u202f: c’est une grande entreprise." : "Il faut en dépasser deux pour passer dans la catégorie supérieure."),
+      face("Vos chiffres face aux seuils du commissaire aux comptes", "Seuil", r.seuilsCac, nb + "\u202f: l’obligation commence à deux.")
+    ];
+  }
+
   function rendre(r) {
     var zone = document.getElementById("resultat-contenu"), noeuds = [];
     if (r.erreur) {
@@ -114,13 +135,13 @@
           " au titre des seuils (moins de deux seuils dépassés). Les statuts, un groupe ou une demande d’associés peuvent l’imposer."
         ));
       }
-      noeuds.push(tableau(r.categorie === "grande" ? "Plafonds des moyennes entreprises" : "Plafonds des " + PLURIEL[r.reference], "Plafond", r, r.plafonds));
-      noeuds.push(tableau("Seuils du commissaire aux comptes", "Seuil", r, r.seuilsCac));
+      noeuds.push(EA.el("details", { "class": "origines detail-calcul" }, EA.el("summary", null, "Les montants et les écarts"),
+        tableau("Plafonds des " + PLURIEL[r.reference], "Plafond", r, r.plafonds), tableau("Seuils du commissaire aux comptes", "Seuil", r, r.seuilsCac)));
       noeuds.push(EA.el("p", { "class": "aide" }, "Une catégorie ne change que si les seuils sont franchis à la clôture de deux exercices consécutifs. Vérifiez vos deux derniers bilans."));
     }
     EA.remplacer(zone, noeuds);
     if (!r.erreur && window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(r), origines: origines(r), client: lectureClient(r) });
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
@@ -134,7 +155,7 @@
       rendre(calculer({ bilan: parseFloat(f.bilan.value), ca: parseFloat(f.ca.value), salaries: parseFloat(f.salaries.value) }));
     });
   });
-  window.EA_TAILLE = { calculer: calculer, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse };
+  window.EA_TAILLE = { calculer: calculer, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse, figures: figures };
   function borne(champ, max, pas) {
     return function (lire) { return [0, Math.max(max, Math.ceil((Number(lire(champ)) || 0) / pas) * pas), pas]; };
   }

@@ -214,6 +214,23 @@
     };
   }
 
+  function isoJour(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  /* Seulement ce qui s’applique au profil coché, avec le jour de la visite. */
+  function figures(r, aujourdhui) {
+    if (r.erreur) { return null; }
+    var dates = {};
+    function ajouter(iso, nom) { (dates[iso] = dates[iso] || []).push(nom); }
+    ajouter(r.dateReception, "Recevoir vos factures par une plateforme agréée");
+    if (r.ventesFrance) { ajouter(r.dateEmission, "Envoyer vos factures aux entreprises françaises"); }
+    if (r.ventesParticuliers || r.ventesEtranger) {
+      ajouter(r.dateEreporting, "Transmettre vos ventes " + (r.ventesParticuliers && r.ventesEtranger ? "aux particuliers et à l’étranger" : (r.ventesParticuliers ? "aux particuliers" : "à l’étranger")));
+    }
+    if (r.regimeTva !== "franchise") { ajouter(r.dateEreporting, "Transmettre les paiements de vos services"); }
+    var jalons = Object.keys(dates).map(function (iso) { return { date: iso, nom: dates[iso].join(". ") }; });
+    jalons.push({ date: isoJour(aujourdhui), nom: "Aujourd’hui" + (r.sansPlateforme ? NNBSP + ": plateforme agréée à choisir" : ""), cle: true });
+    return { type: "frise", titre: "Ce qui s’applique à vous, et quand", jalons: jalons };
+  }
+
   function lireFormulaire() {
     var taille = document.querySelector("input[name=taille]:checked").value;
     var regime = document.querySelector("input[name=regime_tva]:checked").value;
@@ -272,7 +289,7 @@
 
     EA.remplacer(zone, noeuds);
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(r, new Date()), origines: origines(r), client: lectureClient(r) });
     }
     if (btnPrint) { btnPrint.hidden = false; }
     if (focusResultat) { document.getElementById("resultat").focus(); }
@@ -290,5 +307,5 @@
     rendre(false);
   });
 
-  window.EA_DIAG_FE = { diagnostiquer: diagnostiquer, reponse: reponse, origines: origines, lectureClient: lectureClient };
+  window.EA_DIAG_FE = { diagnostiquer: diagnostiquer, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
 })();

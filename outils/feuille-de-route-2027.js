@@ -245,7 +245,7 @@
         tvaStatutCode = "veille";
         tvaStatut = "Hors bascule RSI (franchise)";
         tvaAction = "Franchise en base maintenue sous " + EA.eurosEntiers(seuilFranchiseServ) + " (services) / " + EA.eurosEntiers(seuilFranchiseVent) +
-          " (ventes). Mention à porter sur les factures\u202f: «\u202fTVA non applicable, art. L. 223 et s. du code des impositions sur les biens et services (CIBS)\u202f» (l’ancienne référence à l’article 293 B du CGI est tolérée jusqu’au 31 décembre 2027). Bien surveiller le CA cumulé en cours d’année.";
+          " (ventes). Mention à porter sur les factures à partir du 1er janvier 2027\u202f: «\u202fTVA non applicable, art. L. 233-3 du code des impositions sur les biens et services (CIBS)\u202f» (l’ancienne référence à l’article 293 B du CGI reste possible jusqu’au 30 juin 2028). Bien surveiller le CA cumulé en cours d’année.";
       }
       tvaLienHref = "franchise-tva.html";
       tvaLienLabel = "Simulateur Franchise TVA";
@@ -534,27 +534,38 @@
 
   function pluriel(n, mot) { return EA.nombre(n, 0) + NBSP + mot + (n > 1 ? "s" : ""); }
 
+  /* Ce que demande une date, en quelques mots. */
+  function quoiFaire(r, j) {
+    if (j.chantierCode === "tva_2027") {
+      return j.statutCode === "prioritaire"
+        ? (r.regimeTva === "franchise" ? "franchise de TVA à vérifier" : "clients au RSI à basculer")
+        : { ca3_trimestrielle: "TVA à déclarer chaque trimestre", ca3_mensuelle: "TVA à déclarer chaque mois", franchise: "franchise de TVA à suivre" }[r.synthese.tva2027.regimeCible];
+    }
+    if (j.chantierCode === "facture_electronique") { return j.dateIso === r.synthese.factureElectronique.emission ? "factures électroniques à émettre" : "factures électroniques à recevoir"; }
+    if (j.chantierCode === "seuils_sociaux") { return r.effectif >= val("seuil_social_50", 50) ? "index égalité femmes-hommes à publier" : "effectif moyen à calculer"; }
+    return j.chantierCode === "csrd_vsme" ? "données de durabilité à préparer" : "usage de l’IA à encadrer";
+  }
+
   /* La réponse en une phrase : la prochaine date et ce qu’elle demande. */
   function reponse(r) {
     var j = r.prochainJalon;
     if (!j || j.dateIso < r.dateReference) { return "Toutes les dates de votre feuille de route sont passées"; }
-    var quoi;
-    if (j.chantierCode === "tva_2027") {
-      quoi = j.statutCode === "prioritaire"
-        ? (r.regimeTva === "franchise" ? "franchise de TVA à vérifier" : "clients au RSI à basculer")
-        : { ca3_trimestrielle: "TVA à déclarer chaque trimestre", ca3_mensuelle: "TVA à déclarer chaque mois", franchise: "franchise de TVA à suivre" }[r.synthese.tva2027.regimeCible];
-    } else if (j.chantierCode === "facture_electronique") {
-      quoi = j.dateIso === r.synthese.factureElectronique.emission ? "factures électroniques à émettre" : "factures électroniques à recevoir";
-    } else if (j.chantierCode === "seuils_sociaux") {
-      return r.effectif >= val("seuil_social_50", 50)
-        ? "Au " + dateLisible(j.dateIso) + NNBSP + ": index égalité femmes-hommes à publier"
-        : "En janvier 2027" + NNBSP + ": effectif moyen à calculer";
-    } else if (j.chantierCode === "csrd_vsme") {
-      return "D’ici fin 2027" + NNBSP + ": données de durabilité à préparer";
-    } else {
-      quoi = "usage de l’IA à encadrer";
-    }
-    return "Au " + dateLisible(j.dateIso) + NNBSP + ": " + quoi;
+    var quand = "Au " + dateLisible(j.dateIso);
+    if (j.chantierCode === "seuils_sociaux" && r.effectif < val("seuil_social_50", 50)) { quand = "En janvier 2027"; }
+    if (j.chantierCode === "csrd_vsme") { quand = "D’ici fin 2027"; }
+    return quand + NNBSP + ": " + quoiFaire(r, j);
+  }
+
+  /* D’aujourd’hui à la dernière date : ce qui reste à faire. Le passé reste dans le tableau. */
+  function figures(r) {
+    if (r.erreur) { return null; }
+    var jalons = r.jalons.filter(function (j) { return j.dateIso >= r.dateReference && (j.statutCode !== "veille" || j === r.prochainJalon); }).map(function (j) {
+      /* L’effectif se calcule en janvier, sans jour imposé. */
+      var quoi = quoiFaire(r, j) + (j.chantierCode === "seuils_sociaux" && r.effectif < val("seuil_social_50", 50) ? " en janvier" : "");
+      return { date: j.dateIso, nom: quoi.charAt(0).toUpperCase() + quoi.slice(1), cle: j === r.prochainJalon };
+    });
+    if (!jalons.length) { return null; }
+    return { type: "frise", titre: "Vos prochaines dates", jalons: [{ date: r.dateReference, nom: "Aujourd’hui" }].concat(jalons) };
   }
 
   function origines(r) {
@@ -644,18 +655,6 @@
       " · TVA" + NNBSP + ": " + r.regimeTvaLibelle + ".";
     zone.appendChild(el("p", { textContent: resumeTexte }));
 
-    var cartes = el("ul", { className: "chiffres" }, [
-      el("li", null, [
-        el("strong", { textContent: String(r.compteurs.critiques) }),
-        r.compteurs.critiques > 1 ? "échéances critiques 2026–2027" : "échéance critique 2026–2027"
-      ]),
-      el("li", null, [
-        el("strong", { textContent: String(r.compteurs.prioritaires) }),
-        r.compteurs.prioritaires > 1 ? "points prioritaires à anticiper" : "point prioritaire à anticiper"
-      ]),
-    ]);
-    zone.appendChild(cartes);
-
     if (r.prochainJalon) {
       zone.appendChild(el("p", {
         className: "alerte",
@@ -713,7 +712,7 @@
     zone.appendChild(listeLiens);
 
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(r), origines: origines(r), client: lectureClient(r) });
     }
 
     res.hidden = false;
@@ -735,7 +734,7 @@
     });
   });
 
-  var api = { calculer: calculer, genererPlan: calculer, reponse: reponse, origines: origines, lectureClient: lectureClient };
+  var api = { calculer: calculer, genererPlan: calculer, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   window.EA_FEUILLE_2027 = api;
   window.EA_CURSEURS = {

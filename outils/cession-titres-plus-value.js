@@ -279,6 +279,18 @@
     };
   }
 
+  /* Où va le gain avec l’option la moins chère. Une perte n’a rien à répartir. */
+  function figure(r) {
+    if (r.estMoinsValue) { return null; }
+    var bareme = r.optionOptimale === "bareme", o = bareme ? r.bareme : r.pfu;
+    return {
+      type: "repartition",
+      titre: Math.round(r.economie) === 0 ? "Où va votre gain, au PFU comme au barème" : "Où va votre gain avec " + (bareme ? "le barème" : "le PFU") + ", l’option la moins chère",
+      parts: [{ nom: "Vous gardez", valeur: o.netApresImpot }, { nom: "Prélèvements sociaux", valeur: o.ps }, { nom: "Impôt sur le revenu", valeur: o.ir }],
+      note: r.alerteCehr ? "Sans la contribution sur les hauts revenus, qui peut s’ajouter." : null
+    };
+  }
+
   function origines(r) {
     var s = r.saisie, foyer = EA.nombre(s.parts, s.parts % 1 ? 1 : 0) + (s.parts >= 2 ? " parts" : " part");
     var lignes = [{ libelle: r.estMoinsValue ? "Résultat de la vente" : "Plus-value", calcul: EA.euros(s.prixCession) + " − " + EA.euros(s.prixAcquisition) + " − " + EA.euros(s.frais) + " = " + EA.euros(r.pvBrute), hypothese: "Prix et frais saisis" }];
@@ -332,8 +344,18 @@
 
   function presenter(zone, r) {
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figure(r), courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
     }
+  }
+
+  /* La figure a déjà répondu : le détail se déplie, et le reste au recalcul. La vue client a déjà son volet. */
+  var detailOuvert = false;
+  function plier(noeuds) {
+    if (window.EA_LIEN_CLIENT && window.EA_LIEN_CLIENT.vue) { return noeuds; }
+    var volet = window.EA.el("details", { "class": "origines" }, window.EA.el("summary", null, "Le détail du calcul"), noeuds);
+    volet.open = detailOuvert;
+    volet.addEventListener("toggle", function () { if (volet.isConnected) { detailOuvert = volet.open; } });
+    return volet;
   }
 
   function rendre(r) {
@@ -391,11 +413,11 @@
     }
     zone.appendChild(el("p", { className: "grand", textContent: titre }));
 
-    zone.appendChild(el("p", {
+    var base = el("p", {
       textContent: "Plus-value brute imposable" + NNBSP + ": " + EA.euros(r.pvBrute) +
         " · Abattement retenu au barème" + NNBSP + ": " + r.bareme.typeAbattement +
         " (" + EA.euros(r.bareme.abattement) + ")."
-    }));
+    });
 
     zone.appendChild(el("ul", { className: "chiffres" }, [
       el("li", null, [
@@ -471,14 +493,13 @@
       ]),
       tbody
     ]);
-    zone.appendChild(table);
-
     zone.appendChild(el("p", {
       className: "aide",
       textContent: "Rappel" + NNBSP + ": l’option pour le barème progressif est globale et s’applique à l’ensemble des revenus de capitaux mobiliers et plus-values mobilières de l’année. La CSG déductible (6,8" +
         NBSP + "%) est déduite du revenu global de l’année de son paiement (N+1) ; son effet fiscal est ici intégré pour comparer les deux options à périmètre équivalent."
     }));
 
+    [].concat(plier([base, table])).forEach(function (n) { zone.appendChild(n); });
     presenter(zone, r);
     res.hidden = false;
     res.focus();
@@ -504,7 +525,7 @@
     });
   });
 
-  var api = { calculer: calculer, courbe: courbe, origines: origines, lectureClient: lectureClient };
+  var api = { calculer: calculer, figure: figure, courbe: courbe, origines: origines, lectureClient: lectureClient };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   window.EA_CESSION_TITRES = api;
   window.EA_CURSEURS = {

@@ -227,6 +227,27 @@
     };
   }
 
+  /* Le budget, puis le calendrier. Un montant trop bas se compare d’abord au minimum. */
+  function figures(r) {
+    if (r.erreur) { return null; }
+    var cal = r.calendrier, budget;
+    if (r.sousPlancher) {
+      budget = { type: "barres", titre: "Le montant prévu est sous le minimum", format: EA.euros,
+        lignes: [{ nom: "Minimum légal", valeur: r.indemniteMin }, { nom: "Montant prévu", valeur: r.montantRetenu, cle: true }] };
+    } else {
+      var reste = centimes(r.montantRetenu - r.exoneree);
+      budget = { type: "repartition", titre: "Où va la somme à prévoir", format: r.exonereeSupposee ? function (x) { return EA.eurosEntiers(Math.round(x)); } : EA.euros,
+        parts: [{ nom: "Au salarié, minimum légal", valeur: r.indemniteMin }, { nom: "Au salarié, en plus du minimum", valeur: r.supraLegale },
+          { nom: "À l’Urssaf", valeur: r.contributionPatronale }],
+        note: reste > 0 ? EA.euros(reste) + " d’indemnité ne sont pas exonérés\u202f: les cotisations sur cette part s’ajoutent, elles ne sont pas comptées ici." : null };
+    }
+    return [budget, { type: "frise", titre: "De la signature à la fin du contrat", jalons: [
+      { date: cal.signature, nom: "Signature de la convention" },
+      { date: cal.finRetractation, nom: "Dernier jour pour changer d’avis" },
+      { date: cal.dateRupture, nom: "Fin du contrat au plus tôt", cle: true }],
+      note: "La demande d’homologation part à partir du " + EA.dateTexte(cal.envoiHomologation) + "." }];
+  }
+
   function rendre(r, p) {
     var zone = document.getElementById("resultat-contenu"), noeuds = [];
     if (r.erreur) {
@@ -299,7 +320,7 @@
     }
     EA.remplacer(zone, noeuds);
     if (!r.erreur && window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(r), origines: origines(r), client: lectureClient(r) });
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
@@ -328,5 +349,5 @@
     });
   });
 
-  window.EA_RUPTURE = { calculer: calculer, calculerAvecHypothese: calculerAvecHypothese, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse };
+  window.EA_RUPTURE = { calculer: calculer, calculerAvecHypothese: calculerAvecHypothese, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse, figures: figures };
 })();

@@ -17,7 +17,8 @@
 <text x="642" y="226.0" font-family="Inter, system-ui, sans-serif" font-size="46" font-weight="800" fill="#022150">1er janvier</text>
 <text x="642" y="277.5" font-family="Inter, system-ui, sans-serif" font-size="46" font-weight="800" fill="#022150">2027</text>
 <text x="642" y="305.5" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#022150">Le 1er janvier 2027, l&#x27;accise</text>
-<text x="642" y="324.5" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#022150">pétrolière passe…</text>
+<text x="642" y="324.5" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#022150">pétrolière passe de la douane à la</text>
+<text x="642" y="343.5" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#022150">DGFiP.</text>
 <rect x="642" y="374" width="56" height="4" fill="#035CF0"/>
 <line x1="56" y1="462" x2="912" y2="462" stroke="#92A2B6" stroke-width="1.5"/><rect x="56" y="488" width="11" height="11" fill="#035CF0"/><text x="78" y="499" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">L’Expertise Augmentée</text>
 <text x="912" y="499" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" fill="#E3E9F2">Source : DGFiP - impots.gouv.fr</text>

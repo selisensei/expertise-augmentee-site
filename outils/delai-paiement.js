@@ -83,6 +83,20 @@
     };
   }
 
+  /* Les délais possibles sur une même ligne de temps ; deux délais au même jour ne font qu’un repère. */
+  function figures(p, r) {
+    if (r.erreur) { return null; }
+    var defaut = p.mode === "defaut", convenu = /^(60j|45fdm-[ab])$/.test(p.mode), dates = [];
+    var liste = convenu ? comparer(p) : [{ mode: p.mode, nom: "Date limite de paiement", echeance: r.echeance }];
+    liste.forEach(function (d) {
+      var ici = d.mode === p.mode, nom = d.nom + (convenu && ici ? " (retenu)" : "");
+      var meme = dates.filter(function (x) { return x.date === d.echeance; })[0];
+      if (meme) { meme.nom += "\u202f; " + nom; meme.cle = meme.cle || ici; } else { dates.push({ date: d.echeance, nom: nom, cle: ici }); }
+    });
+    return { type: "frise", titre: convenu ? "La même facture selon le délai convenu" : "Le temps laissé pour payer",
+      jalons: [{ date: defaut ? p.reception : p.emission, nom: defaut ? "Réception ou fin de la prestation" : "Date de la facture" }].concat(dates) };
+  }
+
   function rendre(r, p) {
     var zone = document.getElementById("resultat-contenu"), noeuds = [];
     if (r.erreur) {
@@ -95,19 +109,19 @@
         "."
       ));
       if (/^(60j|45fdm-[ab])$/.test(p.mode)) {
-        noeuds.push(EA.el("table", null,
+        noeuds.push(EA.el("details", { "class": "origines detail-calcul" }, EA.el("summary", null, "Les trois délais en tableau"), EA.el("table", null,
           EA.el("caption", null, "La même facture selon le délai convenu"),
           EA.el("thead", null, EA.el("tr", null, EA.el("th", { scope: "col" }, "Délai"), EA.el("th", { scope: "col" }, "Date limite"))),
           EA.el("tbody", null, comparer(p).map(function (d) {
             var ici = d.mode === p.mode, date = EA.dateTexte(d.echeance);
             return EA.el("tr", null, EA.el("th", { scope: "row" }, d.nom), EA.el("td", null, ici ? EA.el("strong", null, date + " (retenu)") : date));
           }))
-        ));
+        )));
       }
     }
     EA.remplacer(zone, noeuds);
     if (!r.erreur && window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { origines: origines(p, r), client: lectureClient(p, r) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(p, r), origines: origines(p, r), client: lectureClient(p, r) });
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
@@ -125,5 +139,5 @@
       rendre(calculer(p), p);
     });
   });
-  window.EA_DELAI = { calculer: calculer, comparer: comparer, origines: origines, lectureClient: lectureClient };
+  window.EA_DELAI = { calculer: calculer, comparer: comparer, origines: origines, lectureClient: lectureClient, figures: figures };
 })();

@@ -60,7 +60,7 @@
   }
 
   function explication() {
-    return Array.prototype.map.call(details.querySelectorAll(".lecture-client > p:not([data-hors-impression]), .lecture-client li"), function (n) { return n.textContent; }).join(" ");
+    return Array.prototype.map.call(details.querySelectorAll(".lecture-client > p:not([data-hors-impression]), .lecture-client > ul li"), function (n) { return n.textContent; }).join(" ");
   }
 
   var recu = lire(window.location.hash);

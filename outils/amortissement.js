@@ -67,6 +67,19 @@
 
   function cleCoefficient(duree) { return duree <= 4 ? "amort_coef_3_4" : (duree <= 6 ? "amort_coef_5_6" : "amort_coef_plus_6"); }
 
+  /* Une colonne par exercice : la part amortie et ce qui reste. Un seul exercice, ou plus de 40, n’apprend rien. */
+  function figure(r) {
+    if (r.lignes.length < 2 || r.lignes.length > 40) { return null; }
+    var passage = r.lignes.slice(0, -1).filter(function (l) { return l.lineaire; })[0];
+    return {
+      type: "colonnes",
+      titre: "La valeur du bien, année par année",
+      noms: ["Amorti dans l’année", "Valeur restante"],
+      colonnes: r.lignes.map(function (l) { return { nom: String(l.annee), parts: [l.dotation, l.vnc] }; }),
+      note: passage ? "À partir de " + passage.annee + ", le montant amorti est le même chaque année." : null
+    };
+  }
+
   function origines(r) {
     var p = r.saisie, l = r.lignes, valeur = EA.euros(p.valeur), derniere = l[l.length - 1];
     var duree = "Durée d’utilisation saisie\u202f: " + ans(p.duree);
@@ -119,6 +132,16 @@
       reserve: "Plan indicatif. La durée et le mode relèvent de l’analyse de votre dossier." };
   }
 
+  /* La figure a déjà répondu : le détail se déplie, et le reste au recalcul. La vue client a déjà son volet. */
+  var detailOuvert = false;
+  function plier(noeuds) {
+    if (window.EA_LIEN_CLIENT && window.EA_LIEN_CLIENT.vue) { return noeuds; }
+    var volet = window.EA.el("details", { "class": "origines" }, window.EA.el("summary", null, "Le détail du calcul"), noeuds);
+    volet.open = detailOuvert;
+    volet.addEventListener("toggle", function () { if (volet.isConnected) { detailOuvert = volet.open; } });
+    return volet;
+  }
+
   function rendre(r, p) {
     var zone = document.getElementById("resultat-contenu"), noeuds = [];
     if (r.erreur) {
@@ -138,7 +161,7 @@
           ", première année au prorata de " + r.prorataJours + " jours sur 360."
         ));
       }
-      noeuds.push(EA.el("table", null,
+      noeuds.push(plier(EA.el("table", null,
         EA.el("caption", null, "Plan d’amortissement de " + EA.euros(p.valeur) + ", valeur nette comptable en fin d’exercice"),
         EA.el("thead", null, EA.el("tr", null,
           EA.el("th", { scope: "col" }, "Exercice"),
@@ -155,11 +178,11 @@
             EA.el("td", { "class": "nombre" }, EA.euros(l.vnc))
           );
         }))
-      ));
+      )));
     }
     EA.remplacer(zone, noeuds);
     if (window.EA_LECTURE && window.EA_LECTURE.presenter && !r.erreur) {
-      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figure(r), origines: origines(r), client: lectureClient(r) });
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
@@ -174,7 +197,7 @@
       rendre(calculer(p), p);
     });
   });
-  window.EA_AMORTISSEMENT = { calculer: calculer, reponse: reponse, origines: origines, lectureClient: lectureClient };
+  window.EA_AMORTISSEMENT = { calculer: calculer, reponse: reponse, figure: figure, origines: origines, lectureClient: lectureClient };
   window.EA_CURSEURS = {
     duree: function (lire) {
       var mode = document.querySelector("input[name=mode]:checked"), x = Number(lire("duree"));

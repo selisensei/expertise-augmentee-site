@@ -152,6 +152,20 @@
     };
   }
 
+  /* Où part le coût payé chaque mois par l’employeur. */
+  function figure(r) {
+    return {
+      type: "repartition",
+      titre: "Où va ce que vous payez chaque mois",
+      parts: [
+        { nom: "Net en poche", valeur: r.netApresIrMensuel },
+        { nom: "Cotisations sociales", valeur: (r.cotSalAn + r.cotPatAn) / 12 },
+        { nom: "Impôt du salarié", valeur: r.impotMensuel },
+        { nom: "Autres coûts saisis", valeur: r.avantagesAn / 12 }
+      ]
+    };
+  }
+
   function origines(r) {
     var brut = EA.euros(r.brutAnnuel), sal = EA.nombre(r.tauxSalPct, 0) + "\u00a0%", pat = EA.nombre(r.tauxPatPct, 0) + "\u00a0%";
     var depart = {
@@ -205,6 +219,16 @@
     };
   }
 
+  /* La figure a déjà répondu : le détail se déplie, et le reste au recalcul. La vue client a déjà son volet. */
+  var detailOuvert = false;
+  function plier(noeuds) {
+    if (window.EA_LIEN_CLIENT && window.EA_LIEN_CLIENT.vue) { return noeuds; }
+    var volet = window.EA.el("details", { "class": "origines" }, window.EA.el("summary", null, "Le détail du calcul"), noeuds);
+    volet.open = detailOuvert;
+    volet.addEventListener("toggle", function () { if (volet.isConnected) { detailOuvert = volet.open; } });
+    return volet;
+  }
+
   function rendre(r) {
     var zone = document.getElementById("resultat-contenu");
     if (r.erreur) {
@@ -224,10 +248,6 @@
       };
       EA.remplacer(zone, [
         EA.el("p", { "class": "grand" }, phraseReponse(r)),
-        EA.el("ul", { "class": "chiffres" },
-          EA.el("li", null, EA.el("strong", null, entiers(r.coutCompletMensuel)), "de coût employeur par mois"),
-          EA.el("li", null, EA.el("strong", null, entiers(r.netApresIrMensuel)), "net en poche par mois, après impôt estimé")
-        ),
         sousLeSmic(r) ? EA.el("p", { "class": "alerte" }, "Brut mensuel de " + EA.euros(r.brutMensuel) + ", sous le Smic mensuel à temps plein (" + EA.euros(c("smic_mensuel_brut", 1897.35)) + ")\u202f: vérifiez la durée du travail.") : null,
         r.statut === "smic" ? EA.el("p", { "class": "aide" }, "Profil proche du Smic\u202f: le taux patronal réduit ne vaut qu’autour de " + EA.euros(c("smic_mensuel_brut", 1897.35)) + " brut par mois à temps plein. Ici, le brut mensuel est de " + EA.euros(r.brutMensuel) + ".") : null,
         EA.el("p", null,
@@ -239,7 +259,7 @@
           EA.el("strong", null, r.ratioCoutSurNetPoche.toFixed(2).replace(".", ",") + NBSP + "€"),
           "."
         ),
-        EA.el("table", null,
+        plier(EA.el("table", null,
           EA.el("caption", null, "Synthèse mensuelle et annuelle (" + r.statutLibelle + ")"),
           EA.el("thead", null, EA.el("tr", null,
             EA.el("th", { scope: "col" }, "Poste"),
@@ -257,10 +277,10 @@
             ligne("Autres coûts employeur (mutuelle, titres, transport)", "+" + EA.euros(r.avantagesAn / 12), "+" + EA.euros(r.avantagesAn), false),
             ligne("Coût total employeur", EA.euros(r.coutCompletMensuel), EA.euros(r.coutCompletAn), true)
           ])
-        )
+        ))
       ]);
       if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-        window.EA_LECTURE.presenter(zone, { courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
+        window.EA_LECTURE.presenter(zone, { figure: figure(r), courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
       }
     }
     var res = document.getElementById("resultat");
@@ -283,7 +303,7 @@
     });
   });
 
-  window.EA_SALAIRE = { calculer: calculer, courbe: courbe, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse };
+  window.EA_SALAIRE = { calculer: calculer, figure: figure, courbe: courbe, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse };
   /* Page d’accueil : le même moteur sert sans formulaire, ces curseurs n’y sont pas posés. */
   window.EA_CURSEURS = {
     montant: function (lire) {

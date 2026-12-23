@@ -65,6 +65,21 @@
     };
   }
 
+  function isoJour(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  /* Les obligations dans le temps, avec le jour de la visite. Les dates égales font un seul jalon. */
+  function figures(categorie, liste, aujourdhui) {
+    var courts = ["Recevoir", "émettre", "transmettre les données de vente"], dates = {};
+    liste.forEach(function (e, i) { (dates[e.date] = dates[e.date] || []).push(courts[i]); });
+    var jalons = Object.keys(dates).map(function (iso) {
+      var noms = dates[iso], texte = noms.slice(0, -1).join(", ") + (noms.length > 1 ? " et " : "") + noms[noms.length - 1];
+      return { date: iso, nom: texte.charAt(0).toUpperCase() + texte.slice(1) };
+    });
+    var pme = EA.c("fe_emission_pme_micro").valeur;
+    if (categorie === "ge" && !dates[pme]) { jalons.push({ date: pme, nom: "Vos fournisseurs PME et micro-entreprises émettent à leur tour" }); }
+    jalons.push({ date: isoJour(aujourdhui), nom: "Aujourd’hui", cle: true });
+    return { type: "frise", titre: "Vos factures électroniques, date par date", jalons: jalons };
+  }
+
   function rendre() {
     var categorie = document.querySelector("input[name=categorie]:checked").value;
     var aujourdhui = new Date();
@@ -78,15 +93,11 @@
       noeuds.push(EA.el("p", { "class": "compteur" }, "En vigueur"));
       noeuds.push(EA.el("p", null, "Toutes vos obligations s’appliquent déjà."));
     }
-    noeuds.push(EA.el("ul", null, liste.map(function (e) {
-      var etat = e.jours > 0 ? "dans " + pluriel(e.jours) : (e.jours === 0 ? "aujourd’hui" : "en vigueur depuis " + pluriel(-e.jours));
-      return EA.el("li", null, EA.el("strong", null, e.libelle), NBSP + ": " + EA.dateTexte(e.date) + ", " + etat + ".");
-    })));
     noeuds.push(EA.el("p", { "class": "aide" }, "Calculé à la date de votre appareil (" + EA.dateTexte(new Date()) + ")."));
     var zone = document.getElementById("resultat-contenu");
     EA.remplacer(zone, noeuds);
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { origines: origines(liste), client: lectureClient(categorie, liste, aujourdhui) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(categorie, liste, aujourdhui), origines: origines(liste), client: lectureClient(categorie, liste, aujourdhui) });
     }
   }
 
@@ -94,5 +105,5 @@
     Array.prototype.forEach.call(document.querySelectorAll("input[name=categorie]"), function (el) { el.addEventListener("change", rendre); });
     rendre();
   });
-  window.EA_FACTURE = { echeances: echeances, reponse: reponse, origines: origines, lectureClient: lectureClient };
+  window.EA_FACTURE = { echeances: echeances, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
 })();

@@ -392,6 +392,22 @@
     };
   }
 
+  /* L’effectif face aux seuils, jusqu’au prochain seulement : à 12 salariés, 250 écraserait l’échelle. */
+  var REPERES = { 11: "CSE et premières cotisations", 20: "Emploi de travailleurs handicapés", 50: "Règlement intérieur, CSE élargi", 250: "Référent harcèlement, apprentissage" };
+  function figures(r) {
+    if (r.erreur) { return null; }
+    var seuils = r.seuilsAtteints.concat(r.prochainSeuil === null ? [] : [r.prochainSeuil]);
+    return [
+      { type: "jauge", titre: "Votre effectif face aux seuils", nom: "Effectif prévu", valeur: r.effectifCible, format: salaries,
+        seuils: seuils.map(function (s) { return { x: s, nom: REPERES[s] || "Seuil" }; }),
+        note: r.variation === 0 ? null : "Effectif actuel\u202f: " + salaries(r.effectifActuel) + "." },
+      { type: "barres", titre: "Où en sont les obligations de ces seuils", format: function (x) { return EA.nombre(x, 0); }, lignes: [
+        { nom: "S’appliquent déjà, ou dès le franchissement", valeur: r.compteurs.declenchees, cle: true },
+        { nom: "À préparer\u202f: après 12 mois de suite au seuil", valeur: r.compteurs.delai12Mois },
+        { nom: "Suspendues\u202f: gel de " + r.gelAnnees + " ans", valeur: r.compteurs.neutralisees }] }
+    ];
+  }
+
   function rendre(r) {
     var zone = document.getElementById("resultat-contenu");
     var res = document.getElementById("resultat");
@@ -405,30 +421,6 @@
     }
 
     zone.appendChild(el("p", { className: "grand", textContent: phraseReponse(r) }));
-
-    var synthese = "Effectif actuel" + NNBSP + ": " + effectif(r.effectifActuel) + " ETP · Effectif cible" + NNBSP + ": " + effectif(r.effectifCible) + " ETP";
-    if (r.prochainSeuil !== null) {
-      synthese += " · Prochain seuil" + NNBSP + ": " + r.prochainSeuil + " salariés (marge de " + effectif(r.margeProchainSeuil) + ").";
-    } else {
-      synthese += " · Tous les grands paliers sociaux (11, 20, 50, 250) sont atteints.";
-    }
-    zone.appendChild(el("p", { textContent: synthese }));
-
-    var cartes = el("ul", { className: "chiffres" }, [
-      el("li", null, [
-        el("strong", { textContent: String(r.compteurs.declenchees) }),
-        "active(s) ou immédiate(s)"
-      ]),
-      el("li", null, [
-        el("strong", { textContent: String(r.compteurs.neutralisees) }),
-        "neutralisée(s) par le gel de " + r.gelAnnees + " ans (art. L.130-1 CSS)"
-      ]),
-      el("li", null, [
-        el("strong", { textContent: String(r.compteurs.delai12Mois) }),
-        "à préparer sur 12 mois consécutifs (CSE, règlement intérieur, BDESE)"
-      ])
-    ]);
-    zone.appendChild(cartes);
 
     if (r.nouveauxSeuils.length > 0) {
       zone.appendChild(el("p", {
@@ -475,7 +467,7 @@
     zone.appendChild(table);
 
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(r), origines: origines(r), client: lectureClient(r) });
     }
 
     res.hidden = false;
@@ -496,7 +488,7 @@
     });
   });
 
-  var api = { calculer: calculer, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse };
+  var api = { calculer: calculer, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse, figures: figures };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   window.EA_SEUILS_SOCIAUX = api;
   window.EA_CURSEURS = {

@@ -215,6 +215,21 @@
     };
   }
 
+  function isoJour(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  /* Le calendrier du règlement ; en bleu, la date qui concerne l’usage coché. */
+  function figures(r, aujourdhui) {
+    var visee = { interdit: "interdictions", minimal: "formation", transparence: "art50", haut_risque: "annexe3" }[r.niveau], dates = {};
+    [["formation", r.dates.formation, "Équipe à former à l’IA"], ["interdictions", r.dates.interdictions, "Pratiques interdites"],
+      ["art50", r.dates.art50, "Transparence sur l’IA"], ["annexe3", EA.c("ai_act_haut_risque_annexe3_date").valeur, "Règles du haut risque"]].forEach(function (d) {
+      var j = dates[d[1]] = dates[d[1]] || { date: d[1], noms: [], cle: false };
+      j.noms.push(d[2] + (d[0] === visee ? " (votre usage)" : ""));
+      j.cle = j.cle || d[0] === visee;
+    });
+    var jalons = Object.keys(dates).map(function (iso) { return { date: iso, nom: dates[iso].noms.join(". "), cle: dates[iso].cle }; });
+    jalons.push({ date: isoJour(aujourdhui), nom: "Aujourd’hui" });
+    return { type: "frise", titre: "Votre usage dans le calendrier de l’AI Act", jalons: jalons };
+  }
+
   function lireFormulaire() {
     return {
       metier: document.querySelector("input[name=metier]:checked").value,
@@ -263,7 +278,7 @@
 
     EA.remplacer(zone, noeuds);
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(r, new Date()), origines: origines(r), client: lectureClient(r) });
     }
     if (btnPrint) { btnPrint.hidden = false; }
     if (focusResultat) { document.getElementById("resultat").focus(); }
@@ -281,5 +296,5 @@
     rendre(false);
   });
 
-  window.EA_DIAG_AI = { diagnostiquer: diagnostiquer, reponse: reponse, origines: origines, lectureClient: lectureClient };
+  window.EA_DIAG_AI = { diagnostiquer: diagnostiquer, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
 })();

@@ -179,6 +179,18 @@
     };
   }
 
+  /* Les statuts du plus au moins rémunérateur. */
+  function figure(r) {
+    var rang = classer(r);
+    if (!(rang[0].net > 0)) { return null; }
+    return {
+      type: "barres",
+      titre: "Ce qui vous reste par an selon le statut",
+      lignes: rang.map(function (x) { return { nom: { micro: "Micro-entreprise", eurl: "EURL", sasu: "SASU" }[x.cle], valeur: x.net, cle: x.net === rang[0].net }; }),
+      note: "Après charges, cotisations et impôt sur le revenu, estimés."
+    };
+  }
+
   function origines(r) {
     var EA = window.EA, s = r.saisie, foyer = EA.nombre(s.parts, s.parts % 1 ? 1 : 0) + (s.parts >= 2 ? " parts" : " part");
     var suite = ", " + foyer + ", sans décote ni plafonnement = ";
@@ -232,7 +244,7 @@
     };
   }
 
-  var api = { comparerStatuts: comparerStatuts, irBareme2026: irBareme2026, reponse: reponse, courbe: courbe, origines: origines, lectureClient: lectureClient };
+  var api = { comparerStatuts: comparerStatuts, irBareme2026: irBareme2026, reponse: reponse, figure: figure, courbe: courbe, origines: origines, lectureClient: lectureClient };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof window !== "undefined") { window.EA_STATUTS = api; }
   if (typeof document === "undefined") { return; }
@@ -256,6 +268,16 @@
       EA.el("tbody", null, lignes.map(function (l) {
         return EA.el("tr", null, l.map(function (t, i) { return i ? EA.el("td", { "class": "nombre" }, t) : EA.el("th", { scope: "row" }, t); }));
       })));
+  }
+
+  /* La figure a déjà répondu : le détail se déplie, et le reste au recalcul. La vue client a déjà son volet. */
+  var detailOuvert = false;
+  function plier(noeuds) {
+    if (window.EA_LIEN_CLIENT && window.EA_LIEN_CLIENT.vue) { return noeuds; }
+    var volet = window.EA.el("details", { "class": "origines" }, window.EA.el("summary", null, "Le détail du calcul"), noeuds);
+    volet.open = detailOuvert;
+    volet.addEventListener("toggle", function () { if (volet.isConnected) { detailOuvert = volet.open; } });
+    return volet;
   }
 
   var caseAcre = document.getElementById("acre");
@@ -318,7 +340,7 @@
     regimes.className = "aide";
     regimes.textContent = "Avant rémunération, " + eur(r.beneficeAvantRemu) + " à répartir. Régime social" + NNBSP + ": micro-social en micro-entreprise, indépendant (TNS) en EURL, assimilé salarié en SASU. " +
       "Impôt calculé sans la décote ni le plafonnement du quotient familial" + NNBSP + ": un faible écart entre deux statuts peut s’inverser.";
-    contenu.append(pTop, nets, preleve, regimes);
+    contenu.append(pTop, regimes);
     if (r.acre) {
       var periode = document.createElement("p");
       periode.textContent = resumeAcre(r.acre) + " Montant éligible retenu en micro-entreprise : " + eur(acre.montant) + ".";
@@ -331,8 +353,9 @@
       note.textContent = "Le chiffre d’affaires dépasse le plafond de la micro-entreprise (" + eur(r.micro.plafond) + ")" + NNBSP + ": la comparaison porte sur l’EURL et la SASU.";
       contenu.appendChild(note);
     }
+    contenu.append.apply(contenu, [].concat(plier([nets, preleve])));
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(contenu, { courbe: courbe(r), origines: r.micro.eligible ? origines(r) : origines(r).slice(4), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(contenu, { figure: figure(r), courbe: courbe(r), origines: r.micro.eligible ? origines(r) : origines(r).slice(4), client: lectureClient(r) });
     }
     zone.hidden = false;
   });

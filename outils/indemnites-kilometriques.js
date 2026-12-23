@@ -68,6 +68,20 @@
       reserve: "Calcul d’après le barème vérifié le " + EA.dateTexte(EA.c(r.cle).verifie_le) + ". Il ne remplace pas l’étude de votre dossier." };
   }
 
+  /* Votre montant à côté des autres puissances, puis la tranche de distance qui fixe la formule. */
+  function figures(r) {
+    if (r.erreur) { return null; }
+    var p = r.saisie, lignes = bareme(p.type).lignes, liste = [];
+    if (lignes.length > 1) {
+      liste.push({ type: "barres", titre: "Pour " + km(p.distance) + ", selon la puissance", format: EA.euros, lignes: lignes.map(function (l, i) {
+        return { nom: l.libelle + (i === p.ligne ? " (votre véhicule)" : ""), valeur: calculer({ type: p.type, ligne: i, distance: p.distance, electrique: p.electrique }).total, cle: i === p.ligne };
+      }) });
+    }
+    liste.push({ type: "jauge", titre: "Votre tranche du barème", nom: "Distance de l’année", valeur: p.distance, format: km,
+      seuils: [{ x: r.seuils[0], nom: "1re tranche, jusqu’à" }, { x: r.seuils[1], nom: "2e tranche, jusqu’à" }] });
+    return liste;
+  }
+
   function afficherBaremes() {
     var noeuds = Object.keys(BAREMES).map(function (type) {
       var b = bareme(type);
@@ -112,7 +126,7 @@
     }
     EA.remplacer(zone, noeuds);
     if (window.EA_LECTURE && window.EA_LECTURE.presenter && !r.erreur) {
-      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(r), origines: origines(r), client: lectureClient(r) });
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
@@ -139,7 +153,7 @@
       rendre(calculer(p), p);
     });
   });
-  window.EA_IK = { calculer: calculer, tranche: tranche, reponse: reponse, origines: origines, lectureClient: lectureClient };
+  window.EA_IK = { calculer: calculer, tranche: tranche, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
   window.EA_CURSEURS = {
     distance: function (lire) {
       var x = Number(lire("distance"));

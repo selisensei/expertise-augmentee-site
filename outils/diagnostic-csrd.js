@@ -207,6 +207,19 @@
     };
   }
 
+  /* Les deux seuils de la directive (UE) 2026/470. Le tableau garde les trois seuils de la grande entreprise. */
+  function figures(r) {
+    if (r.erreur) { return null; }
+    return [["salaries", "Votre effectif face au seuil du rapport CSRD", "Effectif moyen"], ["ca", "Votre chiffre d’affaires face au seuil du rapport CSRD", "Chiffre d’affaires net"]].map(function (c, i) {
+      return {
+        type: "jauge", titre: c[1], nom: c[2], valeur: r.saisie[c[0]],
+        seuils: [{ x: v("csrd_omnibus_" + c[0]), nom: "Seuil de la directive (UE) 2026/470" }],
+        format: function (x) { return valeur(c[0], x); },
+        note: i ? "Le rapport vise les sociétés qui dépassent les deux seuils ensemble." : null
+      };
+    });
+  }
+
   function rendre(r, p) {
     var zone = document.getElementById("resultat-contenu"), noeuds = [];
     if (r.erreur) {
@@ -260,7 +273,7 @@
     }
     EA.remplacer(zone, noeuds);
     if (!r.erreur && window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(r), origines: origines(r), client: lectureClient(r) });
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
@@ -282,7 +295,7 @@
     });
   });
 
-  window.EA_CSRD = { calculer: calculer, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse };
+  window.EA_CSRD = { calculer: calculer, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse, figures: figures };
   function borne(champ, max, pas) {
     return function (lire) { return [0, Math.max(max, Math.ceil((Number(lire(champ)) || 0) / pas) * pas), pas]; };
   }

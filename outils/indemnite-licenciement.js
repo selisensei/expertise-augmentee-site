@@ -119,6 +119,30 @@
     };
   }
 
+  /* Sans droit : l’ancienneté face au minimum. Avec droit : les deux tranches, ou ce que change une année de plus,
+     puis les deux moyennes de salaire quand les trois derniers mois sont donnés. */
+  function figures(r) {
+    if (r.erreur) { return null; }
+    if (!r.droit) {
+      return { type: "jauge", titre: "L’ancienneté demandée n’est pas atteinte", nom: "À l’envoi de la lettre", valeur: Math.max(0, r.ancienneteEnvoi),
+        seuils: [{ x: v("licenciement_anciennete_min_mois"), nom: "Ancienneté minimale" }], format: function (x) { return EA.nombre(x, 0) + "\u00a0mois"; } };
+    }
+    var seuil = v("licenciement_seuil_annees"), ref = r.reference, liste = [];
+    if (r.anneesApres > 0) {
+      liste.push({ type: "repartition", titre: "Ce que rapporte chaque tranche d’ancienneté", format: EA.euros,
+        parts: [{ nom: "Jusqu’à " + seuil + " ans", valeur: r.part1 }, { nom: "Au-delà\u202f: " + dureeTexte(r.anciennete - seuil * v("licenciement_mois_incomplets")), valeur: r.part2 }] });
+    } else {
+      liste.push({ type: "barres", titre: "L’indemnité monte avec l’ancienneté", format: EA.euros,
+        lignes: [{ nom: "Avec " + dureeTexte(r.anciennete), valeur: r.montant, cle: true }, { nom: "Avec un an de plus", valeur: unAnDePlus(r).montant }] });
+    }
+    if (ref.moyenne3 !== null) {
+      liste.push({ type: "barres", titre: "Le salaire retenu est le plus favorable au salarié", format: EA.euros, lignes: [
+        { nom: "Moyenne sur 12 mois" + (ref.retenue === "12" ? " (retenue)" : ""), valeur: ref.moyenne12, cle: ref.retenue === "12" },
+        { nom: "Moyenne sur 3 mois" + (ref.retenue === "3" ? " (retenue)" : ""), valeur: ref.moyenne3, cle: ref.retenue === "3" }] });
+    }
+    return liste;
+  }
+
   function lireNombre(id) { var x = document.getElementById(id).value.replace(",", "."); return x === "" ? NaN : Number(x); }
   function lireParametres() {
     var mois = ["mois1", "mois2", "mois3"].map(lireNombre);
@@ -143,7 +167,6 @@
     } else {
       var ref = r.reference;
       noeuds.push(EA.el("p", { "class": "grand" }, phraseReponse(r)));
-      noeuds.push(EA.el("p", null, "Indemnité légale minimale pour " + dureeTexte(r.anciennete) + " d’ancienneté à la fin du contrat."));
       var lignes = [
         EA.el("tr", null, EA.el("th", { scope: "row" }, "Moyenne des 12 derniers mois"), EA.el("td", { "class": "nombre" }, EA.euros(ref.moyenne12))),
         EA.el("tr", null, EA.el("th", { scope: "row" }, "Moyenne des 3 derniers mois, prime au prorata"), EA.el("td", { "class": "nombre" }, ref.moyenne3 === null ? "non renseignée" : EA.euros(ref.moyenne3))),
@@ -158,7 +181,7 @@
     }
     EA.remplacer(zone, noeuds);
     if (!r.erreur && window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(r), origines: origines(r), client: lectureClient(r) });
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
@@ -174,5 +197,5 @@
       rendre(calculer(p));
     });
   });
-  window.EA_LICENCIEMENT = { calculer: calculer, moisComplets: moisComplets, salaireReference: salaireReference, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse };
+  window.EA_LICENCIEMENT = { calculer: calculer, moisComplets: moisComplets, salaireReference: salaireReference, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse, figures: figures };
 })();

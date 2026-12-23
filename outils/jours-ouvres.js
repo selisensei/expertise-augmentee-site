@@ -143,6 +143,23 @@
     };
   }
 
+  /* Compter : ce que contient la période. Ajouter : la date obtenue, à côté de celle de l’autre unité. */
+  function figures(r, p) {
+    if (r.erreur) { return null; }
+    if (p.mode === "ajouter") {
+      var autre = autreUnite(p), rangTexte = rang(p.n) + " ", ecart = Math.round((utc(r.date) - utc(p.debut)) / JOUR);
+      var meme = autre.r.date === r.date, arrivee = { date: r.date, nom: rangTexte + unite(p.type, 1) + (meme ? ", et " + unite(autre.type, 1) : ""), cle: true };
+      return { type: "frise", titre: "Du départ à la date obtenue",
+        jalons: [{ date: p.debut, nom: "Départ, non compté" }, arrivee].concat(meme || autre.r.erreur ? [] : [{ date: autre.r.date, nom: "En comparaison, le " + rangTexte + unite(autre.type, 1) }]),
+        note: entier(p.n) + " " + unite(p.type, p.n) + (p.n > 1 ? " couvrent " : " couvre ") + entier(ecart) + (ecart > 1 ? " jours" : " jour") + " sur le calendrier." };
+    }
+    if (r.calendaires < 2) { return null; }
+    return { type: "repartition", titre: "Ce que contiennent ces " + entier(r.calendaires) + " jours",
+      format: function (x) { return entier(x) + (x > 1 ? " jours" : " jour"); },
+      parts: [{ nom: "Jours " + (p.type === "ouvres" ? "ouvrés" : "ouvrables"), valeur: r.jours }, { nom: p.type === "ouvres" ? "Samedis et dimanches" : "Dimanches", valeur: r.calendaires - r.jours - r.feries.length },
+        { nom: "Jours fériés", valeur: r.feries.length }] };
+  }
+
   function rendre(r, p) {
     var zone = document.getElementById("resultat-contenu"), noeuds = [];
     if (r.erreur) {
@@ -162,7 +179,7 @@
     }
     EA.remplacer(zone, noeuds);
     if (!r.erreur && window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { origines: origines(r, p), client: lectureClient(r, p) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(r, p), origines: origines(r, p), client: lectureClient(r, p) });
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
@@ -187,5 +204,5 @@
   window.EA_CURSEURS = {
     n: function (lire) { return [1, Math.min(2000, Math.max(60, Number(lire("n")) || 0)), 1]; }
   };
-  window.EA_JOURS = { calculer: calculer, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse, feries: function (a, alsace) { return feries(a, alsace).map(function (f) { return [iso(f[0]), f[1]]; }); } };
+  window.EA_JOURS = { calculer: calculer, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse, figures: figures, feries: function (a, alsace) { return feries(a, alsace).map(function (f) { return [iso(f[0]), f[1]]; }); } };
 })();

@@ -274,6 +274,20 @@
     };
   }
 
+  /* Les deux régimes côte à côte. Rien à comparer si aucun ne laisse de revenu. */
+  function figure(r) {
+    if (!(Math.max(r.micro.netAnnuel, r.reel.netAnnuel) > 0)) { return null; }
+    return {
+      type: "barres",
+      titre: "Ce qui vous reste par an",
+      lignes: [
+        { nom: "Micro-entreprise" + (r.depassePlafondMicro ? " (plafond dépassé)" : ""), valeur: r.micro.netAnnuel, cle: r.avantage !== "reel" && !r.depassePlafondMicro },
+        { nom: "Régime réel", valeur: r.reel.netAnnuel, cle: r.avantage !== "micro" || r.depassePlafondMicro }
+      ],
+      note: "Après charges, cotisations et impôt sur le revenu."
+    };
+  }
+
   function origines(r) {
     var suffixe = r.activite === "bic_ventes" ? "ventes" : (r.activite === "bic_services" ? "services" : "bnc");
     var foyer = EA.nombre(r.parts, r.parts % 1 ? 1 : 0) + (r.parts >= 2 ? " parts" : " part");
@@ -321,6 +335,16 @@
       verifier: verifier,
       reserve: "Estimation indicative d’après les règles de 2026. Elle ne remplace pas l’étude de votre dossier."
     };
+  }
+
+  /* La figure a déjà répondu : le détail se déplie, et le reste au recalcul. La vue client a déjà son volet. */
+  var detailOuvert = false;
+  function plier(noeuds) {
+    if (window.EA_LIEN_CLIENT && window.EA_LIEN_CLIENT.vue) { return noeuds; }
+    var volet = window.EA.el("details", { "class": "origines" }, window.EA.el("summary", null, "Le détail du calcul"), noeuds);
+    volet.open = detailOuvert;
+    volet.addEventListener("toggle", function () { if (volet.isConnected) { detailOuvert = volet.open; } });
+    return volet;
   }
 
   function rendre(r) {
@@ -419,16 +443,17 @@
       ]),
       tbody
     ]);
-    zone.appendChild(el("div", { className: "table-defilante", tabindex: "0", role: "region", "aria-label": "Détail du calcul" }, [table]));
+    var defilante = el("div", { className: "table-defilante", tabindex: "0", role: "region", "aria-label": "Détail du calcul" }, [table]);
 
-    zone.appendChild(el("p", {
+    var hypotheses = el("p", {
       className: "aide",
       textContent: "Hypothèses indicatives" + NNBSP + ": cotisations micro de " + EA.pct(r.cotisMicroTaux) +
         " du CA et cotisations au réel d’environ " + EA.nombre(tauxTns() * 100, 0) + NBSP + "% du revenu net (soit " + EA.pct(tauxTns() / (1 + tauxTns()) * 100) + " du bénéfice avant cotisations), hors frais de comptabilité, CFE et autres revenus du foyer."
-    }));
+    });
+    [hypotheses].concat(plier([defilante])).forEach(function (n) { zone.appendChild(n); });
 
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figure(r), courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
     }
 
     res.hidden = false;
@@ -471,7 +496,7 @@
     });
   });
 
-  var api = { calculer: calculer, courbe: courbe, origines: origines, lectureClient: lectureClient };
+  var api = { calculer: calculer, figure: figure, courbe: courbe, origines: origines, lectureClient: lectureClient };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   window.EA_MICRO_REEL = api;
   window.EA_CURSEURS = {

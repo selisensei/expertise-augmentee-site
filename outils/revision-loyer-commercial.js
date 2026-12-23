@@ -89,7 +89,21 @@
     };
   }
 
-  var api = { calculerRevision: calculerRevision, reponse: reponse, origines: origines, lectureClient: lectureClient };
+  /* Avant et après, puis la variation face aux deux limites. Le plafond annuel ne vaut que pour une hausse. */
+  function figures(r) {
+    if (!r || r.ecartAnnuel === 0) { return null; }
+    var EA = window.EA, hausse = r.ecartAnnuel > 0, lignes = [{ nom: "Loyer actuel", valeur: r.loyerActuel }, { nom: "Loyer révisé", valeur: r.nouveauAnnuel, cle: true }];
+    if (r.depassePinel) { lignes.push({ nom: "Limite la première année, si déplafonné", valeur: r.plafondAnnuelPinel }); }
+    var seuils = [{ x: r.seuilL14539Pct, nom: "Le juge peut être saisi, si le bail indexe le loyer" }];
+    if (hausse) { seuils.unshift({ x: r.plafondPinelPct, nom: "Hausse annuelle maximale, si déplafonné" }); }
+    return [
+      { type: "barres", titre: "Le loyer annuel, avant et après", format: EA.euros, lignes: lignes,
+        note: "Soit " + EA.euros(Math.abs(r.ecartMensuel)) + " de " + (hausse ? "plus" : "moins") + " par mois, hors taxes." },
+      { type: "jauge", titre: "La variation face aux limites", nom: hausse ? "Hausse du loyer" : "Baisse du loyer", valeur: Math.abs(r.variationPct), seuils: seuils, format: EA.pct }
+    ];
+  }
+
+  var api = { calculerRevision: calculerRevision, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof window !== "undefined") {
     window.EA_LOYER = api;
@@ -185,7 +199,7 @@
       contenu.appendChild(alerte);
     }
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(contenu, { origines: origines(r, typeIdx), client: lectureClient(r, typeIdx) });
+      window.EA_LECTURE.presenter(contenu, { figure: figures(r), origines: origines(r, typeIdx), client: lectureClient(r, typeIdx) });
     }
     zone.hidden = false;
   });

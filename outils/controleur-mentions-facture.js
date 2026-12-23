@@ -128,7 +128,16 @@
     };
   }
 
-  var api = { CONTROLES: CONTROLES, evaluerConformite: evaluerConformite, reponse: reponse, origines: origines, lectureClient: lectureClient };
+  /* Les points du modèle, présents ou non. Les montants d’amende restent dans la réponse et dans la synthèse. */
+  function figures(r) {
+    return {
+      type: "repartition", titre: "Ce que contient votre modèle", format: points,
+      parts: [{ nom: "Présents", valeur: r.nbConformes }, { nom: "À compléter", valeur: r.exigibles.length }, { nom: "À prévoir", valeur: r.aPrevoir }],
+      note: r.aPrevoir ? "Les points à prévoir deviennent obligatoires le " + dateReforme() + "." : null
+    };
+  }
+
+  var api = { CONTROLES: CONTROLES, evaluerConformite: evaluerConformite, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof window !== "undefined") { window.EA_MENTIONS_FACTURE = api; }
   if (typeof document === "undefined") { return; }
@@ -163,8 +172,6 @@
     var top = document.createElement("p");
     top.className = "grand";
     top.textContent = reponse(r);
-    var score = document.createElement("p");
-    score.textContent = "Score de conformité" + NNBSP + ": " + r.score + " sur 100, soit " + r.nbConformes + " points présents sur " + r.nbTotal + ".";
 
     var table = document.createElement("table");
     var cap = document.createElement("caption");
@@ -187,12 +194,15 @@
       td2.textContent = c.base;
       var td3 = document.createElement("td");
       td3.setAttribute("style", "overflow-wrap:break-word");
-      td3.textContent = etat[c.id] ? "Présent" : (r.exigibles.indexOf(c) === -1 ? "À prévoir" : "À compléter");
+      /* Ce qui manque ressort de la colonne : c’est ce que l’on cherche dans le tableau. */
+      var mot = document.createElement(etat[c.id] ? "span" : "strong");
+      mot.textContent = etat[c.id] ? "Présent" : (r.exigibles.indexOf(c) === -1 ? "À prévoir" : "À compléter");
+      td3.appendChild(mot);
       tr.append(td1, td2, td3);
       tbody.appendChild(tr);
     });
     table.append(cap, thead, tbody);
-    contenu.append(top, score, table);
+    contenu.append(top, table);
 
     var synthese = document.createElement("p");
     synthese.className = "carte";
@@ -205,7 +215,7 @@
     }
     contenu.appendChild(synthese);
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(contenu, { origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(contenu, { figure: figures(r), origines: origines(r), client: lectureClient(r) });
     }
     zone.hidden = false;
   });

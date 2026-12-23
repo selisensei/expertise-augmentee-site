@@ -154,6 +154,21 @@
     };
   }
 
+  /* La répartition choisie face aux deux extrêmes ; elle n’est pas répétée si elle est l’un d’eux. */
+  function figure(r) {
+    var c = r.choix, choisie = c.partRemuneration;
+    if (!(r.parametres.benefice > 0)) { return null; }
+    function extreme(nom, x, s) { return { nom: nom + (choisie === x ? " (votre choix)" : ""), valeur: s.netDisponible, cle: choisie === x }; }
+    return {
+      type: "barres",
+      titre: "Ce qui vous reste selon la répartition",
+      lignes: [extreme("Tout en dividendes", 0, r.toutDividendes)]
+        .concat(choisie > 0 && choisie < 100 ? [{ nom: "Votre choix" + NNBSP + ": " + part(choisie) + " de rémunération", valeur: c.netDisponible, cle: true }] : [])
+        .concat([extreme("Tout en rémunération", 100, r.toutRemuneration)]),
+      note: r.parametres.statut === "sasu" ? "Les dividendes ne valident aucun trimestre de retraite." : null
+    };
+  }
+
   function origines(r) {
     var p = r.parametres, c = r.choix, l = [];
     var indicatif = "Hypothèse" + NNBSP + ": taux moyen, un ordre de grandeur et non un taux officiel";
@@ -203,6 +218,16 @@
     };
   }
 
+  /* La figure a déjà répondu : le détail se déplie, et le reste au recalcul. La vue client a déjà son volet. */
+  var detailOuvert = false;
+  function plier(noeuds) {
+    if (window.EA_LIEN_CLIENT && window.EA_LIEN_CLIENT.vue) { return noeuds; }
+    var volet = window.EA.el("details", { "class": "origines" }, window.EA.el("summary", null, "Le détail du calcul"), noeuds);
+    volet.open = detailOuvert;
+    volet.addEventListener("toggle", function () { if (volet.isConnected) { detailOuvert = volet.open; } });
+    return volet;
+  }
+
   function rendre(r, p) {
     var zone = document.getElementById("resultat-contenu"), noeuds = [];
     if (r.erreur) {
@@ -247,8 +272,10 @@
       ));
 
       /* Deux tableaux de deux et trois colonnes : tout se lit sur un téléphone sans défiler. */
-      noeuds.push(tableau("Votre répartition" + NNBSP + ": " + part(c.partRemuneration) + " de rémunération", ["Montant"], [c]));
-      noeuds.push(tableau("Les deux extrêmes", ["Tout en rémunération", "Tout en dividendes"], [sRem, sDiv]));
+      var tableaux = plier([
+        tableau("Votre répartition" + NNBSP + ": " + part(c.partRemuneration) + " de rémunération", ["Montant"], [c]),
+        tableau("Les deux extrêmes", ["Tout en rémunération", "Tout en dividendes"], [sRem, sDiv])
+      ]);
 
       if (p.statut === "eurl" && c.divTNS > 0) {
         noeuds.push(EA.el("p", { "class": "alerte" }, "En EURL, " + EA.euros(c.divTNS) + " de dividendes dépassent 10" + NBSP + "% de votre capital et compte courant" + NNBSP + ": cette fraction supporte les cotisations sociales TNS (estimées à " + EA.euros(c.cotisTnsDiv) + ") au lieu des " + EA.pct(v("pfu_taux_ps")) + " de prélèvements sociaux."));
@@ -256,11 +283,11 @@
       if (p.statut === "sasu" && c.partRemuneration === 0) {
         noeuds.push(EA.el("p", { "class": "alerte" }, "En SASU sans rémunération, les dividendes ne valident aucun trimestre de retraite et peuvent exposer à la cotisation subsidiaire maladie (PUMA)."));
       }
-      noeuds.push(EA.el("p", { "class": "aide" }, "Estimation indicative à tranche marginale constante (" + p.tmi + NBSP + "%), hors quotient familial, progressivité du barème et autres revenus du foyer."));
+      noeuds.push(EA.el("p", { "class": "aide" }, "Estimation indicative à tranche marginale constante (" + p.tmi + NBSP + "%), hors quotient familial, progressivité du barème et autres revenus du foyer."), tableaux);
     }
     EA.remplacer(zone, noeuds);
     if (!r.erreur && window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figure(r), courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
@@ -292,7 +319,7 @@
     });
   });
 
-  window.EA_REM_DIV = { calculer: calculer, courbe: courbe, origines: origines, lectureClient: lectureClient };
+  window.EA_REM_DIV = { calculer: calculer, figure: figure, courbe: courbe, origines: origines, lectureClient: lectureClient };
   window.EA_CURSEURS = {
     benefice: function (lire) { return [0, Math.max(300000, Math.ceil(Number(lire("benefice")) / 100000) * 100000 || 0), 1000]; },
     partRemuneration: function () { return [0, 100, 1]; }

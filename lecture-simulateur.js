@@ -150,18 +150,20 @@
     /* Résultat encore masqué : sa largeur est celle de la colonne, moins ses marges. */
     var colonne = zone.closest(".atelier-col-resultat");
     var largeur = zone.clientWidth || (colonne ? colonne.clientWidth - 48 : 560);
+    /* Une figure par lecture : un nœud ne peut pas être à deux endroits. */
+    var figures = function () { return spec.figure && window.EA_FIGURES ? window.EA_FIGURES.dessiner(spec.figure) : null; };
     if (vueClient()) {
       if (originesOuvertes === null) { originesOuvertes = true; }
       window.EA.remplacer(zone, verdict,
-        el("div", { "class": "lecture-vue lecture-client" }, lectureClient(spec.client)),
+        el("div", { "class": "lecture-vue lecture-client" }, figures(), lectureClient(spec.client)),
         spec.origines ? listeOrigines(spec.origines) : null,
         el("details", { "class": "origines detail-calcul" }, el("summary", null, "Le détail du calcul"),
           el("div", { "class": "lecture-vue" }, spec.courbe ? courbe(spec.courbe, largeur) : null, corps)));
       return;
     }
     var vues = {
-      dossier: el("div", { "class": "lecture-vue" }, spec.courbe ? courbe(spec.courbe, largeur) : null, corps, spec.origines ? listeOrigines(spec.origines) : null),
-      client: el("div", { "class": "lecture-vue lecture-client" }, lectureClient(spec.client))
+      dossier: el("div", { "class": "lecture-vue" }, figures(), spec.courbe ? courbe(spec.courbe, largeur) : null, corps, spec.origines ? listeOrigines(spec.origines) : null),
+      client: el("div", { "class": "lecture-vue lecture-client" }, figures(), lectureClient(spec.client))
     };
     var boutons = [["dossier", "Pour votre dossier"], ["client", "Pour votre client"]].map(function (d) {
       var b = el("button", { type: "button", "data-lecture": d[0] }, d[1]);
@@ -235,6 +237,14 @@
     maj();
   }
 
+  /* Colonne de saisie collée à l'écran : en haut si elle y tient, sinon par le bas, pour que son dernier champ reste atteignable. */
+  function suivreSaisie(colonne) {
+    if (!colonne || !("ResizeObserver" in window)) { return; }
+    function mesurer() { colonne.style.setProperty("--suivi", Math.min(20, window.innerHeight - colonne.offsetHeight - 20) + "px"); }
+    new ResizeObserver(mesurer).observe(colonne);
+    window.addEventListener("resize", mesurer);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var atelier = document.querySelector(".atelier-simulateur");
     var form = document.getElementById("formulaire");
@@ -243,5 +253,6 @@
     if (!atelier || !form || !resultat || !details) { return; }
     poserCurseurs(form);
     poserReponse(atelier, resultat, details);
+    suivreSaisie(atelier.querySelector(".atelier-col-saisie"));
   });
 })();

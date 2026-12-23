@@ -22,7 +22,7 @@
       titre = "Franchise en base de TVA (pas de CA3 sauf option)";
       resume = "Votre chiffre d’affaires reste sous les seuils de franchise (" + EA.eurosEntiers(seuilFranchise) + " en N-1 et " + EA.eurosEntiers(seuilFranchiseMaj) + " en N). La suppression du régime simplifié au 1er janvier 2027 ne vous fait pas basculer en CA3 tant que vous restez en franchise.";
       actions = [
-        "Portez sur vos factures la mention «\u202fTVA non applicable, art. L. 223 et s. du code des impositions sur les biens et services (CIBS)\u202f». L’ancienne référence à l’article 293 B du CGI est tolérée jusqu’au 31 décembre 2027.",
+        "À partir du 1er janvier 2027, portez sur vos factures la mention «\u202fTVA non applicable, art. L. 233-3 du code des impositions sur les biens et services (CIBS)\u202f». L’ancienne référence à l’article 293 B du CGI reste possible jusqu’au 30 juin 2028.",
         "Surveillez le franchissement du seuil majoré (" + EA.eurosEntiers(seuilFranchiseMaj) + ") en cours d’année\u202f: au-delà, vous basculez en CA3 trimestrielle dès le jour du dépassement.",
         "Vérifiez votre plateforme agréée pour la réception de factures électroniques (obligatoire depuis septembre 2026) et l’émission PME (1er septembre 2027)."
       ];
@@ -104,6 +104,19 @@
     return { titre: titre, paragraphes: phrases, verifier: verifier, reserve: "Réponse indicative d’après les seuils vérifiés le " + EA.dateTexte(EA.c("tva_ca3_trimestriel_seuil_n1").verifie_le) + ". Elle ne remplace pas l’étude de votre dossier." };
   }
 
+  /* Les deux années qui décident du rythme, face à leurs seuils. Le seuil de franchise disparaît quand il ne joue plus. */
+  function figures(r) {
+    if (r.erreur) { return null; }
+    var S = r.seuils, franchise = r.regime === "franchise", mois = r.regime === "ca3_mensuel";
+    function jauge(titre, montant, bas, haut) {
+      var seuils = mois ? [] : [{ x: bas, nom: "Au-delà, fin de la franchise de TVA" }];
+      if (!franchise) { seuils.push({ x: haut, nom: "Au-delà, une déclaration par mois" }); }
+      return { type: "jauge", titre: titre, nom: "Chiffre d’affaires HT", valeur: montant, seuils: seuils };
+    }
+    return [jauge("Votre année précédente face " + (franchise || mois ? "au seuil" : "aux seuils"), r.saisie.caN1, S.franchise, S.trimestreN1),
+      jauge("Votre année en cours face " + (franchise || mois ? "au seuil" : "aux seuils"), r.saisie.caN, S.franchiseMajore, S.trimestreN)];
+  }
+
   function rendre(r) {
     var zone = document.getElementById("resultat-contenu");
     if (r.erreur) {
@@ -121,7 +134,7 @@
         EA.el("ul", null, r.actions.map(function (a) { return EA.el("li", null, a); }))
       ]);
       if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-        window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+        window.EA_LECTURE.presenter(zone, { figure: figures(r), origines: origines(r), client: lectureClient(r) });
       }
     }
     var res = document.getElementById("resultat");
@@ -143,7 +156,7 @@
     });
   });
 
-  window.EA_TVA_2027 = { calculer: calculer, reponse: reponse, origines: origines, lectureClient: lectureClient };
+  window.EA_TVA_2027 = { calculer: calculer, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
   function bornes(id) {
     return function (lire) { var x = Number(lire(id)); return [0, [1500000, 5000000].filter(function (m) { return x <= m; })[0] || Math.ceil(x), 5000]; };
   }

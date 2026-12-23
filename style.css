@@ -1866,6 +1866,8 @@ html.ea-motion-pret .ea-reveler.ea-visible {
 
 /* Colonne résultat sticky + état d'attente éditorial */
 .atelier-col-resultat { position: sticky; top: 1.25rem; }
+/* La saisie suit la lecture : on règle un curseur en voyant la figure bouger. --suivi est négatif si elle dépasse l’écran. */
+.atelier-col-saisie { position: sticky; top: var(--suivi, auto); }
 .atelier-attente {
   padding: 1.65rem 1.5rem; border: 1px solid var(--signal); border-left: 4px solid var(--trajectoire);
   border-radius: 0 var(--rayon-s) var(--rayon-s) 0; background: var(--blanc); color: var(--nuit);
@@ -1888,7 +1890,7 @@ html.ea-motion-pret .ea-reveler.ea-visible {
 }
 @media (max-width: 62rem) {
   .atelier-simulateur { grid-template-columns: 1fr; }
-  .atelier-col-resultat { position: static; }
+  .atelier-col-resultat, .atelier-col-saisie { position: static; }
 }
 
 /* Curseur sous un champ chiffré : même valeur, réglable au doigt ou aux flèches. */
@@ -1977,6 +1979,73 @@ ul.courbe-legende { list-style: none; display: flex; flex-wrap: wrap; gap: .2rem
 .courbe-point { stroke: var(--blanc); stroke-width: 2; }
 .courbe-point-1 { fill: var(--nuit); }
 .courbe-point-2 { fill: var(--trajectoire); }
+
+/* Figures communes des simulateurs (23/12/2026) : site/figures-simulateur.js. */
+.figure-outil { margin: 0 0 1.4rem; padding: 1.1rem 1.1rem 1rem; background: var(--brume); border-radius: var(--rayon-m); }
+.figure-outil figcaption { margin: 0 0 .85rem; font-size: 1.02rem; font-weight: 750; line-height: 1.3; letter-spacing: -.01em; }
+.figure-outil :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.figure-outil li { max-width: none; margin: 0; }
+.figure-outil strong { font-variant-numeric: tabular-nums; }
+.fig-note { margin: .85rem 0 0; font-size: .92rem; line-height: 1.45; }
+.fig-pct { font-size: .86rem; white-space: nowrap; }
+.fig-ton-1 { background: var(--trajectoire); }
+.fig-ton-2 { background: var(--nuit); }
+.fig-ton-3 { background: var(--signal); }
+.fig-ton-4 { background: var(--blanc); box-shadow: inset 0 0 0 2px var(--nuit); }
+.fig-barre { display: flex; gap: 3px; height: 3.2rem; margin-bottom: .9rem; border-radius: var(--rayon-s); overflow: hidden; }
+.fig-part { display: block; flex: 0 1 auto; min-width: 4px; transition: width .35s ease-out, opacity .2s; }
+.fig-barre.est-visee .fig-part:not(.est-visee) { opacity: .35; }
+.fig-legende { display: grid; gap: .45rem; }
+.fig-cle { display: flex; flex-wrap: wrap; gap: 0 .6rem; align-items: baseline; }
+.fig-cle .fig-nom { flex: 1 1 5.5rem; min-width: 0; }
+.fig-montant { flex: 0 0 auto; margin-left: auto; white-space: nowrap; }
+.fig-cle::before { content: ""; width: .8rem; height: .8rem; border-radius: 0; background: var(--trajectoire); }
+.fig-cle-2::before { background: var(--nuit); }
+.fig-cle-3::before { background: var(--signal); }
+.fig-cle-4::before { background: var(--blanc); box-shadow: inset 0 0 0 2px var(--nuit); }
+.fig-cle .fig-pct { display: inline-block; min-width: 2.5rem; text-align: right; }
+.fig-barres { display: grid; gap: .8rem; }
+.fig-barres li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .8rem; align-items: baseline; }
+.fig-piste { grid-column: 1 / -1; display: block; height: 1rem; background: var(--blanc); border-radius: var(--rayon-s); overflow: hidden; }
+.fig-piste span { display: block; height: 100%; background: var(--nuit); border-radius: var(--rayon-s); transition: width .35s ease-out; }
+.fig-barres .est-cle .fig-piste span { background: var(--trajectoire); }
+.fig-valeur { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 .5rem; }
+.fig-valeur strong { font-size: 1.15rem; white-space: nowrap; }
+.fig-jauge { position: relative; height: 1.5rem; margin-bottom: .9rem; background: var(--blanc); border-radius: var(--rayon-s); }
+.fig-plein { display: block; height: 100%; background: var(--trajectoire); border-radius: var(--rayon-s); transition: width .35s ease-out; }
+.fig-jauge i { position: absolute; top: -.3rem; bottom: -.3rem; width: 3px; margin-left: -1px; background: var(--nuit); border-radius: 0; }
+.fig-seuils { display: grid; gap: .45rem; }
+.fig-seuils li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .8rem; padding-left: .7rem; border-left: 3px solid var(--nuit); }
+.fig-seuils .fig-pct { grid-column: 1 / -1; }
+.fig-seuils .est-passe .fig-pct { font-weight: 750; }
+.fig-ligne { position: relative; height: 4px; margin: .7rem .6rem 1.5rem; background: var(--nuit); border-radius: 0; }
+.fig-ligne i { position: absolute; top: 50%; width: 1.1rem; height: 1.1rem; margin: -.55rem 0 0 -.55rem; background: var(--blanc); border: 3px solid var(--nuit); border-radius: 50%; transition: left .35s ease-out; }
+.fig-ligne .est-cle { z-index: 1; background: var(--trajectoire); border-color: var(--trajectoire); }
+.fig-jalons { display: grid; gap: .55rem; }
+.fig-jalons li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .8rem; padding-left: .7rem; border-left: 3px solid var(--signal); }
+.fig-jalons .est-cle { border-left-color: var(--trajectoire); }
+.fig-jalons .fig-nom { grid-column: 1 / -1; }
+.fig-jalons .fig-pct { grid-column: 2; grid-row: 1; }
+.fig-colonnes { display: flex; align-items: flex-end; gap: clamp(3px, 1.2%, 10px); margin-top: .9rem; }
+.fig-colonne { flex: 1 1 0; min-width: 0; text-align: center; }
+.fig-colonne > div { display: flex; flex-direction: column-reverse; gap: 2px; height: 10rem; }
+.fig-colonne > div span { display: block; border-radius: var(--rayon-s) var(--rayon-s) 0 0; transition: height .35s ease-out; }
+.fig-colonne small { display: block; margin-top: .35rem; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.fig-colonnes.est-dense .fig-colonne:not(:first-child):not(:last-child) small { visibility: hidden; }
+.fig-colonnes.est-dense small { display: flex; justify-content: flex-start; white-space: nowrap; }
+.fig-colonnes.est-dense .fig-colonne:last-child small { justify-content: flex-end; }
+.figure-colonnes .fig-legende { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
+.figure-colonnes .fig-cle .fig-nom { flex: 0 1 auto; }
+.fig-parcours li { position: relative; display: grid; gap: .1rem; padding: 0 0 1.1rem 1.9rem; border-left: 3px solid var(--signal); margin-left: .5rem; }
+.fig-parcours li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.fig-parcours li::before { content: ""; position: absolute; left: -.7rem; top: .1rem; width: 1.1rem; height: 1.1rem; background: var(--blanc); border: 3px solid var(--signal); border-radius: 50%; }
+.fig-parcours .est-fait::before { background: var(--nuit); border-color: var(--nuit); }
+.fig-parcours .est-ici::before { background: var(--trajectoire); border-color: var(--trajectoire); }
+.fig-parcours .est-ici .fig-pct { font-weight: 750; }
+.lecture-client .figure-outil { margin-top: 1rem; font-size: 1rem; }
+@media (prefers-reduced-motion: reduce) { :is(.fig-part, .fig-piste span, .fig-plein, .fig-ligne i, .fig-colonne > div span) { transition: none; } }
+@media print { details.origines::details-content { content-visibility: visible; block-size: auto; } }
+@media print { .figure-outil { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 .courbe-note { margin: .4rem 0 0; font-size: .92rem; font-weight: 600; }
 
 /* Origine de chaque chiffre. */
@@ -3075,6 +3144,83 @@ body:has(.atelier-simulateur) .assistant-lanceur span { position: absolute; widt
 }
 @media print { .assistant { display: none; } }
 
+/* Appels à l'action des analyses, du sommaire et des fiches (23/12/2026, ea_media/appels.py) : un seul bloc plein par
+   écran, sur nuit ; les autres suites restent des lignes ou des cartes. */
+.appel {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem 1.4rem; align-items: start;
+  margin: clamp(1.8rem, 4vw, 2.6rem) 0; padding: clamp(1.2rem, 3vw, 1.9rem);
+  border-radius: var(--rayon-m); background-color: var(--nuit); color: var(--blanc); scroll-margin-top: 1rem;
+  background-image: radial-gradient(ellipse 70% 90% at 95% 5%, color-mix(in srgb, var(--trajectoire) 38%, transparent), transparent 70%);
+}
+.appel > img { width: 5.5rem; height: 5.5rem; border-radius: var(--rayon-pilule); background: var(--brume); object-fit: cover; }
+.appel p { margin: 0; max-width: none; color: var(--blanc); }
+.appel p.kicker { margin-bottom: .4rem; color: var(--blanc); }
+main .appel h2 { margin: 0 0 1rem; padding: 0; border: 0; color: var(--blanc); font-size: clamp(1.4rem, 2.6vw, 1.95rem); line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+.appel-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .7rem; }
+.appel-form > div { flex: 1 1 12rem; min-width: 0; max-width: 17rem; }
+.appel-form label { display: block; margin: 0 0 .35rem; font-size: .92rem; font-weight: 650; color: var(--blanc); }
+.appel-form input { width: 100%; box-sizing: border-box; margin: 0; padding: .55rem .85rem; font-size: 1.1rem; font-weight: 650; border-color: var(--blanc); }
+.appel-form input::placeholder { color: var(--nuit); opacity: .7; font-weight: 500; }
+.appel-form button { margin: 0; }
+.appel :is(a.bouton, button) { border-color: var(--trajectoire); }
+.appel :is(a.bouton, button):hover { background: var(--brume); border-color: var(--brume); color: var(--nuit); }
+.appel :focus-visible { outline-color: var(--blanc); }
+.appel-choix { display: flex; flex-wrap: wrap; gap: .55rem; }
+.appel-choix p { flex-basis: 100%; font-size: .92rem; font-weight: 650; }
+.appel-choix a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1.1rem;
+  background: var(--blanc); color: var(--nuit); border: 2px solid var(--blanc); border-radius: var(--rayon-pilule); font-weight: 700; text-decoration: none;
+}
+.appel-choix a:hover { background: var(--brume); border-color: var(--trajectoire); }
+.appel p.appel-limite { margin-top: .8rem; font-size: .9rem; line-height: 1.45; }
+.appel-retour { grid-column: 2; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; padding-top: .9rem; border-top: 1px solid var(--signal); font-size: .9rem; }
+.appel-retour p { font-size: .9rem; }
+.appel-retour > p:first-child { font-weight: 700; }
+.appel-retour ul { display: contents; list-style: none; }
+.appel-retour li { margin: 0; padding: 0; color: var(--blanc); }
+.appel-retour li::before { content: "✓"; margin-right: .4rem; font-weight: 800; }
+.appel-retour > p:last-child:not(:first-child) { flex-basis: 100%; }
+.appel-une { grid-column: 1 / -1; }
+.appel-une .appel { margin: 0; }
+@media (min-width: 62rem) {
+  .appel-une .appel { grid-template-columns: auto minmax(0, 1.5fr) minmax(0, 1fr); }
+  .appel-une .appel-retour { grid-column: 3; display: block; padding: 0 0 0 1.4rem; border-top: 0; border-left: 1px solid var(--signal); }
+  .appel-une .appel-retour ul { display: grid; gap: .3rem; margin: .4rem 0 .8rem; padding: 0; }
+}
+@media (max-width: 40rem) {
+  .appel { grid-template-columns: minmax(0, 1fr); }
+  .appel > img { width: 4.2rem; height: 4.2rem; }
+  .appel-retour { grid-column: 1; }
+  .appel-retour > p:first-child { flex-basis: 100%; }
+  .appel-form > div, .appel-form button { flex: 1 1 100%; max-width: none; }
+}
+/* Rappel en haut de l'article : une ligne, pas un second bouton. */
+.publication p.appel-rappel { margin: .9rem 0 0; max-width: none; }
+.appel-rappel a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; min-height: 2.75rem; color: var(--nuit); font-weight: 650; }
+.appel-rappel span { padding: .15rem .6rem; border-radius: var(--rayon-pilule); background: var(--nuit); color: var(--blanc); font-size: .8rem; }
+.carte p.carte-appel, .lire-ensuite .carte p.carte-appel {
+  display: block; width: fit-content; max-width: 100%; margin: .8rem 0 0; padding: .25rem .7rem; box-sizing: border-box;
+  border-radius: var(--rayon-s); background: var(--brume); color: var(--nuit); font-size: .84rem; font-weight: 650; line-height: 1.4;
+}
+.carte.vedette p.carte-appel { background: var(--blanc); }
+/* Ouverture d'un article : le chiffre et ce qu'il désigne, dans la police du site. */
+.ouverture-chiffre > div {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: clamp(1.3rem, 4vw, 2.6rem);
+  border-radius: var(--rayon-m); background-color: var(--nuit); color: var(--blanc);
+  background-image: radial-gradient(ellipse 60% 110% at 85% 40%, color-mix(in srgb, var(--trajectoire) 48%, transparent), transparent 72%);
+}
+.publication .ouverture-chiffre p { margin: 0; max-width: 34rem; color: var(--blanc); }
+.ouverture-chiffre strong { display: block; font-size: clamp(2.1rem, 6.5vw, 4.4rem); font-weight: 820; line-height: 1; letter-spacing: -.05em; }
+.ouverture-chiffre span { display: block; margin-top: .8rem; font-size: clamp(1rem, 1.8vw, 1.3rem); font-weight: 600; line-height: 1.35; }
+.publication .ouverture-chiffre img { flex: none; width: clamp(5rem, 14vw, 10rem); height: auto; aspect-ratio: 1; border: 0; border-radius: var(--rayon-pilule); background: var(--brume); object-fit: cover; }
+.suivre-article { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; margin: 1.2rem 0 2rem; }
+.suivre-article img { flex: none; width: 3rem; height: 3rem; border-radius: var(--rayon-pilule); background: var(--brume); }
+.suivre-article p { flex: 1 1 16rem; margin: 0; max-width: 60ch; }
+.studio-boutons { display: flex; flex-wrap: wrap; gap: .5rem; }
+/* La lettre porte le bouton plein du bas du sommaire ; LinkedIn passe en contour. L'impression d'une fiche aussi. */
+main:has(.archives) .bloc a.suivre:not(:hover), main:has(.appel) .actions button.imprimer:not(:hover) { background: var(--blanc); color: var(--nuit); border-color: var(--nuit); }
+@media print { .appel, .appel-rappel, .suivre-article, .carte-appel { display: none; } }
+
 /* Page de présentation (21/12/2026) : cinq guides, puis une question suivie jusqu'à la réponse. */
 .presentation-une { display: grid; gap: clamp(1.6rem, 4vw, 3rem); padding-bottom: 0; overflow: clip; }
 main .tete-page.presentation-une h1 { max-width: 17ch; font-size: var(--titre-1); font-weight: 820; letter-spacing: -.05em; line-height: 1.02; text-wrap: balance; }
@@ -3213,7 +3359,7 @@ body.vue-client :is(.tete-page .chapo, .tete-guide, .cabinet-nom, .mascotte-calc
   .ea-croise, .ea-saut-comparaison, .outils-lies, .integrer-cabinet, .encart-lettre, .assistant, .perso-cabinet) { display: none; }
 body.vue-client .actions-calcul > .secondaire:not([data-vue-client]) { display: none; }
 body.vue-client .tete-page.avec-guide .tete-grille { grid-template-columns: minmax(0, 1fr); }
-body.vue-client .atelier-col-resultat { position: static; }
+body.vue-client :is(.atelier-col-resultat, .atelier-col-saisie) { position: static; }
 @media print {
   .client-invitation, .lien-client, .atelier-col-resultat .actions-calcul { display: none; }
   /* L'effet d'entrée repart à l'impression : la réponse sortait à moitié effacée. */

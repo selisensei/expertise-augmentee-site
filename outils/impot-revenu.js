@@ -159,6 +159,22 @@
     };
   }
 
+  /* Le revenu imposable du foyer, tranche par tranche. Avantage des parts plafonné : l’impôt part du calcul sans les parts en plus. */
+  function figure(r) {
+    if (!(r.rni > 0)) { return null; }
+    var parts = r.plafonne ? r.parts0 : r.parts, lignes = r.plafonne ? detailTranches(r.rni / r.parts0).lignes : r.tranches;
+    return {
+      type: "barres",
+      titre: "Votre revenu imposable, tranche par tranche",
+      lignes: lignes.filter(function (t) { return t.base > 0; }).map(function (t) {
+        return { nom: "À " + t.taux + NBSP + "%" + NNBSP + ": " + (t.taux ? entiers(t.impot * parts) + " d’impôt" : "pas d’impôt"), valeur: t.base * parts, cle: t.taux === r.tmi };
+      }),
+      note: r.plafonne ? "Tranches calculées avec " + nbParts(parts) + ". L’avantage des parts en plus, limité à " + entiers(r.plafondGain) + ", est ensuite retiré" + (r.decote > 0 ? ", puis une décote de " + entiers(r.decote) : "") + "."
+        : r.decote > 0 ? "Une décote de " + entiers(r.decote) + " réduit ensuite cet impôt."
+        : r.tmi > 11 ? "Le taux de " + r.tmi + NBSP + "% ne touche que la dernière partie du revenu." : null
+    };
+  }
+
   function origines(r) {
     var lignes = [], abMin = c("ir_abattement_10_min", 509), abMax = c("ir_abattement_10_max", 14555), s = r.saisie;
     if (r.abattement > 0) {
@@ -209,6 +225,16 @@
     };
   }
 
+  /* La figure a déjà répondu : le détail se déplie, et le reste au recalcul. La vue client a déjà son volet. */
+  var detailOuvert = false;
+  function plier(noeuds) {
+    if (window.EA_LIEN_CLIENT && window.EA_LIEN_CLIENT.vue) { return noeuds; }
+    var volet = window.EA.el("details", { "class": "origines" }, window.EA.el("summary", null, "Le détail du calcul"), noeuds);
+    volet.open = detailOuvert;
+    volet.addEventListener("toggle", function () { if (volet.isConnected) { detailOuvert = volet.open; } });
+    return volet;
+  }
+
   function rendre(r) {
     var zone = document.getElementById("resultat-contenu");
     if (r.erreur) {
@@ -231,8 +257,9 @@
           "."
         )
       ];
+      var detail = [];
       if (r.abattement > 0) {
-        noeuds.push(EA.el("p", null,
+        detail.push(EA.el("p", null,
           "Revenu net imposable après abattement de 10" + NBSP + "% (" + EA.euros(r.abattement) + (r.declarants === 2 ? ", plafonné pour chacun des deux déclarants" : "") + ")" + NNBSP + ": ",
           EA.el("strong", null, EA.euros(r.rni)),
           " (quotient familial" + NNBSP + ": " + EA.euros(r.quotient) + " par part)."
@@ -242,9 +269,9 @@
         noeuds.push(EA.el("p", { "class": "alerte" }, "Plafonnement du quotient familial appliqué (" + EA.euros(c("ir_plafond_demi_part", 1807)) + " par demi-part supplémentaire)."));
       }
       if (r.decote > 0) {
-        noeuds.push(EA.el("p", null, "Décote appliquée" + NNBSP + ": ", EA.el("strong", null, "−" + EA.euros(r.decote)), "."));
+        detail.push(EA.el("p", null, "Décote appliquée" + NNBSP + ": ", EA.el("strong", null, "−" + EA.euros(r.decote)), "."));
       }
-      noeuds.push(EA.el("table", null,
+      detail.push(EA.el("table", null,
         EA.el("caption", null, "Détail par tranche (pour 1 part, multiplié par " + r.parts + " part" + (r.parts > 1 ? "s" : "") + ")"),
         EA.el("thead", null, EA.el("tr", null,
           EA.el("th", { scope: "col" }, "Tranche"),
@@ -268,12 +295,13 @@
           " conservés après IR."
         ));
       }
+      noeuds.push(plier(detail));
       EA.remplacer(zone, noeuds);
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
     if (window.EA_LECTURE && window.EA_LECTURE.presenter && !r.erreur) {
-      window.EA_LECTURE.presenter(zone, { courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figure(r), courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
     }
     res.focus();
   }
@@ -298,7 +326,7 @@
     });
   });
 
-  window.EA_IR = { calculer: calculer, reponse: reponse, courbe: courbe, origines: origines, lectureClient: lectureClient };
+  window.EA_IR = { calculer: calculer, reponse: reponse, figure: figure, courbe: courbe, origines: origines, lectureClient: lectureClient };
   window.EA_CURSEURS = {
     revenu: function (lire) { return [0, echelle(Number(lire("revenu"))), 500]; },
     supplement: function (lire) { var x = Number(lire("supplement")); return [0, x <= 30000 ? 30000 : Math.ceil(x), 500]; }

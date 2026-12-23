@@ -92,6 +92,33 @@
     };
   }
 
+  /* Dernier jour de chaque taux avant le suivant : les écarts de la frise sont alors les jours du tableau.
+     Aucun repère s’il y en a trop pour une frise lisible. */
+  function changements(r) {
+    var liste = r.lignes.filter(function (g, i) { return i < r.lignes.length - 1 && g.taux !== r.lignes[i + 1].taux; }).map(function (g) {
+      var s = g.semestre.split("-");
+      return { date: s[0] + (s[1] === "1" ? "-06-30" : "-12-31"), nom: "Dernier jour à " + EA.pct(g.taux) };
+    });
+    return liste.length > 3 ? [] : liste;
+  }
+
+  /* Deux questions : combien de temps, et à quel taux. Le taux dépend de la qualité du créancier, l’erreur la plus courante. */
+  function figures(p, r) {
+    if (r.erreur || !r.jours) { return null; }
+    var frise = { type: "frise", titre: joursTexte(r.jours) + " d’intérêts",
+      jalons: [{ date: p.debut, nom: "Point de départ" }].concat(changements(r), [{ date: p.fin, nom: "Paiement, ou jour du calcul", cle: true }]),
+      note: "Avec la somme de " + EA.euros(p.montant) + ", le total dû atteint " + EA.euros(p.montant + r.interets) + "." };
+    var autre = calculer({ montant: p.montant, debut: p.debut, fin: p.fin, creancier: p.creancier === "part" ? "pro" : "part", tauxSaisi: NaN });
+    /* Un taux saisi ne vaut que pour une qualité : la comparaison serait fausse. */
+    if (autre.erreur || r.lignes.some(function (g) { return !g.verifie; })) { return [frise]; }
+    var ligne = function (qui, nom) {
+      var ici = p.creancier === qui;
+      return { nom: nom + (ici ? " (retenu)" : ""), valeur: ici ? r.interets : autre.interets, cle: ici };
+    };
+    return [frise, { type: "barres", titre: "Le montant change selon qui réclame", format: EA.euros,
+      lignes: [ligne("part", "Un particulier"), ligne("pro", "Un professionnel")] }];
+  }
+
   function afficherTaux() {
     EA.remplacer(document.getElementById("table-taux"), SEMESTRES.map(function (s) {
       return EA.el("tr", null,
@@ -142,7 +169,6 @@
       noeuds.push(EA.el("p", null, "La date de paiement n’est pas postérieure au point de départ."));
     } else {
       noeuds.push(EA.el("p", { "class": "grand" }, EA.euros(r.interets) + " d’intérêts pour " + joursTexte(r.jours)));
-      noeuds.push(EA.el("p", null, "Au taux légal, sur " + EA.euros(p.montant) + ". Total dû" + NNBSP + ": " + EA.euros(p.montant + r.interets) + "."));
       noeuds.push(EA.el("table", null,
         EA.el("caption", null, "Détail par semestre"),
         EA.el("thead", null, EA.el("tr", null,
@@ -179,7 +205,7 @@
       zone.appendChild(det);
     }
     if (!r.erreur && p && window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { origines: r.jours ? origines(p, r) : null, client: lectureClient(p, r) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(p, r), origines: r.jours ? origines(p, r) : null, client: lectureClient(p, r) });
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
@@ -194,5 +220,5 @@
       rendre(calculer(p), p);
     });
   });
-  window.EA_INTERETS = { calculer: calculer, courrierMiseEnDemeure: courrierMiseEnDemeure, origines: origines, lectureClient: lectureClient };
+  window.EA_INTERETS = { calculer: calculer, courrierMiseEnDemeure: courrierMiseEnDemeure, origines: origines, lectureClient: lectureClient, figures: figures };
 })();

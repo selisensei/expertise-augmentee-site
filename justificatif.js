@@ -321,6 +321,8 @@
       if (el.closest(".detail-calcul")) { return; }
       el.prepend(node("h4", el.classList.contains("lecture-client") ? "Explication pour le client" : "Détail du calcul"));
     });
+    /* La figure est la même dans les deux lectures : une seule suffit sur le papier. */
+    if (copy.querySelector(".lecture-vue:not(.lecture-client) .figure-outil")) { copy.querySelectorAll(".lecture-client .figure-outil").forEach(function (el) { el.remove(); }); }
     copy.querySelectorAll("details").forEach(function (el) { el.open = true; });
     copy.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
     paper.appendChild(copy);

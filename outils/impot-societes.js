@@ -61,6 +61,23 @@
     };
   }
 
+  /* Où va le bénéfice : ce qui reste, puis chaque impôt. */
+  function figure(r) {
+    var b = r.saisie.benefice;
+    if (!(b > 0)) { return null; }
+    return {
+      type: "repartition",
+      titre: "Où va le bénéfice",
+      parts: [
+        { nom: "Reste dans la société", valeur: b - r.is - (r.csb || 0) },
+        { nom: "Impôt à " + taux(v("is_taux_normal")), valeur: r.is25 },
+        { nom: "Impôt à " + taux(v("is_taux_reduit")), valeur: r.is15 },
+        { nom: "Contribution sociale", valeur: r.csb || 0 }
+      ],
+      note: r.csbMotif === "duree" ? "La contribution sociale n’est pas comptée\u202f: l’exercice ne dure pas 12 mois." : null
+    };
+  }
+
   function origines(r) {
     var lignes = [];
     if (r.reduit) {
@@ -113,6 +130,16 @@
     };
   }
 
+  /* La figure a déjà répondu : le détail se déplie, et le reste au recalcul. La vue client a déjà son volet. */
+  var detailOuvert = false;
+  function plier(noeuds) {
+    if (window.EA_LIEN_CLIENT && window.EA_LIEN_CLIENT.vue) { return noeuds; }
+    var volet = window.EA.el("details", { "class": "origines" }, window.EA.el("summary", null, "Le détail du calcul"), noeuds);
+    volet.open = detailOuvert;
+    volet.addEventListener("toggle", function () { if (volet.isConnected) { detailOuvert = volet.open; } });
+    return volet;
+  }
+
   function rendre(r, p) {
     var zone = document.getElementById("resultat-contenu"), noeuds = [];
     if (r.erreur) {
@@ -131,7 +158,7 @@
         EA.el("th", { scope: "row" }, EA.euros(r.base25) + " à " + EA.pct(v("is_taux_normal"))),
         EA.el("td", { "class": "nombre" }, EA.euros(r.is25))
       ));
-      noeuds.push(EA.el("table", null, EA.el("caption", null, "Détail"), EA.el("tbody", null, lignes)));
+      var tableau = EA.el("table", null, EA.el("caption", null, "Détail"), EA.el("tbody", null, lignes));
       if (!r.reduit) {
         noeuds.push(EA.el("p", { "class": "alerte" }, "Taux réduit non appliqué" + NBSP + ": il suppose un chiffre d’affaires d’au plus " + EA.eurosEntiers(v("is_ca_max_reduit")) + " et un capital entièrement libéré, détenu pour 75" + NBSP + "% au moins par des personnes physiques."));
       }
@@ -150,12 +177,13 @@
           " (" + EA.pct(v("is_csb_taux")) + " de l’IS au-delà de " + EA.eurosEntiers(v("is_csb_abattement")) + ")."
         ));
       }
+      noeuds.push(plier(tableau));
     }
     EA.remplacer(zone, noeuds);
     var res = document.getElementById("resultat");
     res.hidden = false;
     if (window.EA_LECTURE && window.EA_LECTURE.presenter && !r.erreur) {
-      window.EA_LECTURE.presenter(zone, { courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figure(r), courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
     }
     res.focus();
   }
@@ -168,6 +196,6 @@
       rendre(calculer(p), p);
     });
   });
-  window.EA_IS = { calculer: calculer, reponse: reponse, courbe: courbe, origines: origines, lectureClient: lectureClient };
+  window.EA_IS = { calculer: calculer, reponse: reponse, figure: figure, courbe: courbe, origines: origines, lectureClient: lectureClient };
   window.EA_CURSEURS = { benefice: function (lire) { return [0, echelle(Number(lire("benefice"))), 500]; } };
 })();

@@ -117,6 +117,23 @@
     return { titre: titre, paragraphes: phrases, verifier: verifier, reserve: "Réponse indicative d’après les seuils vérifiés le " + EA.dateTexte(EA.c("tva_seuil_ventes").verifie_le) + ". Elle ne remplace pas l’étude de votre dossier." };
   }
 
+  /* Le montant qui décide, face à ses seuils : l’année précédente si elle suffit à fermer la franchise, sinon l’année en cours. */
+  function figures(r) {
+    if (r.erreur) { return null; }
+    var N = r.annee, fermee = r.code === "pas-de-franchise", mixte = r.saisie.activite === "mixte";
+    return r.tests.filter(function (t) { return !fermee || t.prec > t.base; }).map(function (t) {
+      var services = mixte && t.cle === "tva_seuil_services";
+      return {
+        type: "jauge",
+        titre: (services ? "Vos services" : "Votre chiffre d’affaires") + " de " + (fermee ? N - 1 : N) + (fermee ? " face au seuil" : " face aux seuils"),
+        nom: services ? "Services HT" : "Total HT",
+        valeur: fermee ? t.prec : t.cours,
+        seuils: fermee ? [{ x: t.base, nom: "Au-delà, TVA due dès le " + premierJanvier(N) }]
+          : [{ x: t.base, nom: "Au-delà, TVA due dès le " + premierJanvier(N + 1) }, { x: t.majore, nom: "Au-delà, TVA due le jour du dépassement" }]
+      };
+    });
+  }
+
   function lire(id) { var v = document.getElementById(id).value.replace(",", "."); return v === "" ? NaN : Number(v); }
 
   function rendre(r) {
@@ -127,7 +144,8 @@
       noeuds.push(EA.el("p", { "class": "grand" }, reponse(r)));
       noeuds.push(EA.el("p", null, r.verdict));
       if (r.code !== "pas-de-franchise") {
-        noeuds.push(EA.el("table", null,
+        /* La jauge montre déjà ces marges : le tableau reste replié, pour l’export et la fiche imprimée. */
+        noeuds.push(EA.el("details", { "class": "origines" }, EA.el("summary", null, "Les marges en tableau"), EA.el("table", null,
           EA.el("caption", null, "Marge restante en " + r.annee),
           EA.el("thead", null, EA.el("tr", null,
             EA.el("th", { scope: "col" }, "Assiette"),
@@ -141,7 +159,7 @@
               EA.el("td", { "class": "nombre" }, m.avantMajore < 0 ? "dépassé" : EA.eurosEntiers(m.avantMajore))
             );
           }))
-        ));
+        )));
       }
       if (r.alerte2027) {
         noeuds.push(EA.el("p", { "class": "alerte" }, "Pour 2027, le simulateur applique les seuils vérifiés le 6" + NBSP + "décembre 2026. Aucune source officielle consultée ne fixe d’autres montants pour 2027" + NNBSP + "; vérifiez-les après la loi de finances pour 2027."));
@@ -150,7 +168,7 @@
     var zone = document.getElementById("resultat-contenu");
     EA.remplacer(zone, noeuds);
     if (window.EA_LECTURE && window.EA_LECTURE.presenter && !r.erreur) {
-      window.EA_LECTURE.presenter(zone, { origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(r), origines: origines(r), client: lectureClient(r) });
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
@@ -177,7 +195,7 @@
       }));
     });
   });
-  window.EA_FRANCHISE = { simuler: simuler, reponse: reponse, origines: origines, lectureClient: lectureClient };
+  window.EA_FRANCHISE = { simuler: simuler, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
   function bornes(id) {
     return function (lire) { var x = Number(lire(id)); return [0, [120000, 300000, 1000000].filter(function (m) { return x <= m; })[0] || Math.ceil(x), 250]; };
   }
