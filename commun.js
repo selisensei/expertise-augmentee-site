@@ -86,7 +86,7 @@
     /* Barème ou fraction : la constante porte elle-même le texte de sa valeur. */
     if (typeof v.texte === "string") { return v.texte; }
     if (v.unite === "%") { return pct(v.valeur); }
-    if (v.unite === "€") { return v.valeur >= 1000 ? eurosEntiers(v.valeur) : nombre(v.valeur, 0) + NBSP + "€"; }
+    if (v.unite === "€") { return v.valeur % 1 !== 0 ? nombre(v.valeur, 2) + NBSP + "€" : v.valeur >= 1000 ? eurosEntiers(v.valeur) : nombre(v.valeur, 0) + NBSP + "€"; }   /* 12,51 € reste 12,51 € */
     if (v.unite === "date") { return dateTexte(v.valeur); }
     if (v.unite === "points") { return nombre(v.valeur, 0) + NBSP + "points"; }
     if (typeof v.valeur === "boolean") { return v.valeur ? "oui" : "non"; }

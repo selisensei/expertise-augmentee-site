@@ -35,8 +35,8 @@
     }
 
     if (tva === "rsi") {
-      lignes.push("Régime TVA : le régime simplifié de TVA est supprimé au 1er janvier 2027 (LF 2025, art. 38) — bascule au réel normal mensuel ou trimestriel.");
-      actions.push("Vérifier dès janvier 2027 votre nouvelle périodicité de déclaration CA3 dans votre espace impots.gouv.fr et la déclarer à votre Plateforme Agréée.");
+      lignes.push("Régime TVA : le régime simplifié de TVA est supprimé au 1er janvier 2027 (LF 2025, art. 38), ou après la clôture si votre exercice ne finit pas le 31 décembre. Vous passez alors à une déclaration par mois ou par trimestre.");
+      actions.push("Vérifier votre nouvelle périodicité de déclaration CA3 dans votre espace impots.gouv.fr, dès janvier 2027 ou après votre clôture, et la déclarer à votre Plateforme Agréée.");
     } else if (tva === "mensuel") {
       lignes.push("Rythme d’e-reporting (si concerné, réel normal mensuel) : données de transaction tous les 10 jours, données de paiement une fois par mois.");
     } else if (tva === "trimestriel") {

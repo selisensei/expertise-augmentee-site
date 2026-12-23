@@ -209,13 +209,13 @@
         tvaCible = "ca3_trimestrielle";
         tvaStatutCode = "critique";
         tvaStatut = "Bascule critique (CA3 trimestrielle)";
-        tvaAction = "Fin de la CA12 et des acomptes semestriels : bascule automatique en CA3 trimestrielle (CA HT ≤ " + EA.eurosEntiers(seuilCa3TrimN1) + "). Caler 4 arrêtés TVA/an" +
+        tvaAction = "Fin de la CA12 et des acomptes semestriels : bascule automatique en CA3 trimestrielle le " + dateLisible(dFinRsi) + " (après la clôture pour un exercice décalé ; CA HT ≤ " + EA.eurosEntiers(seuilCa3TrimN1) + "). Caler 4 arrêtés TVA/an" +
           (estCabinet ? " et réorganiser le planning de production des dossiers au régime simplifié de TVA du cabinet." : " (option CA3 mensuelle conseillée en cas de crédit de TVA).");
       } else {
         tvaCible = "ca3_mensuelle";
         tvaStatutCode = "critique";
         tvaStatut = "Bascule critique (CA3 mensuelle)";
-        tvaAction = "Suppression du régime simplifié de TVA avec CA HT > " + EA.eurosEntiers(seuilCa3TrimN1) + " : passage obligatoire en CA3 mensuelle dès le " + dateLisible(dFinRsi) +
+        tvaAction = "Suppression du régime simplifié de TVA avec CA HT > " + EA.eurosEntiers(seuilCa3TrimN1) + " : passage obligatoire en CA3 mensuelle dès le " + dateLisible(dFinRsi) + " (après la clôture pour un exercice décalé)" +
           ". Mettre en place une clôture comptable mensuelle et vérifier la trésorerie TVA.";
       }
       tvaLienHref = "../fiches/fin-rsi-tva-2027.html";
@@ -254,7 +254,7 @@
       tvaStatutCode = estCabinet ? "prioritaire" : "veille";
       tvaStatut = estCabinet ? "Accompagnement des clients au régime simplifié de TVA" : "Déjà conforme (CA3 mensuelle)";
       tvaAction = estCabinet
-        ? "Le cabinet déclare déjà en CA3 mensuelle : prioriser la migration des dossiers clients au régime simplifié de TVA vers la CA3 trimestrielle ou mensuelle au " + dateLisible(dFinRsi) + "."
+        ? "Le cabinet déclare déjà en CA3 mensuelle : prioriser la migration des dossiers clients au régime simplifié de TVA vers la CA3 trimestrielle ou mensuelle au " + dateLisible(dFinRsi) + ", ou après la clôture pour un exercice décalé."
         : "Régime déjà aligné en CA3 mensuelle ; préparer la piste d’audit fiable et le rapprochement TVA avec les flux de facturation électronique.";
     }
 
@@ -601,7 +601,7 @@
         (emissionFuture ? "Vous devrez aussi en envoyer à partir du " : "Vous devez aussi en envoyer depuis le ") + dateLisible(fe.emission) + "."));
     var rythme = s.tva2027.regimeCible === "ca3_mensuelle" ? "chaque mois" : "chaque trimestre";
     if (r.regimeTva === "rsi") {
-      phrases.push("TVA" + NNBSP + ": la déclaration annuelle " + (tvaFuture ? "disparaît le " : "a disparu le ") + fin + ". Avec " + EA.eurosEntiers(r.caHt) + " de chiffre d’affaires, vous " + (tvaFuture ? "déclarerez" : "déclarez") + " la TVA " + rythme + ".");
+      phrases.push("TVA" + NNBSP + ": la déclaration annuelle " + (tvaFuture ? "disparaît le " : "a disparu le ") + fin + ", ou après la clôture si votre exercice ne finit pas le 31" + NBSP + "décembre. Avec " + EA.eurosEntiers(r.caHt) + " de chiffre d’affaires, vous " + (tvaFuture ? "déclarerez" : "déclarez") + " la TVA " + rythme + ".");
     } else if (r.regimeTva === "franchise" && r.caHt > val("tva_seuil_services", 37500)) {
       phrases.push("TVA" + NNBSP + ": vous n’en facturez pas aujourd’hui, mais votre chiffre d’affaires dépasse " + EA.eurosEntiers(val("tva_seuil_services", 37500)) + ", le seuil des services. Pour des ventes, il est de " + EA.eurosEntiers(val("tva_seuil_ventes", 85000)) + ". Votre situation est à vérifier sans attendre.");
     } else if (r.regimeTva === "franchise") {
@@ -609,7 +609,7 @@
     } else if (r.regimeTva === "reel_trimestriel" && s.tva2027.regimeCible === "ca3_mensuelle") {
       phrases.push("TVA" + NNBSP + ": avec " + EA.eurosEntiers(r.caHt) + " de chiffre d’affaires, vous " + (tvaFuture ? "passerez" : "êtes passé") + " à une déclaration chaque mois au " + fin + ".");
     } else {
-      phrases.push("TVA" + NNBSP + ": vous continuez à la déclarer " + rythme + "." + (r.profil === "cabinet" ? " Vos clients au régime simplifié, eux, " + (tvaFuture ? "changeront de rythme le " : "ont changé de rythme le ") + fin + "." : ""));
+      phrases.push("TVA" + NNBSP + ": vous continuez à la déclarer " + rythme + "." + (r.profil === "cabinet" ? " Vos clients au régime simplifié, eux, " + (tvaFuture ? "changeront de rythme le " : "ont changé de rythme le ") + fin + ", ou après leur clôture si leur exercice ne finit pas le 31" + NBSP + "décembre." : ""));
     }
     var soc = s.seuilsSociaux;
     phrases.push("Équipe" + NNBSP + ": " + (r.effectif > 0 ? "vous comptez " + pluriel(r.effectif, "salarié") + ". " : "vous n’avez pas de salarié. ") +
@@ -648,6 +648,9 @@
     }
 
     zone.appendChild(el("p", { className: "grand", textContent: reponse(r) }));
+    if (r.regimeTva === "rsi" && r.prochainJalon && r.prochainJalon.chantierCode === "tva_2027") {
+      zone.appendChild(el("p", null, ["Si votre exercice ne finit pas le 31" + NBSP + "décembre, le changement a lieu après votre clôture. ", el("a", { href: "regime-tva-2027.html", textContent: "Trouver votre date" }), "."]));
+    }
     zone.appendChild(el("p", null, [el("strong", { textContent: r.prioriteLibelle + "." })]));
 
     var resumeTexte = r.profilLibelle + " · CA HT" + NNBSP + ": " + EA.eurosEntiers(r.caHt) +

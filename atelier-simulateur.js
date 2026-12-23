@@ -269,7 +269,7 @@
     var chiffresDuLecteur = /[#&]s=/.test(location.hash);
     form.addEventListener("input", function (e) {
       if (e.isTrusted) { chiffresDuLecteur = true; syncEtat(); }
-    });
+    }, true);   /* en capture : le curseur arrête son propre événement avant le formulaire */
     function syncEtat() {
       var texteRes = details.textContent.trim();
       var actif = !result.hidden && Boolean(texteRes);

@@ -47,7 +47,10 @@
       }
       prec = t[0];
     });
-    return Math.round(impPart * p);
+    /* La décote réduit les petits impôts : sans elle, le statut annoncé gagnant à l'accueil était faux sous 30 000 €. */
+    var brut = impPart * p;
+    var decote = Math.max(0, valeur(p < 2 ? "ir_decote_seul" : "ir_decote_couple") - brut * valeur("ir_decote_taux") / 100);
+    return Math.round(Math.max(0, brut - decote));
   }
 
   /* Revenu imposable du dirigeant : déduction de 10 % pour frais, bornée par un minimum et un plafond. */
@@ -193,7 +196,7 @@
 
   function origines(r) {
     var EA = window.EA, s = r.saisie, foyer = EA.nombre(s.parts, s.parts % 1 ? 1 : 0) + (s.parts >= 2 ? " parts" : " part");
-    var suite = ", " + foyer + ", sans décote ni plafonnement = ";
+    var suite = ", " + foyer + ", décote comprise, sans plafonnement = ";
     function indicatif(cle) { return "Hypothèse" + NNBSP + ": " + valeur(cle) + NBSP + "% du revenu net, un ordre de grandeur et non un taux officiel"; }
     function abattu(net) {
       var dix = net * 0.1, max = valeur("ir_abattement_10_max"), min = valeur("ir_abattement_10_min");
@@ -235,7 +238,7 @@
       titre: premier.net > 0 ? "Dans cette estimation, " + AVEC_ARTICLE[premier.cle] + " vous laisse le revenu le plus élevé." : "Avec ces chiffres, aucun statut ne vous laisse de revenu.",
       paragraphes: phrases,
       verifier: [
-        "Votre impôt exact" + NNBSP + ": le calcul ne tient pas compte de la réduction des petits impôts (la décote), ni de la limite de l’avantage lié aux enfants. Un faible écart entre deux statuts peut s’inverser.",
+        "Votre impôt exact" + NNBSP + ": la réduction des petits impôts (la décote) est comptée, mais pas la limite de l’avantage lié aux enfants. Un faible écart entre deux statuts peut s’inverser.",
         "Vos cotisations réelles en EURL et en SASU, estimées ici avec des taux moyens.",
         "Les frais propres à chaque statut, comme la création et la comptabilité, s’ils ne sont pas dans vos dépenses.",
         "Votre retraite, votre prévoyance et vos droits au chômage, qui comptent autant que le revenu immédiat."
@@ -339,7 +342,7 @@
     var regimes = document.createElement("p");
     regimes.className = "aide";
     regimes.textContent = "Avant rémunération, " + eur(r.beneficeAvantRemu) + " à répartir. Régime social" + NNBSP + ": micro-social en micro-entreprise, indépendant (TNS) en EURL, assimilé salarié en SASU. " +
-      "Impôt calculé sans la décote ni le plafonnement du quotient familial" + NNBSP + ": un faible écart entre deux statuts peut s’inverser.";
+      "Impôt calculé avec la décote, sans le plafonnement du quotient familial" + NNBSP + ": un faible écart entre deux statuts peut s’inverser.";
     contenu.append(pTop, regimes);
     if (r.acre) {
       var periode = document.createElement("p");

@@ -60,7 +60,7 @@
 - [Indemnités kilométriques ou véhicule de société](https://expertise-augmentee.fr/comparatifs/ik-ou-vehicule-societe-2026.html)
 - [Grille pour choisir une plateforme de facturation ou un outil d’IA](https://expertise-augmentee.fr/comparateur/index.html)
 - [Diagnostic interactif Facture électronique 2027](https://expertise-augmentee.fr/reperes/diagnostic-facture-2027.html)
-- [Ce qui change au 1er janvier 2027](https://expertise-augmentee.fr/reperes/changements-2027.html)
+- [2027 : ce qui change, avant et après](https://expertise-augmentee.fr/reperes/changements-2027.html)
 - [Tableau de bord des barèmes](https://expertise-augmentee.fr/baremes/index.html)
 - [Intégrer un calculateur (iframe)](https://expertise-augmentee.fr/integrer/index.html)
 - [Synthèse : ce qui change en 2027](https://expertise-augmentee.fr/dossiers/reformes-2027.html)

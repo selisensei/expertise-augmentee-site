@@ -1,0 +1,127 @@
+/* Page « Où va l'argent d'un salaire ? » (23/12/2026). Classes sal- seulement ; boutons, champs, tableaux et encadrés gardent
+   le style commun de style.css. Trois états posés sur <html> : aucun (sans script, exemple complet), sal-jeu (la réponse
+   attend un geste), sal-vu (réponse affichée). Mouvement : les fils, dans argent-salaire.js, une fois par geste ;
+   montre que chaque euro change de place, sans se perdre. */
+html:not(.sal-jeu, .sal-vu) .sal-js, .sal-jeu .sal-secret { display: none; }
+html:not(.sal-jeu, .sal-vu) .sal-vide { display: none; }
+.sal-jeu:not(.sal-pret) .sal-dessin { visibility: hidden; }
+.sal-vu :is(.sal-devinette, .sal-mot:not(.est-ouvert), .sal-mot h4) { display: none; }
+
+/* Scène nuit, dans la suite du bandeau de la page. */
+.tete-page:has(~ .sal-scene) { margin-bottom: 0; background-image: none; padding-bottom: .4rem; }
+.sal-scene {
+  margin-inline: calc(50% - 50vw); padding: .6rem max(2rem, calc(50vw - var(--largeur) / 2 + 2rem)) clamp(1.6rem, 4vw, 3.4rem);
+  background: var(--nuit); color: var(--blanc);
+}
+.sal-scene > .sal-haut :focus-visible { outline-color: var(--blanc); }
+.sal-haut { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; margin-bottom: 1rem; }
+.sal-haut p { margin: 0; font-weight: 650; }
+.sal-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.sal-carte { grid-column: 2; padding: clamp(1.1rem, 2.4vw, 1.9rem); border-radius: var(--rayon-m); background: var(--blanc); color: var(--nuit); }
+.sal-carte h2 { margin: 0 0 .6rem; font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.2; }
+.sal-carte h2:focus { outline: none; }
+.sal-carte h2:focus-visible { outline: 3px solid var(--trajectoire); outline-offset: 4px; }
+.sal-carte h3 { margin: 1.5rem 0 .6rem; }
+.sal-carte > #sal-phrase { margin-top: 0; }
+.sal-jouer #sal-reponse { margin: .9rem 0 0; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.sal-exemple { margin: 0 0 .8rem; font-size: .95rem; line-height: 1.45; }
+.sal-vu .sal-jouer .sal-exemple { margin-bottom: 0; }
+
+/* Le dessin : il reste à l'écran pendant que le texte avance, sur grand écran seulement. */
+.sal-figure { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+.sal-scene .sal-figure { position: sticky; top: 1.25rem; }
+.sal-dessin { display: block; width: 100%; height: clamp(24rem, 62svh, 33rem); overflow: visible; }
+.sal-figure figcaption { margin-top: .9rem; font-size: .9rem; line-height: 1.5; color: var(--blanc); }
+.sal-fil { fill: none; stroke: var(--blanc); stroke-width: 2.6px; vector-effect: non-scaling-stroke; }
+.sal-fil:is(.sal-cotisations, .sal-reste) { stroke: var(--signal); }
+.sal-fil.sal-reste { stroke-width: 1.4px; }
+.sal-fil.sal-impot { stroke: color-mix(in srgb, var(--brume) 82%, transparent); stroke-dasharray: 9 4; }
+.sal-bout { fill: var(--blanc); }
+.sal-bout:is(.sal-cotisations, .sal-reste) { fill: var(--signal); }
+.sal-bout.sal-impot { fill: var(--brume); }
+.sal-marque { fill: var(--blanc); }
+.sal-dessin text { fill: var(--blanc); font-variant-numeric: tabular-nums; }
+.sal-nom { font-size: 1rem; font-weight: 650; }
+.sal-montant { font-size: 1.75rem; font-weight: 820; letter-spacing: -.03em; }
+.sal-precision { font-size: .9rem; font-weight: 550; }
+.sal-total { font-size: 1.05rem; font-weight: 800; }
+/* Un mot choisi éclaire son groupe : les autres s'effacent, leurs montants restent lisibles. */
+.sal-dessin[data-vise] :is(.sal-fil, .sal-bout) { opacity: .16; }
+.sal-dessin[data-vise="net"] .sal-net, .sal-dessin[data-vise="impot"] .sal-impot, .sal-dessin[data-vise="cotisations"] .sal-cotisations { opacity: 1; }
+
+/* Réglages */
+.sal-devinette label, .sal-reglages label[for] { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin: 0; font-weight: 650; }
+.sal-devinette output, .sal-reglages output { font-size: 1.7rem; font-weight: 820; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+:is(.sal-scene, .sal-reglage) .curseur { appearance: none; -webkit-appearance: none; display: block; width: 100%; max-width: none; height: 2.75rem; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.sal-boutons, .sal-garder, .sal-choix { display: flex; flex-wrap: wrap; gap: .6rem; }
+.sal-boutons { margin-top: .5rem; }
+.sal-garder { margin-top: 1rem; }
+.sal-garder textarea { flex: 1 1 100%; max-width: 100%; padding: .7rem; }
+.sal-garder p { flex: 1 1 100%; margin: 0; }
+.sal-garder p:empty { display: none; }
+.sal-prevenir { font-weight: 650; }
+.sal-mots { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .8rem 1rem; align-items: center; }
+.sal-mots img { width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--brume); }
+.sal-choix button[aria-pressed="true"] { background: var(--nuit); color: var(--blanc); }
+.sal-explications { grid-column: 1 / -1; }
+.sal-mot p { margin: 0 0 .5rem; }
+.sal-mot h4 { margin: .8rem 0 .2rem; }
+
+.sal-reglage { margin-top: clamp(2rem, 5vw, 4rem); }
+.sal-reglage h2 { margin-top: 0; }
+.sal-reglages, .sal-actions { grid-column: 1; }
+.sal-reglages { align-self: end; }
+.sal-actions { align-self: start; }
+.sal-actions p { margin: 0; }
+.sal-reglage .sal-grille { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; }
+.sal-reglages fieldset { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin: .4rem 0 1rem; padding: 0; border: 0; }
+.sal-reglages legend { margin: 0; padding: 0; font-size: inherit; font-weight: 650; }
+.sal-reglages fieldset label { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; margin: 0; cursor: pointer; }
+.sal-reglages input[type="radio"] { width: 1.35rem; height: 1.35rem; min-height: 0; margin: 0; accent-color: var(--trajectoire); }
+.sal-phrase { font-size: var(--step-1); font-weight: 700; line-height: 1.4; margin: 0; text-wrap: balance; }
+.sal-encadre { grid-column: 2; grid-row: 1 / span 2; padding: clamp(1rem, 2.4vw, 1.8rem); border-radius: var(--rayon-m); background: var(--nuit); color: var(--blanc); }
+.sal-encadre .sal-dessin { height: 25rem; }
+.sal-encadre .sal-fil { stroke-width: 1.9px; }
+.sal-encadre .sal-total { font-size: .92rem; }
+.sal-detail { margin-top: 1.4rem; }
+.sal-detail summary { min-height: 2.75rem; padding: .6rem 0; font-weight: 700; cursor: pointer; }
+
+/* Sur téléphone : la question, le dessin, puis le texte. Rien ne colle à l'écran. */
+@media (max-width: 60rem) {
+  .sal-grille, .sal-reglage .sal-grille { grid-template-columns: minmax(0, 1fr); }
+  .sal-carte, .sal-figure, .sal-reglages, .sal-actions, .sal-encadre { grid-column: 1; grid-row: auto; }
+  .sal-scene .sal-figure { position: static; }
+  .sal-dessin, .sal-encadre .sal-dessin { height: 21.5rem; }
+  .sal-fil, .sal-encadre .sal-fil { stroke-width: 1.6px; }
+  .sal-nom { font-size: .92rem; }
+  .sal-montant { font-size: 1.5rem; }
+  .sal-precision { font-size: .85rem; }
+}
+@media (max-width: 45rem) {
+  .sal-scene { padding-inline: 1.12rem; padding-top: .2rem; }
+  .sal-haut { gap: .3rem .5rem; margin-bottom: .5rem; }
+  .sal-haut p { font-size: .9rem; }
+  /* La réponse se joue sans défiler : le portrait d'Inès attend avec l'explication des mots. */
+  .tete-page:has(~ .sal-scene) .tete-guide { display: none; }
+  .sal-exemple { margin-bottom: .5rem; font-size: .9rem; }
+  .sal-encadre { margin-inline: -.5rem; padding-inline: .6rem; }
+  .sal-encadre .sal-total { font-size: .78rem; letter-spacing: -.02em; }
+}
+
+@media print {
+  .sal-js, .sal-haut, .sal-actions { display: none !important; }
+  .sal-jeu .sal-secret, .sal-vu .sal-mot, .sal-vu .sal-mot h4 { display: block !important; }
+  .sal-scene, .sal-encadre { margin-inline: 0; padding: 0; background: none; color: var(--nuit); }
+  .sal-carte { padding: 0; }
+  .sal-carte h2:focus-visible { outline: none; }
+  .sal-dessin[data-vise] :is(.sal-fil, .sal-bout) { opacity: 1; }
+  .sal-grille, .sal-reglage .sal-grille { display: block; }
+  .sal-figure { position: static; break-inside: avoid; margin-block: .5cm; }
+  .sal-figure figcaption { color: var(--nuit); }
+  .sal-dessin, .sal-encadre .sal-dessin { height: 9cm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sal-dessin text, .sal-marque, .sal-bout.sal-net { fill: var(--nuit); }
+  .sal-fil:is(.sal-net, .sal-impot) { stroke: var(--nuit); }
+  .sal-mots { display: block; }
+  .sal-mots img { display: none; }
+  .sal-detail::details-content { content-visibility: visible; block-size: auto; }
+}

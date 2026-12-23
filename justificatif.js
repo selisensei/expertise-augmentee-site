@@ -137,6 +137,7 @@
   actions.className = "actions-calcul";
   var print = document.createElement("button");
   print.type = "button";
+  print.setAttribute("data-imprimer", ""); // image-reponse.js place « Garder l'image » juste avant
   print.textContent = "Imprimer";
   var share = document.createElement("button");
   share.type = "button";
@@ -149,8 +150,12 @@
   csvBtn.hidden = true;
   var perso = document.createElement("details");
   perso.className = "perso-cabinet";
+  /* Trois gestes restent visibles sous le résultat : le lien client, l'image, l'impression. Le reste est ici. */
   var persoSum = document.createElement("summary");
-  persoSum.textContent = "Ajouter le nom du cabinet ou du dossier";
+  persoSum.textContent = "Plus d’options";
+  var options = document.createElement("div");
+  options.className = "ir-options";
+  options.append(share, csvBtn);
   var persoGrid = document.createElement("div");
   persoGrid.className = "perso-cabinet-grille";
   var lblCab = document.createElement("label");
@@ -173,8 +178,8 @@
   persoNote.className = "note";
   persoNote.textContent = "Mention imprimée sur la fiche justificative uniquement. Rien n’est enregistré ni envoyé.";
   persoGrid.append(lblCab, lblDos);
-  perso.append(persoSum, persoGrid, persoNote);
-  actions.append(print, share, csvBtn, perso);
+  perso.append(persoSum, options, persoGrid, persoNote);
+  actions.append(print, perso);
   result.after(actions);
   // L’impression ne garde que les enfants directs de <main> marqués .justificatif : la fiche y est donc placée,
   // hors de .atelier-simulateur (sinon elle est masquée avec lui et la page imprimée sort vide).

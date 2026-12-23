@@ -218,7 +218,6 @@ ul.chiffres li a { color: var(--nuit); }
   .carrousel figure { scroll-snap-align: start; }
 }
 .carrousel figcaption { font-size: var(--step-m1); margin-top: var(--space-3xs); }
-.outil-lie { display: flex; gap: var(--space-xs); align-items: center; }
 .avertissement { display: flex; gap: var(--space-xs); align-items: flex-start; border-left: 4px solid var(--nuit); background: var(--brume); padding: var(--space-xs) var(--space-s); margin: var(--space-l) 0; font-weight: 600; max-width: var(--mesure); }
 .avertissement a { color: var(--nuit); }
 span.provisoire { display:inline-block; vertical-align:middle; padding:.15rem .5rem; margin:.2rem 0; }
@@ -1006,14 +1005,12 @@ main:has(.publication) { max-width: 72rem; }
 main:has(.accueil) ul.outils { margin-top: 1.4rem; }
 main:has(.accueil) ul.outils a strong { font-weight: 720; letter-spacing: -.02em; }
 .lire-ensuite { margin-bottom: 2rem; }
-@media (max-width: 40rem) {
-}
 
 /* Passeport de vérification, kit client et intégration cabinet (15/12/2026). */
 .passeport ul { margin-block: .6rem; padding-left: 1.2rem; }
-.passeport code, .integrer-cabinet code { font-size: .88rem; }
-.kit-client textarea, .integrer-cabinet textarea { width: 100%; font: 400 .9rem/1.45 var(--corps); color: var(--nuit); background: var(--brume); border: 1px solid var(--nuit); border-radius: var(--rayon-s); padding: .75rem; margin-block: .6rem; }
-.kit-client button, .integrer-cabinet button { margin-bottom: .75rem; }
+.passeport code { font-size: .88rem; }
+.kit-client textarea { width: 100%; font: 400 .9rem/1.45 var(--corps); color: var(--nuit); background: var(--brume); border: 1px solid var(--nuit); border-radius: var(--rayon-s); padding: .75rem; margin-block: .6rem; }
+.kit-client button { margin-bottom: .75rem; }
 .actions-calcul { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-block: 1rem; }
 .quiz-carte { border-top: 2px solid var(--nuit); padding-block: 1.2rem; margin-block: 1rem; }
 .quiz-carte .quiz-boutons { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: .8rem; }
@@ -1021,7 +1018,7 @@ main:has(.accueil) ul.outils a strong { font-weight: 720; letter-spacing: -.02em
 .quiz-bilan { background: var(--nuit); color: var(--blanc); padding: 1.4rem 1.6rem; margin-block: 1.6rem; }
 .quiz-bilan h2, .quiz-bilan p { color: var(--blanc); }
 .quiz-bilan button { background: var(--blanc); color: var(--nuit); border: 2px solid var(--blanc); }
-html.mode-embed header.entete, html.mode-embed footer.pied, html.mode-embed .ariane, html.mode-embed .integrer-cabinet, html.mode-embed .outils-lies, html.mode-embed .encart-lettre, html.mode-embed .parcours-facture, html.mode-embed .saut { display: none; }
+.mode-embed :is(header.entete, footer.pied, .ariane, .bande-fin, .outils-lies, .encart-lettre, .parcours-facture, .saut) { display: none; }
 html.mode-embed main { border-top: 0; padding-top: .75rem; }
 
 /* ==========================================================================
@@ -1205,12 +1202,6 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 .action-cabinet { border-top: 2px solid var(--nuit); padding-top: 1.4rem; margin: 2.4rem 0; }
 .action-cabinet > .kicker { margin: 0 0 .9rem; }
 .action-cabinet .test-concerne { margin-top: 0; }
-.action-cabinet .outil-carte {
-  background: var(--brume); border-radius: var(--rayon-s); padding: 1.1rem 1.35rem; margin: 1.4rem 0 0; max-width: 46rem;
-}
-.action-cabinet .outil-carte h2 { font-size: var(--titre-3); margin: 0 0 .45rem; }
-.action-cabinet .outil-carte .outil-lie { margin: 0; }
-.action-cabinet .outil-carte .outil-lie a { color: var(--nuit); font-weight: 700; }
 .action-cabinet .renvois-action { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.1rem; }
 .action-cabinet .renvois-action p { margin: 0; }
 
@@ -1266,13 +1257,6 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 .barre-outils-article .action-rapide:hover, .rail-actions .action-rapide:hover {
   background: var(--nuit); color: var(--blanc); border-color: var(--nuit);
 }
-.barre-outils-article .action-outil {
-  background: var(--brume); color: var(--nuit); border-color: var(--trajectoire);
-}
-.barre-outils-article .action-outil:hover {
-  background: var(--trajectoire); color: var(--blanc); border-color: var(--trajectoire);
-}
-
 /* Mise en page 2 colonnes fluide des articles sur grand écran (>= 1080 px) */
 .article-grille { display: block; }
 .article-flux { min-width: 0; }
@@ -1282,12 +1266,6 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
   font-size: .74rem; font-weight: 760; text-transform: uppercase; letter-spacing: .075em;
   color: var(--trajectoire); margin: 0 0 .45rem;
 }
-.rail-outil {
-  background: var(--blanc); color: var(--nuit); border: 1px solid var(--signal);
-  border-radius: var(--rayon-s); padding: .9rem 1rem;
-}
-.rail-outil a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .92rem; font-weight: 680; text-decoration: none; }
-.rail-outil a:hover { text-decoration: underline; }
 .rail-actions {
   border-top: 1px solid var(--brume); padding-top: .9rem;
   display: grid; gap: .5rem;
@@ -1342,7 +1320,7 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 @media print {
   .entete, .pied, .plan-article, .rail-article, .barre-outils-article, .planches,
   .lire-ensuite, .kit-client, .bloc, .retour-lecture, .progression-lecture, .filtres-rubriques,
-  .outils-lies, .parcours-facture, .encart-lettre, .form-lettre, .ea-palette-fond, .ea-palette-bouton,
+  .parcours-facture, .encart-lettre, .bande-fin, .form-lettre, .ea-palette-fond, .ea-palette-bouton,
   .glossaire-filtre, .bilan-conformite button, .imprimer-bilan, section[aria-labelledby^="api-"] button { display: none !important; }
   .article-grille { display: block; }
   .photo-une picture, .photo-une > img { max-height: 14rem; }
@@ -1405,28 +1383,6 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 }
 @media (max-width: 28rem) {
   .parcours-facture ol { grid-template-columns: 1fr; }
-}
-
-/* Maillage automatique « Poursuivre le dossier » sur les 25 outils */
-.outils-lies {
-  margin: 2rem 0 1.5rem; padding: 1.25rem 1.4rem;
-  background: var(--brume); border-radius: var(--rayon-m);
-}
-.outils-lies h2 { margin: 0 0 .85rem; font-size: var(--titre-3); letter-spacing: -.02em; color: var(--nuit); }
-.outils-lies ul {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem;
-}
-.outils-lies li { margin: 0; max-width: none; }
-.outils-lies a {
-  display: flex; align-items: center; min-height: 2.75rem; padding: .55rem .85rem;
-  background: var(--blanc); color: var(--nuit); border: 1px solid var(--signal); border-radius: var(--rayon-s);
-  font-size: .92rem; font-weight: 640; text-decoration: none;
-  transition: border-color .15s ease, background-color .15s ease, color .15s ease;
-}
-.outils-lies a:hover { border-color: var(--trajectoire); background: var(--nuit); color: var(--blanc); }
-@media (max-width: 42rem) {
-  .outils-lies ul { grid-template-columns: 1fr; }
 }
 
 /* Mini-formulaire newsletter Buttondown natif (accueil, articles, outils) */
@@ -1701,11 +1657,6 @@ section[aria-labelledby^="api-"] button[data-copier-cible]:hover {
   padding: .45rem .6rem; border: 1px solid var(--nuit); border-radius: var(--rayon-s);
   background: var(--blanc); color: var(--nuit); font: inherit;
 }
-body.mode-embed header.entete,
-body.mode-embed footer.pied,
-body.mode-embed .encart-lettre,
-body.mode-embed .outils-lies,
-body.mode-embed .parcours-facture { display: none; }
 body.mode-embed main { max-width: 58rem; padding-top: 1.2rem; padding-bottom: 1.4rem; }
 .bandeau-embed {
   margin-top: 1.5rem; padding: .7rem 1rem; border-top: 2px solid var(--trajectoire);
@@ -1795,13 +1746,28 @@ body.mode-embed .avec-guide .tete-grille { grid-template-columns: minmax(0, 1fr)
   .baremes-barre, .comp-modes, .actions-calcul, .bandeau-embed, .barre-progression, .atelier-scenarios, .atelier-attente, .orientateur-ia { display: none; }
 }
 
+/* « Lire sans animation » : le bouton des pages animées. Le comportement est dans motion.js. */
+.bouton-calme { min-height: 2.75rem; padding: .4rem 1rem; border: 1.5px solid currentColor; background: transparent; color: inherit; font-size: .9rem; font-weight: 650; }
+.bouton-calme:hover { background: var(--brume); border-color: var(--nuit); color: var(--nuit); }
+@media (scripting: none) { .bouton-calme { display: none; } }
+@media (prefers-reduced-motion: reduce) { .bouton-calme { display: none; } }
+.sans-mouvement *, .sans-mouvement ::before, .sans-mouvement ::after { animation: none !important; transition: none !important; }
+html.sans-mouvement .ea-reveler { opacity: 1; transform: none; }
+
 /* ==========================================================================
    Plan V7 : Atelier Simulateurs 2 colonnes, Orientateur IA & Motion Éditorial
    ========================================================================== */
 .barre-progression {
   position: fixed; inset-block-start: 0; inset-inline: 0; height: 2px; z-index: 40;
   background: var(--trajectoire); transform-origin: left center;
-  transform: scaleX(var(--ea-prog, 0)); pointer-events: none;
+  pointer-events: none; display: none;
+}
+/* Le défilement mène la barre sans script. Sinon, pas de barre. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes ea-progression { from { transform: scaleX(0); } }
+    html:not(.sans-mouvement) .barre-progression { display: block; animation: ea-progression linear both; animation-timeline: scroll(root); }
+  }
 }
 
 /* Révélation chorégraphiée (progressive : 100 % visible sans JS) */
@@ -1870,8 +1836,8 @@ html.ea-motion-pret .ea-reveler.ea-visible {
 /* La saisie suit la lecture : on règle un curseur en voyant la figure bouger. --suivi est négatif si elle dépasse l’écran. */
 .atelier-col-saisie { position: sticky; top: var(--suivi, auto); }
 .atelier-attente {
-  padding: .7rem 1rem; margin-bottom: 1rem; border: 1px solid var(--signal); border-left: 4px solid var(--trajectoire);
-  border-radius: 0 var(--rayon-s) var(--rayon-s) 0; background: var(--blanc); color: var(--nuit);
+  padding: .7rem 1rem; margin-bottom: 1rem; border: 1px solid var(--signal);
+  border-radius: var(--rayon-s); background: var(--blanc); color: var(--nuit);
 }
 .atelier-attente p { margin: 0; font-size: 1rem; font-weight: 600; }
 .atelier-attente[hidden] { display: none; }
@@ -1918,7 +1884,6 @@ html.ea-motion-pret .ea-reveler.ea-visible {
 .atelier-col-resultat .actions-calcul .perso-cabinet { flex-basis: 100%; margin: .2rem 0 0; padding: 0; border: 0; background: none; }
 .atelier-col-resultat .perso-cabinet > summary { display: flex; align-items: center; min-height: 2.75rem; }
 .atelier-col-resultat .resultat .alerte { font-size: .95rem; line-height: 1.5; }
-.sources-pliees > summary { display: flex; align-items: center; min-height: 2.75rem; font-weight: 700; cursor: pointer; }
 
 /* Réponse directe : collée en bas sur écran étroit, annoncée aux lecteurs d’écran partout. */
 .reponse-boite { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -2036,8 +2001,6 @@ ul.courbe-legende { list-style: none; display: flex; flex-wrap: wrap; gap: .2rem
 .fig-colonnes.est-dense .fig-colonne:not(:first-child):not(:last-child) small { visibility: hidden; }
 .fig-colonnes.est-dense small { display: flex; justify-content: flex-start; white-space: nowrap; }
 .fig-colonnes.est-dense .fig-colonne:last-child small { justify-content: flex-end; }
-.figure-colonnes .fig-legende { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
-.figure-colonnes .fig-cle .fig-nom { flex: 0 1 auto; }
 .fig-parcours li { position: relative; display: grid; gap: .1rem; padding: 0 0 1.1rem 1.9rem; border-left: 3px solid var(--signal); margin-left: .5rem; }
 .fig-parcours li:last-child { padding-bottom: 0; border-left-color: transparent; }
 .fig-parcours li::before { content: ""; position: absolute; left: -.7rem; top: .1rem; width: 1.1rem; height: 1.1rem; background: var(--blanc); border: 3px solid var(--signal); border-radius: 50%; }
@@ -2098,19 +2061,6 @@ section.faq-accordeon-pret .faq-reponse {
   animation: ea-resultat-entree var(--dur-rapide) var(--ease-editorial) both;
 }
 section.faq-accordeon-pret .faq-reponse[hidden] { display: none; }
-
-/* Bloc intégration discret (fin du bloc massif en bas de chaque outil) */
-details.integrer-cabinet {
-  border-top: 1px solid var(--brume); border-bottom: 1px solid var(--brume);
-  padding: .35rem 0 .85rem; margin-block: 1.8rem;
-}
-details.integrer-cabinet summary {
-  font-size: .92rem; font-weight: 640; color: var(--nuit);
-}
-details.integrer-cabinet textarea {
-  width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: .82rem;
-  padding: .6rem; margin: .5rem 0; border: 1px solid var(--nuit); background: var(--brume); color: var(--nuit);
-}
 
 /* Orientateur IA par situation sur outils/index.html */
 .trouver-outil:has(+ .orientateur-ia) { display: none; }
@@ -2566,17 +2516,16 @@ main:has(.accueil-v2) { max-width: 78rem; padding-top: 0; padding-bottom: 3rem; 
   margin-bottom: .95rem; padding: .9rem 1.05rem;
   border-radius: var(--rayon-m); background-color: var(--brume); color: var(--nuit);
   border: 1px solid color-mix(in srgb, var(--signal) 50%, transparent);
-  border-left: 4px solid var(--trajectoire);
   transition: border-color .22s ease, background-color .22s ease;
 }
 .mascotte-calcul.est-alerte {
-  background-color: var(--nuit); color: var(--blanc); border-left-color: var(--trajectoire); border-color: var(--nuit);
+  background-color: var(--nuit); color: var(--blanc); border-color: var(--nuit);
 }
 .mascotte-calcul.est-alerte .mascotte-calcul-id,
 .mascotte-calcul.est-alerte .mascotte-calcul-id strong,
 .mascotte-calcul.est-alerte .mascotte-calcul-id span,
 .mascotte-calcul.est-alerte .mascotte-calcul-bulle { color: var(--blanc); }
-.mascotte-calcul.est-approuve { border-left-color: var(--nuit); }
+.mascotte-calcul.est-approuve { border-color: var(--nuit); }
 .mascotte-calcul-img {
   flex: none; width: 3.85rem; height: 3.85rem; border-radius: var(--rayon-pilule); object-fit: cover;
   border: 2px solid var(--blanc); background-color: var(--brume);
@@ -2587,37 +2536,6 @@ main:has(.accueil-v2) { max-width: 78rem; padding-top: 0; padding-bottom: 3rem; 
 .mascotte-calcul-id strong { font-weight: 800; }
 .mascotte-calcul-id span { font-weight: 600; }
 .mascotte-calcul-bulle { margin: 0; font-size: .9rem; line-height: 1.42; color: var(--nuit); }
-
-/* Invitation à s'abonner sur LinkedIn incarnée par la mascotte */
-.cta-linkedin-mascotte {
-  display: flex; align-items: center; gap: .95rem;
-  margin-top: 1.15rem; padding: 1.05rem 1.2rem;
-  border-radius: var(--rayon-m); background-color: var(--nuit); color: var(--blanc);
-  background-image: radial-gradient(ellipse 85% 90% at 92% 15%, color-mix(in srgb, var(--trajectoire) 42%, transparent), transparent 70%);
-}
-.cta-linkedin-mascotte img {
-  flex: none; width: 3.1rem; height: 3.1rem; border-radius: var(--rayon-pilule); object-fit: cover;
-  border: 2px solid var(--trajectoire); background-color: var(--brume);
-}
-.cta-linkedin-texte { flex: 1 1 auto; min-width: 0; }
-.cta-linkedin-texte .kicker { color: var(--blanc); margin: 0 0 .15rem; }
-.cta-linkedin-texte p { margin: 0 0 .55rem; font-size: .86rem; line-height: 1.42; color: var(--blanc); }
-/* Lien secondaire sur fond nuit : blanc souligné signal, jamais trajectoire (contraste 2,8:1 sur nuit). */
-.cta-linkedin-texte a:not(.bouton) { display: inline-flex; align-items: center; min-height: 2.75rem; margin-right: .9rem; color: var(--blanc); text-decoration-color: var(--signal); text-underline-offset: .18em; }
-.cta-linkedin-texte a:not(.bouton):hover { text-decoration-color: var(--blanc); }
-.cta-linkedin-mascotte a.bouton {
-  background-color: var(--blanc); border-color: var(--blanc); color: var(--nuit);
-  font-size: .86rem; padding: .48rem 1rem; border-radius: var(--rayon-pilule); white-space: nowrap;
-}
-.cta-linkedin-mascotte a.bouton:hover { background-color: var(--brume); border-color: var(--brume); color: var(--nuit); }
-.cta-linkedin-article { margin-block: 2.2rem 1.4rem; padding: 1.35rem 1.55rem; gap: 1.2rem; }
-.cta-linkedin-article img { width: 3.75rem; height: 3.75rem; }
-.cta-linkedin-article .cta-linkedin-texte p { margin-bottom: 0; font-size: .94rem; }
-@media (max-width: 44rem) {
-  .cta-linkedin-article { flex-direction: column; align-items: flex-start; }
-}
-body.mode-embed .cta-linkedin-mascotte { display: none; }
-@media print { .cta-linkedin-mascotte { display: none; } }
 
 /* Boutons LinkedIn + TikTok dans la carte studio de l'accueil */
 .video-actions { display: flex; flex-direction: column; gap: .55rem; }
@@ -2659,20 +2577,14 @@ h2.cat-mascotte small {
   font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--trajectoire);
 }
 /* 19/12/2026 : contour de focus blanc sur les zones nuit (le bleu y donne 2,84:1, sous le minimum de 3:1). */
-.hero-v2 :focus-visible, .metier-phare :focus-visible, .media-v2-video :focus-visible, .cta-linkedin-mascotte :focus-visible { outline-color: var(--blanc); }
+.hero-v2 :focus-visible, .metier-phare :focus-visible, .media-v2-video :focus-visible { outline-color: var(--blanc); }
 
 
 .ea-cas,.ea-episode,.ea-actions,.ea-croise [data-comparaison] {display:flex;align-items:flex-start;gap:1rem;flex-wrap:wrap}
-.ea-cas,.ea-croise {padding:1.3rem 0;border-top:1px solid var(--signal);margin-block:1.5rem}
+.ea-cas {padding:1.3rem 0;border-top:1px solid var(--signal);margin-block:1.5rem}
 .ea-cas div,.ea-episode div {flex:1 1 16rem;min-width:0}
 .ea-cas h2,.ea-episode h2:first-child {margin-top:0}
 .ea-episode video {width:min(100%,20rem);height:auto;aspect-ratio:9/16;background:var(--brume);border-radius:var(--rayon-m)}
-.ea-croise button,.ea-croise select {background:var(--blanc);color:var(--nuit);font:inherit;border:2px solid var(--nuit);border-radius:var(--rayon-s);min-height:2.75rem;max-width:100%;padding:.55rem .85rem;cursor:pointer}
-.ea-croise button {border-radius:var(--rayon-pilule);padding-inline:1.1rem;font-weight:700}
-.ea-croise button:disabled {border-color:var(--signal);cursor:default}
-.ea-croise [data-suite] {padding:1rem;background:var(--brume);margin-top:.8rem;border-radius:var(--rayon-m)}
-.ea-croise [data-suite] img {float:left;margin-right:1rem}
-.ea-croise [data-suite] p {margin:0 0 .45rem}
 .ea-croise details {flex:1 1 17rem;min-width:0;margin:0 0 1rem;padding:1rem;border:1px solid var(--signal);border-radius:var(--rayon-s)}
 .ea-croise summary {cursor:pointer;font-weight:700}
 .ea-croise details p {white-space:pre-line;overflow-wrap:anywhere;line-height:1.55}
@@ -2701,15 +2613,6 @@ h2.cat-mascotte small {
 .ea-episode h2 {margin:1.25rem 0 .4rem}
 .ea-episode p {margin:.45rem 0 1.1rem;max-width:54ch}
 .ea-episode video {border-radius:var(--rayon-s);margin-inline:auto}
-.ea-croise {border-top:3px solid var(--nuit)}
-.ea-croise [data-garder]:enabled {background:var(--trajectoire);color:var(--blanc)}
-.ea-croise [data-suite] {border-left:4px solid var(--trajectoire);border-radius:0}
-.ea-croise [data-suite] a {color:var(--nuit)}
-.ea-croise select {display:block;width:auto;margin-top:.4rem}
-.ea-croise [data-suite] img {float:none;vertical-align:middle}
-.ea-croise [data-suite]:not([hidden]) {display:grid;align-items:center;grid-template-columns:auto 1fr}
-.ea-croise [data-suite] img {grid-row:1}
-.ea-croise [data-suite] button,.ea-croise [data-suite] span {grid-column:2;justify-self:start;margin-top:.7rem}
 .ea-croise summary span {display:block;margin-top:.65rem;line-height:1.4;font-weight:550;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .ea-croise details[open] summary span {display:none}
 .ea-croise summary {color:var(--nuit)}
@@ -2721,7 +2624,6 @@ h2.cat-mascotte small {
   .ea-cas {align-items:start}
   .ea-cas p {font-size:.95rem}
   .ea-cas small {font-size:.72rem}
-  .ea-croise [data-suite] img {width:40px;height:auto;margin-right:.5rem}
 }
 
 .ea-scenario {flex:1 1 17rem;min-width:0;margin-block:.6rem}
@@ -2733,13 +2635,12 @@ h2.cat-mascotte small {
 #avis-guides img {flex:none}
 @media (max-width:640px) {
   .ea-croise .ea-actions {gap:.5rem}
-  .ea-croise h2 {margin-top:0}
   .ea-croise .ea-scenario {margin:0}
   .ea-croise [data-comparaison] {gap:.8rem;margin-bottom:.8rem}
 }
 @media print {
-  body:has(.ea-scenario) main > :not(h1,.ea-croise),
-  .ea-croise > :not(h2,[data-comparaison]), .ea-croise button {display:none!important}
+  body:has(.ea-scenario) main > :not(.tete-page,.outils-lies), body:has(.ea-scenario) .outils-lies > :not(.ea-croise),
+  .ea-croise > :not(h3,[data-comparaison]), .ea-croise button {display:none!important}
   .ea-croise [data-comparaison] {display:block}
   .ea-croise details p {max-height:none;overflow:visible}
 }
@@ -2747,14 +2648,14 @@ h2.cat-mascotte small {
 .ea-saut-comparaison {display:none}
 .ea-croise {scroll-margin-top:6rem}
 @media screen and (max-width:760px) {
-  .ea-saut-comparaison:not([hidden]) {display:block;width:100%;margin-block:.75rem;min-height:44px;background:var(--blanc);color:var(--nuit);font:inherit;font-weight:650;border:1px solid var(--trajectoire);border-radius:var(--rayon-s);cursor:pointer}
+  .ea-saut-comparaison:not([hidden]) {display:flex;width:100%;margin-block:.75rem}
 }
 
 @media print {
   body:has(.ea-scenario) main {max-width:none;padding:0}
   body:has(.ea-scenario) h1 {font-size:17pt;margin:0 0 .4cm}
   .ea-croise {padding:.25cm 0;margin:0}
-  .ea-croise h2 {font-size:13pt;margin:.15cm 0}
+  .ea-croise h3 {font-size:13pt;margin:.15cm 0}
   .ea-croise .ea-scenario {break-inside:avoid;display:block;margin:0;padding:0}
   .ea-scenario + .ea-scenario {break-before:page}
   .ea-croise .ea-scenario details {padding:.25cm;margin:.15cm 0}
@@ -3150,8 +3051,8 @@ body:has(.atelier-simulateur) .assistant-lanceur span { position: absolute; widt
   .assistant-panneau { position: fixed; inset: auto 0 0 0; width: auto; height: min(88dvh, 42rem); border-radius: var(--rayon-m) var(--rayon-m) 0 0; border-width: 1px 0 0; }
   .assistant-ouvert .assistant-lanceur { visibility: hidden; }
 }
-/* La réponse collée en bas d'un simulateur a la priorité sur le lanceur. */
-@media screen and (max-width: 62rem) { body:has(.reponse-boite:not(.est-vide, .est-lue)) .assistant-lanceur { display: none; } }
+/* La réponse collée en bas et le champ actif passent avant le lanceur. */
+@media screen and (max-width: 62rem) { body:has(.reponse-boite:not(.est-vide, .est-lue), #formulaire :focus-visible) .assistant-lanceur { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
   .assistant-panneau:not([hidden]) { animation: ea-resultat-entree var(--dur-moyen) var(--ease-editorial) both; }
 }
@@ -3295,7 +3196,6 @@ main .presentation-etapes > li::before { content: counter(etape); position: abso
   main .presentation-guides li:nth-child(4) { grid-column: 2 / span 2; }
 }
 @media print { .presentation-guides a { color: var(--nuit); } }
-@media (scripting: none) { .scene-calcul > :not(noscript) { display: none; } }
 @media screen and (prefers-reduced-motion: no-preference) {
   @keyframes ea-leve { from { opacity: 0; transform: translateY(45%) scale(.9); } }
   @keyframes ea-pousse { from { transform: scaleY(0); } }
@@ -3346,6 +3246,80 @@ main .presentation-etapes > li::before { content: counter(etape); position: abso
   }
 }
 
+/* === Page simulateur en trois temps (23/12/2026) : régler, emporter et continuer, comprendre. ================= */
+.atelier-col-saisie > .avertissement { margin: .8rem 0 0; padding: 0; border: 0; background: none; font-size: .88rem; line-height: 1.5; }
+.outils-lies { display: grid; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); margin-block: 2.6rem; padding-top: 1.5rem; border-top: 2px solid var(--nuit); }
+.outils-lies > * { min-width: 0; }
+.outils-lies h2 { margin: 0; }
+.suite-question { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.1rem; padding: clamp(1rem, 2.4vw, 1.6rem); border-radius: var(--rayon-m); background: var(--brume); color: var(--nuit); font-size: var(--titre-2); font-weight: 750; line-height: 1.18; letter-spacing: -.03em; text-decoration: none; text-wrap: balance; }
+.suite-question i { font-style: normal; white-space: nowrap; }
+.suite-question::after { content: "→"; font-weight: 500; }
+.suite-question img { width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--blanc); }
+.suite-question:hover { background: var(--nuit); color: var(--blanc); }
+.outils-lies ul { display: flex; flex-wrap: wrap; gap: 0 1.8rem; margin: .7rem 0 0; padding: 0; list-style: none; }
+.outils-lies li a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 640; }
+.ea-croise h3 { margin: 0 0 .5rem; }
+.ea-croise p { margin-bottom: .8rem; }
+.ea-croise .ea-actions { margin-bottom: .8rem; }
+.ea-croise p:empty { display: none; }
+.ea-verifier { padding-top: .8rem; border-top: 1px solid var(--brume); }
+.ea-verifier button { margin-top: .5rem; }
+.source-principale { max-width: none; margin: 0 0 .6rem; }
+.comprendre-calcul { border-block: 1px solid color-mix(in srgb, var(--nuit) 30%, transparent); }
+.comprendre-calcul > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .2rem 1rem; padding: 1rem 0; cursor: pointer; list-style: none; }
+.comprendre-calcul > summary::-webkit-details-marker { display: none; }
+.comprendre-calcul > summary::after { content: "+"; grid-area: 1 / 2 / span 2; font-size: 1.9rem; line-height: 1; }
+.comprendre-calcul[open] > summary::after { content: "−"; }
+.comprendre-calcul > summary h2 { margin: 0; font-size: var(--titre-3); }
+.comprendre-calcul > summary span { font-size: .95rem; font-weight: 400; }
+.comprendre-calcul[open] { padding-bottom: 1.5rem; }
+.comprendre-calcul .sources { margin-top: var(--space-m); }
+section[aria-labelledby="titre-faq"] { margin-top: 2.6rem; }
+.bande-fin { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 3rem; padding: clamp(1.2rem, 3vw, 2.2rem); border-radius: var(--rayon-m); background: var(--brume); }
+.bande-fin .encart-lettre { margin: 0; padding: 0; border: 0; background: none; }
+.bande-fin .form-lettre { grid-template-columns: minmax(0, 1fr); }
+.bande-linkedin { display: flex; gap: 1rem; align-items: flex-start; }
+.bande-linkedin img { flex: none; width: 4rem; height: 4rem; border-radius: 50%; background: var(--blanc); }
+.bande-linkedin p { margin: 0 0 .8rem; }
+.bande-linkedin .bouton { padding-inline: 1rem; font-size: .95rem; }
+.bande-fin .integrer-cabinet { grid-column: 1 / -1; margin: 0; padding-top: .4rem; border: 0; border-top: 1px solid color-mix(in srgb, var(--nuit) 25%, transparent); }
+.integrer-cabinet summary { font-weight: 640; display: flex; align-items: center; min-height: 2.75rem; cursor: pointer; }
+.integrer-cabinet summary::before { content: "+"; margin-right: .6rem; font-size: 1.3rem; }
+.integrer-cabinet[open] summary::before { content: "−"; }
+.integrer-cabinet textarea { width: 100%; margin-block: .5rem; padding: .6rem; border: 1px solid var(--nuit); border-radius: var(--rayon-s); background: var(--blanc); color: var(--nuit); font: 1rem/1.4 ui-monospace, Consolas, monospace; }
+@media (min-width: 62.01rem) {
+  .outils-lies:has(.ea-croise:not([hidden])) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .outils-lies > h2 { grid-column: 1 / -1; }
+}
+@media (max-width: 62rem) { .bande-fin { grid-template-columns: minmax(0, 1fr); } }
+/* La saisie d'abord : sur un téléphone, le premier champ se voit sans défiler. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  body:has(.atelier-simulateur) :is(.tete-texte > *, .tete-guide img) { animation: none; }
+}
+@media screen and (max-width: 48rem) {
+  body:has(.atelier-simulateur) .tete-guide { display: none; }
+  body:has(.atelier-simulateur) .tete-page { margin-bottom: 0; padding-block: .1rem .9rem; }
+  body:has(.atelier-simulateur) .tete-page nav.ariane { margin: 0; }
+  main:has(#formulaire) .tete-page h1 { margin-bottom: .4rem; font-size: 1.5rem; }
+  body:has(.atelier-simulateur) .tete-page .chapo { font-size: .95rem; line-height: 1.4; }
+  body:has(.atelier-simulateur) main > .avertissement { margin: .8rem 0 0; padding: .5rem .8rem; font-size: .88rem; line-height: 1.4; }
+  .atelier-simulateur { margin-top: .8rem; padding-top: 0; border-top: 0; }
+  .atelier-col-saisie form#formulaire { padding: .9rem 1rem; }
+  .atelier-scenarios { flex-wrap: nowrap; gap: .4rem; margin-bottom: .7rem; padding-bottom: .7rem; padding-top: 1.3rem; position: relative; overflow-x: auto; scrollbar-width: none; }
+  .atelier-scenarios > * { flex: none; }
+  .atelier-scenarios-titre { position: absolute; top: 0; left: 0; width: auto; font-size: .7rem; line-height: 1.3; }
+  .suite-question { grid-template-columns: auto minmax(0, 1fr); font-size: 1.3rem; }
+  .suite-question::after { content: none; }
+  .suite-question img { width: 3.5rem; height: 3.5rem; }
+}
+@media print {
+  .comprendre-calcul::details-content { content-visibility: visible; block-size: auto; }
+  .comprendre-calcul > summary::after, .suite-choix, .atelier-scenarios, .comprendre-calcul > summary span { display: none; }
+  body:not(:has(.ea-scenario)) .outils-lies { display: none; }
+  .faq-reponse[hidden], button.faq-declencheur { display: block !important; }
+  .faq-signe { display: none; }
+}
+
 /* Lien pour le client (21/12/2026) : panneau du professionnel, puis vue client du même simulateur. */
 .lien-client {
   flex: 1 1 100%; display: grid; gap: .5rem; min-width: 0; padding: 1.1rem 1.2rem;
@@ -3368,8 +3342,8 @@ main .presentation-etapes > li::before { content: counter(etape); position: abso
 .client-invitation { margin: 1rem 0 0; font-size: .88rem; }
 .client-invitation a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 /* La vue client ne garde que ce qui sert au client : ni outils du professionnel, ni appels à s’abonner. */
-body.vue-client :is(.tete-page .chapo, .tete-guide, .cabinet-nom, .mascotte-calcul, .atelier-attente, .atelier-scenarios, .cta-linkedin-mascotte,
-  .ea-croise, .ea-saut-comparaison, .outils-lies, .integrer-cabinet, .encart-lettre, .assistant, .perso-cabinet) { display: none; }
+body.vue-client :is(.tete-page .chapo, .tete-guide, .cabinet-nom, .mascotte-calcul, .atelier-attente, .atelier-scenarios,
+  .outils-lies, .ea-saut-comparaison, .parcours-facture, .bande-fin, .assistant, .perso-cabinet) { display: none; }
 body.vue-client .actions-calcul > .secondaire:not([data-vue-client]) { display: none; }
 body.vue-client .tete-page.avec-guide .tete-grille { grid-template-columns: minmax(0, 1fr); }
 body.vue-client :is(.atelier-col-resultat, .atelier-col-saisie) { position: static; }

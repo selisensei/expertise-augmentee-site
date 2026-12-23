@@ -1,5 +1,6 @@
-/* Accueil : un vrai calcul dans la Une. Les moteurs sont ceux des simulateurs ; le dessin montre où va chaque euro.
-   Pure DOM, 0 cookie, 0 réseau. Le mouvement s'arrête seul après quelques secondes et respecte prefers-reduced-motion. */
+/* Accueil : le grand calcul. Les moteurs sont ceux des simulateurs ; le dessin montre où va chaque euro.
+   Pure DOM, 0 cookie, 0 réseau. Les montants sont justes dès la première image : seuls les rubans se déroulent, une fois
+   (accueil-scenes.css). L'exemple de départ est déjà dans la page, écrit par `affichage` (ea_media/edition.py). */
 (function () {
   "use strict";
   var NN = "\u202f";
@@ -19,7 +20,7 @@
         { cle: "autres", nom: "Avantages", montant: r.avantagesAn / 12 }
       ],
       reponse: "Votre salarié garde " + euro(r.netApresIrMensuel) + " par mois. Vous en dépensez " + euro(r.coutCompletMensuel) + ".",
-      hypotheses: "Cadre, une part fiscale, " + euro(params.avantages) + " d’avantages par mois."
+      hypotheses: "Exemple 2026" + NN + ": cadre, une part fiscale, " + euro(params.avantages) + " d’avantages par mois. Estimation avec des taux de cotisations moyens. Jusqu’à environ 3\u00a0Smic, une réduction de cotisations peut baisser ce coût" + NN + ": elle n’est pas comptée ici."
     };
   }
 
@@ -27,6 +28,7 @@
     var EA = window.EA, params = { benefice: 100000, statut: "sasu", partRemuneration: Number(value), optionFiscale: "pfu", tmi: 30, tauxReduitIS: true, capital: 0 };
     var r = window.EA_REM_DIV.calculer(params).choix;
     var part = EA.nombre(params.partRemuneration, 0) + "\u00a0%";
+    var choix = params.partRemuneration >= 100 ? "Avec tout en salaire" : params.partRemuneration <= 0 ? "Avec tout en dividendes" : "Avec " + part + " en salaire et le reste en dividendes";
     return {
       params: params, page: "outils/remuneration-dividendes.html",
       valeur: part + " en salaire", total: { nom: "Somme disponible dans la société", montant: params.benefice, suffixe: "" },
@@ -36,8 +38,8 @@
         { cle: "cotisations", nom: "Cotisations", montant: r.cotisRem + r.psDiv },
         { cle: "autres", nom: "Impôt de la société", montant: r.is }
       ],
-      reponse: "Avec " + part + " en salaire et le reste en dividendes, il vous reste " + euro(r.netDisponible) + " sur " + euro(params.benefice) + ".",
-      hypotheses: "SASU, tranche à 30" + NN + "%, prélèvement forfaitaire sur les dividendes."
+      reponse: choix + ", il vous reste " + euro(r.netDisponible) + " sur " + euro(params.benefice) + ".",
+      hypotheses: "Exemple 2026" + NN + ": SASU, tranche d’impôt à 30" + NN + "%, prélèvement forfaitaire sur les dividendes. Estimation."
     };
   }
 
@@ -57,7 +59,7 @@
         { cle: "autres", nom: "Dépenses", montant: params.charges }
       ],
       reponse: "Avec " + rang[0][0] + ", il vous reste " + euro(g.netDisponible) + " par an, soit " + euro(ecart) + " de plus qu’avec " + rang[1][0] + ".",
-      hypotheses: "Activité libérale, 15" + NN + "% de dépenses, une part, sans ACRE" + (r.micro.eligible ? "." : ". Micro-entreprise" + NN + ": plafond dépassé.")
+      hypotheses: "Exemple 2026" + NN + ": activité libérale, 15" + NN + "% de dépenses, une part, sans l’aide aux créateurs (ACRE)." + (r.micro.eligible ? "" : " Micro-entreprise" + NN + ": plafond dépassé.") + " Estimation."
     };
   }
 
@@ -83,15 +85,32 @@
     });
   }
   function ruban(r) {
-    var a = r.depart, b = r.depart + r.epaisseur, c = r.arrivee, d = r.arrivee + r.epaisseur;
+    var x = function (n) { return Math.round(n * 100) / 100; };
+    var a = x(r.depart), b = x(r.depart + r.epaisseur), c = x(r.arrivee), d = x(r.arrivee + r.epaisseur);
     return "M0 " + a + "C50 " + a + " 50 " + c + " 100 " + c + "V" + d + "C50 " + d + " 50 " + b + " 0 " + b + "Z";
   }
-  function fil(r) {
-    var a = r.depart + r.epaisseur / 2, c = r.arrivee + r.epaisseur / 2;
-    return "M0 " + a + "C50 " + a + " 50 " + c + " 100 " + c;
+  /* Arrondis à l'euro dont la somme fait le total affiché. La première part, dite dans la phrase, garde son arrondi ;
+     l'euro restant va à la part dont l'arrondi change le moins (moins d'un euro d'écart avec le simulateur). */
+  function arrondir(montants, total) {
+    var a = montants.map(Math.round), manque = Math.round(total) - a.reduce(function (s, n) { return s + n; }, 0), sens = manque < 0 ? -1 : 1;
+    function gain(i) { return i && a[i] + sens >= 0 ? sens * (montants[i] - a[i]) : -Infinity; }
+    for (; manque; manque -= sens) { a[a.reduce(function (g, _, i) { return gain(i) > gain(g) ? i : g; }, 0)] += sens; }
+    return a;
+  }
+  /* Ce que la page montre d'un calcul : les mêmes textes et les mêmes tracés pour l'exemple écrit dans la page et pour le script. */
+  function affichage(r) {
+    var places = disposer(r.parts.map(function (p) { return Math.max(0, p.montant); }));
+    var justes = arrondir(r.parts.map(function (p) { return p.montant; }), r.total.montant);
+    return {
+      valeur: r.valeur, reponse: r.reponse, hypotheses: r.hypotheses,
+      total: { nom: r.total.nom, texte: euro(r.total.montant) + r.total.suffixe },
+      parts: r.parts.map(function (p, i) {
+        return { cle: p.cle, nom: p.nom, texte: euro(justes[i]), trace: ruban(places[i]), centre: Math.round(places[i].centre * 100) / 100 };
+      })
+    };
   }
 
-  var api = { salaire: calculerSalaire, dividendes: calculerDividendes, statut: calculerStatut, disposer: disposer, modes: MODES };
+  var api = { salaire: calculerSalaire, dividendes: calculerDividendes, statut: calculerStatut, disposer: disposer, affichage: affichage, modes: MODES };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof window !== "undefined") { window.EA_ACCUEIL = api; }
   if (typeof document === "undefined") { return; }
@@ -102,97 +121,66 @@
     var $ = function (id) { return document.getElementById(id); };
     var curseur = $("scene-curseur"), dessin = $("scene-flux"), liste = $("scene-parts"), annonce = $("scene-annonce"), suite = $("scene-suite");
     var boutons = Array.prototype.slice.call(scene.querySelectorAll("[data-calcul]"));
-    var calme = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var mode = "salaire", courant, arret, dire, image, SVG = "http://www.w3.org/2000/svg";
+    var guides = Array.prototype.slice.call(scene.querySelectorAll("[data-guide]"));
+    var mode = "salaire", courant, dire, SVG = "http://www.w3.org/2000/svg";
 
-    function vivant() {
-      if (calme.matches) { return; }
-      scene.classList.add("est-vivant");
-      clearTimeout(arret);
-      arret = setTimeout(function () { scene.classList.remove("est-vivant"); }, 4500);
-    }
-    /* Une ligne par part : le ruban, son fil animé et son étiquette, créés une fois par calcul. */
+    /* Une page sans exemple (valeur officielle changée) n'a pas encore de rubans : ils sont créés une fois. */
     function preparer(parts) {
-      dessin.replaceChildren();
-      liste.replaceChildren();
-      parts.forEach(function (p, i) {
-        ["path", "path"].forEach(function (t, k) {
-          var e = document.createElementNS(SVG, t);
-          e.setAttribute("class", (k ? "flux-fil flux-fil-" : "flux-ruban flux-") + p.cle);
-          e.style.setProperty("--rang", i);
-          dessin.appendChild(e);
-        });
-        var li = document.createElement("li"), nom = document.createElement("span"), montant = document.createElement("strong");
-        li.className = "flux-part flux-part-" + p.cle;
-        li.style.setProperty("--rang", i);
-        nom.textContent = p.nom;
-        li.append(nom, montant);
+      parts.forEach(function (p) {
+        var trace = document.createElementNS(SVG, "path"), li = document.createElement("li");
+        trace.setAttribute("class", "as-ruban as-ruban-" + p.cle);
+        dessin.appendChild(trace);
+        li.className = "as-part as-part-" + p.cle;
+        li.append(document.createElement("span"), " ", document.createElement("strong"));
         liste.appendChild(li);
       });
     }
-    function peindre(r, avancee) {
-      var places = disposer(r.parts.map(function (p) { return Math.max(0, p.montant); }));
-      r.parts.forEach(function (p, i) {
-        dessin.children[i * 2].setAttribute("d", ruban(places[i]));
-        dessin.children[i * 2 + 1].setAttribute("d", fil(places[i]));
-        liste.children[i].style.top = places[i].centre + "%";
-        liste.children[i].firstChild.textContent = p.nom;
-        liste.children[i].lastChild.textContent = euro(p.montant * avancee);
-      });
-      $("scene-total-nom").textContent = r.total.nom;
-      $("scene-total").textContent = euro(r.total.montant * avancee) + r.total.suffixe;
-    }
     function rendre() {
       courant = MODES[mode].calcul(curseur.value);
-      if (liste.children.length !== courant.parts.length) { preparer(courant.parts); }
-      cancelAnimationFrame(image);
-      peindre(courant, 1);
-      $("scene-valeur").textContent = courant.valeur;
-      $("scene-reponse").textContent = courant.reponse;
-      $("scene-hypotheses").textContent = courant.hypotheses;
-      curseur.setAttribute("aria-valuetext", courant.valeur);
+      var vu = affichage(courant);
+      if (!liste.children.length) { preparer(vu.parts); }
+      vu.parts.forEach(function (p, i) {
+        dessin.children[i].setAttribute("d", p.trace);
+        liste.children[i].style.top = p.centre + "%";
+        liste.children[i].querySelector("span").textContent = p.nom;
+        liste.children[i].querySelector("strong").textContent = p.texte;
+      });
+      $("scene-total-nom").textContent = vu.total.nom;
+      $("scene-total").textContent = vu.total.texte;
+      $("scene-valeur").textContent = vu.valeur;
+      $("scene-reponse").textContent = vu.reponse;
+      $("scene-hypotheses").textContent = vu.hypotheses;
+      curseur.setAttribute("aria-valuetext", vu.valeur);
       curseur.style.setProperty("--part", ((curseur.value - curseur.min) / (curseur.max - curseur.min) * 100) + "%");
       suite.href = courant.page;
-      /* Lecteur d'écran : la réponse est dite une fois le geste terminé, pas à chaque pas. */
+    }
+    /* Lecteur d'écran : la réponse est dite une fois le geste terminé, pas à chaque pas. */
+    function annoncer() {
       clearTimeout(dire);
       dire = setTimeout(function () { annonce.textContent = courant.reponse; }, 700);
     }
-    /* Entrée d'un calcul : les rubans se déroulent (feuille de style) et les montants montent jusqu'à leur valeur. */
-    function entrer() {
-      preparer(courant.parts);
-      peindre(courant, 1);
-      if (calme.matches) { return; }
-      scene.classList.remove("est-entree");
-      void scene.offsetWidth;
-      scene.classList.add("est-entree");
-      vivant();
-      var r = courant, debut = performance.now();
-      (function pas(t) {
-        var x = Math.min(1, Math.max(0, (t - debut) / 900));
-        peindre(r, 1 - Math.pow(1 - x, 3));
-        if (x < 1) { image = requestAnimationFrame(pas); }
-      })(debut);
-    }
     function choisir(cle) {
-      var m = MODES[cle];
+      var m = MODES[cle], rubans = scene.querySelector(".as-flux");
       mode = cle;
       boutons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-calcul") === cle)); });
+      guides.forEach(function (g) { g.hidden = g.getAttribute("data-guide") !== cle; });
       curseur.min = m.min; curseur.max = m.max; curseur.step = m.pas; curseur.value = m.depart;
       $("scene-libelle").textContent = m.libelle;
       rendre();
-      entrer();
+      annoncer();
+      rubans.classList.remove("as-deroule");
+      void rubans.offsetWidth;
+      rubans.classList.add("as-deroule");
     }
 
     boutons.forEach(function (b) { b.addEventListener("click", function () { choisir(b.getAttribute("data-calcul")); }); });
-    curseur.addEventListener("input", function () { rendre(); vivant(); });
+    curseur.addEventListener("input", function () { rendre(); annoncer(); });
     suite.addEventListener("click", function () {
       try {
         sessionStorage.setItem("ea:apercu", JSON.stringify({ page: courant.page, params: courant.params, at: Date.now() }));
       } catch (_) { /* Stockage bloqué : l'outil s'ouvre avec ses valeurs de départ. */ }
     });
-    choisir("salaire");
-    annonce.textContent = "";
-    clearTimeout(dire);
+    rendre();
   }
 
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", boot); } else { boot(); }

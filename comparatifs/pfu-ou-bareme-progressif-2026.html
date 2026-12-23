@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flat tax (PFU) ou barème progressif en 2026 : que choisir ?</title>
 <meta name="description" content="Flat tax à 31,4 % ou barème progressif : abattement de 40 % sur les dividendes, CSG déductible et cession de titres, avec leurs sources.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://expertise-augmentee.fr/comparatifs/pfu-ou-bareme-progressif-2026.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PFU à 31,4 % ou barème progressif : dividendes et cession de titres">
@@ -23,7 +24,8 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="alternate" type="application/atom+xml" title="L’Expertise Augmentée" href="../flux.xml">
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=69bd4429e3">
+<link rel="stylesheet" href="../style.css?v=a97fd17b28">
+<link rel="stylesheet" href="../vitrines.css?v=0b6eb1f557">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Le prélèvement forfaitaire unique combine l’impôt sur le revenu forfaitaire (12,8 %) et les prélèvements sociaux sur les revenus du capital (18,6 % avec la hausse de CSG 2026), soit 31,4 % au total."}, "name": "Quelle est la composition du PFU à 31,4 % ?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Pour les dividendes, le barème progressif (abattement de 40 % + CSG déductible) est généralement plus avantageux lorsque la tranche marginale d’imposition (TMI) du foyer est de 0 % ou 11 %. Pour une cession de titres acquis avant 2018, les abattements pour durée de détention (50 %, 65 % ou 85 % PME) peuvent rendre le barème gagnant même à TMI 30 %."}, "name": "Quand l’option au barème progressif bat-elle le PFU ?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Non : l’option exercée dans la déclaration annuelle de revenus est globale et s’applique à l’ensemble des revenus mobiliers et plus-values de l’année."}, "name": "L’option pour le barème progressif peut-elle être sélective ?"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://expertise-augmentee.fr/", "name": "Accueil", "position": 1}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/comparatifs/index.html", "name": "Comparatifs 2027", "position": 2}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/comparatifs/pfu-ou-bareme-progressif-2026.html", "name": "PFU à 31,4 % ou barème progressif : dividendes et cession de titres", "position": 3}]}</script>
 </head>
@@ -41,50 +43,77 @@
 </header>
 <script defer src="../navigation.js?v=56638611b6" data-racine="../"></script>
 <script defer src="../palette-recherche.js?v=ffec9d6d63" data-racine="../"></script>
-<script defer src="../motion.js?v=ca6cd2a123"></script>
+<script defer src="../motion.js?v=2ca3809cd3"></script>
 <main id="contenu">
 <div class="tete-page avec-guide"><div class="tete-grille">
     <div class="tete-texte">
     <nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../comparatifs/index.html">Comparatifs 2027</a></li><li aria-current="page">PFU à 31,4&#8239;% ou barème progressif&#8239;?</li></ol></nav>
     <h1>PFU à 31,4&#8239;% ou barème progressif&#8239;?</h1>
-    <p class="chapo">Vos dividendes et vos ventes de titres peuvent être imposés de deux façons : le prélèvement forfaitaire unique (PFU, ou « flat tax ») ou le barème de l’impôt sur le revenu. Voici le moins cher dans quatre situations.</p>
+    <p class="chapo">Vos dividendes et vos ventes de titres peuvent être imposés de deux façons : le prélèvement forfaitaire unique (PFU, ou « flat tax ») ou le barème de l’impôt sur le revenu. Choisissez votre tranche : vous voyez ce qu’il vous reste sur des dividendes.</p>
     </div>
-    <a class="tete-guide" data-univers="hugo" href="../univers/tresorerie-et-dirigeant.html"><img src="../mascottes/hugo.webp" width="112" height="112" alt="Hugo, directeur financier" fetchpriority="high"><span><strong>Trésorerie et dirigeant</strong><span>avec Hugo</span></span></a>
+    <a class="tete-guide" data-univers="hugo" href="../univers/tresorerie-et-dirigeant.html"><img src="../mascottes/hugo.webp" width="112" height="112" alt="Hugo, directeur financier" fetchpriority="high"><span><strong>Trésorerie et dirigeant</strong><span>avec Hugo, directeur financier</span></span></a>
 </div></div>
-  <p class="renvoi"><a class="bouton" href="../outils/cession-titres-plus-value.html">Simuler une cession de titres →</a> <a class="bouton secondaire" href="../outils/impot-revenu.html">Trouver votre tranche d’impôt →</a></p>
-  <h2>Exemple 1 : 79 250 € de dividendes</h2>
+  <section class="vt-duel" data-duel="dividendes" aria-labelledby="titre-duel">
+    <h2 id="titre-duel">Combien vous reste-t-il&#8239;?</h2>
+    <div class="vt-reglage" data-reglage hidden>
+      <div class="vt-tranches"><span id="vt-tranche">Votre tranche d’impôt sur le revenu</span><div class="orientateur-puces" role="group" aria-labelledby="vt-tranche"><button type="button" data-tranche="11" aria-pressed="false">11&#8239;%</button><button type="button" data-tranche="30" aria-pressed="true">30&#8239;%</button><button type="button" data-tranche="41" aria-pressed="false">41&#8239;%</button></div></div>
+      <div class="vt-montant"><label for="duel-montant">Bénéfice de la société avant impôt</label><span><input id="duel-montant" type="number" inputmode="numeric" min="10000" max="200000" step="1" value="100000" aria-describedby="duel-erreur">&#8239;€</span></div>
+      <input class="curseur" type="range" min="10000" max="200000" step="2500" value="100000" aria-label="Bénéfice de la société avant impôt">
+      <p class="vt-erreur" id="duel-erreur" role="alert" hidden>Choisissez un montant entre 10 000 € et 200 000 €. Le résultat affiché reste celui du dernier montant valable.</p>
+    </div>
+    <p class="vt-verdict">À ce niveau, le prélèvement unique vous laisse 2 505 € de plus par an.</p>
+    <div class="vt-cote vt-plus" data-cote="pfu">
+      <p class="vt-cote-tete"><span class="vt-nom">Prélèvement unique</span> <strong class="vt-net">54 366 €</strong> <span class="vt-mention">le plus avantageux ici</span></p>
+      <svg class="vt-barre" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="vt-p0" x="0.00" width="54.37" height="10"/><rect class="vt-p1" x="54.37" width="14.74" height="10"/><rect class="vt-p2" x="69.11" width="10.14" height="10"/><rect class="vt-p3" x="79.25" width="20.75" height="10"/></svg>
+      <p class="vt-parts"><span><i class="vt-p1" aria-hidden="true"></i>Prélèvements sociaux <b>14 741 €</b></span><span><i class="vt-p2" aria-hidden="true"></i>Impôt sur le revenu <b>10 144 €</b></span><span><i class="vt-p3" aria-hidden="true"></i>Impôt de la société <b>20 750 €</b></span></p>
+    </div>
+    <div class="vt-cote" data-cote="bareme">
+      <p class="vt-cote-tete"><span class="vt-nom">Barème</span> <strong class="vt-net">51 861 €</strong> <span class="vt-mention" hidden>le plus avantageux ici</span></p>
+      <svg class="vt-barre" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="vt-p0" x="0.00" width="51.86" height="10"/><rect class="vt-p1" x="51.86" width="14.74" height="10"/><rect class="vt-p2" x="66.60" width="12.65" height="10"/><rect class="vt-p3" x="79.25" width="20.75" height="10"/></svg>
+      <p class="vt-parts"><span><i class="vt-p1" aria-hidden="true"></i>Prélèvements sociaux <b>14 741 €</b></span><span><i class="vt-p2" aria-hidden="true"></i>Impôt sur le revenu <b>12 648 €</b></span><span><i class="vt-p3" aria-hidden="true"></i>Impôt de la société <b>20 750 €</b></span></p>
+    </div>
+    <p class="sr-only vt-annonce" role="status"></p>
+    <p class="vt-hypotheses"><b>Exemple 2026&#8239;:</b> une SASU qui a droit au taux réduit d’impôt et verse tout son bénéfice en dividendes. Le calcul applique une seule tranche.</p>
+    <p class="renvoi"><a class="bouton" href="../outils/remuneration-dividendes.html" data-scenario="benefice=100000&amp;statut=sasu&amp;partRemuneration=0&amp;tmi=30&amp;capital=10000&amp;tauxReduitIS=1&amp;optionFiscale=pfu">Adapter à votre dossier →</a></p>
+  </section>
+  <p class="renvoi"><a href="../outils/impot-revenu.html">Trouver votre tranche d’impôt →</a> · <a href="../outils/cession-titres-plus-value.html">Calculer l’impôt sur une vente de titres →</a></p>
+  <h2>Alors, que choisir&#8239;?</h2>
+  <div class="grille">
+    <article class="carte"><h3>Gardez le prélèvement forfaitaire si…</h3><ul><li>votre tranche d’impôt est de 30 % ou plus et vos titres ont été achetés depuis 2018 ;</li><li>vous voulez un taux connu d’avance. C’est le choix par défaut : vous n’avez rien à demander.</li></ul></article>
+    <article class="carte"><h3>Choisissez le barème si…</h3><ul><li>votre tranche d’impôt est de 0 % ou 11 %, même en comptant vos dividendes ;</li><li>vous vendez des titres achetés avant 2018, avec un abattement pour durée de détention.</li></ul></article>
+  </div>
+  <h2>Ce que le calcul ne dit pas</h2>
+  <ul class="vt-non-dit"><li>L’option vaut pour tout : si vous prenez le barème, il s’applique à tous vos dividendes, intérêts et ventes de titres de l’année.</li><li>Votre tranche peut changer : au barème, les dividendes s’ajoutent à vos autres revenus et peuvent vous faire passer dans la tranche du dessus.</li><li>Les ventes de titres suivent d’autres règles : des titres achetés avant 2018 peuvent donner droit à une réduction au barème.</li><li>La démarche : le prélèvement unique s’applique sans rien demander, le barème se choisit dans la déclaration de revenus.</li></ul>
+  <details class="vt-exemples"><summary>Exemples détaillés</summary>
+  <h3>Exemple 1 : des dividendes</h3>
   <div class="table-defilante" tabindex="0" role="region" aria-label="Exemple d’impôt sur des dividendes">
-  <table class="baremes-table"><caption class="sr-only">Exemple 1 : 79 250 € de dividendes</caption><thead><tr><th scope="col">Votre tranche d’impôt</th><th scope="col">Prélèvement forfaitaire</th><th scope="col">Barème progressif</th><th scope="col">Le moins cher</th></tr></thead><tbody>
-    <tr><th scope="row">11 %</th><td>24 885 €</td><td>19 378 €</td><td>Barème : 5 507 € d’écart</td></tr>
-    <tr><th scope="row">30 %</th><td>24 885 €</td><td>27 389 €</td><td>Prélèvement forfaitaire : 2 504 € d’écart</td></tr>
+  <table class="baremes-table"><caption class="sr-only">Exemple 1 : des dividendes</caption><thead><tr><th scope="col">Votre situation</th><th scope="col">Prélèvement forfaitaire</th><th scope="col">Barème progressif</th><th scope="col">Le moins cher</th></tr></thead><tbody>
+    <tr><th scope="row">Tranche à 11 %, 25 500 € de dividendes</th><td>8 007 €</td><td>6 235 €</td><td>Barème : 1 772 € d’écart</td></tr>
+    <tr><th scope="row">Tranche à 30 %, 79 250 € de dividendes</th><td>24 885 €</td><td>27 389 €</td><td>Prélèvement forfaitaire : 2 504 € d’écart</td></tr>
   </tbody></table></div>
-  <p class="renvoi"><a href="../outils/remuneration-dividendes.html" data-scenario="benefice=100000&amp;statut=sasu&amp;partRemuneration=0&amp;tmi=11&amp;capital=10000&amp;tauxReduitIS=1&amp;optionFiscale=bareme">Refaire ce calcul avec vos dividendes →</a></p>
-  <h2>Exemple 2 : 100 000 € de gain sur une vente de titres</h2>
+  <p class="renvoi"><a href="../outils/remuneration-dividendes.html" data-scenario="benefice=30000&amp;statut=sasu&amp;partRemuneration=0&amp;tmi=11&amp;capital=10000&amp;tauxReduitIS=1&amp;optionFiscale=bareme">Refaire ce calcul avec vos dividendes →</a></p>
+  <h3>Exemple 2 : 100 000 € de gain sur une vente de titres</h3>
   <p>Une personne seule, avec 40 000 € d’autres revenus, vend 150 000 € des titres achetés 50 000 €.</p>
   <div class="table-defilante" tabindex="0" role="region" aria-label="Exemple d’impôt sur une vente de titres">
   <table class="baremes-table"><caption class="sr-only">Exemple 2 : 100 000 € de gain sur une vente de titres</caption><thead><tr><th scope="col">Date d’achat des titres</th><th scope="col">Prélèvement forfaitaire</th><th scope="col">Barème progressif</th><th scope="col">Le moins cher</th></tr></thead><tbody>
-    <tr><th scope="row">Avant 2018, détenus 10 ans</th><td>31 400 €</td><td>27 060 €</td><td>Barème : 4 340 € d’écart</td></tr>
-    <tr><th scope="row">Après 2018, détenus 5 ans</th><td>31 400 €</td><td>51 909 €</td><td>Prélèvement forfaitaire : 20 509 € d’écart</td></tr>
+    <tr><th scope="row">Avant 2018, détenus 10 ans</th><td>31 400 €</td><td>27 060 €</td><td>Barème : 4 340 € d’écart</td></tr>
+    <tr><th scope="row">Après 2018, détenus 5 ans</th><td>31 400 €</td><td>51 909 €</td><td>Prélèvement forfaitaire : 20 509 € d’écart</td></tr>
   </tbody></table></div>
   <p class="renvoi"><a href="../outils/cession-titres-plus-value.html" data-scenario="prix_cession=150000&amp;prix_acquisition=50000&amp;avant_2018=avant_2018&amp;autres_revenus=40000&amp;frais=0&amp;duree_detention=10&amp;pme_moins_10_ans=0&amp;depart_retraite=0&amp;situation=seul&amp;parts=1">Refaire ce calcul avec vos titres →</a></p>
-  <p class="aide">Montants avec les prélèvements sociaux, calculés par les simulateurs du site d’après les règles de 2026.</p>
+  <p class="aide">Montants avec les prélèvements sociaux, calculés par les simulateurs du site d’après les règles de 2026. Chaque montant est arrondi à l’euro : un écart de 1 € avec le haut de la page est possible.</p>
+  </details>
   <h2>Les deux impositions, point par point</h2>
   <div class="table-defilante" tabindex="0" role="region" aria-label="Tableau comparatif PFU et barème progressif">
-  <table class="baremes-table"><caption class="sr-only">Les deux impositions, point par point</caption><thead><tr><th scope="col">Critère</th><th scope="col">PFU (Flat tax)</th><th scope="col">Option globale au barème IR</th></tr></thead><tbody>
-    <tr><td><strong>Taux d’impôt sur le revenu</strong></td><td>12,8 % forfaitaire</td><td>Barème progressif (0 %, 11 %, 30 %, 41 %, 45 %)</td></tr>
-    <tr><td><strong>Prélèvements sociaux</strong></td><td>18,6 % (total PFU : 31,4 %)</td><td>18,6 % (dont part de CSG déductible à 6,8 %)</td></tr>
-    <tr><td><strong>Abattement sur dividendes</strong></td><td>Aucun</td><td>Abattement forfaitaire de 40 % sur l’assiette IR</td></tr>
-    <tr><td><strong>Abattement cession titres pré-2018</strong></td><td>Aucun (sauf abattement retraite 500 000 €)</td><td>50 % (2–8 ans), 65 % (≥ 8 ans), ou jusqu’à 85 % PME</td></tr>
-    <tr><td><strong>Abattement départ retraite (150-0 D ter)</strong></td><td>500 000 € sur l’IR (sous conditions)</td><td>500 000 € sur l’IR (non cumulable avec durée de détention)</td></tr>
+  <table class="baremes-table"><caption class="sr-only">Les deux impositions, point par point</caption><thead><tr><th scope="col">Critère</th><th scope="col">Prélèvement unique (PFU)</th><th scope="col">Barème de l’impôt sur le revenu</th></tr></thead><tbody>
+    <tr><td><strong>Taux d’impôt sur le revenu</strong></td><td>12,8 %, quel que soit votre revenu</td><td>Votre tranche : 0 %, 11 %, 30 %, 41 % ou 45 %</td></tr>
+    <tr><td><strong>Prélèvements sociaux</strong></td><td>18,6 % (31,4 % en tout)</td><td>18,6 %, dont 6,8 % à déduire de votre revenu imposable</td></tr>
+    <tr><td><strong>Réduction sur les dividendes</strong></td><td>Aucune</td><td>40 % des dividendes échappent à l’impôt sur le revenu</td></tr>
+    <tr><td><strong>Vente de titres achetés avant 2018</strong></td><td>Aucune réduction (sauf départ à la retraite)</td><td>50 % du gain entre 2 et 8 ans, 65 % ensuite, jusqu’à 85 % pour une jeune petite entreprise</td></tr>
+    <tr><td><strong>Dirigeant qui part à la retraite</strong></td><td>500 000 € de gain sans impôt sur le revenu, sous conditions</td><td>La même somme, sans la cumuler avec la réduction pour durée</td></tr>
   </tbody></table></div>
-  <h2>Alors, que choisir&#8239;?</h2>
-  <div class="grille">
-    <article class="carte"><h3>Gardez le prélèvement forfaitaire si…</h3><ul><li>votre tranche d’impôt est de 30 % ou plus et vos titres ont été achetés depuis 2018 ;</li><li>vous voulez un taux connu d’avance. C’est le choix par défaut : vous n’avez rien à demander.</li></ul></article>
-    <article class="carte"><h3>Choisissez le barème si…</h3><ul><li>votre tranche d’impôt est de 0 % ou 11 % et vous recevez surtout des dividendes ;</li><li>vous vendez des titres achetés avant 2018, avec un abattement pour durée de détention.</li></ul></article>
-  </div>
   <aside class="decider" aria-labelledby="titre-erreur">
     <h2 id="titre-erreur">Erreur fréquente à éviter</h2>
-    <p>Choisir le barème en ne regardant qu’un seul revenu. L’option vaut pour tous vos dividendes, intérêts et ventes de titres de l’année : faites le total des deux calculs avant de cocher la case de la déclaration.</p>
+    <p>Choisir le barème en ne regardant qu’un seul revenu. L’option vaut pour tous vos dividendes, intérêts et ventes de titres de l’année : faites le total des deux calculs avant de cocher la case de la déclaration.</p>
   </aside>
   <section aria-labelledby="titre-faq">
     <h2 id="titre-faq">Questions fréquentes</h2>
@@ -95,9 +124,17 @@
     <h3>L’option pour le barème progressif peut-elle être sélective ?</h3>
     <p>Non : l’option exercée dans la déclaration annuelle de revenus est globale et s’applique à l’ensemble des revenus mobiliers et plus-values de l’année.</p>
   </section>
-  <p class="renvoi"><a href="../dossiers/dirigeant-remuneration.html">Lire la synthèse : comment se rémunérer quand on dirige →</a></p>
+  <p class="renvoi"><a href="../dossiers/dirigeant-remuneration.html">Lire la synthèse : comment se rémunérer quand on dirige →</a></p>
+  <section class="sources" aria-labelledby="titre-sources">
+    <h2 id="titre-sources">Sources officielles</h2>
+    <ul><li><a href="https://www.impots.gouv.fr/particulier/questions/jai-des-valeurs-mobilieres-comment-sont-elles-imposees">DGFiP, imposition des valeurs mobilières</a></li><li><a href="https://www.impots.gouv.fr/particulier/les-revenus-mobiliers">DGFiP, revenus mobiliers</a></li><li><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F23575">Entreprendre.Service-Public, Impôt sur les sociétés (IS) : taux, déclaration, paiement</a></li><li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1419">Service-Public, Barème de l’impôt sur le revenu 2026 (revenus 2025)</a></li></ul>
+  </section>
   <p class="avertissement">L’IA rédige, les sources officielles font foi. <a href="../methode.html">Méthode</a></p>
   <script defer src="../appels.js?v=200a87d6d3"></script>
+  <script defer src="../donnees.js?v=199e58c64a"></script>
+  <script defer src="../commun.js?v=c8d61c7b35"></script>
+  <script defer src="../outils/remuneration-dividendes.js?v=23159b994a"></script>
+  <script defer src="../duel.js?v=d912bff8a3"></script>
 
   <div class="bloc"><p><a class="suivre" href="https://www.linkedin.com/company/136095639/">Suivre L’Expertise Augmentée sur LinkedIn</a></p><p>Chaque publication renvoie au document officiel qui la fonde.</p></div>
 </main>
@@ -121,6 +158,6 @@
 </div>
 </footer>
 </div>
-<script defer src="../assistant.js?v=4b17c4c669" data-racine="../" data-page="comparatifs/pfu-ou-bareme-progressif-2026.html" data-guide="hugo"></script>
+<script defer src="../assistant.js?v=9ba5bfb29c" data-racine="../" data-page="comparatifs/pfu-ou-bareme-progressif-2026.html" data-guide="hugo"></script>
 </body>
 </html>

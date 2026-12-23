@@ -7,8 +7,10 @@
 <meta name="description" content="Comment calculer un plan d’amortissement : linéaire au prorata temporis ou dégressif fiscal avec ses coefficients 1,25, 1,75 et 2,25, et le passage au linéaire.">
 <link rel="canonical" href="https://expertise-augmentee.fr/outils/amortissement.html">
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=69bd4429e3">
+<link rel="stylesheet" href="../style.css?v=a97fd17b28">
+<link rel="stylesheet" href="../image-reponse.css?v=e8c34b832d">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quels sont les coefficients de l’amortissement dégressif ?", "acceptedAnswer": {"@type": "Answer", "text": "1,25 pour une durée de 3 ou 4 ans, 1,75 pour 5 ou 6 ans, 2,25 au-delà de 6 ans. Le taux dégressif est le taux linéaire multiplié par ce coefficient."}}, {"@type": "Question", "name": "Comment se calcule le prorata de la première année ?", "acceptedAnswer": {"@type": "Answer", "text": "En linéaire, en jours à partir de la mise en service (mois de 30 jours, année de 360 jours). En dégressif, en mois à partir du premier jour du mois d’acquisition."}}, {"@type": "Question", "name": "Quand passer du dégressif au linéaire ?", "acceptedAnswer": {"@type": "Answer", "text": "Dès que l’annuité linéaire calculée sur la durée restante est au moins égale à l’annuité dégressive."}}, {"@type": "Question", "name": "Un exemple de plan dégressif ?", "acceptedAnswer": {"@type": "Answer", "text": "Une machine de 10 000 € HT acquise le 1er avril 2026, amortie sur 5 ans : taux de 20 % × 1,75 = 35 %. Première dotation 10 000 × 35 % × 9/12 = 2 625 €, puis 2 581,25 € et 1 677,81 € ; le plan passe au linéaire en 2029, jusqu’en 2030."}}]}</script>
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Plan d’amortissement linéaire ou dégressif">
 <meta property="og:description" content="Comment calculer un plan d’amortissement : linéaire au prorata temporis ou dégressif fiscal avec ses coefficients 1,25, 1,75 et 2,25, et le passage au liné…">
@@ -42,7 +44,7 @@
 </header>
 <script defer src="../navigation.js?v=56638611b6" data-racine="../"></script>
 <script defer src="../palette-recherche.js?v=ffec9d6d63" data-racine="../"></script>
-<script defer src="../motion.js?v=ca6cd2a123"></script>
+<script defer src="../motion.js?v=2ca3809cd3"></script>
 <main id="contenu">
 <div class="tete-page avec-guide"><div class="tete-grille">
     <div class="tete-texte">
@@ -51,10 +53,8 @@
     <noscript><p class="alerte">Cette page calcule dans votre navigateur et a besoin de JavaScript. La règle et les sources restent lisibles ici.</p></noscript>
 <p class="chapo">Vous indiquez la valeur du bien, sa durée d’utilisation et sa date de mise en service. Vous obtenez le plan d’amortissement, année par année, en linéaire ou en dégressif.</p>
     </div>
-    <a class="tete-guide" data-univers="antoine" href="../univers/impots-et-tva.html"><img src="../mascottes/antoine.webp" width="112" height="112" alt="Antoine, comptabilité et fiscalité" fetchpriority="high"><span><strong>Impôts et TVA</strong><span>avec Antoine</span></span></a>
+    <a class="tete-guide" data-univers="antoine" href="../univers/impots-et-tva.html"><img src="../mascottes/antoine.webp" width="112" height="112" alt="Antoine, comptabilité et fiscalité" fetchpriority="high"><span><strong>Impôts et TVA</strong><span>avec Antoine, comptabilité et fiscalité</span></span></a>
 </div></div>
-  <p class="avertissement">Outil indicatif, la source officielle fait foi.</p>
-
   <div class="atelier-simulateur" data-outil="amortissement">
   <div class="atelier-col-saisie">
 <form id="formulaire" novalidate>
@@ -82,25 +82,32 @@
     </fieldset>
     <button type="submit">Voir le plan d’amortissement</button>
   </form>
+<p class="avertissement">Outil indicatif, la source officielle fait foi.</p>
   </div>
   <div class="atelier-col-resultat">
-  <div class="mascotte-calcul" id="mascotte-calcul" data-mascotte="antoine" data-nom="Antoine" data-role="Comptabilité et fiscalité"><img class="mascotte-calcul-img" src="../mascottes/expr/antoine-explique.webp" width="64" height="64" alt="Antoine, comptabilité et fiscalité"><div class="mascotte-calcul-corps"><p class="mascotte-calcul-id"><strong>Antoine</strong> · <span>Comptabilité et fiscalité</span></p><p class="mascotte-calcul-bulle" id="mascotte-calcul-bulle" aria-live="polite">Posé et méthodique : aucun chiffre sans sa source ni son exemple concret.</p></div></div>
+<div class="mascotte-calcul" id="mascotte-calcul" data-mascotte="antoine" data-nom="Antoine" data-role="Comptabilité et fiscalité"><img class="mascotte-calcul-img" src="../mascottes/expr/antoine-explique.webp" width="64" height="64" alt="Antoine, comptabilité et fiscalité"><div class="mascotte-calcul-corps"><p class="mascotte-calcul-id"><strong>Antoine</strong> · <span>Comptabilité et fiscalité</span></p><p class="mascotte-calcul-bulle" id="mascotte-calcul-bulle" aria-live="polite">Posé et méthodique : aucun chiffre sans sa source ni son exemple concret.</p></div></div>
 <div class="atelier-attente"><p>Les chiffres affichés sont un exemple&nbsp;: remplacez-les par les vôtres.</p></div>
 <section id="resultat" class="resultat" hidden aria-live="polite" tabindex="-1">
     <h2>Résultat</h2>
     <div id="resultat-contenu"></div>
     <div id="verification"></div>
   </section>
-  <aside class="cta-linkedin-mascotte" aria-label="Suivre sur LinkedIn"><img src="../mascottes/expr/antoine-sourire.webp" width="48" height="48" loading="lazy" alt="Antoine, comptabilité et fiscalité"><div class="cta-linkedin-texte"><p><strong>Utile pour vos dossiers&#8239;?</strong> Suivez Antoine et l’équipe sur LinkedIn pour recevoir un outil ou un repère fiscal chaque jour ouvré.</p><a href="../univers/impots-et-tva.html">Voir les outils d’Antoine</a><a class="bouton" href="https://www.linkedin.com/company/136095639/" rel="noreferrer">S’abonner sur LinkedIn ↗</a></div></aside>
   </div>
-</div><section class="ea-croise" data-version="3aaaeb409cf3a303" hidden aria-labelledby="titre-croise"><h2 id="titre-croise">Après le calcul avec Antoine</h2><p data-lecture></p><div class="ea-actions"><button type="button" data-garder>Garder cette simulation</button><button type="button" data-effacer hidden>Effacer les simulations</button></div><p class="note">Jusqu’à trois simulations avec leurs paramètres dans cet onglet. Aucun montant envoyé au serveur.</p><p role="status" data-info></p><div data-comparaison></div><label>Étape suivante <select data-choix><option value="verifier">Vérifier un point</option><option value="comparer">Explorer une variante</option></select></label><div data-suite="verifier"><img src="../mascottes/auguste.webp" width="56" height="56" alt="Portrait d’Auguste"><p><strong>Auguste</strong> · La date de mise en service diffère-t-elle de la date d’achat ?</p><button type="button" data-revoir="debut">Revoir la saisie</button><span>Outil complémentaire · <a href="../outils/impot-societes.html">Impôt sur les sociétés</a></span></div><div data-suite="comparer" hidden><img src="../mascottes/hugo.webp" width="56" height="56" alt="Portrait d’Hugo"><p><strong>Hugo</strong> · Pour comparer les options, examinez aussi ce second calcul.</p><span>Outil complémentaire · <a href="../outils/seuil-rentabilite-bfr.html">À partir de quand êtes-vous rentable ?</a></span></div><p><a href="../cas-pratiques/index.html">Voir cinq situations en vidéo</a></p></section>
-
+</div>
+  <section class="outils-lies" aria-labelledby="titre-outils-lies">
+  <h2 id="titre-outils-lies">Et ensuite&#8239;?</h2>
+  <div class="suite-choix"><a class="suite-question" href="../outils/impot-societes.html"><img src="../mascottes/antoine.webp" width="72" height="72" loading="lazy" alt="Avec Antoine"><span>Impôt sur les sociétés&#8239;: combien votre société <i>va-t-elle</i> payer&#8239;?</span></a><ul class="suite-liens"><li><a href="../outils/seuil-rentabilite-bfr.html">À partir de quand êtes-vous rentable ?</a></li><li><a href="../fiches/controle-fiscal-fec.html">Fiche pratique : Contrôle fiscal : préparer le fichier comptable</a></li></ul></div>
+  <div class="ea-croise" data-version="3aaaeb409cf3a303" hidden role="group" aria-labelledby="titre-croise"><h3 id="titre-croise">Comparer deux situations</h3><p data-lecture></p><div class="ea-actions"><button type="button" class="secondaire" data-garder>Garder cette simulation</button><button type="button" class="secondaire" data-effacer hidden>Effacer les simulations</button></div><p role="status" data-info></p><div data-comparaison></div><p class="ea-verifier"><strong>Avant de comparer.</strong> La date de mise en service diffère-t-elle de la date d’achat ? <button type="button" class="secondaire" data-revoir="debut">Revoir la saisie</button></p><p class="note">Jusqu’à trois simulations, gardées dans cet onglet seulement. Aucun montant n’est envoyé.</p></div>
+  </section>
+  <p class="source-principale"><strong>Source principale&#8239;:</strong> <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037987291">Légifrance, Code général des impôts, article 39 A (version en vigueur depuis le 31 décembre 2018)</a>, vérifiée le <time datetime="2026-12-08">8&nbsp;décembre 2026</time>. Elle fixe les coefficients du mode dégressif. Le mode linéaire se calcule avec vos seuls chiffres.</p>
+  <details class="comprendre-calcul" id="comprendre">
+  <summary><h2>Comprendre ce calcul</h2><span>La règle, la méthode, puis chaque valeur avec sa source et sa date</span></summary>
   <section class="regle-breve" aria-labelledby="titre-regle">
-    <h2 id="titre-regle">Calculer un amortissement linéaire ou dégressif&#8239;: la règle en bref</h2>
+    <h3 id="titre-regle">Calculer un amortissement linéaire ou dégressif&#8239;: la règle en bref</h3>
     <p>En linéaire, la dotation est la même chaque année, au prorata du temps pour la première. En dégressif fiscal, elle est plus forte au début, et l’outil passe au linéaire quand la règle le demande.</p>
   </section>
 
-  <h2>Les coefficients du dégressif</h2>
+  <h3>Les coefficients du dégressif</h3>
   <div class="table-defilante" tabindex="0" role="region" aria-label="Tableau à défilement horizontal"><table>
     <caption>Taux dégressif = taux linéaire × coefficient</caption>
     <thead><tr><th scope="col">Durée d’utilisation</th><th scope="col" class="nombre">Coefficient</th></tr></thead>
@@ -111,17 +118,21 @@
     </tbody>
   </table></div>
 
-  <h2>Exemple</h2>
+  <h3>Exemple</h3>
   <p>Une machine de 10&#8239;000&nbsp;€ HT acquise le 1er&nbsp;avril 2026, amortie sur 5 ans en dégressif&#8239;: taux de 20&nbsp;% × 1,75 = 35&nbsp;%. Première dotation 10&#8239;000 × 35&nbsp;% × 9/12 = 2&#8239;625&nbsp;€, puis 2&#8239;581,25&nbsp;€ et 1&#8239;677,81&nbsp;€. En 2029, l’annuité linéaire sur les deux années restantes (1&#8239;557,97&nbsp;€) dépasse l’annuité dégressive&#8239;: le plan passe au linéaire jusqu’en 2030.</p>
 
-  <h2>Méthode et limites</h2>
+  <h3>Méthode et limites</h3>
   <ul>
     <li>Exercices de 12 mois clos le 31&nbsp;décembre.</li>
     <li>Linéaire&#8239;: prorata en jours à partir de la mise en service (mois de 30 jours, année de 360 jours)&#8239;; la dernière dotation solde le plan.</li>
     <li>Dégressif&#8239;: prorata en mois à partir du premier jour du mois d’acquisition&#8239;; passage au linéaire dès que l’annuité linéaire sur la durée restante est au moins égale à l’annuité dégressive.</li>
     <li>Non traités&#8239;: valeur résiduelle, amortissement par composants, amortissements dérogatoires, exercices décalés. La durée d’utilisation et l’éligibilité au dégressif relèvent de votre analyse.</li>
   </ul>
-
+  <section class="sources" aria-labelledby="titre-sources">
+    <h3 id="titre-sources">Sources, vérifiées le 8&nbsp;décembre 2026</h3>
+    <ul id="liste-sources" data-cles="amort_coef_3_4 amort_coef_5_6 amort_coef_plus_6"><li><strong>Amortissement dégressif : coefficient pour une durée de 3 ou 4 ans</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037987291">Légifrance, Code général des impôts, article 39 A (version en vigueur depuis le 31 décembre 2018)</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Amortissement dégressif : coefficient pour une durée de 5 ou 6 ans</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037987291">Légifrance, Code général des impôts, article 39 A (version en vigueur depuis le 31 décembre 2018)</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Amortissement dégressif : coefficient pour une durée de plus de 6 ans</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037987291">Légifrance, Code général des impôts, article 39 A (version en vigueur depuis le 31 décembre 2018)</a>, vérifié le 8&nbsp;décembre 2026.</li></ul>
+  </section>
+  </details>
   <section aria-labelledby="titre-faq">
     <h2 id="titre-faq">Questions fréquentes</h2>
     <h3>Quels sont les coefficients de l’amortissement dégressif&#8239;?</h3>
@@ -133,23 +144,12 @@
     <h3>Un exemple de plan dégressif&#8239;?</h3>
     <p>Une machine de 10&#8239;000&nbsp;€ HT acquise le 1er avril 2026, amortie sur 5&nbsp;ans&#8239;: taux de 20&nbsp;% × 1,75 = 35&nbsp;%. Première dotation 10&#8239;000 × 35&nbsp;% × 9/12 = 2&#8239;625&nbsp;€, puis 2&#8239;581,25&nbsp;€ et 1&#8239;677,81&nbsp;€&#8239;; le plan passe au linéaire en 2029, jusqu’en 2030.</p>
   </section>
-
-  <section class="sources" aria-labelledby="titre-sources">
-    <h2 id="titre-sources">Sources, vérifiées le 8&nbsp;décembre 2026</h2>
-    <details class="sources-pliees"><summary>Voir chaque valeur, sa source et sa date</summary><ul id="liste-sources" data-cles="amort_coef_3_4 amort_coef_5_6 amort_coef_plus_6"></ul></details>
-  </section>
-  <section class="outils-lies" aria-labelledby="titre-outils-lies">
-    <h2 id="titre-outils-lies">Poursuivre le dossier</h2>
-    <ul>
-    <li><a href="impot-societes.html">Impôt sur les sociétés →</a></li>
-    <li><a href="seuil-rentabilite-bfr.html">À partir de quand êtes-vous rentable ? →</a></li>
-    <li><a href="taille-entreprise.html">Taille de la société et commissaire aux comptes →</a></li>
-    <li><a href="../fiches/controle-fiscal-fec.html">Fiche pratique : Contrôle fiscal : préparer le fichier comptable →</a></li>
-    </ul>
-  </section>
+  <section class="bande-fin" aria-label="Garder ce simulateur et suivre les changements">
+  <div class="encart-lettre"><form class="form-lettre" action="https://buttondown.com/api/emails/embed-subscribe/expertise-augmentee" method="post" target="_blank" rel="noopener"><div class="form-lettre-entete"><h2>Suivez les évolutions de barèmes chaque dimanche</h2><p>Mises à jour de taux, échéances 2027 et décisions sourcées dans votre boîte mail.</p></div><div class="form-lettre-corps"><label for="email-lettre-outil">Votre adresse professionnelle</label><div class="form-lettre-ligne"><input id="email-lettre-outil" type="email" name="email" required placeholder="prenom.nom@cabinet.fr" autocomplete="email"><button type="submit" class="bouton">Recevoir la lettre</button></div><p class="note">Chaque dimanche matin · gratuit, sans cookie, désinscription en un clic.</p><p class="form-lettre-lien"><a href="../lettre/index.html">Lire les éditions parues</a></p></div></form></div>
+  <div class="bande-linkedin"><img src="../mascottes/expr/antoine-sourire.webp" width="64" height="64" loading="lazy" alt="Antoine, comptabilité et fiscalité"><div><p>Suivez Antoine et l’équipe sur LinkedIn pour recevoir un outil ou un repère fiscal chaque jour ouvré.</p><a class="bouton secondaire" href="https://www.linkedin.com/company/136095639/" rel="noreferrer">S’abonner sur LinkedIn</a></div></div>
   <details class="integrer-cabinet" id="integrer-cabinet"><summary>Intégrer ce calculateur sur le site de votre cabinet (gratuit, sans cookie)</summary><p class="note">Valeurs officielles mises à jour automatiquement · <a href="../integrer/index.html">Mettre votre nom et vos couleurs, et voir l’aperçu →</a></p><textarea id="code-embed-outil" rows="3" readonly aria-label="Code iframe à copier">&lt;iframe src=&quot;https://expertise-augmentee.fr/outils/amortissement.html?embed=1&quot; title=&quot;amortissement — L’Expertise Augmentée&quot; width=&quot;100%&quot; height=&quot;680&quot; style=&quot;border:1px solid #E3E9F2;border-radius:4px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
-&lt;p&gt;&lt;small&gt;Valeurs officielles vérifiées par &lt;a href=&quot;https://expertise-augmentee.fr/outils/amortissement.html&quot;&gt;L’Expertise Augmentée&lt;/a&gt;.&lt;/small&gt;&lt;/p&gt;</textarea><button type="button" data-copier-cible="code-embed-outil">Copier le code HTML</button></details>
-  <section class="encart-lettre" aria-label="Inscription à la lettre"><form class="form-lettre" action="https://buttondown.com/api/emails/embed-subscribe/expertise-augmentee" method="post" target="_blank" rel="noopener"><div class="form-lettre-entete"><h2>Suivez les évolutions de barèmes chaque dimanche</h2><p>Mises à jour de taux, échéances 2027 et décisions sourcées dans votre boîte mail.</p></div><div class="form-lettre-corps"><label for="email-lettre-outil">Votre adresse professionnelle</label><div class="form-lettre-ligne"><input id="email-lettre-outil" type="email" name="email" required placeholder="prenom.nom@cabinet.fr" autocomplete="email"><button type="submit" class="bouton">Recevoir la lettre</button></div><p class="note">Chaque dimanche matin · gratuit, sans cookie, désinscription en un clic.</p><p class="form-lettre-lien"><a href="../lettre/index.html">Lire les éditions parues</a></p></div></form></section>
+&lt;p&gt;&lt;small&gt;Valeurs officielles vérifiées par &lt;a href=&quot;https://expertise-augmentee.fr/outils/amortissement.html&quot;&gt;L’Expertise Augmentée&lt;/a&gt;.&lt;/small&gt;&lt;/p&gt;</textarea><button type="button" class="secondaire" data-copier-cible="code-embed-outil">Copier le code HTML</button></details>
+  </section>
 </main>
 <footer class="pied">
 <div class="pied-interne">
@@ -172,8 +172,8 @@
 </footer>
 </div>
 <script src="../donnees.js?v=199e58c64a"></script>
-<script src="../commun.js?v=195cc3cd9a"></script>
+<script src="../commun.js?v=c8d61c7b35"></script>
 <script src="amortissement.js?v=c4b68f3c04"></script>
-<script defer src="../dossier-croise.js?v=56eff2215f"></script><script defer src="../theme-cabinet.js?v=040e91dd17"></script><script defer src="../justificatif.js?v=a5df443ebe"></script><script defer src="../atelier-simulateur.js?v=03f349866d"></script><script defer src="../figures-simulateur.js?v=292b415db0"></script><script defer src="../lecture-simulateur.js?v=07955683b1"></script><script defer src="../lien-client.js?v=13a700f39e"></script><script defer src="../partage-cabinet.js?v=6f822e1b77"></script><script defer src="../assistant.js?v=4b17c4c669" data-racine="../" data-page="outils/amortissement.html" data-guide="antoine"></script>
+<script defer src="../dossier-croise.js?v=d8c91df1d8"></script><script defer src="../theme-cabinet.js?v=040e91dd17"></script><script defer src="../justificatif.js?v=f0217650d6"></script><script defer src="../atelier-simulateur.js?v=d66d1cf0d7"></script><script defer src="../figures-simulateur.js?v=292b415db0"></script><script defer src="../lecture-simulateur.js?v=62fd61cf34"></script><script defer src="../lien-client.js?v=467aba970d"></script><script defer src="../partage-cabinet.js?v=6f822e1b77"></script><script defer src="../image-reponse.js?v=01ab26fbc3"></script><script defer src="../assistant.js?v=9ba5bfb29c" data-racine="../" data-page="outils/amortissement.html" data-guide="antoine"></script>
 </body>
 </html>

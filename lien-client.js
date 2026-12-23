@@ -1,4 +1,4 @@
-/* « Lien pour mon client » : le professionnel copie un lien, son client ouvre le même simulateur en vue client.
+/* « Envoyer à mon client » : le professionnel copie un lien, son client ouvre le même simulateur en vue client.
    Tout tient dans l'ancre (#s=ea-client=date&cabinet=…&réglages&ea-empreinte=…), que le navigateur n'envoie jamais au serveur.
    DOM pur, rien d'enregistré. */
 (function () {
@@ -85,8 +85,8 @@
     var copier = el("button", { type: "button" }, "Copier le lien client");
     var apercu = el("a", { "class": "bouton secondaire", target: "_blank", rel: "noopener" }, "Voir la page du client");
     var statut = el("p", { "class": "note", role: "status" });
-    var ouvrir = el("button", { type: "button", "aria-expanded": "false", "aria-controls": "lien-client" }, "Lien pour mon client");
-    var boite = el("div", { "class": "lien-client", id: "lien-client", role: "group", "aria-label": "Lien pour mon client", hidden: true },
+    var ouvrir = el("button", { type: "button", "aria-expanded": "false", "aria-controls": "lien-client" }, "Envoyer à mon client");
+    var boite = el("div", { "class": "lien-client", id: "lien-client", role: "group", "aria-label": "Envoyer à mon client", hidden: true },
       el("label", { "for": "lien-client-nom" }, "Nom de votre cabinet (facultatif)"), nom,
       el("p", { "class": "note", id: "lien-client-mention" }, "Votre client verra ce nom avec la mention «\u00a0Nom indiqué par l’expéditeur, non vérifié par L’Expertise Augmentée\u00a0»."),
       el("p", { "class": "lien-client-alerte" }, el("strong", null, "Les montants saisis sont dans le lien\u202f: toute personne qui l’a peut les lire."),
@@ -94,8 +94,9 @@
       el("label", { "for": "lien-client-adresse" }, "Lien à envoyer"), adresse,
       el("div", { "class": "lien-client-boutons" }, copier, apercu), statut);
     if (integre) { nom.value = T.lire(T.courante).cabinet; }
-    actions.querySelector("button").classList.add("secondaire"); // un seul bouton plein : le lien client
-    actions.prepend(ouvrir, boite);
+    var imprimer = actions.querySelector("[data-imprimer]"), options = actions.querySelector(".perso-cabinet");
+    actions.prepend(ouvrir);
+    actions.insertBefore(boite, options); // sous les trois gestes, qui restent côte à côte
 
     api.lien = function () {
       var scenario = J.scenario(), reponse = phrase();
@@ -103,9 +104,20 @@
       var couleur = integre ? T.lire(T.courante).couleur : "";
       return construire(page + (integre ? "?embed=1" : ""), scenario, T.ancre(couleur, nom.value), jourIso(new Date()), reponse, explication());
     };
+    /* Un seul bouton plein sous le résultat. Quand l'outil sert à écrire un document (lettre, clause), c'est le premier bouton du
+       document ; sinon le lien client, ou l'impression s'il n'y a pas de lien. Les autres boutons du résultat passent en contour. */
+    var ecrit = /^(facture-impayee|generateur-clause-ia)$/.test(atelier.getAttribute("data-outil") || "");
+    function hierarchiser(lien) {
+      var propres = Array.prototype.filter.call(result.querySelectorAll("button"), function (b) { return !actions.contains(b) && !b.classList.contains("secondaire") && !b.hasAttribute("aria-pressed"); });
+      var premier = ecrit ? propres[0] : null;
+      propres.forEach(function (b) { if (b !== premier) { b.classList.add("secondaire"); } });
+      ouvrir.classList.toggle("secondaire", Boolean(premier) || !boite.hidden); // panneau ouvert : « Copier le lien client » prend la suite
+      imprimer.classList.toggle("secondaire", Boolean(lien || premier));
+    }
     function maj() {
       var lien = api.lien();
       ouvrir.hidden = !lien;
+      hierarchiser(lien);
       if (!lien) { boite.hidden = true; ouvrir.setAttribute("aria-expanded", "false"); return; }
       if (boite.hidden || adresse.value === lien) { return; }
       adresse.value = lien;

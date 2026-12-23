@@ -1,0 +1,212 @@
+/* Accueil en cinq scènes et pages métier (23/12/2026, ea_media/edition.py et ea_media/bureaux_site.py).
+   Chargée juste après style.css. Couleurs, ombres, rayons et titres viennent de ses variables. Sur nuit : texte blanc, et le
+   bleu (2,84:1) n'y porte jamais seul une information. L'état par défaut est le contenu final ; le mouvement est en fin de feuille. */
+
+/* --- Scène 1 : le grand calcul --- */
+.accueil-v2 .hero-v2 { display: flex; flex-direction: column; padding-block: clamp(1.4rem, 2.6vw, 2.4rem) clamp(1.6rem, 3vw, 2.6rem); }
+.as-ouverture { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 2rem; align-items: center; margin-bottom: clamp(1.3rem, 2.4vw, 2rem); }
+.accueil-v2 .as-ouverture h1 { margin: 0; max-width: none; }
+.as-ouverture .bouton-calme, .as-ouverture .bouton-calme:hover { background: transparent; color: var(--blanc); border-color: var(--signal); }
+.as-ouverture .bouton-calme:hover { border-color: var(--blanc); }
+.as-sous { grid-column: 1 / -1; margin: 0; max-width: 62ch; color: var(--blanc); font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.5; }
+/* Tant que style.css masque l'ancienne scène sans JavaScript, cette règle garde l'exemple visible. */
+.scene-calcul > .as-scene { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.as-scene > * { grid-column: 1 / -1; min-width: 0; }
+.as-scene > .as-questions { grid-column: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.as-questions button { justify-content: flex-start; gap: .65rem; margin: 0; min-height: 4rem; padding: .45rem .8rem .45rem .45rem; background: transparent; border-color: color-mix(in srgb, var(--blanc) 34%, transparent); font-size: .92rem; text-align: left; }
+.as-questions button:hover { background: transparent; border-color: var(--blanc); }
+.as-questions button[aria-pressed="true"] { background: var(--blanc); border-color: var(--blanc); color: var(--nuit); }
+.as-questions img { flex: none; width: 2.8rem; height: 2.8rem; border-radius: var(--rayon-pilule); background: var(--brume); }
+.as-scene > .as-reglage { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: baseline; }
+.as-reglage label { margin: 0; color: var(--blanc); font-size: 1rem; font-weight: 600; }
+.as-reglage strong { font-size: clamp(1.5rem, 2.3vw, 2rem); font-weight: 820; letter-spacing: -.035em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.as-reglage input[type="range"] { --part: 18.75%; grid-column: 1 / -1; width: 100%; max-width: none; height: 2.75rem; margin: 0; padding: 0; border: 0; background: transparent; appearance: none; -webkit-appearance: none; cursor: grab; }
+.as-reglage input[type="range"]:active { cursor: grabbing; }
+.as-reglage input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: var(--rayon-pilule); background: linear-gradient(to right, var(--blanc) var(--part), color-mix(in srgb, var(--blanc) 34%, var(--nuit)) var(--part)); }
+.as-reglage input[type="range"]::-moz-range-track { height: 6px; border-radius: var(--rayon-pilule); background: color-mix(in srgb, var(--blanc) 34%, var(--nuit)); }
+.as-reglage input[type="range"]::-moz-range-progress { height: 6px; border-radius: var(--rayon-pilule); background: var(--blanc); }
+.as-reglage input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 30px; height: 30px; margin-top: -12px; border: 4px solid var(--blanc); border-radius: var(--rayon-pilule); background: var(--trajectoire); }
+.as-reglage input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: 4px solid var(--blanc); border-radius: var(--rayon-pilule); background: var(--trajectoire); }
+.as-dit { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+.as-guide img { display: block; width: 100%; height: auto; border-radius: var(--rayon-pilule); background: var(--brume); }
+.as-dit [hidden] { display: none; }
+.as-dit .as-qui { margin: 0 0 .35rem; font-size: .95rem; line-height: 1.3; }
+.as-reponse { min-height: 2.3em; margin: 0; max-width: 24em; display: flex; align-items: center; color: var(--blanc); font-size: clamp(1.5rem, 3.3vw, 2.7rem); font-weight: 780; letter-spacing: -.035em; line-height: 1.14; text-wrap: balance; }
+
+/* Le total à gauche, les rubans, puis chaque part avec son nom et son montant. */
+.as-flux { position: relative; display: grid; grid-template-columns: 11rem minmax(0, 1fr) 14rem; grid-template-rows: minmax(0, 1fr); height: clamp(17rem, 24vw, 21rem); }
+.as-total { align-self: center; margin: 0; padding-right: 1rem; color: var(--blanc); font-size: 1rem; line-height: 1.3; }
+.as-total strong { display: block; margin-top: .2rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.as-flux svg { width: 100%; height: 100%; overflow: visible; }
+.as-ruban { stroke: var(--nuit); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.as-ruban-net { fill: var(--blanc); }
+.as-ruban-impot { fill: color-mix(in srgb, var(--brume) 78%, var(--nuit)); }
+.as-ruban-cotisations { fill: var(--signal); }
+.as-ruban-autres { fill: var(--trajectoire); stroke: var(--blanc); stroke-width: 1.5; }
+.as-parts { position: relative; list-style: none; margin: 0; padding: 0; max-width: none; }
+.as-parts .as-part { position: absolute; left: 0; right: 0; margin: 0; padding-left: .9rem; transform: translateY(-50%); color: var(--blanc); }
+.as-part span { display: block; font-size: .95rem; line-height: 1.25; }
+.as-part strong { display: block; font-size: 1.3rem; font-weight: 760; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.as-part-net strong { font-size: clamp(1.7rem, 2.6vw, 2.3rem); font-weight: 840; letter-spacing: -.045em; }
+.as-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 2rem; }
+.as-pied p { margin: 0; max-width: 72ch; color: var(--blanc); font-size: .9rem; line-height: 1.45; }
+.as-suites { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin: 0; max-width: none; }
+.as-suites a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 680; text-underline-offset: .25em; }
+.as-pied .as-suites a { color: var(--blanc); font-size: 1rem; }
+.scene-calcul noscript p { margin: 0; color: var(--blanc); font-weight: 600; }
+.scene-calcul noscript a { color: var(--blanc); }
+.as-recherche { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid color-mix(in srgb, var(--blanc) 30%, transparent); }
+.as-recherche label { margin: 0; color: var(--blanc); font-weight: 600; }
+.as-recherche > div { display: flex; flex: 1 1 16rem; max-width: 30rem; gap: .5rem; }
+.as-recherche input[type="search"] { flex: 1 1 auto; min-width: 0; margin: 0; padding: .5rem .9rem; border-color: var(--blanc); }
+.as-recherche > a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--blanc); font-weight: 680; text-underline-offset: .25em; }
+.as-recherche button { flex: none; margin: 0; background: transparent; border-color: var(--blanc); }
+.as-recherche button:hover { background: var(--blanc); border-color: var(--blanc); color: var(--nuit); }
+
+/* --- Scène 2 : les dates --- */
+.accueil-v2 :is(.as-dates, .metiers-v2) > h2 { margin: 0; font-size: var(--titre-2); font-weight: 780; letter-spacing: -.035em; }
+.as-dates > .echeances-v2 { margin-top: 1.4rem; }
+.as-dates .echeances-v2 h3 { margin: 0; font-size: 1.1rem; }
+.accueil-v2 .echeances-v2 ol, .as-agenda ol { list-style: none; margin: .6rem 0 .8rem; padding: 0; max-width: none; }
+.accueil-v2 .echeances-v2 ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; }
+.accueil-v2 .echeances-v2 li, .as-agenda li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; align-items: baseline; gap: .3rem .8rem; margin: 0; padding: .9rem 0; max-width: none; border-top: 2px solid var(--nuit); background: none; }
+.accueil-v2 .echeances-v2 time, .as-agenda time { font-size: 1rem; font-weight: 640; }
+.accueil-v2 .echeances-v2 time b, .as-agenda time b { margin-right: .15rem; font-size: 2rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.echeances-v2 li small, .as-agenda li small { font-size: .9rem; font-weight: 600; }
+.accueil-v2 .echeances-v2 li > span, .as-agenda li > span { grid-column: 1 / -1; margin: 0; font-weight: 560; line-height: 1.4; }
+
+/* --- Scène 3 : les métiers, puis les thèmes sur une ligne --- */
+.accueil-v2 .metiers-v2 { margin-top: 0; }
+.as-metiers { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.1rem; margin-top: 1.4rem; }
+.as-metier { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0 1.2rem; align-items: end; overflow: hidden; padding: 1.3rem 1.4rem 0 .6rem; border-radius: var(--rayon-m); background: var(--blanc); }
+.as-metier > img { width: 100%; height: auto; align-self: end; }
+.as-metier > div { align-self: center; padding-bottom: 1.3rem; }
+.accueil-v2 .as-metier h3 { margin: 0 0 .5rem; font-size: 1rem; font-weight: 650; letter-spacing: 0; }
+.as-metier p { margin: 0; }
+.as-metier .as-avec { margin-bottom: .5rem; font-size: .9rem; }
+.as-metier .as-question { font-size: var(--titre-3); font-weight: 780; letter-spacing: -.03em; line-height: 1.2; text-wrap: balance; }
+.as-question a { color: inherit; text-decoration-color: var(--trajectoire); text-decoration-thickness: 2px; }
+.as-metier .as-modele { margin: .5rem 0 .9rem; font-size: .95rem; line-height: 1.45; }
+.as-modele a { display: inline-block; padding-block: .75rem; color: inherit; font-weight: 640; }
+.as-metier-phare { grid-row: 1 / span 2; grid-template-columns: minmax(0, 1fr); align-content: space-between; padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.4rem, 3vw, 2.2rem) 0; background: var(--nuit); color: var(--blanc); }
+.as-metier-phare > div { grid-row: 1; padding: 0; }
+.as-metier-phare > img { width: min(100%, 19rem); justify-self: end; margin-top: -2.5rem; }
+.as-metier-phare .as-question { max-width: 19ch; font-size: var(--titre-2); line-height: 1.1; }
+.as-metier-phare .as-question a { text-decoration-color: var(--signal); }
+.as-metier-phare a.bouton { background: var(--blanc); border-color: var(--blanc); color: var(--nuit); }
+.as-metier-phare a.bouton:hover { background: var(--brume); border-color: var(--brume); }
+.as-metier-phare :focus-visible { outline-color: var(--blanc); }
+.as-themes { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .3rem 1.4rem; margin-top: 1.6rem; }
+.accueil-v2 .as-themes h3 { margin: 0; font-size: 1rem; }
+.as-themes ul { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1.4rem; list-style: none; margin: 0; padding: 0; max-width: none; }
+.as-themes li { margin: 0; }
+.as-themes a { display: inline-flex; align-items: center; gap: .55rem; min-height: 3rem; color: var(--nuit); font-weight: 640; font-size: .97rem; text-decoration: none; }
+.as-themes .as-role { display: block; font-size: .84rem; font-weight: 450; }
+.as-themes a:hover, .as-themes > a { text-decoration: underline; text-underline-offset: .25em; }
+.as-themes img { width: 2.6rem; height: 2.6rem; border-radius: var(--rayon-pilule); background: var(--blanc); }
+
+/* --- Scène 4 : les analyses et un film --- */
+.accueil-v2 .media-v2-grille { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.as-film { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.4rem; align-items: center; }
+.as-film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--rayon-m); background: var(--brume); }
+.accueil-v2 .as-film h2 { margin: 0 0 .6rem; font-size: var(--titre-3); letter-spacing: -.03em; line-height: 1.2; }
+.as-film h2 a { color: inherit; text-decoration-color: var(--trajectoire); }
+.as-film p { margin: 0 0 .6rem; font-size: 1rem; line-height: 1.5; }
+.accueil-v2 .as-film .note { margin: 0 0 .4rem; font-size: .88rem; }
+
+/* --- Pages métier : le bureau --- */
+.as-bureau { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(1.4rem, 3vw, 2.6rem); align-items: start; margin-block: var(--space-m) var(--space-l); }
+.as-bureau > .appel { margin: 0; background-image: none; }
+.as-agenda h2 { margin: 0; font-size: var(--titre-3); }
+.as-agenda li { padding: .75rem 0; }
+.as-agenda time b { font-size: 1.6rem; }
+.as-agenda a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 640; }
+@media (min-width: 40rem) { .as-calculs { columns: 2; column-gap: 2.5rem; } }
+
+/* --- Largeurs --- */
+@media (min-width: 60rem) { .as-themes ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); } }   /* les cinq guides sur une ligne */
+@media (max-width: 68rem) {
+  .scene-calcul > .as-scene { grid-template-columns: minmax(0, 1fr); }
+  .as-scene > :is(.as-questions, .as-reglage) { grid-column: 1; }
+  .accueil-v2 .media-v2-grille { grid-template-columns: minmax(0, 1fr); }
+  .as-bureau { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 52rem) {
+  .as-metiers { grid-template-columns: minmax(0, 1fr); }
+  .as-metier-phare { grid-row: auto; }
+  .accueil-v2 .echeances-v2 ol { grid-template-columns: minmax(0, 1fr); }
+  .as-flux { grid-template-columns: minmax(0, 1fr) 12rem; grid-template-rows: auto minmax(0, 1fr); height: 19rem; }
+  .as-total { grid-column: 1 / -1; padding: 0 0 .5rem; }
+  .as-total strong { display: inline; font-size: 1.15rem; }
+}
+/* Téléphone : titre, questions, curseur, réponse et rubans d'abord ; la phrase d'accueil et la recherche ensuite. */
+@media (max-width: 40rem) {
+  .as-ouverture { display: contents; }
+  .as-ouverture h1 { order: 1; }
+  .as-ouverture .bouton-calme { order: 2; align-self: flex-start; margin: .5rem 0 .7rem; padding: .3rem .9rem; font-size: .88rem; }
+  .scene-calcul { order: 3; }
+  .as-sous { order: 4; margin-top: 1.2rem; }
+  .as-recherche { order: 5; border-top: 0; margin-top: .4rem; padding-top: .6rem; }
+  .scene-calcul > .as-scene { gap: .7rem; }
+  .as-scene > .as-questions { gap: .4rem; }
+  .as-questions button { flex-direction: column; justify-content: flex-start; gap: .25rem; min-height: 0; padding: .45rem .3rem; border-radius: var(--rayon-m); font-size: .82rem; text-align: center; }
+  .as-questions img { width: 2.3rem; height: 2.3rem; }
+  .as-dit { grid-template-columns: 4.6rem minmax(0, 1fr); gap: .8rem; }
+  .as-reponse { min-height: 4.6em; font-size: 1.32rem; letter-spacing: -.025em; line-height: 1.2; text-wrap: pretty; }
+  .as-flux { grid-template-columns: minmax(0, 1fr) 9.4rem; height: 18.5rem; }
+  .as-parts .as-part { padding-left: .6rem; }
+  .as-part span { font-size: .88rem; }
+  .as-part strong { font-size: 1.12rem; }
+  .as-part-net strong { font-size: 1.6rem; }
+  .as-metier { grid-template-columns: 6.2rem minmax(0, 1fr); padding: 1.1rem 1.1rem 0 .3rem; gap: 0 .8rem; }
+  .as-metier-phare { grid-template-columns: minmax(0, 1fr); padding: 1.3rem 1.3rem 0; }
+  .as-metier-phare > img { width: 13rem; margin-top: 1rem; }
+  .as-themes ul { flex-direction: column; gap: 0; margin-block: .4rem; }
+  .as-film { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .as-film > div { justify-self: stretch; }
+  .as-film video { width: 15rem; }
+}
+/* Très étroit, ou texte très agrandi : une pile de lignes avec les mêmes montants. */
+@media (max-width: 21rem) {
+  .as-questions button { font-size: .75rem; }
+  .as-recherche > div { flex-wrap: wrap; }
+  .as-recherche input[type="search"] { flex-basis: 100%; }
+  .as-flux { display: block; height: auto; }
+  .as-flux svg { display: none; }
+  .as-parts .as-part { position: static; transform: none; padding: .5rem 0; border-top: 1px solid var(--signal); }
+}
+
+/* --- Sans JavaScript : l'exemple complet reste, les réglages disparaissent --- */
+@media (scripting: none) {
+  .as-scene > :is(.as-questions, .as-reglage), .as-ouverture .bouton-calme, #scene-suite { display: none; }
+  .scene-calcul { margin-top: .6rem; }
+}
+
+/* --- Impression --- */
+@media print {
+  .as-scene > .as-questions, .as-reglage input, .bouton-calme, .as-recherche, .as-film video, .as-metier > img { display: none; }
+  .as-flux svg { display: none; }
+  .as-flux { display: block; height: auto; }
+  .as-parts .as-part { position: static; transform: none; padding: .1rem 0; }
+  .as-metiers, .as-metier, .as-film { grid-template-columns: minmax(0, 1fr); }   /* sans portrait, le texte tenait dans sa colonne étroite */
+  .as-metiers { gap: .4rem; }
+  .as-metier { break-inside: avoid; overflow: visible; padding: 0; }
+  .as-metier-phare { grid-row: auto; }
+  .as-dates .echeances-v2 h3 { break-after: avoid; }
+}
+
+/* --- Mouvement : une fois, 900 ms au plus, jamais sur un montant --- */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Montre que l'euro part du total et arrive dans chaque part. */
+  @keyframes as-deroule { from { clip-path: inset(-5% 100% -5% 0); } to { clip-path: inset(-5% -1% -5% 0); } }
+  html:not(.sans-mouvement) .as-deroule .as-ruban { animation: as-deroule .63s var(--ease-editorial) backwards; }
+  html:not(.sans-mouvement) .as-deroule .as-ruban:nth-child(2) { animation-delay: 90ms; }
+  html:not(.sans-mouvement) .as-deroule .as-ruban:nth-child(3) { animation-delay: 180ms; }
+  html:not(.sans-mouvement) .as-deroule .as-ruban:nth-child(4) { animation-delay: 270ms; }
+  /* Le portrait d'un guide voyage de la ligne des thèmes à la page de son thème. */
+  html:not(.sans-mouvement) .as-themes li[data-univers="antoine"] img { view-transition-name: guide-antoine; }
+  html:not(.sans-mouvement) .as-themes li[data-univers="ines"] img { view-transition-name: guide-ines; }
+  html:not(.sans-mouvement) .as-themes li[data-univers="claire"] img { view-transition-name: guide-claire; }
+  html:not(.sans-mouvement) .as-themes li[data-univers="hugo"] img { view-transition-name: guide-hugo; }
+  html:not(.sans-mouvement) .as-themes li[data-univers="auguste"] img { view-transition-name: guide-auguste; }
+}

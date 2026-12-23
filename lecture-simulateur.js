@@ -31,7 +31,33 @@
     return points[points.length - 1][1];
   }
 
-  var api = { graduations: graduations, interpoler: interpoler };
+  /* La valeur clé d'un résultat, seulement quand elle est unique et en euros : la ligne mise en avant d'un dessin en barres,
+     ou la première part d'un total découpé. Null dans le doute. */
+  function valeurCle(spec, ecrire) {
+    var f = [].concat(spec && spec.figure || []).filter(Boolean)[0], trouve = null;
+    if (!f) { return null; }
+    if (f.type === "barres") {
+      var cles = f.lignes.filter(function (l) { return l.cle; });
+      trouve = cles.length === 1 ? cles[0] : null;
+    } else if (f.type === "repartition") { trouve = (f.parts || [])[0]; }
+    if (!trouve || !isFinite(trouve.valeur)) { return null; }
+    /* « Jusqu’à 10 ans » : une tranche n'est qu'un morceau de la réponse, son écart tromperait. */
+    if (/^(?:jusqu’à|au-delà|à|de)\s[^:]*\d/i.test(trouve.nom)) { return null; }
+    /* « Votre choix : 50 % de rémunération » : le réglage est après les deux-points, la grandeur reste la même. */
+    var nom = /^votre choix\s*:/i.test(trouve.nom) ? "Votre choix" : trouve.nom;
+    var format = f.format || ecrire, texte = format(trouve.valeur);
+    if (!/€\s*$/.test(texte)) { return null; }
+    var pas = /,\d\d\s*€\s*$/.test(texte) ? 100 : 1; // l'écart se calcule sur les montants affichés
+    return { cle: [f.type, f.titre, nom].join("|"), nom: nom, valeur: Math.round(trouve.valeur * pas) / pas, format: format };
+  }
+  /* « Net en poche : 120 € de plus qu’avec votre réglage précédent. » Vide si les deux grandeurs ne sont pas la même, ou à moins de 1 € d'écart. */
+  function ecartReglage(avant, apres) {
+    if (!avant || !apres || avant.cle !== apres.cle) { return ""; }
+    var d = apres.valeur - avant.valeur;
+    return Math.abs(d) < 1 - 1e-9 ? "" : apres.nom + "\u202f: " + apres.format(Math.abs(d)) + (d > 0 ? " de plus" : " de moins") + " qu’avec votre réglage précédent.";
+  }
+
+  var api = { graduations: graduations, interpoler: interpoler, valeurCle: valeurCle, ecartReglage: ecartReglage, derniere: null };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof window !== "undefined") { window.EA_LECTURE = api; }
   if (typeof document === "undefined") { return; }
@@ -144,8 +170,28 @@
 
   /* Range le résultat en deux lectures. La légende de la courbe porte déjà les montants : la liste de chiffres est alors retirée. Le choix de l'onglet survit au recalcul. */
   var lecture = "dossier";
+  /* Effet du dernier réglage : deux gestes terminés se comparent, jamais deux pas du même curseur. */
+  var GESTE = 700, reference = null, aComparer = false, ecartVu = false, dernierEcart = "", saisie = true;
+  function valeurAffichee() { return valeurCle(api.derniere.spec, function (x) { return window.EA.eurosEntiers(Math.round(x)); }); }
+  function comparerReglages() {
+    if (!aComparer || !api.derniere) { return ""; }
+    aComparer = false;
+    saisie = false;
+    var valeur = valeurAffichee();
+    var texte = ecartReglage(reference, valeur), ligne = document.querySelector("#resultat-contenu .ir-ecart");
+    reference = valeur;
+    dernierEcart = texte;
+    if (ligne && texte) { ecartVu = true; ligne.classList.add("est-reserve"); ligne.textContent = texte; }
+    return texte;
+  }
   function presenter(zone, spec) {
     var verdict = zone.querySelector(".grand");
+    /* L'image à garder (image-reponse.js) part de la dernière réponse affichée. */
+    api.derniere = { spec: spec, verdict: verdict ? verdict.textContent : "" };
+    /* Quitter un champ relance le calcul sans rien changer : la ligne d'effet reste alors en place. */
+    var v = valeurAffichee(), inchange = !saisie && Boolean(dernierEcart && reference && v && v.cle === reference.cle && v.valeur === reference.valeur);
+    aComparer = !inchange;
+    var ecart = verdict ? el("p", { "class": "ir-ecart" + (ecartVu ? " est-reserve" : ""), "data-hors-impression": "" }, inchange ? dernierEcart : "") : null;
     var corps = Array.prototype.filter.call(zone.childNodes, function (n) { return n !== verdict && !(spec.courbe && n.matches && n.matches("ul.chiffres")); });
     /* Résultat encore masqué : sa largeur est celle de la colonne, moins ses marges. */
     var colonne = zone.closest(".atelier-col-resultat");
@@ -154,7 +200,7 @@
     var figures = function () { return spec.figure && window.EA_FIGURES ? window.EA_FIGURES.dessiner(spec.figure) : null; };
     if (vueClient()) {
       if (originesOuvertes === null) { originesOuvertes = true; }
-      window.EA.remplacer(zone, verdict,
+      window.EA.remplacer(zone, verdict, ecart,
         el("div", { "class": "lecture-vue lecture-client" }, figures(), lectureClient(spec.client)),
         spec.origines ? listeOrigines(spec.origines) : null,
         el("details", { "class": "origines detail-calcul" }, el("summary", null, "Le détail du calcul"),
@@ -176,7 +222,7 @@
     }
     choisir();
     var barre = el("div", { "class": "lecture-choix", role: "group", "aria-label": "Présentation du résultat", "data-hors-impression": "" }, boutons);
-    window.EA.remplacer(zone, verdict, barre, vues.dossier, vues.client);
+    window.EA.remplacer(zone, verdict, ecart, barre, vues.dossier, vues.client);
   }
   api.presenter = presenter;
 
@@ -214,12 +260,21 @@
   }
 
   /* Sur écran étroit, la réponse reste collée en bas tant que le résultat n'est pas à l'écran.
-     C'est aussi la seule annonce faite aux lecteurs d'écran : une phrase, pas tout le tableau. */
-  function poserReponse(atelier, resultat, details) {
-    var texte = el("span", null);
-    var barre = el("div", { "class": "reponse-directe", role: "status" }, texte);
+     C'est aussi la seule annonce faite aux lecteurs d'écran : une phrase, pas tout le tableau, et une seule fois,
+     700 ms après le dernier geste ; un curseur ne la répète pas à chaque pas. */
+  function poserReponse(atelier, form, resultat, details) {
+    var texte = el("span", { "aria-hidden": "true" });
+    var annonce = el("p", { "class": "sr-only", role: "status" });
+    var barre = el("div", { "class": "reponse-directe" }, texte);
     var lien = el("a", { "class": "reponse-lien", href: "#resultat" }, "Voir le détail");
-    var boite = el("div", { "class": "reponse-boite" }, barre, lien);
+    var boite = el("div", { "class": "reponse-boite" }, barre, annonce, lien), chrono = 0;
+    function finDeGeste() {
+      chrono = 0;
+      var ecart = comparerReglages(), t = texte.textContent, phrase = t && ecart ? t + (/[.?!]$/.test(t) ? " " : ". ") + ecart : t;
+      if (t !== (annonce.getAttribute("data-reponse") || "")) { annonce.setAttribute("data-reponse", t); annonce.textContent = phrase; }
+    }
+    function attendreFin() { window.clearTimeout(chrono); chrono = window.setTimeout(finDeGeste, GESTE); }
+    form.addEventListener("input", function () { saisie = true; attendreFin(); });
     atelier.appendChild(boite);
     resultat.removeAttribute("aria-live");
     function maj() {
@@ -228,6 +283,7 @@
       var t = resultat.hidden ? "" : (erreur && !grand ? erreur : grand || { textContent: "" }).textContent.trim();
       if (texte.textContent !== t) { texte.textContent = t; }
       boite.classList.toggle("est-vide", !t);
+      if (aComparer || t !== (annonce.getAttribute("data-reponse") || "")) { attendreFin(); }
     }
     new MutationObserver(maj).observe(details, { childList: true, subtree: true });
     new MutationObserver(maj).observe(resultat, { attributes: true, attributeFilter: ["hidden"] });
@@ -252,7 +308,7 @@
     var details = document.getElementById("resultat-contenu");
     if (!atelier || !form || !resultat || !details) { return; }
     poserCurseurs(form);
-    poserReponse(atelier, resultat, details);
+    poserReponse(atelier, form, resultat, details);
     suivreSaisie(atelier.querySelector(".atelier-col-saisie"));
   });
 })();

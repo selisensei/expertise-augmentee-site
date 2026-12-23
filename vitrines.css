@@ -1,0 +1,136 @@
+/* Listes qui montrent la réponse et duels réglables (23/12/2026) : outils/index.html, fiches/index.html et comparatifs.
+   Couleurs, ombres et rayons viennent de style.css. Un seul bleu plein par groupe : le montant à retenir. */
+
+/* --- Simulateurs : trois cartes de front, la première de chaque groupe en double largeur --- */
+main:has(.vt-texte) ul.outils { grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); grid-auto-flow: row dense; }
+ul.outils a:has(.vt-texte) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .5rem 1.1rem; }
+ul.outils li.vt-illustree a:has(.vt-texte) { grid-template-columns: minmax(0, 1fr) 9.375rem; grid-template-rows: auto 1fr auto; }
+ul.outils .vt-illustree a > strong { grid-column: 1; }
+ul.outils .vt-illustree .vt-texte { grid-column: 1; }
+ul.outils .vt-dessin { grid-column: 2; grid-row: 1 / span 2; }
+.vt-dessin { display: block; width: 100%; height: auto; overflow: visible; font-size: 12.5px; font-weight: 560; fill: var(--nuit); }
+.vt-dessin rect { fill: color-mix(in srgb, var(--nuit) 34%, var(--blanc)); }
+.vt-dessin .vt-fond { fill: var(--brume); }
+.vt-dessin .vt-fin { text-anchor: end; font-weight: 700; font-variant-numeric: tabular-nums; }
+.vt-dessin .vt-cle text { font-weight: 760; }
+.vt-dessin .vt-cle rect { fill: var(--trajectoire); }
+.vt-dessin path { fill: none; stroke: var(--signal); stroke-width: 2; }
+.vt-dessin circle { fill: var(--trajectoire); }
+.vt-dessin .vt-jour { font-weight: 760; }
+.vt-exemple { font-size: .9rem; line-height: 1.45; color: var(--nuit); max-width: none; }
+ul.outils .vt-exemple { grid-column: 1 / -1; padding-top: .6rem; border-top: 1px solid var(--brume); }
+@media (min-width: 48rem) {
+  ul.outils .vt-vedette { grid-column: span 2; }
+  ul.outils li.vt-vedette a:has(.vt-texte) { grid-template-columns: minmax(0, 1fr) 17rem; column-gap: 2rem; }
+  ul.outils .vt-vedette a > strong { font-size: var(--titre-3); }
+}
+h2.cat-mascotte small { font-size: .9rem; font-weight: 560; letter-spacing: 0; text-transform: none; }
+
+/* --- Le champ de recherche de la page --- */
+.orientateur-tete label { cursor: pointer; }
+.orientateur-champ input[type="search"] { font-size: max(1rem, 16px); }
+.orientateur-compte { margin: .9rem 0 0; font-weight: 650; }
+.orientateur-compte:empty { display: none; }
+.orientateur-suite { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.4rem; }
+.orientateur-suite .bouton { margin: 0; }
+.orientateur-suite p { margin: 0; }
+.orientateur-suite p a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* --- Fiches : la situation, le chemin, ce que l'on obtient à la fin --- */
+.vt-fiches { list-style: none; max-width: none; margin: 1.6rem 0 2.4rem; padding: 0; border-top: 2px solid var(--nuit); }
+.vt-fiches li { margin: 0; max-width: none; }
+.vt-fiches a { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: .6rem 2.5rem; align-items: center; padding: 1.3rem 0; border-bottom: 1px solid var(--signal); color: var(--nuit); text-decoration: none; font-size: 1rem; line-height: 1.5; }
+.vt-fiches strong { display: block; margin-bottom: .2rem; font-size: var(--titre-3); line-height: 1.2; letter-spacing: -.015em; }
+.vt-fiches a:hover strong { color: var(--trajectoire); text-decoration: underline; }
+.vt-arrivee { display: grid; gap: .45rem; }
+.vt-trajet { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; }
+.vt-trajet small { font-size: .9rem; font-weight: 650; }
+.vt-chemin { flex: none; max-width: 100%; height: auto; fill: none; stroke: var(--signal); stroke-width: 1.5; }
+.vt-chemin .vt-points { stroke: var(--nuit); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0 14; }
+.vt-chemin circle { fill: var(--trajectoire); stroke: none; }
+
+/* --- Comparatifs : la liste des duels --- */
+.vt-duels { list-style: none; max-width: none; margin: 1.6rem 0 2.4rem; padding: 0; border-top: 2px solid var(--nuit); }
+.vt-duels li { position: relative; max-width: none; margin: 0; padding: 1.7rem 0; border-bottom: 1px solid var(--signal); }
+.vt-duels h2 { margin: 0; font-size: var(--titre-2); line-height: 1.12; letter-spacing: -.02em; }
+.vt-duels h2 a { display: grid; grid-template-columns: minmax(0, 1fr) 2.6rem minmax(0, 1fr); align-items: end; color: var(--nuit); text-decoration: none; }
+.vt-duels h2 a::after { content: ""; position: absolute; inset: 0; }
+.vt-duels h2 a span:first-child { text-align: right; }
+.vt-duels h2 small { font-size: 1rem; font-weight: 560; letter-spacing: 0; text-align: center; }
+.vt-duels li:hover h2 span { color: var(--trajectoire); text-decoration: underline; text-decoration-thickness: 2px; }
+.vt-duels li > p { max-width: 62ch; margin: .7rem auto 0; text-align: center; text-wrap: balance; }
+.vt-face { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.6rem; margin-top: .8rem; }
+.vt-moitie b { display: block; margin-bottom: .3rem; font-size: var(--titre-3); font-weight: 700; font-variant-numeric: tabular-nums; }
+.vt-moitie:first-child { text-align: right; }
+.vt-face .vt-barre { height: 1rem; }
+
+/* --- Le duel réglable --- */
+.vt-duel { max-width: none; margin: 1.4rem 0 2.4rem; padding: 1.5rem; border: 1px solid var(--signal); border-radius: var(--rayon-m); background: var(--blanc); box-shadow: var(--ombre-1); }
+.vt-duel h2 { margin: 0 0 1rem; font-size: var(--titre-2); }
+.vt-reglage { margin-bottom: 1.4rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--brume); }
+.vt-reglage[hidden] { display: none; }
+.vt-tranches { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: 1rem; font-weight: 650; }
+.vt-montant { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem 1rem; }
+.vt-montant label { margin: 0; font-weight: 650; }
+.vt-montant > span { white-space: nowrap; font-weight: 650; }
+.vt-montant input { width: 8.5rem; font-size: max(1rem, 16px); text-align: right; font-variant-numeric: tabular-nums; }
+.vt-duel .curseur { appearance: none; -webkit-appearance: none; display: block; width: 100%; min-height: 2.75rem; margin: .3rem 0 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.vt-duel .curseur:focus-visible { outline: 2px solid var(--trajectoire); outline-offset: 2px; }
+/* Le repère est posé là où passe le centre du bouton du curseur (1,6 rem de large). */
+.vt-bascule { position: relative; height: 2.6rem; margin: 0; max-width: none; font-size: .9rem; }
+.vt-bascule[hidden] { display: none; }
+.vt-bascule::before { content: ""; position: absolute; top: -.75rem; left: calc(.8rem + (100% - 1.6rem) * var(--ici, 0)); width: 2px; height: 1.3rem; background: var(--nuit); }
+.vt-bascule span { position: absolute; top: .6rem; left: calc(.8rem + (100% - 1.6rem) * var(--ici, 0)); }
+.vt-erreur { margin: .6rem 0 0; font-weight: 650; }
+.vt-erreur[hidden] { display: none; }
+.vt-cote + .vt-cote { margin-top: 1.3rem; }
+.vt-cote-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .8rem; margin: 0 0 .4rem; max-width: none; }
+.vt-nom { font-weight: 650; }
+.vt-net { font-size: var(--titre-3); font-variant-numeric: tabular-nums; }
+.vt-mention { font-weight: 650; color: var(--trajectoire); }
+.vt-mention[hidden] { display: none; }
+.vt-barre { display: block; width: 100%; height: 1.75rem; border-radius: var(--rayon-s); background: var(--blanc); }
+.vt-barre rect { fill: color-mix(in srgb, var(--nuit) 62%, var(--blanc)); stroke: var(--blanc); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.vt-face .vt-barre { border-radius: 0; }
+.vt-face .vt-barre rect { stroke: none; }
+.vt-plus .vt-barre rect:first-child { fill: var(--trajectoire); }
+.vt-barre .vt-p1 { fill: color-mix(in srgb, var(--nuit) 36%, var(--blanc)); }
+.vt-barre .vt-p2 { fill: color-mix(in srgb, var(--nuit) 24%, var(--blanc)); }
+.vt-barre .vt-p3 { fill: var(--brume); }
+i.vt-p1 { background: color-mix(in srgb, var(--nuit) 36%, var(--blanc)); }
+i.vt-p2 { background: color-mix(in srgb, var(--nuit) 24%, var(--blanc)); }
+i.vt-p3 { background: var(--brume); }
+.vt-parts { display: flex; flex-wrap: wrap; gap: .2rem 1.3rem; margin: .45rem 0 0; max-width: none; font-size: .9rem; }
+.vt-parts b { font-variant-numeric: tabular-nums; }
+.vt-parts i { display: inline-block; width: .8rem; height: .8rem; margin-right: .4rem; border: 1px solid var(--signal); vertical-align: -.08em; }
+.vt-verdict { margin: 0 0 1.3rem; max-width: 46ch; font-size: var(--titre-3); font-weight: 720; line-height: 1.25; text-wrap: balance; }
+.vt-hypotheses { margin: 1.3rem 0 1rem; font-size: .9rem; line-height: 1.5; }
+.vt-duel .renvoi { margin: 0; }
+/* Deux colonnes pour deux choix : pas de troisième colonne vide. */
+.vt-duel ~ .grille { grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); max-width: none; }
+.vt-exemples { max-width: none; margin: 1.6rem 0; border-block: 1px solid var(--signal); }
+.vt-non-dit li { margin-bottom: .5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .vt-duel .vt-barre rect { transition: x 240ms var(--ease-editorial), width 240ms var(--ease-editorial); }
+}
+
+@media (max-width: 47.99rem) {
+  ul.outils li.vt-illustree a:has(.vt-texte) { grid-template-columns: minmax(0, 1fr) 8.6rem; column-gap: .8rem; padding-inline: 1rem; }
+  ul.outils .vt-illustree a > strong { font-size: 1.05rem; }
+  .vt-fiches a { grid-template-columns: minmax(0, 1fr); }
+  .vt-duel { padding: 1.1rem 1rem; }
+  .vt-duels h2 { font-size: var(--titre-3); }
+  .vt-duels h2 a { grid-template-columns: minmax(0, 1fr) 1.8rem minmax(0, 1fr); }
+  .vt-duels h2 small { font-size: .9rem; }
+  .vt-face { gap: 1.8rem; }
+  .vt-duels li > p { text-align: left; }
+}
+
+@media print {
+  .vt-exemples::details-content { content-visibility: visible; block-size: auto; }
+  .vt-reglage, .vt-duel p.renvoi { display: none; }
+  .vt-duel, .vt-duels li, .vt-fiches li { break-inside: avoid; box-shadow: none; }
+  .vt-barre rect, .vt-dessin rect, .vt-parts i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+/* Sans JavaScript, la question ne peut rien trier : les cartes suffisent. */
+@media (scripting: none) { .orientateur-ia { display: none; } }

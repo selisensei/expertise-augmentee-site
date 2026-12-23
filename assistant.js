@@ -156,4 +156,7 @@
   lanceur = el("button", { type: "button", "class": "assistant-lanceur", "aria-expanded": "false", "aria-controls": "assistant-panneau", "aria-label": "Une question\u202f? Ouvrir l’assistant" }, [visage(guide, 48), el("span", { "aria-hidden": "true" }, "Une question\u202f?")]);
   lanceur.addEventListener("click", function () { if (panneau && !panneau.hidden) { fermer(); } else { ouvrir(); } });
   document.body.appendChild(el("div", { "class": "assistant" }, lanceur));
+  /* À l'accueil, le bouton s'efface tant que le grand calcul est à l'écran : il en recouvrait les montants. */
+  var scene = typeof document.querySelector === "function" ? document.querySelector("[data-scene-calcul]") : null;
+  if (scene && window.IntersectionObserver) { new IntersectionObserver(function (e) { lanceur.style.visibility = e[e.length - 1].isIntersecting ? "hidden" : ""; }).observe(scene); }
 })();

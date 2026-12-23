@@ -1,0 +1,55 @@
+/* « Garder l'image » et effet du dernier réglage (23/12/2026). Mise en page seulement : boutons, champs et couleurs viennent de style.css. */
+
+/* L'effet du dernier réglage. Une fois utilisée, la ligne garde sa place : le résultat ne saute pas à chaque geste. */
+.ir-ecart { margin: 0 0 .8rem; max-width: none; font-size: 1rem; font-weight: 650; line-height: 1.4; }
+.ir-ecart:empty { display: none; }
+.ir-ecart.est-reserve:empty { display: block; min-height: 1.4em; }
+
+/* Trois gestes : en colonne sur téléphone, en ligne ailleurs. Le panneau client et les options prennent toute la largeur. */
+@media screen and (max-width: 45rem) {
+  .atelier-col-resultat .actions-calcul > button { flex: 1 1 100%; }
+}
+/* Le signe dit que la ligne s'ouvre ; le navigateur annonce déjà l'état. */
+.atelier-col-resultat .actions-calcul .perso-cabinet > summary::after { content: "+"; margin-left: .5rem; font-size: 1.2em; line-height: 1; }
+.atelier-col-resultat .actions-calcul .perso-cabinet[open] > summary::after { content: "\2212"; }
+.ir-options { display: flex; flex-wrap: wrap; gap: .75rem; margin: .4rem 0 .9rem; }
+
+.ir-dialogue {
+  width: min(62rem, calc(100% - 2rem)); max-width: none; max-height: calc(100% - 2rem); padding: 1.4rem 1.6rem 1.6rem;
+  overflow: auto; overscroll-behavior: contain; color: var(--nuit); background: var(--blanc);
+  border: 0; border-radius: var(--rayon-m); box-shadow: var(--ombre-3);
+}
+.ir-dialogue::backdrop { background: color-mix(in srgb, var(--nuit) 60%, transparent); }
+.ir-tete { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.ir-tete h2 { margin: 0; font-size: var(--titre-3); }
+.ir-tete h2:focus { outline: 0; }
+.ir-corps { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 1fr); gap: 1.6rem; align-items: start; }
+.ir-cadre { display: grid; place-items: center; min-width: 0; aspect-ratio: 1; padding: .75rem; background: var(--brume); border-radius: var(--rayon-s); }
+.ir-cadre > * { grid-area: 1 / 1; }
+.ir-cadre[data-format="large"] { aspect-ratio: auto; }
+.ir-apercu { display: block; width: 100%; height: auto; box-shadow: var(--ombre-1); }
+.ir-apercu[hidden] { display: none; }
+.ir-attente { margin: 0; text-align: center; }
+.ir-reglages { display: grid; gap: .8rem; min-width: 0; }
+.ir-reglages p { margin: 0; max-width: none; }
+.ir-reglages .note:empty { display: none; }
+.ir-alerte { font-weight: 650; line-height: 1.45; }
+.ir-formats { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 0; padding: 0; border: 0; }
+.ir-formats legend { margin: 0; padding: 0; font-weight: 700; }
+.ir-formats[hidden] { display: none; }
+.ir-choix { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; margin: 0; font-weight: 600; cursor: pointer; }
+.ir-choix input { flex: none; width: 1.35rem; height: 1.35rem; min-height: 0; margin: 0; accent-color: var(--trajectoire); }
+.ir-choix input:focus-visible { outline: 3px solid var(--trajectoire); outline-offset: 2px; }
+.ir-boutons { display: grid; gap: .55rem; }
+.ir-boutons button[hidden] { display: none; }
+
+@media screen and (max-width: 48rem) {
+  .ir-dialogue { width: 100%; height: 100%; max-height: none; margin: 0; padding: .8rem 1rem 1.2rem; border-radius: 0; box-shadow: none; }
+  .ir-corps { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .ir-cadre { padding: .4rem; }
+  .ir-tete { margin-bottom: .6rem; }
+  .ir-boutons { grid-template-columns: 1fr 1fr; }
+  .ir-boutons button { padding-inline: .6rem; }
+  .ir-boutons button:first-child { grid-column: 1 / -1; }
+}
+@media print { .ir-dialogue, .ir-ecart { display: none; } }

@@ -1,6 +1,32 @@
-/* Comparaison à la demande. Les conseils sont livrés avec le HTML de chaque outil. */
+/* Page d'un simulateur : volets ouverts quand il le faut, et comparaison de situations à la demande. */
 (function () {
   "use strict";
+  // Un lien vers un titre rangé dans un volet fermé ouvre ce volet. « #s=… » porte des réglages, pas un endroit.
+  function ouvrirCible() {
+    let nom = "";
+    try { nom = decodeURIComponent(location.hash.slice(1)); } catch (_) { /* Ancre illisible : la page reste comme elle est. */ }
+    const cible = nom && !nom.includes("=") && document.getElementById(nom);
+    const volets = [];
+    for (let v = cible && cible.closest("details"); v; v = v.parentElement.closest("details")) {
+      if (!v.open) { v.open = true; volets.push(v); }
+    }
+    if (volets.length) cible.scrollIntoView();
+  }
+  window.addEventListener("hashchange", ouvrirCible);
+  document.addEventListener("click", e => {
+    const lien = e.target instanceof Element && e.target.closest('a[href^="#"]');
+    if (lien && lien.hash === location.hash) ouvrirCible(); // même ancre : le navigateur n'émet pas hashchange
+  });
+  ouvrirCible();
+  // Impression : l'explication sort dépliée, même là où le style des volets n'est pas compris.
+  const explication = document.querySelector(".comprendre-calcul:not([open])");
+  if (explication) {
+    window.addEventListener("beforeprint", () => {
+      if (explication.open) return;
+      explication.open = true;
+      window.addEventListener("afterprint", () => { explication.open = false; }, {once:true});
+    });
+  }
   const root = document.querySelector(".ea-croise");
   const result = document.getElementById("resultat");
   const details = document.getElementById("resultat-contenu");
@@ -10,7 +36,6 @@
   const info = get("[data-info]");
   const save = get("[data-garder]");
   const clear = get("[data-effacer]");
-  const choice = get("[data-choix]");
   const key = "ea:simulation:1:" + location.pathname;
   const controls = () => Array.from(form.querySelectorAll("select,input[type=number],input[type=date],input[type=radio],input[type=checkbox],input[type=range]:not([data-curseur-de]),input[type=month]"));
   function capture() {
@@ -45,11 +70,12 @@
   function action(label, callback) {
     const b = document.createElement("button");
     b.type = "button";
+    b.className = "secondaire";
     b.textContent = label;
     b.addEventListener("click", callback);
     return b;
   }
-  let kept = [], dirty = false, manual = false;
+  let kept = [], dirty = false;
   try {
     const data = JSON.parse(sessionStorage.getItem(key) || "[]");
     if (Array.isArray(data)) kept = data.map(x => typeof x === "string" ? {text:x} : x)
@@ -66,12 +92,6 @@
       target.scrollIntoView({block:"center"});
     }
   });
-  function showNext() {
-    root.querySelectorAll("[data-suite]").forEach(node => {
-      node.hidden = node.dataset.suite !== choice.value;
-    });
-  }
-  choice.addEventListener("change", () => { manual = true; showNext(); });
   function render() {
     const area = get("[data-comparaison]");
     area.replaceChildren();
@@ -132,13 +152,10 @@
     root.hidden = !active && !kept.length;
     jump.hidden = root.hidden;
     save.disabled = invalid || kept.length >= 3;
-    const altered = kept.length && active && !kept.some(item => item.text === details.innerText.trim());
-    if (!manual || invalid) choice.value = !invalid && altered ? "comparer" : "verifier";
     get("[data-lecture]").textContent = invalid
       ? "Vérifiez la saisie et le résultat avant de poursuivre."
       : kept.length ? "Changez une seule hypothèse, puis gardez le nouveau résultat pour mesurer son effet."
-      : "Gardez ce résultat comme point de départ pour le comparer à une variante.";
-    showNext();
+      : "Gardez ce résultat, changez un réglage, puis comparez les deux.";
   }
   function persist(message) {
     try {
@@ -157,12 +174,10 @@
     const params = capture();
     if (kept.some(item => item.text === value && JSON.stringify(item.params) === JSON.stringify(params))) { info.textContent = "Ce résultat figure déjà dans la comparaison."; return; }
     kept.push({text:value, params, version:root.dataset.version, time:Date.now()});
-    manual = false;
     persist(kept.length === 3 ? "Trois résultats conservés. Supprimez-en un pour ajouter une variante." : "Simulation conservée.");
   });
   clear.addEventListener("click", () => {
     kept = [];
-    manual = false;
     persist("Comparaison effacée pour cet outil.");
     if (!save.disabled) save.focus();
   });
@@ -179,7 +194,7 @@
     const target = root.querySelector("button:not(:disabled):not([hidden])");
     if (target) target.focus({preventScroll:true});
   });
-  jump.className = "ea-saut-comparaison";
+  jump.className = "secondaire ea-saut-comparaison";
   result.insertAdjacentElement("afterend", jump);
   const print = action("Imprimer la comparaison / PDF", () => {
     const closed = Array.from(root.querySelectorAll("details:not([open])"));

@@ -12,11 +12,13 @@ DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Fin du régime simplifié de TVA
 DESCRIPTION:Le régime réel simplifié de TVA est supprimé au 1er janvier
-  2027 (loi de finances pour 2025\, article 38). Bascule automatique au ré
- el normal mensuel ou trimestriel.\nSource officielle : https://www.impots.
- gouv.fr/actualite/le-regime-simplifie-dimposition-la-tva-est-supprime-comp
- ter-du-1er-janvier-2027\nL’IA rédige\, les sources officielles font foi
- .
+  2027 (loi de finances pour 2025\, article 38). Le passage au réel normal
+ \, mensuel ou trimestriel\, est automatique : le 1er janvier 2027 si l’e
+ xercice finit le 31 décembre\, sinon après la clôture de l’exercice e
+ n 2027.\nSource officielle : https://www.impots.gouv.fr/actualite/le-regim
+ e-simplifie-dimposition-la-tva-est-supprime-compter-du-1er-janvier-2027\nT
+ outes les dates du mois : https://expertise-augmentee.fr/reperes/calendrie
+ r-2027-01.html\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:TVA
 URL:https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la
  -tva-est-supprime-compter-du-1er-janvier-2027
@@ -33,7 +35,9 @@ SUMMARY:Déclaration sociale (DSN) de décembre · employeurs de 50 salari
 DESCRIPTION:Déclaration sociale nominative des salaires de décembre\, à 
  envoyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autr
  e date.\nSource officielle : https://entreprendre.service-public.gouv.fr/v
- osdroits/F34059\nL’IA rédige\, les sources officielles font foi.
+ osdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr
+ /reperes/calendrier-2027-01.html\nL’IA rédige\, les sources officielles
+  font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -50,8 +54,9 @@ DESCRIPTION:Taxes annuelles sur les véhicules de tourisme (CO₂ et ancien
  neté) : annexe 3310 A\, pour les redevables au réel normal de TVA (Éch
  éance : Entre le 15 et le 25 janvier). Date provisoire\, à vérifier sur
   votre espace professionnel.\nSource officielle : https://www.impots.gouv.
- fr/professionnel/calendrier-fiscal/2027-01\nL’IA rédige\, les sources o
- fficielles font foi.
+ fr/professionnel/calendrier-fiscal/2027-01\nToutes les dates du mois : htt
+ ps://expertise-augmentee.fr/reperes/calendrier-2027-01.html\nL’IA rédig
+ e\, les sources officielles font foi.
 CATEGORIES:TVA
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-01
 STATUS:TENTATIVE
@@ -66,8 +71,9 @@ SUMMARY:Taxe sur les salaires : déclaration annuelle de liquidation 2026 (
  n° 2502)
 DESCRIPTION:Taxe sur les salaires : déclaration annuelle de liquidation 20
  26 (n° 2502) (Échéance : 15 janvier).\nSource officielle : https://www.
- impots.gouv.fr/professionnel/calendrier-fiscal/2027-01\nL’IA rédige\, l
- es sources officielles font foi.
+ impots.gouv.fr/professionnel/calendrier-fiscal/2027-01\nToutes les dates d
+ u mois : https://expertise-augmentee.fr/reperes/calendrier-2027-01.html\nL
+ ’IA rédige\, les sources officielles font foi.
 CATEGORIES:Fiscalité
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-01
 STATUS:CONFIRMED
@@ -83,7 +89,9 @@ SUMMARY:Déclaration sociale (DSN) de décembre · employeurs de moins de 5
 DESCRIPTION:Déclaration sociale nominative des salaires de décembre\, à 
  envoyer au plus tard le 15 du mois suivant. Le paiement peut avoir une aut
  re date.\nSource officielle : https://entreprendre.service-public.gouv.fr/
- vosdroits/F34059\nL’IA rédige\, les sources officielles font foi.
+ vosdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.f
+ r/reperes/calendrier-2027-01.html\nL’IA rédige\, les sources officielle
+ s font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -99,7 +107,9 @@ SUMMARY:Déclaration sociale (DSN) de janvier · employeurs de 50 salariés
 DESCRIPTION:Déclaration sociale nominative des salaires de janvier\, à en
  voyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autre 
  date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vos
- droits/F34059\nL’IA rédige\, les sources officielles font foi.
+ droits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/r
+ eperes/calendrier-2027-02.html\nL’IA rédige\, les sources officielles f
+ ont foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -115,7 +125,9 @@ SUMMARY:Déclaration sociale (DSN) de janvier · employeurs de moins de 50
 DESCRIPTION:Déclaration sociale nominative des salaires de janvier\, à en
  voyer au plus tard le 15 du mois suivant. Le paiement peut avoir une autre
   date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vo
- sdroits/F34059\nL’IA rédige\, les sources officielles font foi.
+ sdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/
+ reperes/calendrier-2027-02.html\nL’IA rédige\, les sources officielles 
+ font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -130,8 +142,9 @@ SUMMARY:Solde de l’IS si l’exercice est clos le 31 octobre 2026 (relev
  é n° 2572)
 DESCRIPTION:Solde de l’IS si l’exercice est clos le 31 octobre 2026 (re
  levé n° 2572) (Échéance : 15 février).\nSource officielle : https://w
- ww.impots.gouv.fr/professionnel/calendrier-fiscal/2027-02\nL’IA rédige\
- , les sources officielles font foi.
+ ww.impots.gouv.fr/professionnel/calendrier-fiscal/2027-02\nToutes les date
+ s du mois : https://expertise-augmentee.fr/reperes/calendrier-2027-02.html
+ \nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:IS
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-02
 STATUS:CONFIRMED
@@ -147,7 +160,9 @@ SUMMARY:Déclaration sociale (DSN) de février · employeurs de 50 salarié
 DESCRIPTION:Déclaration sociale nominative des salaires de février\, à e
  nvoyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autre
   date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vo
- sdroits/F34059\nL’IA rédige\, les sources officielles font foi.
+ sdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/
+ reperes/calendrier-2027-03.html\nL’IA rédige\, les sources officielles 
+ font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -163,7 +178,9 @@ SUMMARY:Déclaration sociale (DSN) de février · employeurs de moins de 50
 DESCRIPTION:Déclaration sociale nominative des salaires de février\, à e
  nvoyer au plus tard le 15 du mois suivant. Le paiement peut avoir une autr
  e date.\nSource officielle : https://entreprendre.service-public.gouv.fr/v
- osdroits/F34059\nL’IA rédige\, les sources officielles font foi.
+ osdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr
+ /reperes/calendrier-2027-03.html\nL’IA rédige\, les sources officielles
+  font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -178,8 +195,9 @@ SUMMARY:1er acompte d’IS et de la contribution sociale de 3\,3 % (relevé
   n° 2571)
 DESCRIPTION:1er acompte d’IS et de la contribution sociale de 3\,3 % (rel
  evé n° 2571) (Échéance : 15 mars).\nSource officielle : https://www.im
- pots.gouv.fr/professionnel/calendrier-fiscal/2027-03\nL’IA rédige\, les
-  sources officielles font foi.
+ pots.gouv.fr/professionnel/calendrier-fiscal/2027-03\nToutes les dates du 
+ mois : https://expertise-augmentee.fr/reperes/calendrier-2027-03.html\nL
+ ’IA rédige\, les sources officielles font foi.
 CATEGORIES:IS
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-03
 STATUS:CONFIRMED
@@ -195,7 +213,9 @@ SUMMARY:Déclaration sociale (DSN) de mars · employeurs de 50 salariés ou
 DESCRIPTION:Déclaration sociale nominative des salaires de mars\, à envoy
  er au plus tard le 5 du mois suivant. Le paiement peut avoir une autre dat
  e.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdro
- its/F34059\nL’IA rédige\, les sources officielles font foi.
+ its/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/repe
+ res/calendrier-2027-04.html\nL’IA rédige\, les sources officielles font
+  foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -210,8 +230,9 @@ SUMMARY:Taxe sur les salaires de mars ou du 1er trimestre (relevé n° 2501
  )
 DESCRIPTION:Taxe sur les salaires de mars ou du 1er trimestre (relevé n° 
  2501) (Échéance : 15 avril).\nSource officielle : https://www.impots.gou
- v.fr/professionnel/calendrier-fiscal/2027-04\nL’IA rédige\, les sources
-  officielles font foi.
+ v.fr/professionnel/calendrier-fiscal/2027-04\nToutes les dates du mois : h
+ ttps://expertise-augmentee.fr/reperes/calendrier-2027-04.html\nL’IA réd
+ ige\, les sources officielles font foi.
 CATEGORIES:Fiscalité
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-04
 STATUS:CONFIRMED
@@ -227,7 +248,9 @@ SUMMARY:Déclaration sociale (DSN) de mars · employeurs de moins de 50 sal
 DESCRIPTION:Déclaration sociale nominative des salaires de mars\, à envoy
  er au plus tard le 15 du mois suivant. Le paiement peut avoir une autre da
  te.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdr
- oits/F34059\nL’IA rédige\, les sources officielles font foi.
+ oits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/rep
+ eres/calendrier-2027-04.html\nL’IA rédige\, les sources officielles fon
+ t foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -243,8 +266,9 @@ SUMMARY:Période à vérifier · TVA du 1er trimestre 2027 pour les entrepr
 DESCRIPTION:TVA du 1er trimestre 2027 pour les entreprises au réel normal 
  trimestriel (Échéance : Entre le 15 et le 26 avril). Date provisoire\, 
  à vérifier sur votre espace professionnel.\nSource officielle : https://
- www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-04\nL’IA rédige
- \, les sources officielles font foi.
+ www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-04\nToutes les dat
+ es du mois : https://expertise-augmentee.fr/reperes/calendrier-2027-04.htm
+ l\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:TVA
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-04
 STATUS:TENTATIVE
@@ -262,7 +286,9 @@ DESCRIPTION:DAS2 : déclaration des honoraires\, commissions et vacations v
  lôture (Échéance : Début mai\, à confirmer). Date provisoire\, à vé
  rifier sur votre espace professionnel.\nSource officielle : https://www.im
  pots.gouv.fr/qui-sont-les-tiers-declarants-quels-revenus-et-comment-les-de
- clarer\nL’IA rédige\, les sources officielles font foi.
+ clarer\nToutes les dates du mois : https://expertise-augmentee.fr/reperes/
+ calendrier-2027-05.html\nL’IA rédige\, les sources officielles font foi
+ .
 CATEGORIES:Fiscalité
 URL:https://www.impots.gouv.fr/qui-sont-les-tiers-declarants-quels-revenus-
  et-comment-les-declarer
@@ -279,8 +305,9 @@ SUMMARY:CVAE : déclaration de liquidation n° 1329-DEF et paiement du sold
 DESCRIPTION:CVAE : déclaration de liquidation n° 1329-DEF et paiement du 
  solde 2026 (Échéance : 2e jour ouvré après le 1er mai\, soit le 4 mai)
  .\nSource officielle : https://www.impots.gouv.fr/sites/default/files/form
- ulaires/1329-def/2026/1329-def_5417.pdf\nL’IA rédige\, les sources offi
- cielles font foi.
+ ulaires/1329-def/2026/1329-def_5417.pdf\nToutes les dates du mois : https:
+ //expertise-augmentee.fr/reperes/calendrier-2027-05.html\nL’IA rédige\,
+  les sources officielles font foi.
 CATEGORIES:CVAE
 URL:https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/202
  6/1329-def_5417.pdf
@@ -298,8 +325,9 @@ DESCRIPTION:Déclaration de résultats n° 2065 et ses annexes (la liasse f
  iscale) pour l’exercice clos le 31 décembre 2026. Même date pour les e
  ntrepreneurs individuels (BIC\, BNC\, BA) et les SCI (n° 2072) (Échéanc
  e : 4 mai\, avec 15 jours de plus en ligne).\nSource officielle : https://
- www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-05\nL’IA rédige
- \, les sources officielles font foi.
+ www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-05\nToutes les dat
+ es du mois : https://expertise-augmentee.fr/reperes/calendrier-2027-05.htm
+ l\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:Liasse fiscale
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-05
 STATUS:CONFIRMED
@@ -317,7 +345,8 @@ DESCRIPTION:Dernière déclaration annuelle de TVA CA12 (n° 3517-S) pour l
  de tourisme des redevables au régime simplifié (Échéance : 4 mai au pl
  us tard).\nSource officielle : https://www.impots.gouv.fr/actualite/le-reg
  ime-simplifie-dimposition-la-tva-est-supprime-compter-du-1er-janvier-2027\
- nL’IA rédige\, les sources officielles font foi.
+ nToutes les dates du mois : https://expertise-augmentee.fr/reperes/calendr
+ ier-2027-05.html\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:TVA
 URL:https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la
  -tva-est-supprime-compter-du-1er-janvier-2027
@@ -334,7 +363,9 @@ SUMMARY:Déclaration sociale (DSN) d’avril · employeurs de 50 salariés
 DESCRIPTION:Déclaration sociale nominative des salaires d’avril\, à env
  oyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autre d
  ate.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosd
- roits/F34059\nL’IA rédige\, les sources officielles font foi.
+ roits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/re
+ peres/calendrier-2027-05.html\nL’IA rédige\, les sources officielles fo
+ nt foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -351,8 +382,9 @@ DESCRIPTION:Déclaration sociale nominative des salaires d’avril\, à env
  oyer au plus tard le 15 du mois suivant. Le 15 n’est pas un jour ouvré
   : la date est reportée au jour ouvré suivant. Le paiement peut avoir 
  une autre date.\nSource officielle : https://entreprendre.service-public.g
- ouv.fr/vosdroits/F34059\nL’IA rédige\, les sources officielles font foi
- .
+ ouv.fr/vosdroits/F34059\nToutes les dates du mois : https://expertise-augm
+ entee.fr/reperes/calendrier-2027-05.html\nL’IA rédige\, les sources off
+ icielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -368,8 +400,9 @@ SUMMARY:Solde de l’IS et de la contribution de 3\,3 % (relevé n° 2572)
 DESCRIPTION:Solde de l’IS et de la contribution de 3\,3 % (relevé n° 25
  72) pour les exercices clos le 31 décembre 2026 ou le 31 janvier 2027 (É
  chéance : 18 mai).\nSource officielle : https://www.impots.gouv.fr/profes
- sionnel/calendrier-fiscal/2027-05\nL’IA rédige\, les sources officielle
- s font foi.
+ sionnel/calendrier-fiscal/2027-05\nToutes les dates du mois : https://expe
+ rtise-augmentee.fr/reperes/calendrier-2027-05.html\nL’IA rédige\, les s
+ ources officielles font foi.
 CATEGORIES:IS
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-05
 STATUS:CONFIRMED
@@ -386,7 +419,9 @@ DESCRIPTION:Déclaration sociale nominative des salaires de mai\, à envoye
  r au plus tard le 5 du mois suivant. Le 5 n’est pas un jour ouvré : l
  a date est reportée au jour ouvré suivant. Le paiement peut avoir une au
  tre date.\nSource officielle : https://entreprendre.service-public.gouv.fr
- /vosdroits/F34059\nL’IA rédige\, les sources officielles font foi.
+ /vosdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.
+ fr/reperes/calendrier-2027-06.html\nL’IA rédige\, les sources officiell
+ es font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -402,7 +437,9 @@ SUMMARY:Déclaration sociale (DSN) de mai · employeurs de moins de 50 sala
 DESCRIPTION:Déclaration sociale nominative des salaires de mai\, à envoye
  r au plus tard le 15 du mois suivant. Le paiement peut avoir une autre dat
  e.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdro
- its/F34059\nL’IA rédige\, les sources officielles font foi.
+ its/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/repe
+ res/calendrier-2027-06.html\nL’IA rédige\, les sources officielles font
+  foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -417,8 +454,9 @@ SUMMARY:2e acompte d’IS et de la contribution de 3\,3 % (relevé n° 2571
  )
 DESCRIPTION:2e acompte d’IS et de la contribution de 3\,3 % (relevé n° 
  2571) (Échéance : 15 juin).\nSource officielle : https://www.impots.gouv
- .fr/professionnel/calendrier-fiscal/2027-06\nL’IA rédige\, les sources 
- officielles font foi.
+ .fr/professionnel/calendrier-fiscal/2027-06\nToutes les dates du mois : ht
+ tps://expertise-augmentee.fr/reperes/calendrier-2027-06.html\nL’IA rédi
+ ge\, les sources officielles font foi.
 CATEGORIES:IS
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-06
 STATUS:CONFIRMED
@@ -434,8 +472,9 @@ SUMMARY:1er acompte de CVAE (50 %)\, si la CVAE de l’année précédente
 DESCRIPTION:1er acompte de CVAE (50 %)\, si la CVAE de l’année précéde
  nte dépasse 1 500 € (Échéance : 15 juin au plus tard).\nSource offici
  elle : https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def
- /2026/1329-def_5417.pdf\nL’IA rédige\, les sources officielles font foi
- .
+ /2026/1329-def_5417.pdf\nToutes les dates du mois : https://expertise-augm
+ entee.fr/reperes/calendrier-2027-06.html\nL’IA rédige\, les sources off
+ icielles font foi.
 CATEGORIES:CVAE
 URL:https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/202
  6/1329-def_5417.pdf
@@ -453,8 +492,9 @@ DESCRIPTION:Acompte de CFE (50 % de la CFE de l’année précédente)\, si
   votre CFE dépasse 3 000 €. En 2026\, il était dû entre le 26 mai et 
  le 16 juin (Échéance : Mi-juin\, date 2027 à confirmer). Date provisoir
  e\, à vérifier sur votre espace professionnel.\nSource officielle : http
- s://entreprendre.service-public.gouv.fr/vosdroits/F23547\nL’IA rédige\,
-  les sources officielles font foi.
+ s://entreprendre.service-public.gouv.fr/vosdroits/F23547\nToutes les dates
+  du mois : https://expertise-augmentee.fr/reperes/calendrier-2027-06.html\
+ nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:CFE
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F23547
 STATUS:TENTATIVE
@@ -470,7 +510,9 @@ SUMMARY:Déclaration sociale (DSN) de juin · employeurs de 50 salariés ou
 DESCRIPTION:Déclaration sociale nominative des salaires de juin\, à envoy
  er au plus tard le 5 du mois suivant. Le paiement peut avoir une autre dat
  e.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdro
- its/F34059\nL’IA rédige\, les sources officielles font foi.
+ its/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/repe
+ res/calendrier-2027-07.html\nL’IA rédige\, les sources officielles font
+  foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -486,8 +528,9 @@ SUMMARY:Période à vérifier · TVA du 2e trimestre pour les entreprises a
 DESCRIPTION:TVA du 2e trimestre pour les entreprises au réel normal trimes
  triel (Échéance : Entre le 15 et le 26 juillet). Date provisoire\, à v
  érifier sur votre espace professionnel.\nSource officielle : https://www.
- impots.gouv.fr/professionnel/calendrier-fiscal/2027-07\nL’IA rédige\, l
- es sources officielles font foi.
+ impots.gouv.fr/professionnel/calendrier-fiscal/2027-07\nToutes les dates d
+ u mois : https://expertise-augmentee.fr/reperes/calendrier-2027-07.html\nL
+ ’IA rédige\, les sources officielles font foi.
 CATEGORIES:TVA
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-07
 STATUS:TENTATIVE
@@ -503,7 +546,9 @@ SUMMARY:Déclaration sociale (DSN) de juin · employeurs de moins de 50 sal
 DESCRIPTION:Déclaration sociale nominative des salaires de juin\, à envoy
  er au plus tard le 15 du mois suivant. Le paiement peut avoir une autre da
  te.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdr
- oits/F34059\nL’IA rédige\, les sources officielles font foi.
+ oits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/rep
+ eres/calendrier-2027-07.html\nL’IA rédige\, les sources officielles fon
+ t foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -519,7 +564,9 @@ SUMMARY:Déclaration sociale (DSN) de juillet · employeurs de 50 salariés
 DESCRIPTION:Déclaration sociale nominative des salaires de juillet\, à en
  voyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autre 
  date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vos
- droits/F34059\nL’IA rédige\, les sources officielles font foi.
+ droits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/r
+ eperes/calendrier-2027-08.html\nL’IA rédige\, les sources officielles f
+ ont foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -536,8 +583,9 @@ DESCRIPTION:Déclaration sociale nominative des salaires de juillet\, à en
  voyer au plus tard le 15 du mois suivant. Le 15 n’est pas un jour ouvré
   : la date est reportée au jour ouvré suivant. Le paiement peut avoir 
  une autre date.\nSource officielle : https://entreprendre.service-public.g
- ouv.fr/vosdroits/F34059\nL’IA rédige\, les sources officielles font foi
- .
+ ouv.fr/vosdroits/F34059\nToutes les dates du mois : https://expertise-augm
+ entee.fr/reperes/calendrier-2027-08.html\nL’IA rédige\, les sources off
+ icielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -551,7 +599,8 @@ DTEND;VALUE=DATE:20270817
 SUMMARY:Taxe sur les salaires de juillet
 DESCRIPTION:Vérifier la date applicable à votre établissement.\nSource o
  fficielle : https://www.impots.gouv.fr/professionnel/calendrier-fiscal/202
- 7-08\nL’IA rédige\, les sources officielles font foi.
+ 7-08\nToutes les dates du mois : https://expertise-augmentee.fr/reperes/ca
+ lendrier-2027-08.html\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:Fiscalité
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-08
 STATUS:TENTATIVE
@@ -567,8 +616,9 @@ SUMMARY:Facture électronique : les PME et micro-entreprises doivent émett
 DESCRIPTION:Facture électronique : les PME et micro-entreprises doivent é
  mettre leurs factures électroniques et transmettre leurs données (e-repo
  rting) (Échéance : 1er septembre).\nSource officielle : https://entrepre
- ndre.service-public.gouv.fr/actualites/A18953\nL’IA rédige\, les source
- s officielles font foi.
+ ndre.service-public.gouv.fr/actualites/A18953\nToutes les dates du mois : 
+ https://expertise-augmentee.fr/reperes/calendrier-2027-09.html\nL’IA ré
+ dige\, les sources officielles font foi.
 CATEGORIES:Facture électronique
 URL:https://entreprendre.service-public.gouv.fr/actualites/A18953
 STATUS:CONFIRMED
@@ -585,7 +635,9 @@ DESCRIPTION:Déclaration sociale nominative des salaires d’août\, à env
  oyer au plus tard le 5 du mois suivant. Le 5 n’est pas un jour ouvré 
  : la date est reportée au jour ouvré suivant. Le paiement peut avoir une
   autre date.\nSource officielle : https://entreprendre.service-public.gouv
- .fr/vosdroits/F34059\nL’IA rédige\, les sources officielles font foi.
+ .fr/vosdroits/F34059\nToutes les dates du mois : https://expertise-augment
+ ee.fr/reperes/calendrier-2027-09.html\nL’IA rédige\, les sources offici
+ elles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -601,8 +653,9 @@ SUMMARY:2e acompte de CVAE (50 %)\, si la CVAE de l’année précédente d
 DESCRIPTION:2e acompte de CVAE (50 %)\, si la CVAE de l’année précéden
  te dépasse 1 500 € (Échéance : 15 septembre au plus tard).\nSource of
  ficielle : https://www.impots.gouv.fr/sites/default/files/formulaires/1329
- -def/2026/1329-def_5417.pdf\nL’IA rédige\, les sources officielles font
-  foi.
+ -def/2026/1329-def_5417.pdf\nToutes les dates du mois : https://expertise-
+ augmentee.fr/reperes/calendrier-2027-09.html\nL’IA rédige\, les sources
+  officielles font foi.
 CATEGORIES:CVAE
 URL:https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/202
  6/1329-def_5417.pdf
@@ -618,8 +671,9 @@ SUMMARY:3e acompte d’IS et de la contribution de 3\,3 % (relevé n° 2571
  )
 DESCRIPTION:3e acompte d’IS et de la contribution de 3\,3 % (relevé n° 
  2571) (Échéance : 15 septembre).\nSource officielle : https://www.impots
- .gouv.fr/professionnel/calendrier-fiscal/2027-09\nL’IA rédige\, les sou
- rces officielles font foi.
+ .gouv.fr/professionnel/calendrier-fiscal/2027-09\nToutes les dates du mois
+  : https://expertise-augmentee.fr/reperes/calendrier-2027-09.html\nL’IA 
+ rédige\, les sources officielles font foi.
 CATEGORIES:IS
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-09
 STATUS:CONFIRMED
@@ -635,7 +689,9 @@ SUMMARY:Déclaration sociale (DSN) d’août · employeurs de moins de 50 s
 DESCRIPTION:Déclaration sociale nominative des salaires d’août\, à env
  oyer au plus tard le 15 du mois suivant. Le paiement peut avoir une autre 
  date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vos
- droits/F34059\nL’IA rédige\, les sources officielles font foi.
+ droits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/r
+ eperes/calendrier-2027-09.html\nL’IA rédige\, les sources officielles f
+ ont foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -651,7 +707,9 @@ SUMMARY:Déclaration sociale (DSN) de septembre · employeurs de 50 salari
 DESCRIPTION:Déclaration sociale nominative des salaires de septembre\, à 
  envoyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autr
  e date.\nSource officielle : https://entreprendre.service-public.gouv.fr/v
- osdroits/F34059\nL’IA rédige\, les sources officielles font foi.
+ osdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr
+ /reperes/calendrier-2027-10.html\nL’IA rédige\, les sources officielles
+  font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -667,8 +725,9 @@ SUMMARY:Période à vérifier · TVA du 3e trimestre pour les entreprises a
 DESCRIPTION:TVA du 3e trimestre pour les entreprises au réel normal trimes
  triel (Échéance : Entre le 15 et le 25 octobre). Date provisoire\, à v
  érifier sur votre espace professionnel.\nSource officielle : https://www.
- impots.gouv.fr/professionnel/calendrier-fiscal/2027-10\nL’IA rédige\, l
- es sources officielles font foi.
+ impots.gouv.fr/professionnel/calendrier-fiscal/2027-10\nToutes les dates d
+ u mois : https://expertise-augmentee.fr/reperes/calendrier-2027-10.html\nL
+ ’IA rédige\, les sources officielles font foi.
 CATEGORIES:TVA
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-10
 STATUS:TENTATIVE
@@ -683,8 +742,9 @@ SUMMARY:Taxe sur les salaires de septembre ou du 3e trimestre (relevé n°
  2501)
 DESCRIPTION:Taxe sur les salaires de septembre ou du 3e trimestre (relevé 
  n° 2501) (Échéance : 15 octobre).\nSource officielle : https://www.impo
- ts.gouv.fr/professionnel/calendrier-fiscal/2027-10\nL’IA rédige\, les s
- ources officielles font foi.
+ ts.gouv.fr/professionnel/calendrier-fiscal/2027-10\nToutes les dates du mo
+ is : https://expertise-augmentee.fr/reperes/calendrier-2027-10.html\nL’I
+ A rédige\, les sources officielles font foi.
 CATEGORIES:Fiscalité
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-10
 STATUS:CONFIRMED
@@ -700,7 +760,9 @@ SUMMARY:Déclaration sociale (DSN) de septembre · employeurs de moins de 5
 DESCRIPTION:Déclaration sociale nominative des salaires de septembre\, à 
  envoyer au plus tard le 15 du mois suivant. Le paiement peut avoir une aut
  re date.\nSource officielle : https://entreprendre.service-public.gouv.fr/
- vosdroits/F34059\nL’IA rédige\, les sources officielles font foi.
+ vosdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.f
+ r/reperes/calendrier-2027-10.html\nL’IA rédige\, les sources officielle
+ s font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -716,7 +778,9 @@ SUMMARY:Déclaration sociale (DSN) d’octobre · employeurs de 50 salarié
 DESCRIPTION:Déclaration sociale nominative des salaires d’octobre\, à e
  nvoyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autre
   date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vo
- sdroits/F34059\nL’IA rédige\, les sources officielles font foi.
+ sdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/
+ reperes/calendrier-2027-11.html\nL’IA rédige\, les sources officielles 
+ font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -732,7 +796,9 @@ SUMMARY:Déclaration sociale (DSN) d’octobre · employeurs de moins de 50
 DESCRIPTION:Déclaration sociale nominative des salaires d’octobre\, à e
  nvoyer au plus tard le 15 du mois suivant. Le paiement peut avoir une autr
  e date.\nSource officielle : https://entreprendre.service-public.gouv.fr/v
- osdroits/F34059\nL’IA rédige\, les sources officielles font foi.
+ osdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr
+ /reperes/calendrier-2027-11.html\nL’IA rédige\, les sources officielles
+  font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -747,8 +813,9 @@ SUMMARY:Solde de l’IS si l’exercice est clos le 31 juillet 2027 (relev
  é n° 2572)
 DESCRIPTION:Solde de l’IS si l’exercice est clos le 31 juillet 2027 (re
  levé n° 2572) (Échéance : 15 novembre).\nSource officielle : https://w
- ww.impots.gouv.fr/professionnel/calendrier-fiscal/2027-11\nL’IA rédige\
- , les sources officielles font foi.
+ ww.impots.gouv.fr/professionnel/calendrier-fiscal/2027-11\nToutes les date
+ s du mois : https://expertise-augmentee.fr/reperes/calendrier-2027-11.html
+ \nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:IS
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-11
 STATUS:CONFIRMED
@@ -765,8 +832,9 @@ DESCRIPTION:Déclaration sociale nominative des salaires de novembre\, à e
  nvoyer au plus tard le 5 du mois suivant. Le 5 n’est pas un jour ouvré
   : la date est reportée au jour ouvré suivant. Le paiement peut avoir 
  une autre date.\nSource officielle : https://entreprendre.service-public.g
- ouv.fr/vosdroits/F34059\nL’IA rédige\, les sources officielles font foi
- .
+ ouv.fr/vosdroits/F34059\nToutes les dates du mois : https://expertise-augm
+ entee.fr/reperes/calendrier-2027-12.html\nL’IA rédige\, les sources off
+ icielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -781,8 +849,9 @@ SUMMARY:4e acompte d’IS et de la contribution de 3\,3 % (relevé n° 2571
  )
 DESCRIPTION:4e acompte d’IS et de la contribution de 3\,3 % (relevé n° 
  2571) (Échéance : 15 décembre).\nSource officielle : https://www.impots
- .gouv.fr/professionnel/calendrier-fiscal/2027-12\nL’IA rédige\, les sou
- rces officielles font foi.
+ .gouv.fr/professionnel/calendrier-fiscal/2027-12\nToutes les dates du mois
+  : https://expertise-augmentee.fr/reperes/calendrier-2027-12.html\nL’IA 
+ rédige\, les sources officielles font foi.
 CATEGORIES:IS
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-12
 STATUS:CONFIRMED
@@ -798,8 +867,9 @@ SUMMARY:CFE : paiement du solde\, ou de la totalité si elle ne dépasse pa
 DESCRIPTION:CFE : paiement du solde\, ou de la totalité si elle ne dépass
  e pas 3 000 €. L’avis est seulement en ligne\, dans votre espace profe
  ssionnel (Échéance : 15 décembre).\nSource officielle : https://entrepr
- endre.service-public.gouv.fr/vosdroits/F23547\nL’IA rédige\, les source
- s officielles font foi.
+ endre.service-public.gouv.fr/vosdroits/F23547\nToutes les dates du mois : 
+ https://expertise-augmentee.fr/reperes/calendrier-2027-12.html\nL’IA ré
+ dige\, les sources officielles font foi.
 CATEGORIES:CFE
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F23547
 STATUS:CONFIRMED
@@ -815,7 +885,9 @@ SUMMARY:Déclaration sociale (DSN) de novembre · employeurs de moins de 50
 DESCRIPTION:Déclaration sociale nominative des salaires de novembre\, à e
  nvoyer au plus tard le 15 du mois suivant. Le paiement peut avoir une autr
  e date.\nSource officielle : https://entreprendre.service-public.gouv.fr/v
- osdroits/F34059\nL’IA rédige\, les sources officielles font foi.
+ osdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr
+ /reperes/calendrier-2027-12.html\nL’IA rédige\, les sources officielles
+  font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED

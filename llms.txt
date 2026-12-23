@@ -56,7 +56,7 @@
 
 ## Repères de référence
 - [Diagnostic interactif Facture électronique 2027](https://expertise-augmentee.fr/reperes/diagnostic-facture-2027.html)
-- [Ce qui change au 1er janvier 2027](https://expertise-augmentee.fr/reperes/changements-2027.html)
+- [2027 : ce qui change, avant et après](https://expertise-augmentee.fr/reperes/changements-2027.html)
 - [Calendrier fiscal et social 2027](https://expertise-augmentee.fr/reperes/calendrier-fiscal-2027.html) (et pages mensuelles `calendrier-2027-01.html` à `12.html`)
 - [Facture électronique 2026-2027](https://expertise-augmentee.fr/reperes/facture-electronique.html)
 - [Taux et barèmes officiels](https://expertise-augmentee.fr/reperes/taux-baremes.html)

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SASU ou EURL en 2027 : cotisations, dividendes, IS et protection sociale</title>
 <meta name="description" content="Comparatif sourcé SASU vs EURL en 2027 : statut social (assimilé salarié vs TNS), cotisations, fiscalité des dividendes (PFU 31,4 %) et simulateur.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://expertise-augmentee.fr/comparatifs/sasu-ou-eurl-2027.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SASU ou EURL en 2027 : cotisations, dividendes, IS et protection sociale">
@@ -23,7 +24,8 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="alternate" type="application/atom+xml" title="L’Expertise Augmentée" href="../flux.xml">
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=69bd4429e3">
+<link rel="stylesheet" href="../style.css?v=a97fd17b28">
+<link rel="stylesheet" href="../vitrines.css?v=0b6eb1f557">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "À rémunération égale, l’EURL (régime TNS, cotisations indicatives d’environ 45 % du net) coûte sensiblement moins cher en cotisations sociales que la SASU (assimilé salarié, environ 82 % du net)."}, "name": "Quel statut laisse le plus de revenu net à chiffre d’affaires identique ?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "En SASU, les dividendes échappent aux cotisations sociales et supportent le PFU global à 31,4 % (ou le barème progressif avec abattement de 40 %). En EURL, la part qui dépasse 10 % du total formé par le capital, les primes d’émission et le compte courant d’associé supporte les cotisations sociales du travailleur non salarié (TNS)."}, "name": "Comment sont imposés les dividendes en SASU et en EURL ?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "La SASU est souvent retenue lors d’un projet d’ouverture du capital à des investisseurs, de maintien intégral de l’allocation chômage (ARE) sans rémunération, ou de stratégie centrée sur la distribution de dividendes."}, "name": "Quand privilégier la SASU malgré des cotisations plus élevées ?"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://expertise-augmentee.fr/", "name": "Accueil", "position": 1}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/comparatifs/index.html", "name": "Comparatifs 2027", "position": 2}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/comparatifs/sasu-ou-eurl-2027.html", "name": "SASU ou EURL en 2027 : cotisations, dividendes, IS et protection sociale", "position": 3}]}</script>
 </head>
@@ -41,18 +43,47 @@
 </header>
 <script defer src="../navigation.js?v=56638611b6" data-racine="../"></script>
 <script defer src="../palette-recherche.js?v=ffec9d6d63" data-racine="../"></script>
-<script defer src="../motion.js?v=ca6cd2a123"></script>
+<script defer src="../motion.js?v=2ca3809cd3"></script>
 <main id="contenu">
 <div class="tete-page avec-guide"><div class="tete-grille">
     <div class="tete-texte">
     <nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../comparatifs/index.html">Comparatifs 2027</a></li><li aria-current="page">SASU ou EURL en 2027 : quel statut choisir&#8239;?</li></ol></nav>
-    <h1>SASU ou EURL en 2027 : quel statut choisir&#8239;?</h1>
-    <p class="chapo">Vous créez une société seul et vous hésitez entre SASU et EURL. Voici ce qu’il vous reste dans chaque cas, avec deux exemples calculés, puis comment choisir.</p>
+    <h1>SASU ou EURL en 2027 : quel statut choisir&#8239;?</h1>
+    <p class="chapo">Vous créez une société seul et vous hésitez entre SASU et EURL. Indiquez vos recettes : vous voyez ce qu’il vous reste dans chaque cas.</p>
     </div>
-    <a class="tete-guide" data-univers="antoine" href="../univers/impots-et-tva.html"><img src="../mascottes/antoine.webp" width="112" height="112" alt="Antoine, comptabilité et fiscalité" fetchpriority="high"><span><strong>Impôts et TVA</strong><span>avec Antoine</span></span></a>
+    <a class="tete-guide" data-univers="antoine" href="../univers/impots-et-tva.html"><img src="../mascottes/antoine.webp" width="112" height="112" alt="Antoine, comptabilité et fiscalité" fetchpriority="high"><span><strong>Impôts et TVA</strong><span>avec Antoine, comptabilité et fiscalité</span></span></a>
 </div></div>
-  <p class="renvoi"><a class="bouton" href="../outils/comparateur-statut-dirigeant.html">Comparer les statuts avec vos chiffres →</a> <a class="bouton secondaire" href="../outils/remuneration-dividendes.html">Rémunération ou dividendes&#8239;? →</a></p>
-  <h2>Exemple 1 : vous vous versez tout en rémunération</h2>
+  <section class="vt-duel" data-duel="statuts" aria-labelledby="titre-duel">
+    <h2 id="titre-duel">Combien vous reste-t-il&#8239;?</h2>
+    <div class="vt-reglage" data-reglage hidden>
+      <div class="vt-montant"><label for="duel-montant">Vos recettes de l’année, hors taxes</label><span><input id="duel-montant" type="number" inputmode="numeric" min="25000" max="200000" step="1" value="75000" aria-describedby="duel-erreur">&#8239;€</span></div>
+      <input class="curseur" type="range" min="25000" max="200000" step="2500" value="75000" aria-label="Vos recettes de l’année, hors taxes">
+      <p class="vt-erreur" id="duel-erreur" role="alert" hidden>Choisissez un montant entre 25 000 € et 200 000 €. Le résultat affiché reste celui du dernier montant valable.</p>
+    </div>
+    <p class="vt-verdict">À ce niveau, l’EURL vous laisse 6 525 € de plus par an.</p>
+    <div class="vt-cote" data-cote="sasu">
+      <p class="vt-cote-tete"><span class="vt-nom">SASU</span> <strong class="vt-net">32 466 €</strong> <span class="vt-mention" hidden>le plus avantageux ici</span></p>
+      <svg class="vt-barre" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="vt-p0" x="0.00" width="43.29" height="10"/><rect class="vt-p1" x="43.29" width="38.30" height="10"/><rect class="vt-p2" x="81.59" width="3.41" height="10"/><rect class="vt-p3" x="85.00" width="15.00" height="10"/></svg>
+      <p class="vt-parts"><span><i class="vt-p1" aria-hidden="true"></i>Cotisations <b>28 723 €</b></span><span><i class="vt-p2" aria-hidden="true"></i>Impôt sur le revenu <b>2 561 €</b></span><span><i class="vt-p3" aria-hidden="true"></i>Dépenses <b>11 250 €</b></span></p>
+    </div>
+    <div class="vt-cote vt-plus" data-cote="eurl">
+      <p class="vt-cote-tete"><span class="vt-nom">EURL</span> <strong class="vt-net">38 991 €</strong> <span class="vt-mention">le plus avantageux ici</span></p>
+      <svg class="vt-barre" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="vt-p0" x="0.00" width="51.99" height="10"/><rect class="vt-p1" x="51.99" width="26.38" height="10"/><rect class="vt-p2" x="78.37" width="6.63" height="10"/><rect class="vt-p3" x="85.00" width="15.00" height="10"/></svg>
+      <p class="vt-parts"><span><i class="vt-p1" aria-hidden="true"></i>Cotisations <b>19 784 €</b></span><span><i class="vt-p2" aria-hidden="true"></i>Impôt sur le revenu <b>4 975 €</b></span><span><i class="vt-p3" aria-hidden="true"></i>Dépenses <b>11 250 €</b></span></p>
+    </div>
+    <p class="sr-only vt-annonce" role="status"></p>
+    <p class="vt-hypotheses"><b>Exemple 2026&#8239;:</b> activité libérale, une personne seule, 15&#8239;% de dépenses, tout le reste versé en rémunération. Cotisations estimées avec des taux moyens.</p>
+    <p class="renvoi"><a class="bouton" href="../outils/comparateur-statut-dirigeant.html" data-scenario="activite=bnc&amp;ca_ht=75000&amp;charges=11250&amp;parts=1&amp;acre=0">Adapter à votre dossier →</a></p>
+  </section>
+  <h2>Alors, que choisir&#8239;?</h2>
+  <div class="grille">
+    <article class="carte"><h3>Choisissez l’EURL si…</h3><ul><li>vous vous versez surtout une rémunération : les cotisations sont plus faibles à revenu égal ;</li><li>vous acceptez le régime des indépendants et vous complétez votre prévoyance et votre retraite.</li></ul></article>
+    <article class="carte"><h3>Choisissez la SASU si…</h3><ul><li>vous comptez vous verser surtout des dividendes ;</li><li>vous ne vous versez rien au début : sans rémunération, il n’y a pas de cotisations minimales ;</li><li>vous voulez faire entrer des associés ou des investisseurs.</li></ul></article>
+  </div>
+  <h2>Ce que le calcul ne dit pas</h2>
+  <ul class="vt-non-dit"><li>La protection sociale : le président de SASU dépend du régime général des salariés, sans assurance chômage ; le gérant d’EURL dépend du régime des indépendants.</li><li>Les droits à la retraite : en SASU, des dividendes seuls n’en ouvrent pas.</li><li>Une année sans rémunération : la SASU ne paie pas de cotisations, l’EURL paie des cotisations minimales.</li><li>Les associés à venir : les faire entrer est plus simple en SASU.</li></ul>
+  <details class="vt-exemples"><summary>Exemples détaillés</summary>
+  <h3>Exemple 1 : vous vous versez tout en rémunération</h3>
   <p>Un consultant seul facture 75 000 € hors taxes par an et dépense 14 000 € pour son activité.</p>
   <div class="table-defilante" tabindex="0" role="region" aria-label="Exemple de revenu en SASU et en EURL">
   <table class="baremes-table"><caption class="sr-only">Exemple 1 : vous vous versez tout en rémunération</caption><thead><tr><th scope="col">Par an</th><th scope="col">SASU</th><th scope="col">EURL</th></tr></thead><tbody>
@@ -60,9 +91,9 @@
     <tr><th scope="row">Impôt sur le revenu</th><td>2 153 €</td><td>4 463 €</td></tr>
     <tr><th scope="row">Il vous reste</th><td>31 363 €</td><td>37 606 €</td></tr>
   </tbody></table></div>
-  <p><strong>Résultat :</strong> l’EURL laisse environ 6 243 € de plus par an que la SASU.</p>
+  <p><strong>Résultat :</strong> l’EURL laisse environ 6 243 € de plus par an que la SASU.</p>
   <p class="renvoi"><a href="../outils/comparateur-statut-dirigeant.html" data-scenario="activite=bnc&amp;ca_ht=75000&amp;charges=14000&amp;parts=1&amp;acre=0">Refaire ce calcul avec vos chiffres →</a></p>
-  <h2>Exemple 2 : vous vous versez tout en dividendes</h2>
+  <h3>Exemple 2 : vous vous versez tout en dividendes</h3>
   <p>La société dégage 100 000 € de bénéfice avant impôt. En EURL, le capital, les primes et le compte courant s’élèvent à 10 000 €.</p>
   <div class="table-defilante" tabindex="0" role="region" aria-label="Exemple de dividendes en SASU et en EURL">
   <table class="baremes-table"><caption class="sr-only">Exemple 2 : vous vous versez tout en dividendes</caption><thead><tr><th scope="col">Par an</th><th scope="col">SASU</th><th scope="col">EURL</th></tr></thead><tbody>
@@ -70,27 +101,23 @@
     <tr><th scope="row">Cotisations sociales sur les dividendes</th><td>0 €</td><td>35 213 €</td></tr>
     <tr><th scope="row">Il vous reste après tous les impôts</th><td>54 366 €</td><td>33 708 €</td></tr>
   </tbody></table></div>
-  <p><strong>Résultat :</strong> la SASU laisse environ 20 658 € de plus. Mais des dividendes seuls n’ouvrent pas de droits à la retraite.</p>
+  <p><strong>Résultat :</strong> la SASU laisse environ 20 658 € de plus. Mais des dividendes seuls n’ouvrent pas de droits à la retraite.</p>
   <p class="renvoi"><a href="../outils/remuneration-dividendes.html" data-scenario="benefice=100000&amp;statut=sasu&amp;partRemuneration=0&amp;tmi=30&amp;capital=10000&amp;tauxReduitIS=1&amp;optionFiscale=pfu">Tester un mélange de rémunération et de dividendes →</a></p>
   <p class="aide">Calculs du simulateur du site, avec des taux de cotisations moyens et le barème d’impôt de 2026, pour une personne seule. Votre situation peut donner un autre résultat.</p>
-  <h2>SASU et EURL : les différences</h2>
+  </details>
+  <h2>SASU et EURL : les différences</h2>
   <div class="table-defilante" tabindex="0" role="region" aria-label="Tableau comparatif SASU et EURL">
-  <table class="baremes-table"><caption class="sr-only">SASU et EURL : les différences</caption><thead><tr><th scope="col">Critère</th><th scope="col">SASU (Président)</th><th scope="col">EURL à l’IS (Gérant majoritaire)</th></tr></thead><tbody>
-    <tr><td><strong>Régime social</strong></td><td>Assimilé salarié (régime général, hors chômage)</td><td>Travailleur non salarié (TNS, Urssaf)</td></tr>
-    <tr><td><strong>Cotisations indicatives</strong></td><td>Environ 82 % du net avant impôt</td><td>Environ 45 % de la rémunération nette</td></tr>
-    <tr><td><strong>Cotisations minimales sans rémunération</strong></td><td>0 € (aucune fiche de paie si 0 € versé)</td><td>Cotisations forfaitaires minimales annuelles</td></tr>
-    <tr><td><strong>Dividendes</strong></td><td>PFU 31,4 % (ou barème), 0 % cotisations sociales</td><td>Cotisations TNS au-delà de 10 % du capital, des primes et du compte courant d’associé</td></tr>
-    <tr><td><strong>Impôt sur les sociétés (IS)</strong></td><td>15 % jusqu’à 42 500 € (PME éligible), puis 25 %</td><td>15 % jusqu’à 42 500 € (PME éligible), puis 25 %</td></tr>
-    <tr><td><strong>Ouverture du capital</strong></td><td>Très souple (pactes, catégories d’actions)</td><td>Plus encadrée par le Code de commerce (parts sociales)</td></tr>
+  <table class="baremes-table"><caption class="sr-only">SASU et EURL : les différences</caption><thead><tr><th scope="col">Critère</th><th scope="col">SASU (président)</th><th scope="col">EURL à l’impôt sur les sociétés (gérant)</th></tr></thead><tbody>
+    <tr><td><strong>Protection sociale</strong></td><td>Celle des salariés, sans le chômage</td><td>Celle des indépendants</td></tr>
+    <tr><td><strong>Cotisations indicatives</strong></td><td>Environ 82 % du net avant impôt</td><td>Environ 45 % du net avant impôt</td></tr>
+    <tr><td><strong>Une année sans rémunération</strong></td><td>0 € de cotisations</td><td>Des cotisations minimales à payer</td></tr>
+    <tr><td><strong>Dividendes</strong></td><td>Prélèvement unique de 31,4 % (ou barème de l’impôt)</td><td>Le même, mais des cotisations sociales au-delà de 10 % du capital, des primes et du compte courant d’associé</td></tr>
+    <tr><td><strong>Impôt sur les sociétés (IS)</strong></td><td>15 % jusqu’à 42 500 € pour les petites sociétés qui y ont droit, puis 25 %</td><td>Le même</td></tr>
+    <tr><td><strong>Faire entrer des associés</strong></td><td>Très souple : plusieurs sortes d’actions, règles libres entre associés</td><td>Plus encadré par la loi</td></tr>
   </tbody></table></div>
-  <h2>Alors, que choisir&#8239;?</h2>
-  <div class="grille">
-    <article class="carte"><h3>Choisissez l’EURL si…</h3><ul><li>vous vous versez surtout une rémunération : les cotisations sont plus faibles à revenu égal ;</li><li>vous acceptez le régime des indépendants et vous complétez votre prévoyance et votre retraite.</li></ul></article>
-    <article class="carte"><h3>Choisissez la SASU si…</h3><ul><li>vous comptez vous verser surtout des dividendes ;</li><li>vous ne vous versez rien au début : sans rémunération, il n’y a pas de cotisations minimales ;</li><li>vous voulez faire entrer des associés ou des investisseurs.</li></ul></article>
-  </div>
   <aside class="decider" aria-labelledby="titre-erreur">
     <h2 id="titre-erreur">Erreur fréquente à éviter</h2>
-    <p>Comparer seulement le revenu net. En EURL, on oublie souvent les cotisations sur les dividendes qui dépassent 10 % du capital, des primes d’émission et du compte courant d’associé. En SASU, on oublie que le président n’a pas droit au chômage et que des dividendes seuls n’ouvrent pas de droits à la retraite.</p>
+    <p>Comparer seulement le revenu net. En EURL, on oublie souvent les cotisations sur les dividendes qui dépassent 10 % du capital, des primes d’émission et du compte courant d’associé. En SASU, on oublie que le président n’a pas droit au chômage et que des dividendes seuls n’ouvrent pas de droits à la retraite.</p>
   </aside>
   <section aria-labelledby="titre-faq">
     <h2 id="titre-faq">Questions fréquentes</h2>
@@ -101,9 +128,17 @@
     <h3>Quand privilégier la SASU malgré des cotisations plus élevées ?</h3>
     <p>La SASU est souvent retenue lors d’un projet d’ouverture du capital à des investisseurs, de maintien intégral de l’allocation chômage (ARE) sans rémunération, ou de stratégie centrée sur la distribution de dividendes.</p>
   </section>
-  <p class="renvoi"><a href="../dossiers/dirigeant-remuneration.html">Lire la synthèse : comment se rémunérer quand on dirige →</a></p>
+  <p class="renvoi"><a href="../dossiers/dirigeant-remuneration.html">Lire la synthèse : comment se rémunérer quand on dirige →</a></p>
+  <section class="sources" aria-labelledby="titre-sources">
+    <h2 id="titre-sources">Sources officielles</h2>
+    <ul><li><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F36240">Entreprendre.Service-Public, Cotisations sociales du président de SASU (régime social uniquement)</a></li><li><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F37777">Entreprendre.Service-Public, Régime social du gérant associé unique d’EURL (régime social uniquement)</a></li><li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1419">Service-Public, Barème de l’impôt sur le revenu 2026 (revenus 2025)</a></li><li><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F23575">Entreprendre.Service-Public, Impôt sur les sociétés (IS) : taux, déclaration, paiement</a></li><li><a href="https://www.impots.gouv.fr/particulier/questions/jai-des-valeurs-mobilieres-comment-sont-elles-imposees">DGFiP, imposition des valeurs mobilières</a></li></ul>
+  </section>
   <p class="avertissement">L’IA rédige, les sources officielles font foi. <a href="../methode.html">Méthode</a></p>
   <script defer src="../appels.js?v=200a87d6d3"></script>
+  <script defer src="../donnees.js?v=199e58c64a"></script>
+  <script defer src="../commun.js?v=c8d61c7b35"></script>
+  <script defer src="../outils/comparateur-statut-dirigeant.js?v=ef4394463f"></script>
+  <script defer src="../duel.js?v=d912bff8a3"></script>
 
   <div class="bloc"><p><a class="suivre" href="https://www.linkedin.com/company/136095639/">Suivre L’Expertise Augmentée sur LinkedIn</a></p><p>Chaque publication renvoie au document officiel qui la fonde.</p></div>
 </main>
@@ -127,6 +162,6 @@
 </div>
 </footer>
 </div>
-<script defer src="../assistant.js?v=4b17c4c669" data-racine="../" data-page="comparatifs/sasu-ou-eurl-2027.html" data-guide="antoine"></script>
+<script defer src="../assistant.js?v=9ba5bfb29c" data-racine="../" data-page="comparatifs/sasu-ou-eurl-2027.html" data-guide="antoine"></script>
 </body>
 </html>
