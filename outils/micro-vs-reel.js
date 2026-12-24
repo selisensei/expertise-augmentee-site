@@ -117,7 +117,9 @@
     };
   }
 
-  function evaluerScenarios(ca, chargesEuros, cfg, vl, couple, parts) {
+  /* `reel` porte les réglages facultatifs du régime réel : frais de comptabilité en euros et taux de cotisations. */
+  function evaluerScenarios(ca, chargesEuros, cfg, vl, couple, parts, reel) {
+    var compta = reel ? reel.compta : 0, taux = reel ? reel.taux : tauxTns();
     var abMin = val("micro_abattement_min", 305);
     var abattementMicro = ca > 0
       ? Math.min(ca, Math.max(abMin, centimes(ca * cfg.abattementTaux / 100)))
@@ -127,12 +129,12 @@
     var irMicro = vl ? centimes(ca * cfg.vlTaux / 100) : calculIR2026(baseIrMicro, couple, parts);
     var netMicro = centimes(ca - chargesEuros - cotisMicro - irMicro);
 
-    var beneficeAvantCotis = Math.max(0, centimes(ca - chargesEuros));
-    var baseIrReel = centimes(beneficeAvantCotis / (1 + tauxTns()));
+    var beneficeAvantCotis = Math.max(0, centimes(ca - chargesEuros - compta));
+    var baseIrReel = centimes(beneficeAvantCotis / (1 + taux));
     var cotisReel = centimes(beneficeAvantCotis - baseIrReel);
     var irReel = calculIR2026(baseIrReel, couple, parts);
     /* Charges supérieures aux recettes : la perte reste à la charge de l’exploitant, sans cotisation ni impôt ici. */
-    var netReel = ca < chargesEuros ? centimes(ca - chargesEuros) : centimes(baseIrReel - irReel);
+    var netReel = ca < chargesEuros + compta ? centimes(ca - chargesEuros - compta) : centimes(baseIrReel - irReel);
 
     return {
       micro: {
@@ -156,10 +158,10 @@
     };
   }
 
-  function trouverPointBasculePct(ca, cfg, vl, couple, parts) {
+  function trouverPointBasculePct(ca, cfg, vl, couple, parts, reel) {
     if (ca <= 0) { return null; }
     function ecart(pct) {
-      var res = evaluerScenarios(ca, ca * pct / 100, cfg, vl, couple, parts);
+      var res = evaluerScenarios(ca, ca * pct / 100, cfg, vl, couple, parts, reel);
       return res.reel.netAnnuel - res.micro.netAnnuel;
     }
     var e0 = ecart(0);
@@ -194,6 +196,13 @@
       return { erreur: "Indiquez un nombre de parts fiscales valide (au moins 1)." };
     }
 
+    var compta = Number(p.fraisCompta) || 0;
+    var tauxReel = p.tauxCotisations === undefined || p.tauxCotisations === null ? tauxTns() : Number(p.tauxCotisations) / 100;
+    if (compta < 0 || !(tauxReel >= 0 && tauxReel <= 2)) {
+      return { erreur: "Vérifiez les frais de comptabilité et le taux de cotisations au réel." };
+    }
+    var reel = { compta: compta, taux: tauxReel };
+
     var activite = p.activite || "bnc";
     var cfg = parametresActivite(activite);
     var chargesEuros = modeCharges === "pct" ? centimes(p.ca * p.charges / 100) : centimes(p.charges);
@@ -201,10 +210,10 @@
     var couple = p.situation === "couple";
     var vl = Boolean(p.versementLiberatoire);
 
-    var sc = evaluerScenarios(p.ca, chargesEuros, cfg, vl, couple, parts);
+    var sc = evaluerScenarios(p.ca, chargesEuros, cfg, vl, couple, parts, reel);
     var ecartNet = centimes(sc.reel.netAnnuel - sc.micro.netAnnuel);
     var avantage = ecartNet > 0.01 ? "reel" : (ecartNet < -0.01 ? "micro" : "egalite");
-    var pointBasculeNetPct = trouverPointBasculePct(p.ca, cfg, vl, couple, parts);
+    var pointBasculeNetPct = trouverPointBasculePct(p.ca, cfg, vl, couple, parts, reel);
     var pointBasculeNetEuros = pointBasculeNetPct !== null ? centimes(p.ca * pointBasculeNetPct / 100) : null;
 
     var depassePlafondMicro = p.ca > cfg.plafondMicro;
@@ -238,6 +247,7 @@
       pointBasculeNetPct: pointBasculeNetPct,
       pointBasculeNetEuros: pointBasculeNetEuros,
       modeCharges: modeCharges,
+      reglages: reel,
       couple: couple,
       parts: parts
     };
@@ -254,7 +264,7 @@
     for (var i = 0; i <= 40; i += 1) { pas.push(fin * i / 40); }
     /* La valeur saisie est un point de la courbe : la légende donne le montant exact du tableau. */
     pas.sort(function (a, b) { return a - b; }).forEach(function (ch) {
-      var sc = evaluerScenarios(r.ca, ch, cfg, r.versementLiberatoire, r.couple, r.parts);
+      var sc = evaluerScenarios(r.ca, ch, cfg, r.versementLiberatoire, r.couple, r.parts, r.reglages);
       micro.push([ch, sc.micro.netAnnuel]);
       reel.push([ch, sc.reel.netAnnuel]);
     });
@@ -284,15 +294,19 @@
         { nom: "Micro-entreprise" + (r.depassePlafondMicro ? " (plafond dépassé)" : ""), valeur: r.micro.netAnnuel, cle: r.avantage !== "reel" && !r.depassePlafondMicro },
         { nom: "Régime réel", valeur: r.reel.netAnnuel, cle: r.avantage !== "micro" || r.depassePlafondMicro }
       ],
-      note: "Après charges, cotisations et impôt sur le revenu."
+      note: "Après charges, cotisations et impôt sur le revenu." + (r.reglages.compta > 0 ? " Le réel compte aussi " + entiers(r.reglages.compta) + " de comptabilité." : "")
     };
   }
 
+  function taux(x) { x = centimes(x); return EA.nombre(x, x % 1 ? (centimes(x * 10) % 1 ? 2 : 1) : 0) + NBSP + "%"; }
+  function tauxModifie(r) { return Math.abs(r.reglages.taux - tauxTns()) > 1e-9; }
+
   function origines(r) {
+    var compta = r.reglages.compta, retire = compta > 0 ? " − " + EA.euros(compta) : "";
     var suffixe = r.activite === "bic_ventes" ? "ventes" : (r.activite === "bic_services" ? "services" : "bnc");
     var foyer = EA.nombre(r.parts, r.parts % 1 ? 1 : 0) + (r.parts >= 2 ? " parts" : " part");
     var ca = EA.euros(r.ca), charges = EA.euros(r.chargesEuros);
-    return [
+    return (compta > 0 ? [{ libelle: "Bénéfice au réel", calcul: ca + " − " + charges + retire + " = " + EA.euros(r.ca - r.chargesEuros - compta), hypothese: "Frais de comptabilité saisis par vous, comptés au réel seulement" }] : []).concat([
       { libelle: "Abattement en micro", calcul: r.micro.abattement === centimes(r.ca * r.abattementTaux / 100)
         ? ca + " × " + EA.pct(r.abattementTaux) + " = " + EA.euros(r.micro.abattement)
         : "Montant minimum appliqué, sans dépasser le chiffre d’affaires" + NNBSP + ": " + EA.euros(r.micro.abattement),
@@ -303,10 +317,10 @@
         : { libelle: "Impôt en micro", calcul: "Barème 2026 sur " + EA.euros(r.micro.baseIr) + ", " + foyer + ", décote comprise = " + EA.euros(r.micro.ir), cle: "ir_tranche_2_max" },
       { libelle: "Revenu net en micro", calcul: ca + " − " + charges + " − " + EA.euros(r.micro.cotisations) + " − " + EA.euros(r.micro.ir) + " = " + EA.euros(r.micro.netAnnuel) },
       { libelle: "Cotisations au réel", calcul: "Bénéfice de " + EA.euros(r.reel.beneficeAvantCotis) + ", dont " + EA.euros(r.reel.cotisations) + " de cotisations",
-        hypothese: "Hypothèse" + NNBSP + ": " + EA.nombre(tauxTns() * 100, 0) + NBSP + "% du revenu net, un ordre de grandeur et non un taux officiel" },
+        hypothese: "Hypothèse" + NNBSP + ": " + taux(r.reglages.taux * 100) + " du revenu net, " + (tauxModifie(r) ? "taux saisi par vous" : "un ordre de grandeur et non un taux officiel") },
       { libelle: "Impôt au réel", calcul: "Barème 2026 sur " + EA.euros(r.reel.baseIr) + ", " + foyer + ", décote comprise = " + EA.euros(r.reel.ir), cle: "ir_tranche_2_max" },
-      { libelle: "Revenu net au réel", calcul: (r.ca < r.chargesEuros ? ca + " − " + charges : EA.euros(r.reel.baseIr) + " − " + EA.euros(r.reel.ir)) + " = " + EA.euros(r.reel.netAnnuel) }
-    ];
+      { libelle: "Revenu net au réel", calcul: (r.ca < r.chargesEuros + compta ? ca + " − " + charges + retire : EA.euros(r.reel.baseIr) + " − " + EA.euros(r.reel.ir)) + " = " + EA.euros(r.reel.netAnnuel) }
+    ]);
   }
 
   /* Explication à remettre au client : phrases fixes, montants du calcul arrondis à l’euro. */
@@ -324,13 +338,15 @@
     if (r.pointBasculeNetEuros) {
       phrases.push("La réponse change autour de " + entiers(r.pointBasculeNetEuros) + " de dépenses par an" + NNBSP + ": en dessous, la micro vous laisse davantage" + NNBSP + "; au-dessus, c’est le réel.");
     }
-    var verifier = ["Les frais de comptabilité, qui ne sont pas comptés ici" + NNBSP + ": au réel, ils s’ajoutent à vos dépenses."];
+    var verifier = [r.reglages.compta > 0 ? "Les frais de comptabilité au réel, comptés ici pour " + entiers(r.reglages.compta) + " par an."
+      : "Les frais de comptabilité, qui ne sont pas comptés ici" + NNBSP + ": au réel, ils s’ajoutent à vos dépenses."];
     if (r.depassePlafondMicro) { verifier.push("Le plafond de la micro-entreprise, " + EA.eurosEntiers(r.plafondMicro) + ", est dépassé" + NNBSP + ": la micro n’est plus ouverte après deux années de dépassement."); }
     if (r.statutTva === "depasse_majore") { verifier.push("La TVA" + NNBSP + ": au-delà de " + EA.eurosEntiers(r.seuilTvaMajore) + ", elle doit être facturée aux clients."); }
     if (r.statutTva === "depasse_normal") { verifier.push("La TVA" + NNBSP + ": au-delà de " + EA.eurosEntiers(r.seuilTva) + ", elle sera à facturer à partir du 1er janvier suivant."); }
     verifier.push("Les autres revenus du foyer, qui peuvent changer l’impôt.");
     return {
-      titre: r.avantage === "egalite" ? "Les deux régimes se valent." : "Dans votre situation, " + gagnant + " vous laisse davantage.",
+      titre: r.depassePlafondMicro ? "Vos recettes dépassent le plafond de la micro-entreprise" + NNBSP + ": préparez le passage au régime réel."
+        : r.avantage === "egalite" ? "Les deux régimes se valent." : "Dans votre situation, " + gagnant + " vous laisse davantage.",
       paragraphes: phrases,
       verifier: verifier,
       reserve: "Estimation indicative d’après les règles de 2026. Elle ne remplace pas l’étude de votre dossier."
@@ -347,6 +363,15 @@
     return volet;
   }
 
+  /* Au-dessus du plafond, la micro n’est plus un choix durable : la réponse donne ce que laisse le réel. */
+  function reponse(r) {
+    if (r.depassePlafondMicro) {
+      return "Plafond de la micro dépassé" + NNBSP + (r.reel.netAnnuel > 0 ? ": au réel, il vous reste " + entiers(r.reel.netAnnuel) + " par an" : ": au réel, il ne vous reste rien");
+    }
+    if (r.avantage === "egalite") { return "Équivalence entre micro-entreprise et régime réel"; }
+    return (r.avantage === "reel" ? "Le régime réel" : "La micro-entreprise") + " laisse " + entiers(Math.abs(r.ecartNet)) + " de plus par an";
+  }
+
   function rendre(r) {
     var zone = document.getElementById("resultat-contenu");
     var res = document.getElementById("resultat");
@@ -359,15 +384,14 @@
       return;
     }
 
-    var titre;
-    if (r.avantage === "reel") {
-      titre = "Le régime réel laisse " + entiers(Math.abs(r.ecartNet)) + " de plus par an";
-    } else if (r.avantage === "micro") {
-      titre = "La micro-entreprise laisse " + entiers(Math.abs(r.ecartNet)) + " de plus par an";
-    } else {
-      titre = "Équivalence entre micro-entreprise et régime réel";
+    zone.appendChild(el("p", { className: "grand", textContent: reponse(r) }));
+    if (r.depassePlafondMicro) {
+      zone.appendChild(el("p", {
+        className: "alerte",
+        textContent: "Votre chiffre d’affaires, " + EA.euros(r.ca) + ", dépasse le plafond de la micro-entreprise, " + EA.eurosEntiers(r.plafondMicro) +
+          ". Après deux années civiles de suite au-dessus, le régime réel devient obligatoire."
+      }));
     }
-    zone.appendChild(el("p", { className: "grand", textContent: titre }));
 
     zone.appendChild(el("ul", { className: "chiffres" }, [
       el("li", null, [
@@ -379,14 +403,6 @@
         "par an au réel, soit " + entiers(r.reel.netMensuel) + " par mois"
       ])
     ]));
-
-    if (r.depassePlafondMicro) {
-      zone.appendChild(el("p", {
-        className: "alerte",
-        textContent: "Alerte plafond micro-entreprise" + NNBSP + ": un CA HT de " + EA.euros(r.ca) + " dépasse le plafond de " +
-          EA.eurosEntiers(r.plafondMicro) + ". Le basculement au régime réel devient obligatoire après deux années civiles consécutives de dépassement."
-      }));
-    }
 
     if (r.statutTva === "depasse_majore") {
       zone.appendChild(el("p", {
@@ -402,58 +418,47 @@
       }));
     }
 
-    function ligne(lib, vMicro, vReel, vEcart, gras) {
-      function cellule(txt) {
-        return el("td", { className: "nombre" }, [gras ? el("strong", { textContent: txt }) : txt]);
-      }
-      return el("tr", null, [
-        el("th", { scope: "row" }, [gras ? el("strong", { textContent: lib }) : lib]),
-        cellule(vMicro),
-        cellule(vReel),
-        cellule(vEcart)
-      ]);
-    }
-
-    function diffEuros(a, b) {
-      var d = centimes(b - a);
-      return (d > 0 ? "+" : "") + EA.euros(d);
+    /* Trois colonnes et des libellés courts : le tableau se lit sur un téléphone sans défiler. */
+    function ligne(lib, vMicro, vReel, gras) {
+      function cellule(x) { return el("td", { className: "nombre" }, [gras ? el("strong", { textContent: EA.euros(x) }) : EA.euros(x)]); }
+      return el("tr", null, [el("th", { scope: "row" }, [gras ? el("strong", { textContent: lib }) : lib]), cellule(vMicro), cellule(vReel)]);
     }
 
     var tbody = el("tbody", null, [
-      ligne("Chiffre d’affaires HT", EA.euros(r.ca), EA.euros(r.ca), EA.euros(0), false),
-      ligne("Charges professionnelles réelles décaissées", EA.euros(r.chargesEuros), EA.euros(r.chargesEuros), EA.euros(0), false),
-      ligne("Déduction fiscale (abattement " + r.abattementTaux + NBSP + "% vs charges réelles)", EA.euros(r.micro.abattement), EA.euros(r.chargesEuros), diffEuros(r.micro.abattement, r.chargesEuros), false),
-      ligne("Cotisations sociales estimées (indicatif)", EA.euros(r.micro.cotisations), EA.euros(r.reel.cotisations), diffEuros(r.micro.cotisations, r.reel.cotisations), false),
-      ligne("Base imposable à l’impôt sur le revenu", EA.euros(r.micro.baseIr), EA.euros(r.reel.baseIr), diffEuros(r.micro.baseIr, r.reel.baseIr), false),
-      ligne(r.versementLiberatoire ? "Impôt sur le revenu (VL " + EA.pct(r.vlTaux) + " vs barème 2026)" : "Impôt sur le revenu estimé (barème 2026)", EA.euros(r.micro.ir), EA.euros(r.reel.ir), diffEuros(r.micro.ir, r.reel.ir), false),
-      ligne("Total prélèvements obligatoires (social + IR)", EA.euros(r.micro.totalPrelevements), EA.euros(r.reel.totalPrelevements), diffEuros(r.micro.totalPrelevements, r.reel.totalPrelevements), false),
-      ligne("Revenu net disponible annuel", EA.euros(r.micro.netAnnuel), EA.euros(r.reel.netAnnuel), diffEuros(r.micro.netAnnuel, r.reel.netAnnuel), true),
-      ligne("Revenu net disponible mensuel", EA.euros(r.micro.netMensuel), EA.euros(r.reel.netMensuel), diffEuros(r.micro.netMensuel, r.reel.netMensuel), false)
+      ligne("Chiffre d’affaires", r.ca, r.ca),
+      ligne("Charges", r.chargesEuros, r.chargesEuros),
+      r.reglages.compta > 0 ? ligne("Comptabilité", 0, r.reglages.compta) : null,
+      ligne("Déduction pour l’impôt", r.micro.abattement, centimes(r.chargesEuros + r.reglages.compta)),
+      ligne("Cotisations estimées", r.micro.cotisations, r.reel.cotisations),
+      ligne("Base imposable", r.micro.baseIr, r.reel.baseIr),
+      ligne("Impôt sur le revenu", r.micro.ir, r.reel.ir),
+      ligne("Cotisations et impôt", r.micro.totalPrelevements, r.reel.totalPrelevements),
+      ligne("Reste par an", r.micro.netAnnuel, r.reel.netAnnuel, true),
+      ligne("Reste par mois", r.micro.netMensuel, r.reel.netMensuel)
     ]);
 
     var table = el("table", null, [
       el("caption", { textContent: "Détail du calcul, par an" }),
       el("thead", null, [
         el("tr", null, [
-          el("th", { scope: "col", textContent: "Poste annuel" }),
+          el("th", { scope: "col", textContent: "Poste" }),
           el("th", { scope: "col", className: "nombre", textContent: "Micro" }),
-          el("th", { scope: "col", className: "nombre", textContent: "Réel" }),
-          el("th", { scope: "col", className: "nombre", textContent: "Écart" })
+          el("th", { scope: "col", className: "nombre", textContent: "Réel" })
         ])
       ]),
       tbody
     ]);
-    var defilante = el("div", { className: "table-defilante", tabindex: "0", role: "region", "aria-label": "Détail du calcul" }, [table]);
 
     var hypotheses = el("p", {
       className: "aide",
       textContent: "Hypothèses indicatives" + NNBSP + ": cotisations micro de " + EA.pct(r.cotisMicroTaux) +
-        " du CA et cotisations au réel d’environ " + EA.nombre(tauxTns() * 100, 0) + NBSP + "% du revenu net (soit " + EA.pct(tauxTns() / (1 + tauxTns()) * 100) + " du bénéfice avant cotisations), hors frais de comptabilité, CFE et autres revenus du foyer."
+        " du chiffre d’affaires et cotisations au réel d’environ " + taux(r.reglages.taux * 100) + " du revenu net (soit " + EA.pct(r.reglages.taux / (1 + r.reglages.taux) * 100) + " du bénéfice avant cotisations), hors " +
+        (r.reglages.compta > 0 ? "" : "frais de comptabilité, ") + "cotisation foncière des entreprises (CFE) et autres revenus du foyer. Impôt en micro" + NNBSP + ": " + (r.versementLiberatoire ? "versement libératoire de " + EA.pct(r.vlTaux) + "." : "barème 2026.")
     });
-    [hypotheses].concat(plier([defilante])).forEach(function (n) { zone.appendChild(n); });
+    [hypotheses].concat(plier([table])).forEach(function (n) { zone.appendChild(n); });
 
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { figure: figure(r), courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figure(r), montant: { nom: "Revenu net du meilleur régime", valeur: Math.round(r.depassePlafondMicro ? r.reel.netAnnuel : Math.max(r.micro.netAnnuel, r.reel.netAnnuel)) }, courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
     }
 
     res.hidden = false;
@@ -482,6 +487,10 @@
       });
       majLabel();
     }
+    function facultatif(id, defaut) {
+      var champ = document.getElementById(id);
+      return champ && champ.value !== "" && champ.value !== undefined ? Number(String(champ.value).replace(",", ".")) : defaut;
+    }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       rendre(calculer({
@@ -491,14 +500,21 @@
         charges: Number(String(document.getElementById("charges").value).replace(",", ".")),
         versementLiberatoire: document.getElementById("versement_liberatoire").checked,
         situation: document.getElementById("situation").value,
-        parts: Number(String(document.getElementById("parts").value).replace(",", "."))
+        parts: Number(String(document.getElementById("parts").value).replace(",", ".")),
+        fraisCompta: facultatif("frais_compta", 0),
+        tauxCotisations: facultatif("taux_reel", undefined)
       }));
     });
   });
 
-  var api = { calculer: calculer, figure: figure, courbe: courbe, origines: origines, lectureClient: lectureClient };
+  var api = { calculer: calculer, reponse: reponse, figure: figure, courbe: courbe, origines: origines, lectureClient: lectureClient };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   window.EA_MICRO_REEL = api;
+  window.EA_EXEMPLES = [
+    { label: "Conseil · 55 k€", valeurs: { activite: "bnc", ca: "55000", charges: "12000" } },
+    { label: "Artisan · 75 k€", valeurs: { activite: "bic_services", ca: "75000", charges: "24000" } },
+    { label: "Commerce · 140 k€", valeurs: { activite: "bic_ventes", ca: "140000", charges: "95000" } }
+  ];
   window.EA_CURSEURS = {
     ca: function () { return [0, 220000, 500]; },
     charges: function (lire) {

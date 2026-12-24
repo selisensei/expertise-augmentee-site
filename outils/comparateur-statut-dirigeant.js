@@ -28,10 +28,11 @@
     return { fin: fin.toISOString().slice(0, 10), reduction: reduction, taux: taux };
   }
 
-  function irBareme2026(revenuImposable, parts) {
+  /* `seul` : une personne déclare seule avec 2 parts ou plus. Sans cette précision, 2 parts et plus valent un couple. */
+  function irBareme2026(revenuImposable, parts, seul) {
     var r = Math.max(0, Number(revenuImposable) || 0);
     var p = Math.max(1, Number(parts) || 1);
-    var q = r / p;
+    var base = p >= 2 && !seul ? 2 : 1;
     var tranches = [
       [valeur("ir_tranche_1_max"), 0],
       [valeur("ir_tranche_2_max"), 0.11],
@@ -39,17 +40,18 @@
       [valeur("ir_tranche_4_max"), 0.41],
       [Infinity, 0.45]
     ];
-    var impPart = 0;
-    var prec = 0;
-    tranches.forEach(function (t) {
-      if (q > prec) {
-        impPart += (Math.min(q, t[0]) - prec) * t[1];
-      }
-      prec = t[0];
-    });
+    function bareme(n) {
+      var impPart = 0, prec = 0;
+      tranches.forEach(function (t) {
+        if (r / n > prec) { impPart += (Math.min(r / n, t[0]) - prec) * t[1]; }
+        prec = t[0];
+      });
+      return impPart * n;
+    }
+    /* L’avantage de chaque demi-part en plus est plafonné, comme dans l’outil Impôt sur le revenu. */
+    var brut = Math.max(bareme(p), bareme(base) - (p - base) * 2 * valeur("ir_plafond_demi_part"));
     /* La décote réduit les petits impôts : sans elle, le statut annoncé gagnant à l'accueil était faux sous 30 000 €. */
-    var brut = impPart * p;
-    var decote = Math.max(0, valeur(p < 2 ? "ir_decote_seul" : "ir_decote_couple") - brut * valeur("ir_decote_taux") / 100);
+    var decote = Math.max(0, valeur(base === 1 ? "ir_decote_seul" : "ir_decote_couple") - brut * valeur("ir_decote_taux") / 100);
     return Math.round(Math.max(0, brut - decote));
   }
 
@@ -58,7 +60,12 @@
     return net - Math.min(net, Math.max(valeur("ir_abattement_10_min"), Math.min(valeur("ir_abattement_10_max"), net * 0.1)));
   }
 
-  function comparerStatuts(caHt, charges, activite, parts, acre) {
+  /* `options`, facultatif : { seul, tauxEurl, tauxSasu }, les deux taux en % du revenu net. */
+  function comparerStatuts(caHt, charges, activite, parts, acre, options) {
+    var o = options || {}, seul = Boolean(o.seul);
+    function tauxChoisi(x, cle) { return x === undefined || x === null ? valeur(cle) : Number(x); }
+    var pctEurl = tauxChoisi(o.tauxEurl, "statut_tns_cotisations_taux_indicatif"), pctSasu = tauxChoisi(o.tauxSasu, "statut_sasu_cotisations_sur_net_indicatif");
+    if (!(pctEurl >= 0) || !(pctSasu >= 0)) { return null; }
     var ca = Number(caHt);
     var ch = Math.max(0, Number(charges) || 0);
     var p = Number(parts || 1);
@@ -82,26 +89,26 @@
     }
     var cotisMicro = erreur ? null : Math.round((ca - assiette) * mp.cotis + (aide ? assiette * aide.taux / 100 : 0));
     var imposableMicro = Math.round(ca * (1 - mp.abattement));
-    var irMicro = irBareme2026(imposableMicro, p);
+    var irMicro = irBareme2026(imposableMicro, p, seul);
     var netMicro = Math.round(ca - ch - cotisMicro - irMicro);
 
     // 2. EURL à l'IS (TNS : ~45 % sur net, abattement 10 % IR)
-    var tauxTns = valeur("statut_tns_cotisations_taux_indicatif") / 100;
+    var tauxTns = pctEurl / 100;
     var netAvantIrEurl = Math.round(beneficeAvantRemu / (1 + tauxTns));
     var cotisEurl = beneficeAvantRemu - netAvantIrEurl;
-    var irEurl = irBareme2026(apresFrais(netAvantIrEurl), p);
+    var irEurl = irBareme2026(apresFrais(netAvantIrEurl), p, seul);
     var netEurl = netAvantIrEurl - irEurl;
 
     // 3. SASU à l'IS (Assimilé salarié : ~82 % sur net avant impôt, abattement 10 % IR)
-    var tauxSasu = valeur("statut_sasu_cotisations_sur_net_indicatif") / 100;
+    var tauxSasu = pctSasu / 100;
     var netAvantIrSasu = Math.round(beneficeAvantRemu / (1 + tauxSasu));
     var cotisSasu = beneficeAvantRemu - netAvantIrSasu;
-    var irSasu = irBareme2026(apresFrais(netAvantIrSasu), p);
+    var irSasu = irBareme2026(apresFrais(netAvantIrSasu), p, seul);
     var netSasu = netAvantIrSasu - irSasu;
 
     return {
       erreur: erreur,
-      saisie: { ca: ca, charges: ch, activite: activite, parts: p, acre: acre || null },
+      saisie: { ca: ca, charges: ch, activite: activite, parts: p, acre: acre || null, options: { seul: seul, tauxEurl: pctEurl, tauxSasu: pctSasu } },
       acre: aide,
       beneficeAvantRemu: beneficeAvantRemu,
       micro: {
@@ -147,11 +154,12 @@
       : "Aucun revenu à comparer" + NNBSP + ": les charges absorbent tout";
   }
 
-  /* Micro-entreprise et EURL quand les charges varient. La SASU, plus cotisée à enveloppe égale, reste sous l’EURL. */
+  /* Micro-entreprise et EURL quand les charges varient. La SASU, plus cotisée à enveloppe égale, reste sous l’EURL
+     tant que le lecteur ne change pas les taux. */
   function courbe(r) {
     var s = r.saisie;
     if (!r.micro.eligible || r.beneficeAvantRemu <= 0) { return null; }
-    function a(x) { return comparerStatuts(s.ca, x, s.activite, s.parts, s.acre); }
+    function a(x) { return comparerStatuts(s.ca, x, s.activite, s.parts, s.acre, s.options); }
     var xs = [s.charges], micro = [], eurl = [], croisements = [];
     for (var i = 0; i <= 40; i += 1) { xs.push(s.ca * i / 40); }
     xs.sort(function (m, n) { return m - n; });
@@ -172,7 +180,7 @@
     }
     return {
       titre: "Micro-entreprise ou EURL selon vos charges",
-      axe: "Net par an après impôt. La SASU reste sous l’EURL dans ce calcul.",
+      axe: "Net par an après impôt. " + (s.options.tauxSasu > s.options.tauxEurl ? "La SASU reste sous l’EURL dans ce calcul." : "La SASU n’est pas dessinée."),
       resume: "Net annuel selon les charges. Avec " + eur(s.charges) + " de charges" + NNBSP + ": " + eur(r.micro.netDisponible) + " en micro-entreprise, " + eur(r.eurl.netDisponible) + " en EURL.",
       x: s.charges,
       series: [{ nom: "Micro-entreprise", points: micro }, { nom: "EURL", points: eurl }],
@@ -196,8 +204,12 @@
 
   function origines(r) {
     var EA = window.EA, s = r.saisie, foyer = EA.nombre(s.parts, s.parts % 1 ? 1 : 0) + (s.parts >= 2 ? " parts" : " part");
-    var suite = ", " + foyer + ", décote comprise, sans plafonnement = ";
-    function indicatif(cle) { return "Hypothèse" + NNBSP + ": " + valeur(cle) + NBSP + "% du revenu net, un ordre de grandeur et non un taux officiel"; }
+    var suite = ", " + foyer + (s.parts >= 2 ? s.options.seul ? " pour une personne seule" : " pour un couple" : "") + ", décote et limite de l’avantage des parts comprises = ";
+    function indicatif(cle, pct) {
+      return "Hypothèse" + NNBSP + ": " + EA.nombre(pct, decimales(pct)) + NBSP + "% du revenu net, " + (pct === valeur(cle) ? "un ordre de grandeur et non un taux officiel" : "taux saisi par vous");
+    }
+    function decimales(pct) { return pct % 1 ? (Math.round(pct * 100) % 10 ? 2 : 1) : 0; }
+    function diviseur(pct) { return EA.nombre(1 + pct / 100, 2 + decimales(pct)); }
     function abattu(net) {
       var dix = net * 0.1, max = valeur("ir_abattement_10_max"), min = valeur("ir_abattement_10_min");
       return dix > max ? " moins " + eur(max) + " (plafond de l’abattement de 10" + NBSP + "%)" : dix < min ? " moins " + eur(Math.min(net, min)) + " (minimum de l’abattement)" : " moins 10" + NBSP + "%";
@@ -210,9 +222,9 @@
       { libelle: "Revenu imposable en micro-entreprise", calcul: eur(s.ca) + " moins " + EA.pct(r.micro.abattement) + " = " + eur(r.micro.imposable), cle: "micro_abattement_" + s.activite },
       { libelle: "Impôt en micro-entreprise", calcul: "Barème 2026 sur " + eur(r.micro.imposable) + suite + eur(r.micro.ir), cle: "ir_tranche_2_max" },
       { libelle: "Net en micro-entreprise", calcul: eur(s.ca) + " − " + eur(s.charges) + " − " + eur(r.micro.cotisations) + " − " + eur(r.micro.ir) + " = " + eur(r.micro.netDisponible) },
-      { libelle: "Rémunération en EURL", calcul: eur(r.beneficeAvantRemu) + " ÷ " + EA.nombre(1 + valeur("statut_tns_cotisations_taux_indicatif") / 100, 2) + " = " + eur(r.eurl.netAvantIr) + ", après " + eur(r.eurl.cotisations) + " de cotisations", hypothese: indicatif("statut_tns_cotisations_taux_indicatif") },
+      { libelle: "Rémunération en EURL", calcul: eur(r.beneficeAvantRemu) + " ÷ " + diviseur(s.options.tauxEurl) + " = " + eur(r.eurl.netAvantIr) + ", après " + eur(r.eurl.cotisations) + " de cotisations", hypothese: indicatif("statut_tns_cotisations_taux_indicatif", s.options.tauxEurl) },
       { libelle: "Impôt en EURL", calcul: "Barème 2026 sur " + eur(r.eurl.netAvantIr) + abattu(r.eurl.netAvantIr) + suite + eur(r.eurl.ir), cle: "ir_tranche_2_max" },
-      { libelle: "Rémunération en SASU", calcul: eur(r.beneficeAvantRemu) + " ÷ " + EA.nombre(1 + valeur("statut_sasu_cotisations_sur_net_indicatif") / 100, 2) + " = " + eur(r.sasu.netAvantIr) + ", après " + eur(r.sasu.cotisations) + " de cotisations", hypothese: indicatif("statut_sasu_cotisations_sur_net_indicatif") },
+      { libelle: "Rémunération en SASU", calcul: eur(r.beneficeAvantRemu) + " ÷ " + diviseur(s.options.tauxSasu) + " = " + eur(r.sasu.netAvantIr) + ", après " + eur(r.sasu.cotisations) + " de cotisations", hypothese: indicatif("statut_sasu_cotisations_sur_net_indicatif", s.options.tauxSasu) },
       { libelle: "Impôt en SASU", calcul: "Barème 2026 sur " + eur(r.sasu.netAvantIr) + abattu(r.sasu.netAvantIr) + suite + eur(r.sasu.ir), cle: "ir_tranche_2_max" }
     ];
     /* Au-dessus du plafond, la micro-entreprise n’est pas ouverte : ses quatre lignes disparaissent. */
@@ -238,8 +250,8 @@
       titre: premier.net > 0 ? "Dans cette estimation, " + AVEC_ARTICLE[premier.cle] + " vous laisse le revenu le plus élevé." : "Avec ces chiffres, aucun statut ne vous laisse de revenu.",
       paragraphes: phrases,
       verifier: [
-        "Votre impôt exact" + NNBSP + ": la réduction des petits impôts (la décote) est comptée, mais pas la limite de l’avantage lié aux enfants. Un faible écart entre deux statuts peut s’inverser.",
-        "Vos cotisations réelles en EURL et en SASU, estimées ici avec des taux moyens.",
+        "Votre impôt exact" + NNBSP + ": la réduction des petits impôts (la décote) et la limite de l’avantage lié aux parts sont comptées, mais pas les autres revenus du foyer. Un faible écart entre deux statuts peut s’inverser.",
+        "Vos cotisations réelles en EURL et en SASU, estimées ici avec " + (r.saisie.options.tauxEurl === valeur("statut_tns_cotisations_taux_indicatif") && r.saisie.options.tauxSasu === valeur("statut_sasu_cotisations_sur_net_indicatif") ? "des taux moyens." : "les taux saisis."),
         "Les frais propres à chaque statut, comme la création et la comptabilité, s’ils ne sont pas dans vos dépenses.",
         "Votre retraite, votre prévoyance et vos droits au chômage, qui comptent autant que le revenu immédiat."
       ],
@@ -307,15 +319,21 @@
   form.addEventListener("input", function () { if (!form.closest(".atelier-simulateur")) { zone.hidden = true; } montrerAcre(); });
   form.addEventListener("change", montrerAcre);
 
+  function facultatif(id) {
+    var champ = document.getElementById(id);
+    return champ && champ.value !== "" && champ.value !== undefined ? Number(champ.value) : undefined;
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var ca = document.getElementById("ca_ht").value;
     var ch = document.getElementById("charges").value;
     var act = document.getElementById("activite").value;
-    var parts = document.getElementById("parts").value;
+    /* « 2s » : deux parts pour une personne seule. */
+    var choixParts = String(document.getElementById("parts").value);
+    var parts = parseFloat(choixParts), options = { seul: /s$/.test(choixParts), tauxEurl: facultatif("taux_eurl"), tauxSasu: facultatif("taux_sasu") };
     var acre = caseAcre.checked ? { date: dateAcre.value, montant: montantAcre.valueAsNumber } : null;
 
-    var r = comparerStatuts(ca, ch, act, parts, acre);
+    var r = comparerStatuts(ca, ch, act, parts, acre, options);
     contenu.replaceChildren();
     if (!r || r.erreur || !form.checkValidity()) {
       var err = document.createElement("p");
@@ -342,8 +360,14 @@
     var regimes = document.createElement("p");
     regimes.className = "aide";
     regimes.textContent = "Avant rémunération, " + eur(r.beneficeAvantRemu) + " à répartir. Régime social" + NNBSP + ": micro-social en micro-entreprise, indépendant (TNS) en EURL, assimilé salarié en SASU. " +
-      "Impôt calculé avec la décote, sans le plafonnement du quotient familial" + NNBSP + ": un faible écart entre deux statuts peut s’inverser.";
+      "Impôt calculé comme si le foyer n’avait pas d’autre revenu" + NNBSP + ": un faible écart entre deux statuts peut s’inverser.";
     contenu.append(pTop, regimes);
+    if (r.saisie.charges > r.saisie.ca) {
+      var perte = document.createElement("p");
+      perte.className = "alerte";
+      perte.textContent = "Vos charges dépassent votre chiffre d’affaires de " + eur(r.saisie.charges - r.saisie.ca) + ". En EURL et en SASU, le calcul laisse cette perte dans la société" + NNBSP + ": le net affiché est de zéro.";
+      contenu.appendChild(perte);
+    }
     if (r.acre) {
       var periode = document.createElement("p");
       periode.textContent = resumeAcre(r.acre) + " Montant éligible retenu en micro-entreprise : " + eur(acre.montant) + ".";
@@ -358,7 +382,7 @@
     }
     contenu.append.apply(contenu, [].concat(plier([nets, preleve])));
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(contenu, { figure: figure(r), courbe: courbe(r), origines: r.micro.eligible ? origines(r) : origines(r).slice(4), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(contenu, { figure: figure(r), montant: { nom: "Net du meilleur statut", valeur: classer(r)[0].net }, courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
     }
     zone.hidden = false;
   });

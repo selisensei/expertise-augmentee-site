@@ -98,6 +98,15 @@
       }
     ];
 
+    /* Un usage interdit ne se met pas en conformité : il ne reste que l’arrêt, l’information et la trace. */
+    if (niveau === "interdit") {
+      obligations = [
+        { titre: "Pratique interdite (article 5, AI Act)", detail: "En vigueur depuis le " + EA.dateTexte(dInterdit) + ". L’outil ne doit être ni installé, ni utilisé, même à titre d’essai." },
+        { titre: "Outils déjà en place", detail: "Vérifiez qu’aucun logiciel déjà souscrit ne propose cette fonction, et désactivez-la s’il y en a une." },
+        { titre: "Trace de la décision", detail: "Notez le refus dans votre registre interne des usages IA, et prévenez l’équipe par écrit." }
+      ];
+    }
+
     var checklist = [];
     if (niveau === "interdit") {
       checklist.push("Suspendre ou refuser tout déploiement de cet usage interdit par l’article 5 de l’AI Act.");
@@ -146,7 +155,7 @@
     if (r.niveau === "interdit") { return "Usage interdit par l’AI Act depuis le " + EA.dateTexte(r.dates.interdictions); }
     if (r.niveau === "haut_risque") { return "Haut risque" + NNBSP + ": règles renforcées à partir du " + EA.dateTexte(EA.c("ai_act_haut_risque_annexe3_date").valeur); }
     if (r.niveau === "transparence") { return "Transparence sur l’IA exigée depuis le " + EA.dateTexte(r.dates.art50); }
-    return "Risque minimal" + NNBSP + ": maîtrise de l’IA à organiser depuis le " + EA.dateTexte(r.dates.formation);
+    return "Risque minimal" + NNBSP + ": maîtrise de l’IA exigée depuis le " + EA.dateTexte(r.dates.formation);
   }
 
   function origines(r) {
@@ -238,10 +247,13 @@
     };
   }
 
+  /* Points déjà cochés, reconnus à leur texte : changer une réponse ne les efface pas. */
+  var faites = {};
+
   function rendre(focusResultat) {
     var r = diagnostiquer(lireFormulaire());
     var zone = document.getElementById("resultat-contenu");
-    var btnPrint = document.getElementById("imprimer-checklist");
+    var colonne = function (nom) { return EA.el("span", { "class": "colonne", "aria-hidden": "true" }, nom); };
     var noeuds = [
       EA.el("p", { "class": "grand" }, reponse(r)),
       EA.el("p", null, EA.el("strong", null, r.titreNiveau + ".")),
@@ -251,36 +263,35 @@
       noeuds.push(EA.el("p", { "class": "alerte", role: "status" }, r.alerte));
     }
 
-    noeuds.push(EA.el("h3", null, "Obligations applicables (" + r.metier + ")"));
-    noeuds.push(EA.el("table", null,
-      EA.el("caption", null, "Matrice de conformité et de gouvernance"),
-      EA.el("thead", null, EA.el("tr", null,
-        EA.el("th", { scope: "col" }, "Volet"),
-        EA.el("th", { scope: "col" }, "Ce qu’il faut appliquer")
-      )),
-      EA.el("tbody", null, r.obligations.map(function (o) {
-        return EA.el("tr", null,
-          EA.el("th", { scope: "row", style: "overflow-wrap:break-word" }, o.titre),
-          EA.el("td", null, o.detail)
-        );
-      }))
-    ));
-
-    noeuds.push(EA.el("h3", null, "Check-list imprimable de gouvernance IA"));
+    noeuds.push(EA.el("h3", null, "Votre liste à cocher"));
     noeuds.push(EA.el("ul", { "class": "checklist" }, r.checklist.map(function (item, i) {
       return EA.el("li", null, EA.el("label", null,
-        EA.el("input", { type: "checkbox", name: "check-ai-" + (i + 1) }),
+        EA.el("input", { type: "checkbox", name: "check-ai-" + (i + 1), value: item, checked: Boolean(faites[item]) }),
         " ",
         EA.el("span", null, item)
       ));
     })));
-    noeuds.push(EA.el("p", { "class": "aide" }, "Diagnostic établi localement le " + EA.dateTexte(new Date()) + ". Cochez les points vérifiés puis imprimez votre fiche (aucune donnée n’est transmise)."));
+    noeuds.push(EA.el("p", { "class": "aide" }, "Diagnostic établi dans votre navigateur le " + EA.dateTexte(new Date()) + ". Cochez les points vérifiés, puis imprimez (aucune donnée n’est transmise)."));
+
+    /* Sur téléphone, chaque obligation devient une fiche : le nom de la colonne précède la valeur. */
+    noeuds.push(EA.el("details", { "class": "origines detail-calcul" }, EA.el("summary", null, "Le détail de chaque obligation"), EA.el("table", { "class": "lecture-table" },
+      EA.el("caption", null, "Obligations et précautions (" + r.metier + ")"),
+      EA.el("thead", null, EA.el("tr", null,
+        EA.el("th", { scope: "col" }, "Sujet"),
+        EA.el("th", { scope: "col" }, "Ce qu’il faut appliquer")
+      )),
+      EA.el("tbody", null, r.obligations.map(function (o) {
+        return EA.el("tr", null,
+          EA.el("th", { scope: "row", style: "overflow-wrap:break-word" }, colonne("Sujet"), o.titre),
+          EA.el("td", { style: "overflow-wrap:break-word" }, colonne("Ce qu’il faut appliquer"), o.detail)
+        );
+      }))
+    )));
 
     EA.remplacer(zone, noeuds);
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
       window.EA_LECTURE.presenter(zone, { figure: figures(r, new Date()), origines: origines(r), client: lectureClient(r) });
     }
-    if (btnPrint) { btnPrint.hidden = false; }
     if (focusResultat) { document.getElementById("resultat").focus(); }
   }
 
@@ -289,12 +300,14 @@
     if (!form) { return; }
     form.addEventListener("change", function () { rendre(false); });
     form.addEventListener("submit", function (e) { e.preventDefault(); rendre(true); });
-    var btnPrint = document.getElementById("imprimer-checklist");
-    if (btnPrint) {
-      btnPrint.addEventListener("click", function () { window.print(); });
-    }
+    document.getElementById("resultat-contenu").addEventListener("change", function (e) { if (e.target.type === "checkbox") { faites[e.target.value] = e.target.checked; } });
     rendre(false);
   });
 
+  window.EA_EXEMPLES = [
+    { label: "Comptable · tri de factures", valeurs: { metier: "ec", usage: "tri_pieces", donnees: "oui" } },
+    { label: "Avocat · assistant en ligne", valeurs: { metier: "avocat", usage: "contenu_public", donnees: "non" } },
+    { label: "Finance · tri de candidatures", valeurs: { metier: "daf", usage: "scoring_rh", donnees: "oui" } }
+  ];
   window.EA_DIAG_AI = { diagnostiquer: diagnostiquer, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
 })();

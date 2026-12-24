@@ -64,6 +64,7 @@
   function etape(p) {
     var r = compter(p);
     if (r.erreur) { return { erreur: r.erreur }; }
+    if (p.client !== "administration" && !PRESCRIPTION[p.client]) { return { erreur: "Choisissez votre client." }; }
     var pro = p.client === "pro", e = { jours: r.jours, client: p.client };
     if (r.jours === 0) {
       e.code = "attendre";
@@ -182,6 +183,9 @@
     if (!s || !s.r || s.bas) { return []; }
     return ["Total avec la facture" + (s.complet ? ", au " + EA.dateTexte(p.jour) : ", hors pénalités dues à partir du " + EA.dateTexte(decaler(s.arret, 0, 1))) + " : " + EA.euros(p.montant + s.r.total) + "."];
   }
+  /* Le délai laissé au client, facultatif : la date limite part de la date du jour saisie. */
+  function delaiSaisi(p) { return p.delai >= 1 && p.delai <= 365 && p.delai === Math.floor(p.delai) ? p.delai : null; }
+  function dateLimite(p) { var n = delaiSaisi(p); return n ? EA.dateTexte(decaler(p.jour, 0, n)) : "[date limite]"; }
   function lettre(p) {
     var e = etape(p);
     if (e.erreur || !e.lettre) { return ""; }
@@ -197,17 +201,17 @@
       relance: ["Objet : relance, facture n° [numéro] impayée", "", "Madame, Monsieur,", "",
         "Malgré mon rappel du [date du rappel], je n’ai pas reçu le paiement de " + facture + ". " + retard + " Le retard est de " + joursTexte(e.jours) + " au " + EA.dateTexte(p.jour) + ".", ""]
         .concat(pro ? ["Ce retard donne droit, en plus de la facture, aux sommes suivantes :"].concat(lignesSommes(s), ligneTotal(p, s), [""]) : [],
-          ["Je vous demande de régler la somme due au plus tard le [date limite]. Sans paiement ni réponse à cette date, je vous adresserai une mise en demeure."]),
+          ["Je vous demande de régler la somme due au plus tard le " + dateLimite(p) + ". Sans paiement ni réponse à cette date, je vous adresserai une mise en demeure."]),
       demeure: ["Lettre recommandée avec accusé de réception", "", "Objet : mise en demeure de payer, facture n° [numéro]", "", "Madame, Monsieur,", "",
         "Malgré mes relances du [dates des relances], " + facture + ", reste impayée. " + retard + " Le retard est de " + joursTexte(e.jours) + " au " + EA.dateTexte(p.jour) + ".", "",
         "Par la présente lettre, je vous mets en demeure de payer " + (pro ? "les sommes suivantes :" : "la somme de " + EA.euros(p.montant) + ".")]
         .concat(pro ? ["- montant restant dû sur la facture n° [numéro] : " + EA.euros(p.montant) + " TTC"].concat(lignesSommes(s), ligneTotal(p, s),
           ["", "Les pénalités et l’indemnité forfaitaire sont prévues par les articles L441-10 et D441-5 du Code de commerce. Les pénalités continuent de courir jusqu’au paiement."]) : [],
-          ["", "Votre paiement doit me parvenir dans un délai de [8] jours à compter de la réception de cette lettre.", "",
+          ["", "Votre paiement doit me parvenir dans un délai de " + (delaiSaisi(p) ? joursTexte(p.delai) : "[8] jours") + " à compter de la réception de cette lettre.", "",
             "Sans paiement dans ce délai, je me réserve le droit d’engager, sans autre rappel, une procédure de recouvrement."]),
       desaccord: ["Objet : votre désaccord sur la facture n° [numéro]", "", "Madame, Monsieur,", "",
         "Vous contestez " + facture + ", à payer au plus tard le " + EA.dateTexte(p.echeance) + ".", "",
-        "Pour régler ce point rapidement, merci de m’indiquer par écrit, au plus tard le [date limite] :", "- ce que vous contestez, et pour quel montant ;", "- les raisons de votre désaccord ;", "- les documents sur lesquels vous vous appuyez.", "",
+        "Pour régler ce point rapidement, merci de m’indiquer par écrit, au plus tard le " + dateLimite(p) + " :", "- ce que vous contestez, et pour quel montant ;", "- les raisons de votre désaccord ;", "- les documents sur lesquels vous vous appuyez.", "",
         "Vous trouverez avec cette lettre [le bon de commande, le contrat, la preuve de livraison]. Si une partie de la facture n’est pas contestée, je vous demande de la régler dès maintenant.", "",
         "Je vous propose d’en parler le [date et heure]. Cette lettre ne vaut pas renonciation à la somme demandée."],
       administration: ["Objet : facture n° [numéro] impayée, marché ou commande n° [référence]", "", "Madame, Monsieur,", "",
@@ -248,7 +252,8 @@
     var e = etape(p), liste = [parcours(p, e)], s = e.jours && e.code !== "prescrit" && !p.contestee ? sommes(p) : null;
     if (s && s.r && !s.bas) {
       var f = PENALITES.figures(s.p, s.r)[0];
-      if (!s.complet) { f.titre = "En plus de la facture, au " + EA.dateTexte(s.arret); f.note = "Compte arrêté à cette date : le taux du semestre suivant manque."; }
+      if (!s.complet) { f.titre = "En plus de la facture, au " + EA.dateTexte(s.arret); f.note = "Compte arrêté à cette date : le taux du semestre suivant manque."; }
+      if (e.code === "rappel") { f.note += " Ce premier rappel n’en parle pas : vous les demanderez dans la relance ferme."; }
       liste.push(f);
     }
     return liste.filter(Boolean);
@@ -269,6 +274,9 @@
 
   function origines(p, e, s) {
     var liste = [{ libelle: "Jours de retard", calcul: "Du lendemain du " + EA.dateTexte(p.echeance) + " au " + EA.dateTexte(p.jour) + " = " + joursTexte(e.jours) }];
+    if (delaiSaisi(p) && /^(relance|desaccord|demeure)$/.test(e.lettre || "")) {
+      liste.push({ libelle: "Délai laissé au client", calcul: e.lettre === "demeure" ? joursTexte(p.delai) + " à compter de la réception de la lettre" : EA.dateTexte(p.jour) + " + " + joursTexte(p.delai) + " = " + dateLimite(p), hypothese: "Délai saisi, ce choix vous appartient" });
+    }
     return s && s.r ? liste.concat(PENALITES.origines(s.p, s.r)) : liste;
   }
 
@@ -288,6 +296,13 @@
     return { titre: e.titre, paragraphes: phrases, verifier: verifier, reserve: "Repères généraux, d’après les informations indiquées. Ils ne remplacent pas l’étude de votre dossier." };
   }
 
+  /* Le script des pénalités, chargé avant, déclare ses exemples et son curseur : ils ne valent pas ici. */
+  window.EA_CURSEURS = null;
+  window.EA_EXEMPLES = [
+    { label: "Rappel sans réponse", valeurs: { relances: "rappel" } },
+    { label: "Mise en demeure sans effet · 9 k€", valeurs: { montant: "9000", relances: "demeure" } },
+    { label: "Client particulier · 800 €", valeurs: { montant: "800", client: "particulier", relances: "relance" } }
+  ];
   window.EA_IMPAYE = { etape: etape, sommes: sommes, manquants: manquants, voies: voies, lettre: lettre, figures: figures, reserves: reserves, origines: origines, lectureClient: lectureClient, SOURCES: SOURCES };
 
   function lien(cle) { return EA.el("a", { href: SOURCES[cle][0] }, SOURCES[cle][1] + (cle === "quadriennale" ? "" : ", fiche officielle")); }
@@ -316,7 +331,7 @@
     });
     return EA.el("div", { "class": "kit-client" },
       EA.el("h3", null, "Votre lettre : " + NOMS_LETTRES[e.lettre].toLowerCase()),
-      EA.el("p", null, "Remplacez chaque mention entre crochets. Vos noms ne sont ni demandés ni conservés." + (e.lettre === "demeure" ? " Le délai de 8 jours est un usage : adaptez-le." : "")),
+      EA.el("p", null, "Remplacez chaque mention entre crochets. Vos noms ne sont ni demandés ni conservés." + (e.lettre === "demeure" ? (delaiSaisi(p) ? "" : " Le délai de 8 jours est un usage : adaptez-le.") : "")),
       avis, zone,
       EA.el("button", { type: "button", "data-copier-cible": "lettre-impaye" }, "Copier la lettre"), " ", telecharger);
   }
@@ -333,6 +348,11 @@
       noeuds.push(EA.el("p", { "class": "grand" }, e.titre), EA.el("p", null, e.pourquoi, e.source ? [" ", lien(e.source), "."] : null));
       if (e.alerte) { noeuds.push(EA.el("p", { "class": "alerte" }, e.alerte)); }
       reserves(p, s).forEach(function (a) { noeuds.push(EA.el("p", { "class": "alerte" }, a)); });
+      if (!champ.hidden && s && !s.complet && !(window.EA_LIEN_CLIENT && window.EA_LIEN_CLIENT.vue)) {
+        var saisir = EA.el("button", { type: "button", "class": "secondaire", "data-hors-impression": "" }, "Saisir le taux manquant");
+        saisir.addEventListener("click", function () { champ.scrollIntoView({ block: "center" }); document.getElementById("bce").focus({ preventScroll: true }); });
+        noeuds.push(EA.el("p", null, saisir));
+      }
       if (actif && p.client === "particulier") {
         noeuds.push(EA.el("p", null, "Les règles diffèrent pour un particulier : ni les pénalités entre professionnels, ni l’indemnité de 40 € ne s’appliquent. Voir ", lien("particulier"), ". Pour des intérêts, voir ", EA.el("a", { href: "interets-taux-legal.html" }, "les intérêts au taux légal"), "."));
       }
@@ -352,7 +372,8 @@
     }
     EA.remplacer(zone, noeuds);
     if (!e.erreur && window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { figure: figures(p), origines: e.jours ? origines(p, e, s) : null, client: lectureClient(p) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(p), origines: e.jours ? origines(p, e, s) : null, client: lectureClient(p),
+        montant: s && s.r && !s.bas ? { nom: s.complet ? "À réclamer en plus de la facture" : "À réclamer au " + EA.dateTexte(s.arret), valeur: Math.round(s.r.total * 100) / 100, format: EA.euros } : null });
     }
     var vue = texte && zone.querySelector(".lecture-vue:not(.lecture-client)"), cible = document.getElementById("lettre-impaye");
     if (vue && cible && !vue.closest("details")) {
@@ -372,8 +393,9 @@
     /* À l’ouverture, l’exemple est une facture échue depuis 30 jours : ses dates suivent le calendrier du lecteur. */
     var d = new Date(), jour = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
     if (f.jour.value === f.jour.defaultValue && f.echeance.value === f.echeance.defaultValue) {
-      f.jour.value = jour;
-      f.echeance.value = decaler(jour, 0, -30);
+      /* La valeur d’exemple suit aussi : un exemple type ou « Revenir au départ » garde ces dates. */
+      f.jour.defaultValue = f.jour.value = jour;
+      f.echeance.defaultValue = f.echeance.value = decaler(jour, 0, -30);
     }
     f.addEventListener("change", bascule);
     bascule();
@@ -381,7 +403,7 @@
       ev.preventDefault();
       bascule();
       rendre({ montant: nombre(f.montant), echeance: f.echeance.value, jour: f.jour.value, relances: f.relances.value, client: f.client.value,
-        nature: f.nature.value, statut: f.statut.value, contestee: f.contestee.value === "oui", tauxContrat: f.client.value === "pro" ? nombre(f.tauxcontrat) : NaN, bceSaisi: nombre(f.bce) });
+        nature: f.nature.value, statut: f.statut.value, contestee: f.contestee.value === "oui", tauxContrat: f.client.value === "pro" ? nombre(f.tauxcontrat) : NaN, bceSaisi: nombre(f.bce), delai: nombre(f.delai) });
     });
   });
 })();

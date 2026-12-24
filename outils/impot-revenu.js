@@ -29,7 +29,7 @@
     return { lignes: lignes, total: total, tmi: tmi };
   }
 
-  function calculCore(revenu, frais, couple, parts, revenu2) {
+  function calculCore(revenu, frais, couple, parts, revenu2, fraisReels) {
     var abMin = c("ir_abattement_10_min", 509);
     var abMax = c("ir_abattement_10_max", 14555);
     // La déduction de 10 % est plafonnée par personne (CGI art. 83, 3°), pas par foyer. Pour un couple, la part du
@@ -38,7 +38,8 @@
     var second = couple ? Math.min(revenu, Math.max(0, Number(revenu2) || 0)) : 0;
     var declarants = second > 0 ? 2 : 1;
     function abattementPersonne(x) { return x > 0 ? Math.min(x, Math.max(abMin, Math.min(abMax, x * 0.10))) : 0; }
-    var abattement = frais === "abattement10" ? abattementPersonne(revenu - second) + abattementPersonne(second) : 0;
+    var reels = frais === "abattement10" && fraisReels > 0;   // montant du foyer entier, à la place des 10 %
+    var abattement = reels ? Math.min(revenu, fraisReels) : frais === "abattement10" ? abattementPersonne(revenu - second) + abattementPersonne(second) : 0;
     var rni = Math.max(0, revenu - abattement);
     var baseParts = couple ? 2 : 1;
     var partsEff = Math.max(baseParts, parts);
@@ -60,6 +61,7 @@
     return {
       abattement: abattement,
       declarants: declarants,
+      reels: reels,
       rni: rni,
       quotient: q,
       parts: partsEff,
@@ -89,11 +91,16 @@
     if (!Number.isFinite(parts) || parts < 1) {
       return { erreur: "Indiquez un nombre de parts valide (au moins 1)." };
     }
-    var res = calculCore(p.revenu, p.frais || "abattement10", couple, parts, p.revenu2);
+    var fraisReels = Number(p.fraisReels) || 0, preleve = Number(p.preleve) || 0;
+    if (fraisReels < 0 || preleve < 0) { return { erreur: "Indiquez des frais et un impôt prélevé positifs ou nuls." }; }
+    var res = calculCore(p.revenu, p.frais || "abattement10", couple, parts, p.revenu2, fraisReels);
     res.saisie = p;
+    res.preleve = preleve;
+    res.solde = res.impotNet - preleve;
+    if (res.reels) { res.impotForfait = calculCore(p.revenu, "abattement10", couple, parts, p.revenu2).impotNet; }
     var supp = Math.max(0, Number(p.supplement) || 0);
     if (supp > 0) {
-      var apres = calculCore(p.revenu + supp, p.frais || "abattement10", couple, parts, p.revenu2);
+      var apres = calculCore(p.revenu + supp, p.frais || "abattement10", couple, parts, p.revenu2, fraisReels);
       res.supplement = {
         montant: supp,
         impotEnPlus: apres.impotNet - res.impotNet,
@@ -110,7 +117,7 @@
   /* Même foyer, autre revenu : c’est toujours le moteur qui répond. */
   function avec(r, revenu) {
     var s = r.saisie;
-    return calculer({ revenu: revenu, frais: s.frais, situation: s.situation, parts: s.parts, revenu2: s.revenu2, supplement: 0 });
+    return calculer({ revenu: revenu, frais: s.frais, situation: s.situation, parts: s.parts, revenu2: s.revenu2, supplement: 0, fraisReels: s.fraisReels });
   }
 
   /* Échelle commune au curseur et à la courbe : elle ne bouge pas pendant que l’on fait glisser. */
@@ -177,7 +184,9 @@
 
   function origines(r) {
     var lignes = [], abMin = c("ir_abattement_10_min", 509), abMax = c("ir_abattement_10_max", 14555), s = r.saisie;
-    if (r.abattement > 0) {
+    if (r.reels) {
+      lignes.push({ libelle: "Frais réels", calcul: EA.euros(r.abattement) + " retirés à la place de l’abattement de 10\u00a0%", hypothese: "Montant saisi par vous" });
+    } else if (r.abattement > 0) {
       var dix = Math.abs(r.abattement - r.revenu * 0.10) < 0.005;
       lignes.push({ libelle: "Abattement de 10\u00a0%", calcul: dix ? EA.euros(r.revenu) + " × 10\u00a0% = " + EA.euros(r.abattement)
         : "10\u00a0% par déclarant, entre " + EA.euros(abMin) + " et " + EA.euros(abMax) + " chacun\u202f: " + EA.euros(r.abattement),
@@ -185,7 +194,7 @@
     }
     lignes.push({ libelle: "Revenu imposable", calcul: EA.euros(r.revenu) + " − " + EA.euros(r.abattement) + " = " + EA.euros(r.rni),
       hypothese: s.frais === "aucun" ? "Aucun abattement, selon votre saisie" : undefined });
-    lignes.push({ libelle: "Quotient familial", calcul: EA.euros(r.rni) + " ÷ " + nbParts(r.parts) + " = " + EA.euros(r.quotient), hypothese: "Nombre de parts saisi par vous" });
+    lignes.push({ libelle: "Quotient familial", calcul: EA.euros(r.rni) + " ÷ " + nbParts(r.parts) + " = " + EA.euros(r.quotient), hypothese: r.parts === Number(s.parts) ? "Nombre de parts saisi par vous" : "Un couple compte au moins 2 parts" });
     lignes.push({ libelle: "Impôt selon le barème", calcul: "Barème 2026 sur " + EA.euros(r.quotient) + ", multiplié par " + nbParts(r.parts) + " = " + EA.euros(r.impotSansPlafond), cle: "ir_tranche_2_max" });
     if (r.plafonne) {
       lignes.push({ libelle: "Plafonnement du quotient familial", calcul: "Impôt avec " + nbParts(r.parts0) + ", " + EA.euros(r.impotBase) + " − " + EA.euros(r.plafondGain) + " = " + EA.euros(r.impotBrut), cle: "ir_plafond_demi_part" });
@@ -196,7 +205,19 @@
         : "Limitée au montant de l’impôt\u202f: " + EA.euros(r.decote), cle: s.situation === "couple" ? "ir_decote_couple" : "ir_decote_seul" });
     }
     lignes.push({ libelle: "Impôt à payer", calcul: EA.euros(r.impotBrut) + " − " + EA.euros(r.decote) + " = " + entiers(r.impotNet), hypothese: "Arrondi à l’euro" });
+    if (r.preleve > 0) {
+      lignes.push({ libelle: r.solde < 0 ? "Trop prélevé" : "Reste à payer", calcul: entiers(r.impotNet) + " − " + entiers(r.preleve) + " = " + entiers(r.solde), hypothese: "Impôt déjà prélevé saisi par vous" });
+    }
     return lignes;
+  }
+
+  function phraseSolde(r) {
+    return "Avec " + entiers(r.preleve) + " déjà prélevés à la source, " + (r.solde > 0 ? "il resterait " + entiers(r.solde) + " à payer" : r.solde < 0 ? "le trop prélevé serait de " + entiers(-r.solde) : "il ne resterait rien à payer") + ".";
+  }
+  function phraseReels(r) {
+    var d = r.impotForfait - r.impotNet;
+    return "Avec l’abattement de 10\u00a0% au lieu des frais réels, l’impôt serait de " + entiers(r.impotForfait) +
+      (d > 0 ? "\u202f: les frais réels sont plus intéressants." : d < 0 ? "\u202f: l’abattement est plus intéressant." : ", soit le même montant.");
   }
 
   /* Explication à remettre au client : montants du moteur, arrondis à l’euro. */
@@ -212,11 +233,13 @@
     }
     phrases.push(hausse > 0 ? "Avec " + entiers(plus) + " de revenu en plus, vous paieriez " + entiers(hausse) + " d’impôt de plus et vous garderiez " + entiers(plus - hausse) + "."
       : "Avec " + entiers(plus) + " de revenu en plus, votre impôt ne changerait pas.");
+    if (r.preleve > 0) { phrases[0] += " " + phraseSolde(r); }
     if (r.plafonne) { phrases.push("L’avantage lié à vos parts supplémentaires est limité à " + entiers(r.plafondGain) + ". Cette limite est atteinte."); }
     var verifier = ["Le nombre de parts du foyer\u202f: ici, " + nbParts(r.parts) + "."];
-    if (r.abattement > 0) { verifier.push("Vos frais professionnels réels\u202f: s’ils dépassent " + entiers(r.abattement) + ", les déclarer peut être plus intéressant."); }
+    if (r.reels) { verifier.push("Vos justificatifs de frais. " + phraseReels(r)); }
+    else if (r.abattement > 0) { verifier.push("Vos frais professionnels réels\u202f: s’ils dépassent " + entiers(r.abattement) + ", les déclarer peut être plus intéressant."); }
     verifier.push("Les réductions et crédits d’impôt, qui ne sont pas comptés ici.");
-    verifier.push("Les sommes déjà prélevées à la source, qui ne sont pas déduites ici.");
+    verifier.push(r.preleve > 0 ? "Le montant déjà prélevé à la source, indiqué sur vos bulletins de paie." : "Les sommes déjà prélevées à la source, qui ne sont pas déduites ici.");
     return {
       titre: r.impotNet > 0 ? "Votre impôt serait d’environ " + entiers(r.impotNet) + " pour l’année." : "Vous n’auriez pas d’impôt sur le revenu à payer.",
       paragraphes: phrases,
@@ -258,9 +281,20 @@
         )
       ];
       var detail = [];
+      if (r.parts !== Number(r.saisie.parts)) {
+        noeuds.push(EA.el("p", { "class": "aide" }, "Un couple compte au moins 2 parts" + NNBSP + ": le calcul en retient " + EA.nombre(r.parts, r.parts % 1 ? 1 : 0) + "."));
+      }
+      if (r.preleve > 0) { noeuds.push(EA.el("p", null, phraseSolde(r))); }
+      if (r.reels) { noeuds.push(EA.el("p", null, phraseReels(r))); }
+      if (!r.supplement) {
+        /* Le coût réel d’un revenu en plus n’est pas toujours la dernière tranche : la décote et l’abattement jouent aussi. */
+        var hausse = avec(r, r.revenu + 1000).impotNet - r.impotNet;
+        noeuds.push(EA.el("p", null, hausse > 0 ? "Pour 1\u202f000" + NBSP + "€ de revenu en plus" + NNBSP + ": " + entiers(hausse) + " d’impôt en plus, soit " + EA.pct(hausse / 10) + "."
+          : "Pour 1\u202f000" + NBSP + "€ de revenu en plus, l’impôt ne changerait pas."));
+      }
       if (r.abattement > 0) {
         detail.push(EA.el("p", null,
-          "Revenu net imposable après abattement de 10" + NBSP + "% (" + EA.euros(r.abattement) + (r.declarants === 2 ? ", plafonné pour chacun des deux déclarants" : "") + ")" + NNBSP + ": ",
+          (r.reels ? "Revenu net imposable après frais réels (" : "Revenu net imposable après abattement de 10" + NBSP + "% (") + EA.euros(r.abattement) + (r.declarants === 2 && !r.reels ? ", plafonné pour chacun des deux déclarants" : "") + ")" + NNBSP + ": ",
           EA.el("strong", null, EA.euros(r.rni)),
           " (quotient familial" + NNBSP + ": " + EA.euros(r.quotient) + " par part)."
         ));
@@ -272,17 +306,17 @@
         detail.push(EA.el("p", null, "Décote appliquée" + NNBSP + ": ", EA.el("strong", null, "−" + EA.euros(r.decote)), "."));
       }
       detail.push(EA.el("table", null,
-        EA.el("caption", null, "Détail par tranche (pour 1 part, multiplié par " + r.parts + " part" + (r.parts > 1 ? "s" : "") + ")"),
+        EA.el("caption", null, "Détail par tranche, pour " + nbParts(r.parts)),
         EA.el("thead", null, EA.el("tr", null,
           EA.el("th", { scope: "col" }, "Tranche"),
-          EA.el("th", { scope: "col", "class": "nombre" }, "Base (1 part)"),
-          EA.el("th", { scope: "col", "class": "nombre" }, "Impôt foyer")
+          EA.el("th", { scope: "col", "class": "nombre" }, "Revenu du foyer"),
+          EA.el("th", { scope: "col", "class": "nombre" }, "Impôt")
         )),
         EA.el("tbody", null, r.tranches.map(function (t) {
-          var borne = t.taux + (t.max === Infinity ? "\u00a0% au-delà de " + EA.eurosEntiers(t.min) : "\u00a0% jusqu’à " + EA.eurosEntiers(t.max));
+          var borne = t.taux + (t.max === Infinity ? "\u00a0% au-delà de " + EA.eurosEntiers(t.min) : "\u00a0% jusqu’à " + EA.eurosEntiers(t.max)) + (r.parts > 1 ? " par part" : "");
           return EA.el("tr", null,
             EA.el("th", { scope: "row" }, borne),
-            EA.el("td", { "class": "nombre" }, EA.euros(t.base)),
+            EA.el("td", { "class": "nombre" }, EA.euros(t.base * r.parts)),
             EA.el("td", { "class": "nombre" }, EA.euros(t.impot * r.parts))
           );
         }))
@@ -301,7 +335,7 @@
     var res = document.getElementById("resultat");
     res.hidden = false;
     if (window.EA_LECTURE && window.EA_LECTURE.presenter && !r.erreur) {
-      window.EA_LECTURE.presenter(zone, { figure: figure(r), courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figure(r), montant: { nom: "Impôt de l’année", valeur: r.impotNet }, courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
     }
     res.focus();
   }
@@ -311,8 +345,30 @@
       var champ = document.getElementById("revenu2");
       return champ ? Number(String(champ.value).replace(",", ".")) || 0 : 0;
     }
+    function facultatif(id) {
+      var champ = document.getElementById(id);
+      return champ ? Number(String(champ.value).replace(",", ".")) || 0 : 0;
+    }
     var form = document.getElementById("formulaire");
     if (!form) { return; }
+    /* Une question sans objet disparaît : revenus de la seconde personne pour une personne seule, frais réels s’ils sont déjà déduits. */
+    var situation = document.getElementById("situation"), frais = document.getElementById("frais");
+    function montrer() {
+      [["revenu2", situation.value === "couple"], ["frais_reels", frais.value === "abattement10"]].forEach(function (q) {
+        var champ = document.getElementById(q[0]), bloc = champ && champ.closest ? champ.closest(".champ") : null;
+        if (bloc) { bloc.hidden = !q[1]; }
+      });
+    }
+    if (situation.addEventListener) {
+      situation.addEventListener("change", function (e) {
+        /* Geste du lecteur seulement : un lien partagé garde ses parts. */
+        var parts = document.getElementById("parts"), couple = situation.value === "couple";
+        if (e.isTrusted && Number(parts.value) === (couple ? 1 : 2)) { parts.value = couple ? "2" : "1"; }
+        montrer();
+      });
+      frais.addEventListener("change", montrer);
+      montrer();
+    }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       rendre(calculer({
@@ -321,7 +377,9 @@
         situation: document.getElementById("situation").value,
         parts: Number(document.getElementById("parts").value.replace(",", ".")),
         supplement: Number(document.getElementById("supplement").value.replace(",", ".")) || 0,
-        revenu2: lireSecond()
+        revenu2: lireSecond(),
+        fraisReels: facultatif("frais_reels"),
+        preleve: facultatif("preleve")
       }));
     });
   });

@@ -1,0 +1,140 @@
+/* Atelier large et réglable (24/12/2026) : largeur, bandeau court, barre « Adapter », variantes côte à côte, présentation au client.
+   Boutons, champs et couleurs viennent de style.css. Rien ici ne s'applique au cadre d'un cabinet ni à la vue client. */
+
+/* 1. Ordinateur : la réponse se lit sans défiler, à côté de la saisie. */
+@media screen and (min-width: 62.01rem) {
+  html:not(.mode-embed) body:not(.vue-client):has(.atelier-simulateur) { --largeur: min(96rem, 100vw); }
+  html:not(.mode-embed) body:not(.vue-client):has(.atelier-simulateur) .tete-page { margin-bottom: 0; padding-block: .3rem .9rem; }
+  html:not(.mode-embed) body:not(.vue-client):has(.atelier-simulateur) .tete-page nav.ariane { margin-bottom: 0; }
+  html:not(.mode-embed) body:not(.vue-client) main:has(#formulaire) .tete-page h1 { max-width: none; margin-bottom: .2rem; font-size: 1.75rem; }
+  html:not(.mode-embed) body:not(.vue-client):has(.atelier-simulateur) .tete-page .chapo { max-width: none; font-size: 1rem; line-height: 1.4; }
+  html:not(.mode-embed) body:not(.vue-client):has(.atelier-simulateur) .tete-guide { grid-template-columns: auto 1fr; align-items: center; width: auto; max-width: 17rem; text-align: left; }
+  html:not(.mode-embed) body:not(.vue-client):has(.atelier-simulateur) .tete-guide img { width: 3.25rem; height: 3.25rem; }
+  html:not(.mode-embed) body:not(.vue-client) .atelier-simulateur { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1rem 1.6rem; margin-top: .9rem; padding-top: 0; border-top: 0; }
+  html:not(.mode-embed) body:not(.vue-client) .atelier-col-resultat .resultat .grand { font-size: clamp(1.6rem, 2.3vw, 2.2rem); }
+  html:not(.mode-embed) body:not(.vue-client) .atelier-attente { margin-bottom: .5rem; padding: 0; border: 0; background: none; }
+  .atelier-attente p { font-size: .92rem; }
+}
+/* La réponse d'abord, le conseil du guide ensuite : sur téléphone aussi. */
+@media screen {
+  body:not(.vue-client) .atelier-col-resultat { display: flex; flex-direction: column; }
+  body:not(.vue-client) .atelier-col-resultat .mascotte-calcul { order: 3; margin-top: 1rem; }
+  .atelier-col-resultat .courbe { max-width: 60rem; }
+}
+@media screen and (max-width: 62rem) {
+  .atelier-attente { margin-bottom: .6rem; padding: 0; border: 0; background: none; }
+  .atelier-attente p { font-size: .9rem; }
+  /* La réponse collée tient sur deux lignes : elle ne couvre plus le champ en cours. */
+  .reponse-boite:not(.est-vide, .est-lue) .reponse-directe { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .atelier-simulateur #formulaire :is(input, select, textarea) { scroll-margin-block: 1rem 7rem; }
+}
+/* Une liste dont un choix ne tient pas prend toute la ligne ; s'il dépasse encore, il s'écrit en entier dessous. */
+.atelier-col-saisie form#formulaire .champ.est-long { grid-column: 1 / -1; }
+.choix-entier { margin: .35rem 0 0; max-width: none; font-size: .92rem; font-weight: 600; line-height: 1.4; }
+.atelier-col-saisie form#formulaire .aide { max-width: none; }
+/* Une aide posée sous une liste de choix prend toute la ligne ; une case seule s'aligne comme les autres choix. */
+.atelier-col-saisie form#formulaire fieldset > .aide { grid-column: 1 / -1; margin: 0; }
+.atelier-col-saisie form#formulaire fieldset > label:has(> input[type="checkbox"]) { position: relative; padding-inline-start: 2rem; font-weight: 400; }
+.atelier-col-saisie form#formulaire fieldset > label > input[type="checkbox"] { position: absolute; inset-inline-start: 0; width: 1.25rem; height: 1.25rem; margin-top: .2rem; accent-color: var(--trajectoire); }
+
+/* « Préciser ma situation » : chaque réglage respire. */
+.atelier-col-saisie form#formulaire .precisions > :is(.champ, .choix, label) { margin: 0 0 1.1rem; }
+/* Un tableau en lecture-table se replie déjà en fiches : il ne garde pas de largeur imposée. */
+@media screen and (max-width: 45rem) { .resultat table.lecture-table { min-width: 0; } }
+
+/* 2. La barre « Adapter ». */
+.adapter { grid-column: 1 / -1; min-width: 0; }
+.adapter-barre { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.adapter-barre > button { min-height: 2.75rem; padding: .4rem 1rem; font-size: .92rem; }
+.adapter-barre > .adapter-fin { margin-left: auto; }
+.adapter-panneau { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.2rem 1.8rem; margin-top: .7rem; padding: 1.1rem 1.25rem; background: var(--brume); border-radius: var(--rayon-m); }
+.adapter-panneau[hidden] { display: none; }
+.atelier-simulateur .adapter-panneau fieldset { display: block; max-width: none; margin: 0; padding: 0; border: 0; }
+.adapter-panneau legend { margin: 0 0 .45rem; padding: 0; font-size: 1rem; font-weight: 720; color: var(--nuit); }
+.adapter-choix { display: flex; flex-wrap: wrap; gap: .4rem; }
+.adapter-choix button { min-height: 2.75rem; padding: .35rem .9rem; font-size: .92rem; background: var(--blanc); color: var(--nuit); border-color: var(--nuit); }
+.adapter-choix button[aria-pressed="true"] { background: var(--nuit); color: var(--blanc); }
+.adapter-panneau label { display: flex; align-items: center; gap: .55rem; min-height: 2.75rem; margin: 0; font-weight: 600; cursor: pointer; }
+.adapter-panneau p { margin: .5rem 0 0; max-width: none; font-size: .92rem; line-height: 1.45; }
+.adapter-panneau p:empty { display: none; }
+/* Sur une seule colonne, la disposition ne change rien : elle n'est pas proposée. */
+@media screen and (max-width: 62rem) { .atelier-simulateur .adapter-panneau fieldset[data-groupe="disposition"] { display: none; } }
+@media screen and (max-width: 45rem) {
+  .adapter-barre > button { flex: 1 1 calc(50% - .5rem); }
+  .adapter-barre > .adapter-fin { margin-left: 0; }
+}
+
+/* 3. Ce que le lecteur a choisi. Alertes, réserves et sources restent toujours affichées. */
+@media screen {
+  .atelier-simulateur.sans-figures .atelier-col-resultat :is(.figure-outil, .courbe) { display: none; }
+  .atelier-simulateur.sans-tableaux .lecture-vue :is(table, .table-defilante:has(> table), details:has(> :is(table, .table-defilante)):not(:has(> :not(summary, table, .table-defilante)))) { display: none; }
+  .atelier-simulateur.sans-origines .atelier-col-resultat .origines { display: none; }
+  .atelier-simulateur.sans-exemples .atelier-scenarios { display: none; }
+  .atelier-simulateur.sans-conseils .mascotte-calcul { display: none; }
+}
+@media screen and (min-width: 62.01rem) {
+  html:not(.mode-embed) body:not(.vue-client) .atelier-simulateur.dispo-grand { grid-template-columns: minmax(18rem, .5fr) minmax(0, 1.9fr); }
+  html:not(.mode-embed) body:not(.vue-client) .atelier-simulateur.dispo-empile { grid-template-columns: minmax(0, 1fr); }
+  .atelier-simulateur.dispo-empile :is(.atelier-col-saisie, .atelier-col-resultat) { position: static; }
+  .atelier-simulateur.dispo-empile .atelier-col-saisie form#formulaire fieldset { max-width: none; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); }
+  .atelier-simulateur.dispo-empile .reponse-boite:not(.est-vide, .est-lue) {
+    position: sticky; bottom: .6rem; z-index: 5; width: auto; height: auto; overflow: visible; clip-path: none;
+    display: flex; align-items: center; justify-content: space-between; gap: .9rem; grid-column: 1 / -1;
+    padding: .7rem .9rem .7rem 1.1rem; border-radius: var(--rayon-m); background: var(--nuit); color: var(--blanc);
+    box-shadow: var(--ombre-2); font-weight: 700; line-height: 1.3;
+  }
+  .atelier-simulateur.dispo-empile .reponse-lien { flex: none; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .95rem; border-radius: var(--rayon-pilule); background: var(--blanc); color: var(--nuit); font-size: .88rem; text-decoration: none; }
+  .atelier-simulateur.dispo-grand .atelier-col-resultat .resultat .grand { font-size: clamp(1.8rem, 2.9vw, 2.8rem); }
+}
+@media screen {
+  html.texte-1 { font-size: 112.5%; }
+  html.texte-2 { font-size: 125%; }
+}
+
+/* 4. Présenter : la réponse en grand, les réglages à portée de main, rien d'autre. */
+@media screen {
+  body.mode-presentation :is(header.entete, footer.pied, .ariane, .chapo, .tete-guide, .mascotte-calcul, .assistant, .retour-haut, .atelier-scenarios,
+    .actions-calcul, .outils-lies, .bande-fin, .parcours-facture, .comprendre-calcul, .lecture-choix, .adapter, .ea-saut-comparaison, .barre-progression,
+    .lecture-client button, .lecture-client [data-hors-impression]) { display: none; }
+  body.mode-presentation main > .ea-variantes :is(.ea-actions, .ea-verifier, .note, [data-lecture], .variante-gestes) { display: none; }
+  body.mode-presentation .lecture-client { font-size: 1.25rem; }
+  body.mode-presentation .atelier-col-resultat .resultat .grand { font-size: clamp(1.8rem, 3.6vw, 3.4rem); }
+}
+@media screen and (min-width: 62.01rem) {
+  html:not(.mode-embed) body.mode-presentation:not(.vue-client) .atelier-simulateur { grid-template-columns: minmax(18rem, .5fr) minmax(0, 1.9fr); }
+}
+.presentation-sortie { position: fixed; top: .8rem; right: 1.2rem; z-index: 30; box-shadow: var(--ombre-2); }
+@media screen and (max-width: 62rem) {
+  body.mode-presentation { padding-bottom: 5rem; }
+  body.mode-presentation .atelier-col-resultat { order: -1; }
+  .presentation-sortie { top: auto; right: 1rem; bottom: 1rem; left: 1rem; }
+}
+
+/* 5. Les variantes, sous le calcul. */
+.ea-variantes { margin-block: 0 2rem; padding: 1.2rem 1.35rem; border: 1px solid color-mix(in srgb, var(--signal) 48%, transparent); border-radius: var(--rayon-m); background: var(--blanc); }
+.ea-variantes.est-sans-variante { padding-block: .9rem .4rem; }
+.ea-variantes h3 { font-size: 1.3rem; }
+.ea-variantes [data-comparaison] { display: block; }
+.ea-variantes .ea-scenario { overflow-x: auto; margin: 0 0 .8rem; }
+.ea-variantes table { width: 100%; margin: 0; table-layout: fixed; }
+.ea-variantes :is(th, td) { vertical-align: top; text-align: left; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ea-variantes thead th { font-size: 1.05rem; }
+.ea-variantes tr.variante-reponse td { font-size: 1.12rem; font-weight: 720; line-height: 1.3; }
+.ea-variantes tr.variante-montant td { font-weight: 650; }
+.ea-variantes td.est-change { background: var(--brume); }
+.ea-variantes td small { display: block; margin-top: .25rem; font-size: .88rem; font-weight: 600; }
+.ea-variantes .variante-gestes button { margin: 0 .4rem .4rem 0; padding: .35rem .8rem; font-size: .88rem; min-height: 2.75rem; }
+@media screen and (max-width: 45rem) {
+  .ea-variantes { padding: 1rem; }
+  .ea-variantes :is(table, tbody, tr, th, td) { display: block; width: auto; }
+  .ea-variantes thead { display: none; }
+  .ea-variantes tr { padding-block: .5rem; border-bottom: 1px solid var(--brume); }
+  .ea-variantes :is(tbody th, td) { padding: .3rem 0; border: 0; }
+  .ea-variantes tr.variante-gestes td:not([data-nom]) { display: none; }
+  .ea-variantes tr:not(.variante-gestes) td::before { content: attr(data-nom) "\202f: "; font-weight: 700; }
+  .ea-variantes td.est-change { padding-inline: .5rem; }
+}
+@media print {
+  .adapter, .presentation-sortie, .choix-entier, .variante-gestes { display: none; }
+  body:has(.ea-scenario) main > .ea-croise.ea-variantes { display: block !important; border: 0; }
+}

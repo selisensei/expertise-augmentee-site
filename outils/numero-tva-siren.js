@@ -155,12 +155,15 @@
     var lignes = String(texte || "").split(/\r?\n/).filter(function (l) { return l.trim(); });
     /* La ligne de titre d'un tableau n'est pas un client. */
     if (lignes.length > 1 && !/\d/.test(lignes[0]) && lignes[0].split(/[\t;|,]/).every(function (c) { return !c.trim() || TITRE.test(c.trim()); })) { lignes.shift(); }
-    var vus = {}, resultats = lignes.slice(0, MAX).map(function (l) {
+    var vus = {}, lignesSiren = {}, resultats = lignes.slice(0, MAX).map(function (l, i) {
       var r = analyserLigne(l);
       if (r.valide) {
         var cle = r.siret || r.siren;
         r.doublon = !!vus[cle];
         vus[cle] = true;
+        /* Même SIREN sous un autre numéro : deux établissements peuvent être deux clients, ce n’est donc pas un doublon. */
+        if (!r.doublon && lignesSiren[r.siren]) { r.remarque = ["Même entreprise que le numéro " + lignesSiren[r.siren], r.remarque].filter(Boolean).join(". "); }
+        lignesSiren[r.siren] = lignesSiren[r.siren] || r.saisie;
       }
       return r;
     });
@@ -176,8 +179,8 @@
      « = », « + », « - » ou « @ » serait lue comme une formule : une apostrophe la neutralise. */
   function cellule(s) { s = String(s || "").replace(/[\t\r\n]+/g, " "); return /^[=+\-@]/.test(s) ? "'" + s : s; }
   function enTableur(liste) {
-    return [["Nom", "Numéro saisi", "Contrôle", "SIREN", "Numéro de TVA", "Remarque"]].concat(liste.resultats.map(function (r) {
-      return [r.nom, r.saisie, r.valide ? "Cohérent" : r.aVerifier ? "À vérifier sur VIES" : "À corriger", r.siren, r.valide ? r.tva : "", r.valide ? [r.doublon ? "Déjà dans la liste" : "", r.remarque || ""].filter(Boolean).join(". ") : r.raison];
+    return [["Nom", "Numéro saisi", "Contrôle", "SIREN", "SIRET", "Numéro de TVA", "Remarque"]].concat(liste.resultats.map(function (r) {
+      return [r.nom, r.saisie, r.valide ? "Cohérent" : r.aVerifier ? "À vérifier sur VIES" : "À corriger", r.siren, r.siret, r.valide ? r.tva : "", r.valide ? [r.doublon ? "Déjà dans la liste" : "", r.remarque || ""].filter(Boolean).join(". ") : r.raison];
     })).map(function (l) { return l.map(cellule).join("\t"); }).join("\n");
   }
 
@@ -224,14 +227,14 @@
       boutonCopier(enTableur(l), "Copier le tableau pour un tableur")
     ];
     var ordre = l.resultats.map(function (r, i) { return [r, i]; }).sort(function (a, b) { function rang(r) { return r.valide ? 2 : r.aVerifier ? 1 : 0; } return (rang(a[0]) - rang(b[0])) || a[1] - b[1]; });
-    noeuds.push(EA.el("div", { "class": "table-defilante", tabindex: "0", role: "region", "aria-label": "Tableau à défilement horizontal" }, EA.el("table", null,
+    noeuds.push(EA.el("div", { "class": "table-defilante", tabindex: "0", role: "region", "aria-label": "Résultat du contrôle" }, EA.el("table", null,
       EA.el("caption", null, "Les numéros à corriger d’abord"),
-      EA.el("thead", null, EA.el("tr", null, ["Entreprise ou numéro saisi", "Contrôle", "Numéro de TVA"].map(function (t) { return EA.el("th", { scope: "col" }, t); }))),
+      EA.el("thead", null, EA.el("tr", null, ["Entreprise ou numéro saisi", "Numéro de TVA et contrôle"].map(function (t) { return EA.el("th", { scope: "col" }, t); }))),
       EA.el("tbody", null, ordre.map(function (x) {
         var r = x[0];
         return EA.el("tr", null, EA.el("th", { scope: "row" }, r.nom ? r.nom + NBSP + ": " + r.saisie : r.saisie),
-          EA.el("td", null, r.valide ? (r.doublon ? "Cohérent, déjà dans la liste" : "Cohérent") + (r.remarque ? ". " + r.remarque : "") : EA.el("strong", null, r.raison)),
-          EA.el("td", null, r.valide ? r.tva : "–"));
+          /* Deux colonnes seulement : le tableau tient sur un téléphone, sans défiler. */
+          EA.el("td", null, r.valide ? [r.tva + " ", EA.el("span", { "class": "aide" }, (r.doublon ? "Cohérent, déjà dans la liste" : "Cohérent") + (r.remarque ? ". " + r.remarque : ""))] : EA.el("strong", null, r.raison)));
       })))));
     noeuds.push(EA.el("p", null, "Un numéro cohérent n’est pas forcément celui du bon client" + FINE + ": vérifiez le nom sur l’", EA.el("a", { href: "https://annuaire-entreprises.data.gouv.fr/" }, "Annuaire des entreprises"), "."));
     return noeuds;
@@ -250,6 +253,13 @@
         res.focus();
       });
     });
+  }
+  if (typeof document !== "undefined" && document.getElementById && document.getElementById("numeros")) {
+    window.EA_EXEMPLES = [
+      { label: "Une liste de 5 clients", valeurs: { numeros: "Client A\t732 829 320\nClient B\t552 032 543\nClient C\tFR27552032534\nClient D\tDE123456789\nClient E\t73282932000074" } },
+      { label: "Un SIRET", valeurs: { numeros: "732 829 320 00074" } },
+      { label: "Une clé de TVA fausse", valeurs: { numeros: "FR99552032534" } }
+    ];
   }
   window.EA_NUMERO_TVA = { luhn: luhn, cleTva: cleTva, analyser: analyser, analyserListe: analyserListe, enTableur: enTableur };
 })();

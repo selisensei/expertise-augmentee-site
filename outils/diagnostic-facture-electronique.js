@@ -14,7 +14,8 @@
   function plurielJours(n) { return n + NBSP + "jour" + (n > 1 ? "s" : ""); }
 
   /* Calcul pur du diagnostic, exposé pour les tests.
-     p = { taille: "pme"|"micro"|"ge_eti", clients: ["b2b_fr","b2c","export"], regime_tva: "reel_mensuel"|"reel_trimestriel"|"franchise", plateforme: "oui"|"non" } */
+     p = { taille: "pme"|"micro"|"ge_eti", clients: ["b2b_fr","b2c","export"], regime_tva: "reel_mensuel"|"reel_trimestriel"|"franchise", plateforme: "oui"|"non",
+     biensSeuls: true si aucune prestation de services (facultatif) } */
   function diagnostiquer(p, aujourdhui) {
     var ref = aujourdhui || new Date();
     var clients = p.clients || [];
@@ -31,6 +32,8 @@
     var aExport = clients.indexOf("export") !== -1;
     var aEreportingTx = aB2C || aExport;
     var sansPA = p.plateforme !== "oui";
+    /* Les paiements à transmettre sont ceux des prestations de services soumises à la TVA. */
+    var paiements = p.regime_tva !== "franchise" && !p.biensSeuls;
 
     var joursReception = ecart(dateReception, ref);
     var joursEmission = ecart(dateEmission, ref);
@@ -41,10 +44,10 @@
     var rythmePaiement = "";
     if (p.regime_tva === "reel_mensuel") {
       rythmeTx = "tous les dix jours (trois transmissions par mois)";
-      rythmePaiement = "une fois par mois pour les prestations de services (hors option TVA sur les débits)";
+      rythmePaiement = "une fois par mois, hors option TVA sur les débits";
     } else if (p.regime_tva === "reel_trimestriel") {
       rythmeTx = "une fois par mois";
-      rythmePaiement = "une fois par mois pour les prestations de services (hors option TVA sur les débits)";
+      rythmePaiement = "une fois par mois, hors option TVA sur les débits";
     } else {
       rythmeTx = "une fois par bimestre civil (tous les deux mois), uniquement si des opérations ont eu lieu";
       rythmePaiement = "non dû pour les prestations relevant de la franchise en base de TVA (vérifiez en cas de sortie de franchise en cours d’année)";
@@ -57,7 +60,7 @@
     if (estGe && sansPA) {
       niveau = "urgence_immediate";
       titreStatut = "Mise en conformité immédiate requise";
-      alerte = "Pour une grande entreprise ou une ETI, la réception, l’émission B2B France et l’e-reporting s’appliquent depuis le " + EA.dateTexte(dateEmission) + ". Choisissez une plateforme agréée sans attendre et conservez la preuve de vos démarches.";
+      alerte = "Pour une grande entreprise ou une ETI, la réception, l’envoi aux entreprises françaises et la transmission des données (e-reporting) s’appliquent depuis le " + EA.dateTexte(dateEmission) + ". Choisissez une plateforme agréée sans attendre et conservez la preuve de vos démarches.";
     } else if (sansPA) {
       niveau = "action_requise";
       titreStatut = "Réception déjà obligatoire, plateforme à choisir";
@@ -68,43 +71,44 @@
       alerte = "";
     } else {
       niveau = "bascule_2027";
-      titreStatut = joursEmission > 0 ? "Bascule émission et e-reporting dans " + plurielJours(joursEmission) : "Émission et e-reporting en vigueur";
+      titreStatut = joursEmission > 0 ? "Envoi des factures et transmission des données obligatoires dans " + plurielJours(joursEmission) : "Envoi des factures et transmission des données en vigueur";
       alerte = "";
     }
 
     /* Flux applicables. */
     var flux = [];
     flux.push({
-      nom: "Réception de factures électroniques (e-invoicing entrant)",
+      nom: "Recevoir des factures électroniques",
       applicable: true,
       echeance: dateReception,
       statut: joursReception <= 0 ? "Déjà obligatoire" : "À venir",
       detail: "Obligatoire pour toutes les entreprises assujetties établies en France, y compris en franchise en base de TVA."
     });
     flux.push({
-      nom: "Émission de factures électroniques (B2B France)",
+      nom: "Envoyer des factures électroniques aux entreprises françaises",
       applicable: aB2B,
       echeance: dateEmission,
       statut: aB2B ? (joursEmission <= 0 ? "Déjà obligatoire" : "Au " + EA.dateTexte(dateEmission)) : "Non concerné sur vos ventes",
       detail: aB2B
-        ? "Toutes les factures adressées à des professionnels établis en France doivent transiter par votre plateforme agréée avec les quatre nouvelles mentions obligatoires (SIREN client, adresse de livraison, nature des opérations, option débits)."
+        ? "Toutes les factures adressées à des professionnels établis en France doivent transiter par votre plateforme agréée avec les quatre nouvelles mentions obligatoires" + NBSP + ": SIREN du client, adresse de livraison, nature des opérations, et option pour payer la TVA dès la facture (TVA sur les débits)."
         : "Vous n’avez pas coché de clients professionnels en France. Si vous facturez ponctuellement une entreprise française, ce flux s’activera."
     });
     flux.push({
-      nom: "E-reporting des transactions (B2C et étranger)",
+      nom: "Transmettre les ventes aux particuliers et à l’étranger (e-reporting)",
       applicable: aEreportingTx,
       echeance: dateEreporting,
       statut: aEreportingTx ? (joursEreporting <= 0 ? "Déjà obligatoire" : "Au " + EA.dateTexte(dateEreporting)) : "Non concerné",
       detail: aEreportingTx
-        ? "Transmission via votre plateforme agréée des données de ventes aux particuliers" + (aExport ? " et/ou d’opérations avec l’étranger" : "") + ". Rythme" + NBSP + ": " + rythmeTx + "."
+        ? "Votre plateforme agréée transmet à l’administration les données de vos " + (aB2C && aExport ? "ventes aux particuliers et à l’étranger" : (aB2C ? "ventes aux particuliers" : "ventes à l’étranger")) + ". Rythme" + NBSP + ": " + rythmeTx + "."
         : "Aucun client particulier ni étranger coché. À réactiver si vous ouvrez ce type de ventes."
     });
     flux.push({
-      nom: "E-reporting des paiements (encaissements)",
-      applicable: p.regime_tva !== "franchise",
+      nom: "Transmettre les paiements reçus (e-reporting)",
+      applicable: paiements,
       echeance: dateEreporting,
-      statut: p.regime_tva === "franchise" ? "Hors champ en franchise" : (joursEreporting <= 0 ? "Déjà obligatoire" : "Au " + EA.dateTexte(dateEreporting)),
-      detail: "Concerne les encaissements de prestations de services soumises à la TVA" + NBSP + ": " + rythmePaiement + "."
+      statut: p.regime_tva === "franchise" ? "Hors champ en franchise" : (p.biensSeuls ? "Non concerné" : (joursEreporting <= 0 ? "Déjà obligatoire" : "Au " + EA.dateTexte(dateEreporting))),
+      detail: p.biensSeuls ? "Vous indiquez ne vendre aucun service. À revoir si vous en facturez un jour."
+        : "Concerne les paiements reçus pour des prestations de services soumises à la TVA" + NBSP + ": " + rythmePaiement + "."
     });
 
     /* Plan d'action en 4 étapes adapté au profil. */
@@ -114,17 +118,18 @@
     } else {
       etapes.push("Vérifier votre inscription dans l’annuaire officiel via votre plateforme agréée et tester la réception réelle d’une facture fournisseur en format structuré.");
     }
-    etapes.push("Mettre à jour votre fichier tiers" + NBSP + ": collectez le numéro SIREN de chaque client professionnel français, vérifiez les adresses de livraison et distinguez biens et prestations de services dans votre logiciel.");
+    etapes.push(!aB2B ? "Préparer les données de vos ventes" + NBSP + ": " + (p.biensSeuls ? "" : "distinguez les biens et les prestations de services dans votre logiciel, et ") + "séparez les ventes en France des ventes à l’étranger."
+      : "Mettre à jour votre fichier clients" + NBSP + ": collectez le numéro SIREN de chaque client professionnel français" + (p.biensSeuls ? " et vérifiez les adresses de livraison." : ", vérifiez les adresses de livraison et distinguez biens et prestations de services dans votre logiciel."));
     if (aEreportingTx) {
-      etapes.push("Paramétrer vos flux d’e-reporting (" + (aB2C && aExport ? "B2C et étranger" : (aB2C ? "ventes aux particuliers" : "opérations avec l’étranger")) + ") selon votre régime de TVA (" + rythmeTx + ") et contrôler le rattachement de votre logiciel de caisse ou de facturation.");
+      etapes.push("Paramétrer vos flux d’e-reporting (" + (aB2C && aExport ? "particuliers et étranger" : (aB2C ? "ventes aux particuliers" : "opérations avec l’étranger")) + ") selon votre régime de TVA, " + rythmeTx + ". Contrôler aussi le rattachement de votre logiciel de caisse ou de facturation.");
     } else if (p.regime_tva === "franchise") {
       etapes.push("Paramétrer les quatre nouvelles mentions sur vos factures et prévoir la bascule TVA dans votre plateforme agréée si votre chiffre d’affaires approche les seuils de la franchise en base.");
     } else {
-      etapes.push("Paramétrer les quatre nouvelles mentions obligatoires sur vos factures B2B France et vérifier la remontée des encaissements pour vos prestations de services (" + rythmePaiement + ").");
+      etapes.push("Paramétrer les quatre nouvelles mentions obligatoires sur vos factures aux entreprises françaises" + (paiements ? ", et vérifier que les paiements de vos prestations de services remontent bien (" + rythmePaiement + ")." : "."));
     }
     etapes.push(estGe
       ? "Documenter vos démarches et incidents techniques, former les équipes comptables au suivi des statuts de factures (déposée, rejetée, refusée, encaissée) et contrôler les écarts chaque mois."
-      : "Former l’équipe ou le dirigeant au suivi des statuts de factures sur la plateforme et planifier un test d’émission à blanc au premier semestre 2027, avant la bascule du " + EA.dateTexte(dateEmission) + ".");
+      : "Former l’équipe ou le dirigeant au suivi des statuts de factures sur la plateforme et planifier un test " + (aB2B ? "d’envoi" : "de transmission des données") + " au premier semestre 2027, avant l’échéance du " + EA.dateTexte(dateEmission) + ".");
 
     return {
       niveau: niveau,
@@ -148,7 +153,9 @@
       ventesFrance: aB2B,
       ventesParticuliers: aB2C,
       ventesEtranger: aExport,
-      regimeTva: p.regime_tva
+      regimeTva: p.regime_tva,
+      biensSeuls: Boolean(p.biensSeuls),
+      paiements: paiements
     };
   }
 
@@ -174,10 +181,11 @@
     }
     var lignes = [{ libelle: "Recevoir des factures électroniques", calcul: date(r.dateReception, r.joursReception), cle: r.clesDates.reception }];
     if (r.ventesFrance) { lignes.push({ libelle: "Émettre des factures électroniques", calcul: date(r.dateEmission, r.joursEmission), cle: r.clesDates.emission }); }
-    if (r.ventesParticuliers || r.ventesEtranger || r.regimeTva !== "franchise") {
+    if (r.ventesParticuliers || r.ventesEtranger || r.paiements) {
       lignes.push({ libelle: "Transmettre les données (e-reporting)", calcul: date(r.dateEreporting, r.joursEreporting), cle: r.clesDates.ereporting });
       lignes.push({ libelle: "Rythme de transmission", calcul: "Selon le régime de TVA coché", hypothese: "Rythme à confirmer auprès de votre plateforme agréée ou sur impots.gouv.fr" });
     }
+    if (r.biensSeuls) { lignes.push({ libelle: "Paiements reçus", calcul: "Aucun service vendu" + NNBSP + ": rien à transmettre", hypothese: "D’après votre réponse, à revoir si vous facturez un service" }); }
     return lignes;
   }
 
@@ -198,9 +206,11 @@
       var rythme = r.regimeTva === "reel_mensuel" ? "tous les dix jours" : (r.regimeTva === "reel_trimestriel" ? "une fois par mois" : "tous les deux mois, seulement s’il y a eu des ventes");
       phrases.push(ventes + " suivent une autre règle" + NNBSP + ": " + (donneesFutures ? "à partir du " : "depuis le ") + EA.dateTexte(r.dateEreporting) + ", leurs données sont à transmettre à l’administration, " + rythme + ".");
     }
-    if (r.regimeTva !== "franchise") {
+    if (r.paiements) {
       phrases.push("Si vous vendez des services, les paiements reçus sont aussi à déclarer par cette voie, une fois par mois, " + (donneesFutures ? "à partir du " : "depuis le ") + EA.dateTexte(r.dateEreporting) + ".");
       verifier.push("L’option pour payer la TVA dès la facture (TVA sur les débits), qui change la déclaration des paiements.");
+    } else if (r.biensSeuls) {
+      verifier.push("Ce que vous vendez" + NNBSP + ": si vous facturez un jour un service, les paiements reçus seront peut-être aussi à déclarer.");
     } else {
       verifier.push("Votre franchise de TVA" + NNBSP + ": si vous en sortez, les paiements reçus pour des services seront aussi à déclarer.");
     }
@@ -225,7 +235,7 @@
     if (r.ventesParticuliers || r.ventesEtranger) {
       ajouter(r.dateEreporting, "Transmettre vos ventes " + (r.ventesParticuliers && r.ventesEtranger ? "aux particuliers et à l’étranger" : (r.ventesParticuliers ? "aux particuliers" : "à l’étranger")));
     }
-    if (r.regimeTva !== "franchise") { ajouter(r.dateEreporting, "Transmettre les paiements de vos services"); }
+    if (r.paiements) { ajouter(r.dateEreporting, "Transmettre les paiements de vos services"); }
     var jalons = Object.keys(dates).map(function (iso) { return { date: iso, nom: dates[iso].join(". ") }; });
     jalons.push({ date: isoJour(aujourdhui), nom: "Aujourd’hui" + (r.sansPlateforme ? NNBSP + ": plateforme agréée à choisir" : ""), cle: true });
     return { type: "frise", titre: "Ce qui s’applique à vous, et quand", jalons: jalons };
@@ -236,16 +246,18 @@
     var regime = document.querySelector("input[name=regime_tva]:checked").value;
     var plateforme = document.querySelector("input[name=plateforme]:checked").value;
     var clients = Array.prototype.slice.call(document.querySelectorAll("input[name=clients]:checked")).map(function (el) { return el.value; });
-    return { taille: taille, clients: clients, regime_tva: regime, plateforme: plateforme };
+    var biens = document.getElementById("biens-seuls");
+    return { taille: taille, clients: clients, regime_tva: regime, plateforme: plateforme, biensSeuls: Boolean(biens && biens.checked) };
   }
+
+  /* Étapes déjà cochées, reconnues à leur texte : changer une réponse ne les efface pas. */
+  var faites = {};
 
   function rendre(focusResultat) {
     var r = diagnostiquer(lireFormulaire(), new Date());
     var zone = document.getElementById("resultat-contenu");
-    var btnPrint = document.getElementById("imprimer-fiche");
     if (r.erreur) {
       EA.remplacer(zone, EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
-      if (btnPrint) { btnPrint.hidden = true; }
       return;
     }
 
@@ -257,41 +269,39 @@
       noeuds.push(EA.el("p", { "class": "alerte", role: "status" }, r.alerte));
     }
 
-    noeuds.push(EA.el("h3", null, "Ce qui s’applique à votre entreprise"));
+    noeuds.push(EA.el("h3", null, "Votre plan d’action en quatre étapes"));
+    noeuds.push(EA.el("ul", { "class": "checklist" }, r.etapes.map(function (etape, i) {
+      return EA.el("li", null, EA.el("label", null,
+        EA.el("input", { type: "checkbox", name: "etape-fe-" + (i + 1), value: etape, checked: Boolean(faites[etape]) }),
+        " ",
+        EA.el("span", null, EA.el("strong", null, "Étape " + (i + 1) + NNBSP + ":"), " " + etape)
+      ));
+    })));
+    noeuds.push(EA.el("p", { "class": "aide" }, "Diagnostic calculé dans votre navigateur le " + EA.dateTexte(new Date()) + ". Cochez vos étapes, puis imprimez (aucune donnée n’est envoyée)."));
+
     /* Sur téléphone, chaque flux devient une fiche : le nom de la colonne précède la valeur. */
     var MOTS_ENTIERS = "overflow-wrap:break-word";
     var colonne = function (nom) { return EA.el("span", { "class": "colonne", "aria-hidden": "true" }, nom); };
-    noeuds.push(EA.el("table", { "class": "lecture-table" },
-      EA.el("caption", null, "Synthèse des flux et échéances"),
+    noeuds.push(EA.el("details", { "class": "origines detail-calcul" }, EA.el("summary", null, "Le détail par type de facture"), EA.el("table", { "class": "lecture-table" },
+      EA.el("caption", null, "Ce qui s’applique à votre entreprise"),
       EA.el("thead", null, EA.el("tr", null,
-        EA.el("th", { scope: "col", style: MOTS_ENTIERS }, "Flux"),
+        EA.el("th", { scope: "col", style: MOTS_ENTIERS }, "Obligation"),
         EA.el("th", { scope: "col", style: MOTS_ENTIERS }, "Statut"),
         EA.el("th", { scope: "col", style: MOTS_ENTIERS }, "Ce que cela implique")
       )),
       EA.el("tbody", null, r.flux.map(function (f) {
         return EA.el("tr", null,
-          EA.el("th", { scope: "row", style: MOTS_ENTIERS }, colonne("Flux"), f.nom),
+          EA.el("th", { scope: "row", style: MOTS_ENTIERS }, colonne("Obligation"), f.nom),
           EA.el("td", { style: MOTS_ENTIERS }, colonne("Statut"), EA.el("strong", null, f.statut)),
           EA.el("td", { style: MOTS_ENTIERS }, colonne("Ce que cela implique"), f.detail)
         );
       }))
-    ));
-
-    noeuds.push(EA.el("h3", null, "Votre plan d’action en quatre étapes"));
-    noeuds.push(EA.el("ul", { "class": "checklist" }, r.etapes.map(function (etape, i) {
-      return EA.el("li", null, EA.el("label", null,
-        EA.el("input", { type: "checkbox", name: "etape-fe-" + (i + 1) }),
-        " ",
-        EA.el("span", null, EA.el("strong", null, "Étape " + (i + 1) + NNBSP + ":"), " " + etape)
-      ));
-    })));
-    noeuds.push(EA.el("p", { "class": "aide" }, "Diagnostic calculé localement le " + EA.dateTexte(new Date()) + ". Cochez vos étapes puis imprimez la fiche client (aucune donnée n’est envoyée)."));
+    )));
 
     EA.remplacer(zone, noeuds);
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
       window.EA_LECTURE.presenter(zone, { figure: figures(r, new Date()), origines: origines(r), client: lectureClient(r) });
     }
-    if (btnPrint) { btnPrint.hidden = false; }
     if (focusResultat) { document.getElementById("resultat").focus(); }
   }
 
@@ -300,12 +310,14 @@
     if (!form) { return; }
     form.addEventListener("change", function () { rendre(false); });
     form.addEventListener("submit", function (e) { e.preventDefault(); rendre(true); });
-    var btnPrint = document.getElementById("imprimer-fiche");
-    if (btnPrint) {
-      btnPrint.addEventListener("click", function () { window.print(); });
-    }
+    document.getElementById("resultat-contenu").addEventListener("change", function (e) { if (e.target.type === "checkbox") { faites[e.target.value] = e.target.checked; } });
     rendre(false);
   });
 
+  window.EA_EXEMPLES = [
+    { label: "Micro · franchise de TVA", valeurs: { taille: "micro", regime_tva: "franchise" } },
+    { label: "Négoce · plateforme choisie", valeurs: { taille: "pme", regime_tva: "reel_mensuel", plateforme: "oui", "biens-seuls": "1" } },
+    { label: "Grande entreprise ou ETI", valeurs: { taille: "ge_eti", regime_tva: "reel_mensuel" } }
+  ];
   window.EA_DIAG_FE = { diagnostiquer: diagnostiquer, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
 })();

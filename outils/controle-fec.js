@@ -489,12 +489,22 @@
       g.source ? el("p", { "class": "aide" }, "Texte" + NBSP + ": " + g.source + ".") : null);
   }
 
-  function rendreCloture(r) {
+  /* Résultat saisi par le lecteur, face à celui du fichier. Vide sans saisie. */
+  function comparerResultat(r, attendu) {
+    if (typeof attendu !== "number" || !isFinite(attendu)) { return ""; }
+    if (!r.montants || !r.cloture.gestion) { return "Comparaison impossible" + FINE + ": le résultat ne peut pas être calculé avec ce fichier."; }
+    var ecart = Math.round((r.cloture.produits - r.cloture.charges - attendu) * 100) / 100, saisi = "Vous avez saisi " + (attendu < 0 ? "une perte" : attendu > 0 ? "un bénéfice" : "un résultat") + " de " + EA.euros(Math.abs(attendu)) + NBSP + ": ";
+    return saisi + (ecart ? "l’écart avec le fichier est de " + EA.euros(Math.abs(ecart)) + ". Cherchez-le avant de remettre le fichier." : "le fichier donne le même résultat.");
+  }
+
+  function rendreCloture(r, attendu) {
     var el = EA.el, c = r.cloture, resultat = c.produits - c.charges, noeuds = [el("h3", null, "Utile pour votre clôture")];
     if (window.EA_FIGURES && window.EA_FIGURES.dessiner) { noeuds.push(window.EA_FIGURES.dessiner(figures(r))); }
     if (r.montants && c.gestion) {
       noeuds.push(el("p", null, resultat < 0 ? "Perte" : "Bénéfice", " qui ressort du fichier" + NBSP + ": ", el("strong", null, EA.euros(Math.abs(resultat))), ". C’est le total des comptes de produits (classe 7), " + EA.euros(c.produits) + ", moins celui des comptes de charges (classe 6), " + EA.euros(c.charges) + ". Il doit rejoindre votre compte de résultat."));
     }
+    var compare = comparerResultat(r, attendu);
+    if (compare) { noeuds.push(el("p", null, el("strong", null, compare))); }
     if (r.montants && c.attente.length) {
       noeuds.push(el("p", null, "Comptes d’attente (471 à 475) qui ne sont pas à zéro" + NBSP + ": " + c.attente.slice(0, 5).map(function (a) { return court(a.num) + ", " + EA.euros(Math.abs(a.solde)) + (a.solde > 0 ? " au débit" : " au crédit"); }).join(FINE + "; ") + (c.attente.length > 5 ? FINE + "; et " + (c.attente.length - 5) + " autres" : "") + ". Cherchez à quoi ils correspondent avant d’arrêter les comptes."));
     }
@@ -509,7 +519,7 @@
     return noeuds;
   }
 
-  function rendre(r) {
+  function rendre(r, attendu) {
     var el = EA.el;
     if (r.erreur) { return [el("p", { "class": "alerte", role: "alert" }, r.erreur)]; }
     var corriger = r.trouves.filter(function (g) { return g.niveau === "corriger"; }), regarder = r.trouves.filter(function (g) { return g.niveau === "regarder"; });
@@ -523,12 +533,13 @@
       el("ul", { "class": "chiffres chiffres-fichier" }, chiffre(EA.nombre(r.ecritures, 0), "écritures"), chiffre(EA.nombre(r.lignes, 0), "lignes"),
         r.montants ? [chiffre(total(r.debit), "total débit"), chiffre(total(r.credit), "total crédit")] : null),
       el("p", { "class": "aide" }, "Fichier lu" + NBSP + ": " + [court(r.nom), taille, r.encodage, "séparateur" + NBSP + ": " + r.separateur].filter(Boolean).join(", ") + "."),
+      r.exercice ? null : el("p", { "class": "alerte" }, "Dates de l’exercice non contrôlées" + FINE + ": le nom du fichier ne donne pas la clôture. Indiquez les dates dans «\u202fPréciser ma situation\u202f»."),
       r.ecartees ? el("p", { "class": "alerte" }, pluriel(r.ecartees, "ligne décalée n’est pas comptée", "lignes décalées ne sont pas comptées") + " dans les totaux et les autres contrôles.") : null,
       r.illisibles ? el("p", { "class": "alerte" }, pluriel(r.illisibles, "ligne a un montant illisible", "lignes ont un montant illisible") + FINE + ": les totaux sont incomplets.") : null,
       corriger.length ? [el("h3", null, "À corriger"), el("p", { "class": "aide" }, "Un texte officiel fixe ces règles."), corriger.map(function (g) { return rendreGroupe(g, r); })] : null,
       regarder.length ? [el("h3", null, "À regarder"), el("p", { "class": "aide" }, "Ce sont des indices. Ils ont parfois une bonne explication."), regarder.map(function (g) { return rendreGroupe(g, r); })] : null,
       r.trouves.length ? boutonCopier(enListe(r), "Copier la liste des anomalies") : null,
-      rendreCloture(r),
+      rendreCloture(r, attendu),
       el("details", { "class": "origines" }, el("summary", null, "Les " + r.faits.length + NBSP + "contrôles faits"), el("ul", null, r.faits.map(function (f) { return el("li", null, f); })),
         r.nonFaits.length ? [el("p", null, "Contrôles non faits" + NBSP + ":"), el("ul", null, r.nonFaits.map(function (f) { return el("li", null, f.titre + FINE + ": " + f.motif); }))] : null),
       el("p", null, "Avant de remettre le fichier, passez-le aussi dans ", el("a", { href: "https://www.economie.gouv.fr/dgfip/outil-test-des-fichiers-des-ecritures-comptables-fec" }, "Test Compta Demat"), ", l’outil officiel et gratuit de l’administration.")
@@ -540,13 +551,14 @@
     if (!f || !champ) { return; }
     var zone = document.getElementById("resultat-contenu"), res = document.getElementById("resultat"), etat = document.getElementById("etat-lecture"), barre = document.getElementById("avancement");
     var attente = document.querySelector(".atelier-attente"); // absent si la page est ouverte sans construction du site
-    if (attente) {
-      EA.remplacer(attente, EA.el("p", null, EA.el("strong", null, "Le résultat s’affichera ici.")),
-        EA.el("p", { "class": "note" }, "Vous verrez ce qui est à corriger, à quelle ligne, et la répartition des écritures par journal et par mois. L’exemple montre le résultat en une seconde."));
-    }
+    /* L’atelier montre « attente » avec un résultat seulement : l’accueil d’avant le premier fichier est donc un bloc à part. */
+    var accueil = attente ? EA.el("div", { "class": "atelier-attente" }, EA.el("p", null, EA.el("strong", null, "Le résultat s’affichera ici.")),
+      EA.el("p", { "class": "note" }, "Vous verrez ce qui est à corriger, à quelle ligne, et la répartition des écritures par journal et par mois. L’exemple montre le résultat en une seconde.")) : null;
+    if (attente) { EA.remplacer(attente); attente.after(accueil); }
+    var relancer = f.querySelector('button[type="submit"]');
     var choisi = null, tour = 0;
     function iso(id) { return document.getElementById(id).value.replace(/-/g, ""); }
-    function montrer(noeuds, viser) { EA.remplacer(zone, noeuds); res.hidden = false; if (viser) { res.focus(); } }
+    function montrer(noeuds, viser) { EA.remplacer(zone, noeuds); if (accueil) { accueil.hidden = true; } res.hidden = false; if (viser) { res.focus(); } }
 
     function lancer(viser) {
       var moi = tour += 1, debut = iso("exercice-debut"), fin = iso("exercice-fin");
@@ -561,18 +573,20 @@
           r.taille = choisi.size;
           barre.hidden = true;
           etat.textContent = r.erreur ? "Fichier non contrôlé" + NBSP + ": " + court(choisi.name) : "Fichier contrôlé" + NBSP + ": " + court(choisi.name);
-          montrer(rendre(r), viser);
+          montrer(rendre(r, parseFloat(document.getElementById("resultat-attendu").value)), viser);
         });
     }
-    function prendre(fichiers) {
+    function prendre(fichiers, exemple_) {
       if (!fichiers || !fichiers.length) { return; }
       choisi = fichiers[0];
+      relancer.hidden = false;
+      if (attente) { EA.remplacer(attente, exemple_ ? EA.el("p", null, "Ce résultat est celui d’un fichier d’exemple" + FINE + ": choisissez le vôtre.") : ""); }
       lancer(true);
     }
     /* Le champ est vidé aussitôt : le nom du fichier n'entre ni dans un lien copié, ni dans la fiche imprimée. */
     champ.addEventListener("change", function (e) { e.stopPropagation(); var liste = Array.from(champ.files); champ.value = ""; prendre(liste); });
     champ.addEventListener("input", function (e) { e.stopPropagation(); });
-    document.getElementById("exemple").addEventListener("click", function () { prendre([new File([exemple()], NOM_EXEMPLE, { type: "text/plain" })]); });
+    document.getElementById("exemple").addEventListener("click", function () { prendre([new File([exemple()], NOM_EXEMPLE, { type: "text/plain" })], true); });
 
     /* Un fichier lâché à côté de la zone ne doit pas remplacer la page. */
     ["dragover", "drop"].forEach(function (t) { document.addEventListener(t, function (e) { if (e.dataTransfer && Array.from(e.dataTransfer.types).indexOf("Files") >= 0) { e.preventDefault(); } }); });
@@ -589,5 +603,5 @@
 
   if (typeof document !== "undefined" && document.addEventListener) { document.addEventListener("DOMContentLoaded", brancher); }
   window.EA_FEC = { CHAMPS: CHAMPS, CONTROLES: CONTROLES, creer: creer, analyserTexte: analyserTexte, lireFichier: lireFichier, lireMontant: lireMontant, lireNom: lireNom, dateValide: dateValide,
-    debutParDefaut: debutParDefaut, exemple: exemple, NOM_EXEMPLE: NOM_EXEMPLE, verdict: verdict, enListe: enListe, figures: figures };
+    debutParDefaut: debutParDefaut, exemple: exemple, NOM_EXEMPLE: NOM_EXEMPLE, comparerResultat: comparerResultat, verdict: verdict, enListe: enListe, figures: figures };
 })();

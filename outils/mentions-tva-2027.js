@@ -76,9 +76,36 @@
       .replace(/[\s\u00a0\u202f.,;:()°\u2010-\u2015\-]+/g, " ").trim();
   }
 
-  /* Lit une mention collée. Rend { ids: situations reconnues, etat, article }.
+  /* Ce que vaut une mention collée pour une situation : « conforme » (rien à reprendre), « article » (la bonne mention, plus un
+     article du code français à retirer), « incomplete » (la mention exigée manque), « a-reformuler » (elle repose sur l'ancien article).
+     Avec plusieurs mentions dans le texte, seul le numéro propre à la situation compte : l'article de l'une n'est pas reproché à l'autre. */
+  function examiner(id, t, plusieurs) {
+    var propre = {
+      batiment: /\b2 nonies\b/, "services-ue": /\b283 2\b(?! nonies)/, occasion: /\b297\b/, voyages: /\b266\b/, triangulaire: /\b258 d\b/,
+      "livraison-ue": /\b262 ter\b/, "export": /\b262\b(?! ter)/, "local-nu": /\b261 d\b|\bl ?231 28\b/, formation: /\b261 4 4\b|\b4 du 4 de l'article 261\b/, soins: /\b261 4 1\b|\b1 du 4 de l'article 261\b/
+    }[id];
+    var francais = (plusieurs && propre ? propre : /\b(?:26[126]|283|297|cgi|cibs)\b|code general|code des impositions|\bl ?2\d\d\b/).test(t);
+    var directive = /\b(?:directive|dir)\b|\b2006[\/ ]112\b/.test(t), exonere = /\bexoner/.test(t);
+    var exigee = {
+      batiment: /auto ?liquidation/, "services-ue": /auto ?liquidation/, triangulaire: /(article|art) 141\b/,
+      occasion: /regime particulier.*(biens d'occasion|objets d'art|objets de collection)/, voyages: /regime particulier.*agences? de voyage/
+    }[id];
+    if (exigee) { return !exigee.test(t) ? "incomplete" : (francais ? "article" : "conforme"); }
+    var claire = {
+      "livraison-ue": (directive && /(article|art) 138\b/.test(t)) || (exonere && /livraisons? intra/.test(t)),
+      "export": (directive && /(article|art) 146\b/.test(t)) || (exonere && /\bexport/.test(t)),
+      "local-nu": true, formation: true,
+      soins: (directive && /(article|art) 132 1 c\b/.test(t)) || (exonere && /soins a la personne/.test(t))
+    }[id];
+    /* Rien à retirer mais une mention trop vague (« article 138 », sans la directive) : elle se complète, elle ne cite pas le code français. */
+    return francais || claire === undefined ? "a-reformuler" : claire ? "conforme" : "incomplete";
+  }
+
+  function conformes(ids) { var e = {}; ids.forEach(function (id) { e[id] = "conforme"; }); return e; }
+
+  /* Lit une mention collée. Rend { ids: situations reconnues, etat, article, examens }.
      etat : « reconnu », « a-jour » (nouvelle référence déjà en place), « perime » (numéro d'avant l'ordonnance du 27 juillet 2026),
-     « mauvais-code » et « sans-code » (bon numéro, code faux ou absent), « deja » (mention en mots déjà conforme), « choisir » (plusieurs situations possibles), « inconnu-cgi » (article du CGI hors de l'outil), « inconnu », « vide ». */
+     « mauvais-code » et « sans-code » (bon numéro, code faux ou absent), « deja » (mention en mots ou citant la directive, déjà conforme), « choisir » (plusieurs situations possibles), « inconnu-cgi » (article du CGI hors de l'outil), « inconnu », « vide ». */
   function lire(texte) {
     var t = simplifier(texte), ids = [];
     if (!t) { return { ids: [], etat: "vide" }; }
@@ -97,16 +124,18 @@
     ];
     Object.keys(neuf).forEach(function (id) { if (neuf[id].test(t)) { ids.push(id); } });
     if (ids.length) {
-      return { ids: ids, etat: /\bcibs\b|code des impositions/.test(t) ? "a-jour" : /\bcgi\b|code general/.test(t) ? "mauvais-code" : "sans-code" };
+      return { ids: ids, etat: /\bcibs\b|code des impositions/.test(t) ? "a-jour" : /\bcgi\b|code general/.test(t) ? "mauvais-code" : "sans-code", examens: /\bcibs\b|code des impositions/.test(t) ? conformes(ids) : {} };
     }
     ancien.forEach(function (x) { if (x[1].test(t)) { ids.push(x[0]); } });
     if (ids.length) {
-      /* Une mention en mots, sans numéro d'article français, est déjà celle qui est conseillée. */
-      return { ids: ids, etat: ids.length === 1 && /^(?:local-nu|formation|soins)$/.test(ids[0]) && !/\b(?:261|cgi)\b|code general|\bl ?231\b/.test(t) ? "deja" : "reconnu" };
+      var examens = {};
+      ids.forEach(function (id) { examens[id] = examiner(id, t, ids.length > 1); });
+      /* Une mention en mots ou citant la directive, sans numéro d'article français, est déjà celle qui est conseillée. */
+      return { ids: ids, etat: ids.length === 1 && trouver(ids[0]).genre === "mots" && examens[ids[0]] === "conforme" ? "deja" : "reconnu", examens: examens };
     }
     var m = /\b(2[5-9]\d(?: (?:bis|ter|quater|[a-f]))?)\b(?! (?:rue|avenue|boulevard|bd|chemin|route|place|allee|impasse|quai|cours)\b)/.exec(t);
     if (m && (seule || /\bcgi\b|code general|\bart(?:icles?)?\b/.test(t))) { return { ids: [], etat: "inconnu-cgi", auto: /auto ?liquidation/.test(t), article: m[1].toUpperCase().replace(/BIS|TER|QUATER/, function (s) { return s.toLowerCase(); }) }; }
-    if (/auto ?liquidation/.test(t)) { return { ids: ["batiment", "services-ue"], etat: "choisir" }; }
+    if (/auto ?liquidation/.test(t)) { return { ids: ["batiment", "services-ue"], etat: "choisir", examens: conformes(["batiment", "services-ue"]) }; }
     return { ids: [], etat: "inconnu" };
   }
 
@@ -137,9 +166,33 @@
     });
   }
 
-  function rendreSituation(s) {
-    var noeuds = [EA.el("p", { "class": "aide" }, s.nom), EA.el("p", null, EA.el("strong", null, ETATS[s.genre] + ". "), "Écrivez" + NBSP + ":")];
-    s.nouvelle.forEach(function (m) { noeuds.push(EA.el("p", { "class": "alerte" }, EA.el("strong", null, articles(m))), boutonCopier(m)); });
+  /* La décision en une ligne ; le texte à recopier vient juste après. */
+  function decision(r) {
+    var s = trouver(r.ids[0]);
+    if (!s) { return ""; }
+    if (r.ids.length > 1) { return r.etat === "choisir" ? "«" + FINE + "Autoliquidation" + FINE + "»" + NBSP + ": rien à changer dans ces deux cas" : "Plusieurs mentions reconnues" + NBSP + ": voyez chaque cas"; }
+    var examen = (r.examens || {})[s.id];
+    if (examen === "incomplete") { return "À corriger" + NBSP + ": écrivez la mention ci-dessous"; }
+    if (examen === "article") { return s.nouvelle[0] === "Autoliquidation" ? "Gardez le mot «" + FINE + "Autoliquidation" + FINE + "», retirez l’article" : "Gardez la mention, retirez l’article"; }
+    var article = (/L\. \d{3}-\d+/.exec(s.nouvelle[0]) || [""])[0];
+    return {
+      "a-jour": "Votre mention cite déjà le bon article",
+      deja: "Votre mention convient déjà",
+      perime: "À corriger" + NBSP + ": citez l’article " + article,
+      "mauvais-code": "À corriger" + NBSP + ": citez le bon code",
+      "sans-code": "À compléter" + NBSP + ": ajoutez le nom du code"
+    }[r.etat] || { numero: "À changer en 2027" + NBSP + ": citez l’article " + article,
+      mots: "À reformuler, sans article du code français", stable: "Rien à changer" + NBSP + ": gardez cette mention" }[s.genre];
+  }
+
+  /* Le libellé d’un cas quand le texte collé contient plusieurs mentions. */
+  function etiquette(s, examen) {
+    return { article: "Article à retirer", incomplete: "À corriger", conforme: s.genre === "stable" ? ETATS.stable : "Convient déjà" }[examen] || ETATS[s.genre];
+  }
+
+  function rendreSituation(s, seule, examen) {
+    var noeuds = [EA.el("p", { "class": "aide" }, s.nom), EA.el("p", null, seule ? null : EA.el("strong", null, etiquette(s, examen) + ". "), (examen === "conforme" ? "Mention conseillée" : "Écrivez") + NBSP + ":")];
+    s.nouvelle.forEach(function (m) { noeuds.push(EA.el("p", { "class": "carte" }, EA.el("strong", null, articles(m))), boutonCopier(m)); });
     noeuds.push(EA.el("p", null, articles(s.pourquoi)), s.plus ? EA.el("p", null, s.plus) : null);
     noeuds.push(EA.el("h3", null, "À partir de quand" + FINE + "?"), EA.el("ul", null, calendrier(s).map(function (x) { return EA.el("li", null, x); })));
     if (s.genre !== "stable") { noeuds.push(EA.el("p", null, "Ancienne mention" + NBSP + ": «" + FINE, articles(s.ancienne[0]), FINE + "».")); }
@@ -157,21 +210,22 @@
       vide: "Choisissez votre situation, ou collez la mention qui figure sur vos factures.",
       inconnu: "Aucune mention de TVA reconnue dans ce texte. Choisissez plutôt votre situation dans la liste.",
       "inconnu-cgi": "Votre mention cite l’article " + r.article + " du code général des impôts. Cet outil n’a pas de nouveau numéro confirmé pour cet article. Vous pouvez garder votre mention jusqu’au " + fin + ". " + (r.auto ? "Le mot « Autoliquidation » doit y rester." : "Si l’opération est exonérée, vous pouvez aussi la nommer clairement, sans citer d’article."),
-      deja: "Votre mention nomme déjà l’opération, sans article du code français : elle convient. Voici le texte conseillé, pour comparer.",
+      deja: "Votre mention nomme l’opération ou cite la directive européenne, sans article du code français : elle convient. Voici le texte conseillé, pour comparer.",
       perime: "Le numéro L. 223-3 a été remplacé avant même de s’appliquer. Le bon article est le L. 233-3.",
       "a-jour": "Votre mention cite déjà le nouvel article. Employez-la sur les factures datées du " + EA.dateTexte(DEBUT) + " ou après.",
       "mauvais-code": "Le numéro est le bon, mais pas le code : cet article se trouve dans le code des impositions sur les biens et services (CIBS), pas dans le code général des impôts. Corrigez votre mention.",
       "sans-code": "Le numéro est le bon. Ajoutez le nom du nouveau code, comme ci-dessous.",
       choisir: "Le mot «" + FINE + "Autoliquidation" + FINE + "» convient aux deux cas ci-dessous : si le vôtre y figure, vous n’avez rien à changer. Sinon, demandez à votre expert-comptable."
-    }[r.etat] || (r.ids.length > 1 ? "Votre texte contient plusieurs mentions. Voici la réponse pour chacune." : "");
+    }[r.etat] || (r.ids.length === 1 && (r.examens || {})[r.ids[0]] === "article" ? "L’article du code français n’est pas exigé. Il reste admis jusqu’au " + fin + "." : "") || (r.ids.length > 1 ? "Votre texte contient plusieurs mentions. Voici la réponse pour chacune." : "");
   }
 
   function rendre(r) {
-    var zone = document.getElementById("resultat-contenu"), texte = message(r), noeuds = [];
+    var zone = document.getElementById("resultat-contenu"), texte = message(r), noeuds = [], titre = decision(r);
+    if (titre) { noeuds.push(EA.el("p", { "class": "grand" }, articles(titre))); }
     if (texte) { noeuds.push(EA.el("p", r.ids.length ? null : { "class": "alerte", role: "alert" }, articles(texte))); }
     r.ids.forEach(function (id, i) {
       if (r.ids.length > 1) { noeuds.push(EA.el("h3", null, "Cas " + (i + 1))); }
-      noeuds = noeuds.concat(rendreSituation(trouver(id)));
+      noeuds = noeuds.concat(rendreSituation(trouver(id), r.ids.length === 1, (r.examens || {})[id]));
     });
     EA.remplacer(zone, noeuds);
     var res = document.getElementById("resultat");
@@ -192,5 +246,10 @@
       });
     });
   }
-  window.EA_MENTIONS_TVA = { situations: SITUATIONS, etats: ETATS, lire: lire, repondre: repondre, message: message, calendrier: calendrier };
+  window.EA_EXEMPLES = [
+    { label: "Sous-traitance du bâtiment", valeurs: { situation: "batiment" } },
+    { label: "Vente à une entreprise de l’Union", valeurs: { situation: "livraison-ue" } },
+    { label: "Formation exonérée", valeurs: { situation: "formation" } }
+  ];
+  window.EA_MENTIONS_TVA = { decision: decision, etiquette: etiquette, situations: SITUATIONS, etats: ETATS, lire: lire, repondre: repondre, message: message, calendrier: calendrier };
 })();

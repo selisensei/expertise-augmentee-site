@@ -76,7 +76,7 @@
       noteOmnibus = "La directive (UE) 2026/470 supprime l’obligation prévue pour les PME cotées. La France doit la transposer au plus tard le " + EA.dateTexte(v("csrd_omnibus_transposition_date")) + ". La norme volontaire reste utile pour informer les investisseurs.";
       actions = [
         "Suivez la transposition française de la directive (UE) 2026/470 pour confirmer la levée de votre obligation.",
-        "Préparez un jeu d’indicateurs au format volontaire VSME (module de base et module complémentaire investisseurs) pour répondre aux analystes et aux banques.",
+        "Préparez un jeu d’indicateurs au format volontaire VSME (module de base, et module complémentaire pour les investisseurs) pour répondre aux analystes et aux banques.",
         "Cartographiez les données déjà disponibles dans votre comptabilité et votre paie (achats d’énergie, flotte, formation, égalité professionnelle) avant d’engager des frais de conseil externes."
       ];
     } else {
@@ -87,10 +87,10 @@
         ? "Micro-entreprise exclue du champ direct de la CSRD malgré la cotation."
         : "Hors du champ d’application direct de la CSRD (" + tailleLibelle + " non cotée).";
       if (chaineValeur) {
-        noteOmnibus = "Vous n’avez pas d’obligation légale directe, mais vos grands clients soumis à la CSRD peuvent vous demander des données ESG. La norme volontaire européenne, issue de la VSME, plafonne ces demandes pour les exercices ouverts à partir du " + EA.dateTexte(v("csrd_plafond_chaine_valeur_date")) + ".";
+        noteOmnibus = "Vous n’avez pas d’obligation légale directe, mais vos grands clients soumis à la CSRD peuvent vous demander des données sociales et environnementales. La norme volontaire européenne, issue de la VSME, plafonne ces demandes pour les exercices ouverts à partir du " + EA.dateTexte(v("csrd_plafond_chaine_valeur_date")) + ".";
         actions = [
           "Préparez une fiche synthétique au format volontaire VSME (module de base" + NNBSP + ": énergie, émissions directes, effectifs, santé-sécurité) pour répondre une seule fois à tous vos grands clients.",
-          "Identifiez dans vos factures comptables et votre paie les cinq données les plus demandées par les donneurs d’ordres (kWh consommés, carburant, déchets, accidents du travail, parité).",
+          "Identifiez dans vos factures comptables et votre paie les cinq données les plus demandées par les grands clients (kWh consommés, carburant, déchets, accidents du travail, parité).",
           "Opposez le cadre volontaire VSME si un questionnaire client exige des indicateurs disproportionnés par rapport à votre taille."
         ];
       } else {
@@ -115,6 +115,7 @@
       detailSeuils: { bilan: depBilan, ca: depCa, salaries: depSalaries },
       soumiseDirectement: categorie === "grande_entreprise" || categorie === "pme_cotee",
       dansPerimetreOmnibus: auDessusOmnibus,
+      vague1: categorie === "grande_entreprise" && cotee && p.salaries > seuilEip,
       vsmeRecommandee: vsmeRecommandee,
       statutCsrd: statutCsrd,
       noteOmnibus: noteOmnibus,
@@ -132,6 +133,7 @@
 
   function phraseReponse(r) {
     if (r.dansPerimetreOmnibus) { return "Grande entreprise\u202f: dans le périmètre du rapport CSRD"; }
+    if (r.vague1) { return "Grande entreprise cotée\u202f: visée par la CSRD, sortie à confirmer"; }
     if (r.categorie === "grande_entreprise") { return "Grande entreprise\u202f: sortie du rapport CSRD à confirmer"; }
     if (r.categorie === "pme_cotee") { return "PME cotée\u202f: fin de l’obligation CSRD à confirmer"; }
     return (r.cotee ? "Micro-entreprise, même cotée" : r.tailleLibelle.charAt(0).toUpperCase() + r.tailleLibelle.slice(1) + " non cotée") + "\u202f: pas de rapport CSRD obligatoire";
@@ -160,7 +162,7 @@
     var phrases, verifier, titre, limite = EA.dateTexte(v("csrd_omnibus_transposition_date"));
     var vsme = "Un format européen simplifié existe, la norme volontaire VSME.";
     if (r.categorie === "grande_entreprise") {
-      titre = r.dansPerimetreOmnibus ? "Votre société est visée par le rapport de durabilité." : "Votre société devrait sortir de l’obligation de rapport de durabilité.";
+      titre = r.dansPerimetreOmnibus ? "Votre société est visée par le rapport de durabilité." : r.vague1 ? "Votre société est visée aujourd’hui et devrait sortir de l’obligation." : "Votre société devrait sortir de l’obligation de rapport de durabilité.";
       phrases = [
         "Ce rapport, prévu par la directive européenne CSRD, décrit les effets de votre activité sur le climat et sur les personnes, et les risques qui en découlent.",
         "Vous dépassez " + (r.seuilsDepasses > 2 ? "les trois seuils" : "deux des trois seuils") + " de la grande entreprise\u202f: " + troisSeuils("csrd_seuil_") + ".",
@@ -210,10 +212,10 @@
   /* Les deux seuils de la directive (UE) 2026/470. Le tableau garde les trois seuils de la grande entreprise. */
   function figures(r) {
     if (r.erreur) { return null; }
-    return [["salaries", "Votre effectif face au seuil du rapport CSRD", "Effectif moyen"], ["ca", "Votre chiffre d’affaires face au seuil du rapport CSRD", "Chiffre d’affaires net"]].map(function (c, i) {
+    return [["salaries", "Votre effectif face au seuil de la directive de 2026", "Effectif moyen"], ["ca", "Votre chiffre d’affaires face au seuil de la directive de 2026", "Chiffre d’affaires net"]].map(function (c, i) {
       return {
         type: "jauge", titre: c[1], nom: c[2], valeur: r.saisie[c[0]],
-        seuils: [{ x: v("csrd_omnibus_" + c[0]), nom: "Seuil de la directive (UE) 2026/470" }],
+        seuils: [{ x: v("csrd_omnibus_" + c[0]), nom: "Seuil du rapport CSRD, directive (UE) 2026/470" }],
         format: function (x) { return valeur(c[0], x); },
         note: i ? "Le rapport vise les sociétés qui dépassent les deux seuils ensemble." : null
       };
@@ -229,46 +231,37 @@
       noeuds.push(EA.el("p", null, EA.el("strong", null, r.libelle + "."), " " + r.statutCsrd));
       noeuds.push(EA.el("p", { "class": "alerte" }, r.noteOmnibus));
 
-      noeuds.push(EA.el("table", null,
-        EA.el("caption", null, "Seuils de la grande entreprise (Code de commerce)"),
-        EA.el("thead", null, EA.el("tr", null,
-          EA.el("th", { scope: "col" }, "Critère"),
-          EA.el("th", { scope: "col", "class": "nombre" }, "Vous"),
-          EA.el("th", { scope: "col", "class": "nombre" }, "Seuil"),
-          EA.el("th", { scope: "col" }, "Situation")
-        )),
-        EA.el("tbody", null, [
-          EA.el("tr", null,
-            EA.el("th", { scope: "row" }, "Effectif moyen"),
-            EA.el("td", { "class": "nombre" }, EA.nombre(p.salaries, 0)),
-            EA.el("td", { "class": "nombre" }, EA.nombre(v("csrd_seuil_salaries"), 0)),
-            EA.el("td", null, r.detailSeuils.salaries ? "Dépassé" : "Sous le seuil")
-          ),
-          EA.el("tr", null,
-            EA.el("th", { scope: "row" }, "Chiffre d’affaires net"),
-            EA.el("td", { "class": "nombre" }, EA.eurosEntiers(p.ca)),
-            EA.el("td", { "class": "nombre" }, EA.eurosEntiers(v("csrd_seuil_ca"))),
-            EA.el("td", null, r.detailSeuils.ca ? "Dépassé" : "Sous le seuil")
-          ),
-          EA.el("tr", null,
-            EA.el("th", { scope: "row" }, "Total du bilan"),
-            EA.el("td", { "class": "nombre" }, EA.eurosEntiers(p.bilan)),
-            EA.el("td", { "class": "nombre" }, EA.eurosEntiers(v("csrd_seuil_bilan"))),
-            EA.el("td", null, r.detailSeuils.bilan ? "Dépassé" : "Sous le seuil")
-          )
-        ])
-      ));
-
-      noeuds.push(EA.el("h3", null, "Les 3 actions concrètes à préparer"));
+      noeuds.push(EA.el("h3", null, "Trois actions à préparer"));
       noeuds.push(EA.el("ol", null, r.actions.map(function (a) { return EA.el("li", null, a); })));
+      /* Sur téléphone, chaque critère devient une fiche : la situation reste lisible. */
+      var colonne = function (nom) { return EA.el("span", { "class": "colonne", "aria-hidden": "true" }, nom); };
+      noeuds.push(EA.el("details", { "class": "origines detail-calcul" }, EA.el("summary", null, "Êtes-vous une grande entreprise aujourd’hui\u202f?"),
+        EA.el("p", null, "Deux séries de seuils existent. Les dessins montrent ceux de la directive de 2026. Ce tableau montre ceux du Code de commerce, encore écrits dans la loi française\u202f: il faut en dépasser deux sur trois."),
+        EA.el("table", { "class": "lecture-table" },
+          EA.el("caption", null, "Seuils de la grande entreprise (Code de commerce)"),
+          EA.el("thead", null, EA.el("tr", null,
+            EA.el("th", { scope: "col" }, "Critère"),
+            EA.el("th", { scope: "col", "class": "nombre" }, "Vous"),
+            EA.el("th", { scope: "col", "class": "nombre" }, "Seuil"),
+            EA.el("th", { scope: "col" }, "Situation")
+          )),
+          EA.el("tbody", null, CRITERES.map(function (c) {
+            return EA.el("tr", null,
+              EA.el("th", { scope: "row" }, colonne("Critère"), c[1]),
+              EA.el("td", { "class": "nombre" }, colonne("Vous"), valeur(c[0], p[c[0]])),
+              EA.el("td", { "class": "nombre" }, colonne("Seuil"), valeur(c[0], v("csrd_seuil_" + c[0]))),
+              EA.el("td", null, colonne("Situation"), r.detailSeuils[c[0]] ? "Dépassé" : "Sous le seuil")
+            );
+          }))
+        )));
       if (r.vsmeRecommandee) {
         noeuds.push(EA.el("p", { "class": "aide" },
-          "Norme volontaire PME (VSME)" + NNBSP + ": ",
+          "Norme volontaire VSME, un rapport simplifié prévu pour les PME" + NNBSP + ": ",
           EA.el("strong", null, "recommandée"),
           " pour structurer vos réponses sans charge excessive."
         ));
       } else {
-        noeuds.push(EA.el("p", { "class": "aide" }, "Norme volontaire PME (VSME)" + NNBSP + ": facultative dans votre cas, utile comme référence légère."));
+        noeuds.push(EA.el("p", { "class": "aide" }, "Norme volontaire VSME, un rapport simplifié prévu pour les PME" + NNBSP + ": facultative dans votre cas, utile comme référence légère."));
       }
     }
     EA.remplacer(zone, noeuds);
@@ -295,6 +288,11 @@
     });
   });
 
+  window.EA_EXEMPLES = [
+    { label: "PME · 45 salariés", valeurs: { salaries: "45", ca: "8000000", bilan: "4000000", cotee: "non", chaineValeur: "non" } },
+    { label: "Cotée · 600 salariés", valeurs: { salaries: "600", ca: "60000000", bilan: "30000000", cotee: "oui", chaineValeur: "non" } },
+    { label: "Grande · 1 200 salariés", valeurs: { salaries: "1200", ca: "500000000", bilan: "300000000", cotee: "non", chaineValeur: "non" } }
+  ];
   window.EA_CSRD = { calculer: calculer, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse, figures: figures };
   function borne(champ, max, pas) {
     return function (lire) { return [0, Math.max(max, Math.ceil((Number(lire(champ)) || 0) / pas) * pas), pas]; };

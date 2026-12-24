@@ -50,10 +50,10 @@
     var liste = [
       {
         seuil: s11,
-        nom: "Comité social et économique (CSE — attributions restreintes)",
+        nom: "Comité social et économique (CSE, rôle de base)",
         categorie: "Représentation du personnel",
         regle: "12_mois",
-        regleTexte: "12 mois consécutifs (hors gel PACTE)",
+        regleTexte: "Due quand le seuil est atteint pendant 12 mois de suite",
         reference: "Art. L.2311-2 C. trav."
       },
       {
@@ -61,7 +61,7 @@
         nom: "Forfait social à 8" + NBSP + "% sur la prévoyance complémentaire",
         categorie: "Cotisations sociales",
         regle: "pacte_5ans",
-        regleTexte: "Gel " + gel + " années civiles consécutives",
+        regleTexte: "Due après " + gel + " années civiles de suite au seuil ou au-dessus",
         reference: "Art. L.137-15 et L.130-1 CSS"
       },
       {
@@ -69,7 +69,7 @@
         nom: "Contribution formation professionnelle à 1" + NBSP + "% (au lieu de 0,55" + NBSP + "%)",
         categorie: "Cotisations sociales",
         regle: "pacte_5ans",
-        regleTexte: "Gel " + gel + " années civiles consécutives",
+        regleTexte: "Due après " + gel + " années civiles de suite au seuil ou au-dessus",
         reference: "Art. L.6331-3 C. trav."
       },
       {
@@ -77,15 +77,15 @@
         nom: "Versement mobilité (si zone couverte par une autorité organisatrice)",
         categorie: "Cotisations sociales",
         regle: "pacte_5ans",
-        regleTexte: "Gel " + gel + " années civiles consécutives",
+        regleTexte: "Due après " + gel + " années civiles de suite au seuil ou au-dessus",
         reference: "Art. L.2333-64 CGCT"
       },
       {
         seuil: s20,
-        nom: "Obligation d’emploi des travailleurs handicapés (OETH — taux de 6" + NBSP + "%)",
+        nom: "Obligation d’emploi des travailleurs handicapés (OETH, taux de 6" + NBSP + "%)",
         categorie: "Emploi & RH",
         regle: "pacte_5ans",
-        regleTexte: "Gel " + gel + " années civiles consécutives",
+        regleTexte: "Due après " + gel + " années civiles de suite au seuil ou au-dessus",
         reference: "Art. L.5212-2 C. trav."
       },
       {
@@ -93,7 +93,7 @@
         nom: "FNAL à 0,50" + NBSP + "% sur la totalité des rémunérations (au lieu de 0,10" + NBSP + "% plafonné)",
         categorie: "Cotisations sociales",
         regle: "pacte_5ans",
-        regleTexte: "Gel " + gel + " années civiles consécutives",
+        regleTexte: "Due après " + gel + " années civiles de suite au seuil ou au-dessus",
         reference: "Art. L.813-4 CCH / L.130-1 CSS"
       },
       {
@@ -101,7 +101,7 @@
         nom: "PEEC / Action Logement (0,45" + NBSP + "% de la masse salariale)",
         categorie: "Cotisations sociales",
         regle: "pacte_5ans",
-        regleTexte: "Gel " + gel + " années civiles consécutives",
+        regleTexte: "Due après " + gel + " années civiles de suite au seuil ou au-dessus",
         reference: "Art. L.313-1 CCH"
       },
       {
@@ -109,15 +109,15 @@
         nom: "Règlement intérieur obligatoire",
         categorie: "Droit du travail",
         regle: "12_mois",
-        regleTexte: "12 mois consécutifs (hors gel PACTE)",
+        regleTexte: "Due quand le seuil est atteint pendant 12 mois de suite",
         reference: "Art. L.1311-2 C. trav."
       },
       {
         seuil: s50,
-        nom: "CSE à attributions étendues et BDESE obligatoire",
+        nom: "CSE au rôle élargi et base de données économiques, sociales et environnementales (BDESE)",
         categorie: "Représentation du personnel",
         regle: "12_mois",
-        regleTexte: "12 mois consécutifs (hors gel PACTE)",
+        regleTexte: "Due quand le seuil est atteint pendant 12 mois de suite",
         reference: "Art. L.2312-2 et L.2312-18 C. trav."
       },
       {
@@ -136,7 +136,7 @@
         nom: "Participation obligatoire aux résultats de l’entreprise",
         categorie: "Épargne salariale",
         regle: "pacte_5ans",
-        regleTexte: "Gel " + gel + " années civiles consécutives",
+        regleTexte: "Due après " + gel + " années civiles de suite au seuil ou au-dessus",
         reference: "Art. L.3322-2 C. trav."
       });
     }
@@ -155,16 +155,16 @@
         nom: "Contribution supplémentaire à l’apprentissage (CSA, si moins de 5" + NBSP + "% d’alternants)",
         categorie: "Cotisations sociales",
         regle: "pacte_5ans",
-        regleTexte: "Gel " + gel + " années civiles consécutives",
+        regleTexte: "Due après " + gel + " années civiles de suite au seuil ou au-dessus",
         reference: "Art. L.6242-1 C. trav."
       },
       {
         seuil: s250,
         nom: estAssociation
-          ? "Bilan des émissions de gaz à effet de serre (BEGES) — seuil 250 pour personnes morales de droit public / 500 secteur privé"
+          ? "Bilan des émissions de gaz à effet de serre (BEGES)\u202f: seuil de 250 pour personnes morales de droit public / 500 secteur privé"
           : "Seuil d’effectif « grande entreprise » (CSRD : seuils actuels, relevés par la directive (UE) 2026/470 une fois transposée) et préparation Bilan GES (obligatoire à 500 salariés privé)",
         categorie: "Extra-financier & conformité",
-        regle: "immediat_annuel",
+        regle: "a_verifier",
         regleTexte: estEI ? "Conditionné aux autres critères de taille" : "Apprécié avec le bilan et le CA (art. D.230-1 C. com.)",
         reference: "Art. D.230-1 C. com. / L.229-25 C. env."
       }
@@ -181,7 +181,7 @@
       return { erreur: "Indiquez un effectif cible positif ou nul." };
     }
     if (!Number.isFinite(p.anneesFranchissement) || p.anneesFranchissement < 0 || p.anneesFranchissement > 20) {
-      return { erreur: "Indiquez un nombre d’années consécutives valide (0 à 6 ans)." };
+      return { erreur: "Indiquez un nombre d’années consécutives valide (0 à 20 ans)." };
     }
 
     var gelAnnees = val("seuil_social_gel_annees", 5);
@@ -194,6 +194,14 @@
     var statut = p.statut || "societe_privee";
     var obligations = catalogueObligations(statut);
 
+    /* Facultatif : durée passée au-dessus des seuils plus bas que le dernier atteint. Vide : la même durée pour tous. Sans seuil plus bas, le réglage est sans effet, et la page le dit. */
+    var dernierAtteint = Math.max.apply(null, [0].concat(seuilsCles.filter(function (s) { return p.effectifActuel >= s; })));
+    var anneesBas = Number.isFinite(p.anneesSeuilsBas) && dernierAtteint > seuilsCles[0] ? p.anneesSeuilsBas : null;
+    if (anneesBas !== null && (anneesBas < p.anneesFranchissement || anneesBas > 20)) {
+      return { erreur: "La durée au-dessus des seuils plus bas ne peut pas être plus courte que celle du dernier seuil atteint." };
+    }
+    function anneesAu(seuil) { return anneesBas !== null && seuil < dernierAtteint ? anneesBas : p.anneesFranchissement; }
+
     var nouveauxSeuils = seuilsCles.filter(function (s) {
       return p.effectifActuel < s && p.effectifCible >= s;
     });
@@ -205,6 +213,7 @@
     var nbNeutralisees = 0;
     var nb12Mois = 0;
     var nbNonConcernees = 0;
+    var nbAVerifier = 0;
 
     var lignes = obligations.map(function (ob) {
       var atteintAvant = p.effectifActuel >= ob.seuil;
@@ -214,33 +223,38 @@
 
       if (!atteintApres) {
         etat = "non_concerne";
-        etatLibelle = "Non applicable (< " + ob.seuil + " salariés)";
+        etatLibelle = "Seuil non atteint";
         nbNonConcernees += 1;
       } else if (ob.regle === "pacte_5ans") {
-        var anneesEffectives = nouvellementFranchi ? 0 : p.anneesFranchissement;
+        var anneesEffectives = nouvellementFranchi ? 0 : anneesAu(ob.seuil);
         if (anneesEffectives >= gelAnnees) {
           etat = "declenchee";
-          etatLibelle = "Déclenchée (gel de " + gelAnnees + " ans expiré)";
+          etatLibelle = "S’applique\u202f: les " + gelAnnees + " ans sont passés";
           nbDeclenchees += 1;
         } else {
           etat = "neutralisee_gel";
           anneesRestantes = Math.max(1, gelAnnees - anneesEffectives);
-          etatLibelle = "Neutralisée (gel L.130-1 : encore " + anneesRestantes + " an" + (anneesRestantes > 1 ? "s" : "") + ")";
+          etatLibelle = "Suspendue, encore " + anneesRestantes + (anneesRestantes > 1 ? " ans" : " an");
           nbNeutralisees += 1;
         }
       } else if (ob.regle === "12_mois") {
-        if (!nouvellementFranchi && p.anneesFranchissement >= 1) {
+        if (!nouvellementFranchi && anneesAu(ob.seuil) >= 1) {
           etat = "declenchee";
-          etatLibelle = "Active (seuil atteint sur 12 mois consécutifs)";
+          etatLibelle = "S’applique";
           nbDeclenchees += 1;
         } else {
           etat = "delai_12_mois";
-          etatLibelle = "À préparer (déclenchée après 12 mois consécutifs)";
+          etatLibelle = "À préparer, due après 12 mois";
           nb12Mois += 1;
         }
+      } else if (ob.regle === "a_verifier") {
+        /* L’effectif seul ne suffit pas : cette ligne n’est jamais comptée comme déclenchée. */
+        etat = "a_verifier";
+        etatLibelle = "À vérifier, dépend d’autres critères";
+        nbAVerifier += 1;
       } else {
         etat = "declenchee";
-        etatLibelle = nouvellementFranchi ? "Déclenchée dès franchissement" : "Active";
+        etatLibelle = nouvellementFranchi ? "S’applique dès le franchissement" : "S’applique";
         nbDeclenchees += 1;
       }
 
@@ -276,6 +290,9 @@
       effectifCible: p.effectifCible,
       variation: p.effectifCible - p.effectifActuel,
       anneesFranchissement: p.anneesFranchissement,
+      anneesSeuilsBas: anneesBas,
+      seuilsBasSansEffet: Number.isFinite(p.anneesSeuilsBas) && anneesBas === null,
+      dernierAtteint: dernierAtteint,
       gelAnnees: gelAnnees,
       statut: statut,
       seuilsAtteints: seuilsAtteints,
@@ -286,7 +303,8 @@
         declenchees: nbDeclenchees,
         neutralisees: nbNeutralisees,
         delai12Mois: nb12Mois,
-        nonConcernees: nbNonConcernees
+        nonConcernees: nbNonConcernees,
+        aVerifier: nbAVerifier
       },
       obligations: lignes
     };
@@ -317,6 +335,11 @@
     return debut + "aucun seuil social atteint";
   }
 
+  /* Un réglage saisi qui ne change rien se dit, au lieu d’être ignoré en silence. */
+  function sansEffet(r) {
+    return "Sans effet\u202f: " + (r.dernierAtteint ? "vous n’avez pas atteint de seuil plus bas que " + r.dernierAtteint + " salariés" : "vous n’avez atteint aucun seuil aujourd’hui");
+  }
+
   function origines(r) {
     var liste = [11, 20, 50, 250].map(function (n) {
       var s = val("seuil_social_" + n, n);
@@ -333,6 +356,10 @@
       calcul: "Seuil nouveau\u202f: " + r.gelAnnees + " ans à courir. Seuil déjà atteint\u202f: " + r.gelAnnees + " − " + Math.min(r.anneesFranchissement, r.gelAnnees) + " = " + reste + (reste > 1 ? " ans" : " an"),
       cle: "seuil_social_gel_annees"
     });
+    if (r.anneesSeuilsBas !== null) {
+      liste.push({ libelle: "Durée au-dessus des seuils plus bas", calcul: r.anneesSeuilsBas + (r.anneesSeuilsBas > 1 ? " ans" : " an"), hypothese: "Hypothèse\u202f: durée que vous avez saisie" });
+    }
+    if (r.seuilsBasSansEffet) { liste.push({ libelle: "Durée au-dessus des seuils plus bas", calcul: sansEffet(r), cle: "seuil_social_11" }); }
     return liste;
   }
 
@@ -378,7 +405,8 @@
     }
     var verifier = ["Votre effectif\u202f: c’est une moyenne sur l’année, sans les apprentis ni les contrats de professionnalisation."];
     if (r.seuilsAtteints.length) {
-      if (r.seuilsAtteints.length > r.nouveauxSeuils.length) {
+      if (r.compteurs.aVerifier) { verifier.push(r.statut === "association" ? "Le bilan des gaz à effet de serre\u202f: l’effectif seul ne suffit pas à dire s’il est dû." : "Le rapport de durabilité et le bilan des gaz à effet de serre\u202f: l’effectif seul ne suffit pas à dire s’ils sont dus."); }
+      if (r.anneesSeuilsBas === null && r.seuilsAtteints.length > r.nouveauxSeuils.length) {
         verifier.push("Le nombre d’années passées au-dessus de chaque seuil\u202f: la même durée est retenue ici pour tous les seuils déjà atteints.");
       }
       verifier.push("Une baisse d’effectif\u202f: une année sous le seuil fait repartir le délai de " + r.gelAnnees + " ans à zéro.");
@@ -404,7 +432,8 @@
       { type: "barres", titre: "Où en sont les obligations de ces seuils", format: function (x) { return EA.nombre(x, 0); }, lignes: [
         { nom: "S’appliquent déjà, ou dès le franchissement", valeur: r.compteurs.declenchees, cle: true },
         { nom: "À préparer\u202f: après 12 mois de suite au seuil", valeur: r.compteurs.delai12Mois },
-        { nom: "Suspendues\u202f: gel de " + r.gelAnnees + " ans", valeur: r.compteurs.neutralisees }] }
+        { nom: "Suspendues\u202f: gel de " + r.gelAnnees + " ans", valeur: r.compteurs.neutralisees }],
+        note: r.compteurs.aVerifier ? "Une autre reste à vérifier\u202f: l’effectif seul ne suffit pas à dire si elle est due." : null }
     ];
   }
 
@@ -425,46 +454,28 @@
     if (r.nouveauxSeuils.length > 0) {
       zone.appendChild(el("p", {
         className: "alerte",
-        textContent: "Alerte recrutement" + NNBSP + ": le passage de " + effectif(r.effectifActuel) + " à " + effectif(r.effectifCible) +
-          " salariés franchit " + lesSeuils(r.nouveauxSeuils) + " salariés. Les cotisations sociales soumises à l’article L.130-1 du CSS bénéficient du gel de " +
-          r.gelAnnees + " années civiles consécutives, mais le CSE, le règlement intérieur et la BDESE obéissent au délai distinct de 12 mois consécutifs."
+        textContent: "Deux délais à ne pas confondre" + NNBSP + ": les cotisations suspendues attendent " + r.gelAnnees +
+          " années civiles de suite (art. L.130-1 CSS). Le comité social et économique (CSE) et le règlement intérieur n’attendent que 12 mois de suite."
       }));
     } else if (r.compteurs.neutralisees > 0) {
       zone.appendChild(el("p", {
         className: "alerte",
-        textContent: "Règle de gel PACTE (art. L.130-1 CSS)" + NNBSP + ": avec " + r.anneesFranchissement + " année(s) consécutive(s) au-dessus du seuil, " +
-          r.compteurs.neutralisees + " obligation(s) de cotisations restent neutralisées. Un seul exercice en dessous du seuil remet le compteur de " + r.gelAnnees + " ans à zéro."
+        textContent: (r.compteurs.neutralisees > 1 ? r.compteurs.neutralisees + " obligations restent suspendues" : "Une obligation reste suspendue") + " (loi Pacte, art. L.130-1 CSS). Une seule année sous le seuil remet le délai de " + r.gelAnnees + " ans à zéro."
       }));
     }
 
-    var thead = el("thead", null, [
-      el("tr", null, [
-        el("th", { scope: "col", className: "nombre", textContent: "Seuil" }),
-        el("th", { scope: "col", textContent: "Obligation et délai" }),
-        el("th", { scope: "col", textContent: "Situation" })
-      ])
-    ]);
+    if (r.seuilsBasSansEffet) {
+      zone.appendChild(el("p", { className: "aide", textContent: "Le réglage des seuils plus bas est s" + sansEffet(r).slice(1) + "." }));
+    }
 
-    var tbody = el("tbody");
-    r.obligations.forEach(function (ob) {
-      tbody.appendChild(el("tr", null, [
-        el("th", { scope: "row", className: "nombre", textContent: String(ob.seuil) }),
-        el("td", null, [
-          el("strong", { textContent: ob.nom }),
-          " (" + ob.reference + "). " + ob.regleTexte + "."
-        ]),
-        el("td", { textContent: ob.etatLibelle + (ob.nouvellementFranchi || ob.impact === "Sortie sous le seuil" ? ". " + ob.impact : "") })
-      ]));
-    });
-
-    var table = el("table", null, [
-      el("caption", { textContent: "Cartographie des obligations sociales aux seuils 11, 20, 50 et 250 salariés" }),
-      thead,
-      tbody
-    ]);
-    /* Le nombre ne se coupe pas : la feuille de style autorise sinon une coupure entre deux chiffres. */
-    Array.prototype.forEach.call(table.querySelectorAll ? table.querySelectorAll(".nombre") : [], function (n) { n.style.whiteSpace = "nowrap"; });
-    zone.appendChild(table);
+    /* D’abord ce qui s’applique, puis ce qui se prépare ; le reste, déjà compté par la figure, se déplie. */
+    var ORDRE = ["declenchee", "a_verifier", "delai_12_mois"];
+    var concernees = r.obligations.filter(function (o) { return o.etat !== "non_concerne" && o.etat !== "neutralisee_gel"; }).sort(function (a, b) { return ORDRE.indexOf(a.etat) - ORDRE.indexOf(b.etat) || a.seuil - b.seuil; });
+    var suspendues = r.obligations.filter(function (o) { return o.etat === "neutralisee_gel"; });
+    var autres = r.obligations.filter(function (o) { return o.etat === "non_concerne"; });
+    if (concernees.length) { zone.appendChild(tableau("Ce qui s’applique ou se prépare", concernees)); }
+    if (suspendues.length) { zone.appendChild(plier("Les obligations suspendues (" + suspendues.length + ")", tableau("Suspendues pendant " + r.gelAnnees + " ans", suspendues))); }
+    if (autres.length) { zone.appendChild(plier("Les seuils que vous n’atteignez pas", tableau("Les obligations aux seuils non atteints", autres))); }
 
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
       window.EA_LECTURE.presenter(zone, { figure: figures(r), origines: origines(r), client: lectureClient(r) });
@@ -472,6 +483,48 @@
 
     res.hidden = false;
     res.focus();
+  }
+
+  var ouverts = {};
+  function plier(titre, noeud) {
+    if (window.EA_LIEN_CLIENT && window.EA_LIEN_CLIENT.vue) { return noeud; }
+    var volet = el("details", { className: "origines" }, [el("summary", { textContent: titre }), noeud]);
+    var cle = titre.split(" (")[0];
+    volet.open = Boolean(ouverts[cle]);
+    volet.addEventListener("toggle", function () { if (volet.isConnected) { ouverts[cle] = volet.open; } });
+    return volet;
+  }
+
+  function tableau(titre, obligations) {
+    var thead = el("thead", null, [
+      el("tr", null, [
+        el("th", { scope: "col", className: "nombre", textContent: "Seuil" }),
+        el("th", { scope: "col", textContent: "Obligation" }),
+        el("th", { scope: "col", textContent: "Situation" })
+      ])
+    ]);
+
+    var tbody = el("tbody");
+    obligations.forEach(function (ob) {
+      tbody.appendChild(el("tr", null, [
+        el("th", { scope: "row", className: "nombre", textContent: String(ob.seuil) }),
+        el("td", null, [
+          el("strong", { textContent: ob.nom }),
+          ". " + ob.regleTexte + " (" + ob.reference + ")."
+        ]),
+        el("td", { textContent: ob.etatLibelle + (ob.nouvellementFranchi ? " (seuil nouveau)" : (ob.impact === "Sortie sous le seuil" ? ", vous repassez dessous" : "")) })
+      ]));
+    });
+
+    var table = el("table", null, [
+      el("caption", { textContent: titre }),
+      thead,
+      tbody
+    ]);
+    /* Le nombre ne se coupe pas, ni un mot de la situation : la feuille de style autorise sinon une coupure entre deux signes. */
+    Array.prototype.forEach.call(table.querySelectorAll ? table.querySelectorAll(".nombre") : [], function (n) { n.style.whiteSpace = "nowrap"; });
+    Array.prototype.forEach.call(table.querySelectorAll ? table.querySelectorAll("tbody td:last-child") : [], function (n) { n.style.overflowWrap = "normal"; });
+    return table;
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -483,6 +536,7 @@
         effectifActuel: Number(String(document.getElementById("effectif_actuel").value).replace(",", ".")),
         effectifCible: Number(String(document.getElementById("effectif_cible").value).replace(",", ".")),
         anneesFranchissement: Number(document.getElementById("annees_franchissement").value),
+        anneesSeuilsBas: (function (n) { return n && n.value ? Number(document.getElementById("annees_franchissement").value) + Number(n.value) : null; })(document.getElementById("annees_seuils_bas")),
         statut: document.getElementById("statut").value
       }));
     });
@@ -491,6 +545,11 @@
   var api = { calculer: calculer, origines: origines, lectureClient: lectureClient, phraseReponse: phraseReponse, figures: figures };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   window.EA_SEUILS_SOCIAUX = api;
+  window.EA_EXEMPLES = [
+    { label: "De 9 à 12 salariés", valeurs: { effectif_actuel: "9", effectif_cible: "12", annees_franchissement: "0" } },
+    { label: "De 18 à 22 salariés", valeurs: { effectif_actuel: "18", effectif_cible: "22", annees_franchissement: "2" } },
+    { label: "De 240 à 260 salariés", valeurs: { effectif_actuel: "240", effectif_cible: "260", annees_franchissement: "5" } }
+  ];
   window.EA_CURSEURS = {
     effectif_cible: function (lire) { return [0, Math.max(300, Math.ceil(Number(lire("effectif_cible")) || 0)), 1]; }
   };

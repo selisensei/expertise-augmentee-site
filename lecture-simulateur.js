@@ -34,6 +34,9 @@
   /* La valeur clé d'un résultat, seulement quand elle est unique et en euros : la ligne mise en avant d'un dessin en barres,
      ou la première part d'un total découpé. Null dans le doute. */
   function valeurCle(spec, ecrire) {
+    /* L'outil peut nommer lui-même sa réponse chiffrée : spec.montant = { nom, valeur, format }. Elle passe avant le dessin. */
+    var m = spec && spec.montant;
+    if (m) { return isFinite(m.valeur) && m.valeur !== null ? { cle: "montant|" + m.nom, nom: m.nom, valeur: m.valeur, format: m.format || ecrire } : null; }
     var f = [].concat(spec && spec.figure || []).filter(Boolean)[0], trouve = null;
     if (!f) { return null; }
     if (f.type === "barres") {
@@ -173,6 +176,7 @@
   /* Effet du dernier réglage : deux gestes terminés se comparent, jamais deux pas du même curseur. */
   var GESTE = 700, reference = null, aComparer = false, ecartVu = false, dernierEcart = "", saisie = true;
   function valeurAffichee() { return valeurCle(api.derniere.spec, function (x) { return window.EA.eurosEntiers(Math.round(x)); }); }
+  api.montant = function () { return api.derniere ? valeurAffichee() : null; };
   function comparerReglages() {
     if (!aComparer || !api.derniere) { return ""; }
     aComparer = false;

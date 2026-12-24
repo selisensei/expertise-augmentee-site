@@ -152,7 +152,7 @@
       $("scene-hypotheses").textContent = vu.hypotheses;
       curseur.setAttribute("aria-valuetext", vu.valeur);
       curseur.style.setProperty("--part", ((curseur.value - curseur.min) / (curseur.max - curseur.min) * 100) + "%");
-      suite.href = courant.page;
+      suite.href = (scene.getAttribute("data-racine") || "") + courant.page;
     }
     /* Lecteur d'écran : la réponse est dite une fois le geste terminé, pas à chaque pas. */
     function annoncer() {

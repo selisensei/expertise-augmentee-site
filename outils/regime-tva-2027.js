@@ -60,6 +60,9 @@
       : "Aucun acompte n’est à verser en juillet ni en décembre 2027.";
   }
 
+  /* Jour où un seuil est franchi si les ventes de 2027 sont égales tous les jours. Une estimation, pas une date de droit. */
+  function jourEstime(total, seuil) { return iso(new Date(Date.UTC(2027, 0, 1 + Math.floor(seuil * 365 / total)))); }
+
   function calculer(p) {
     if (!Number.isFinite(p.caN1) || p.caN1 < 0 || !Number.isFinite(p.caN) || p.caN < 0) {
       return { erreur: "Indiquez des chiffres d’affaires HT positifs ou nuls." };
@@ -106,13 +109,43 @@
       ];
     }
 
+    /* Seuil de 2026 respecté, seuil de 2027 dépassé : le rythme ne change qu’au dépassement, pas le 1er janvier (règle citée dans la FAQ de la page). */
+    var bascule = p.caN1 <= seuilFranchise && p.caN > seuilFranchiseMaj ? "franchise" : p.caN1 <= seuilTrimN1 && p.caN > seuilTrimN ? "mensuel" : null, estime = null, estimeMensuel = null;
+    if (bascule === "mensuel") {
+      estime = jourEstime(p.caN, seuilTrimN);
+      /* Seuil franchi avant la clôture d’un exercice décalé : la déclaration annuelle courait encore, la première CA3 est déjà mensuelle. */
+      var exercice = annuelle === "oui" ? passage(p.cloture, false) : null;
+      if (exercice && !exercice.civil && estime <= exercice.cloture) { bascule = estime = null; }
+    }
+    if (bascule === "mensuel") {
+      var mois = Number(estime.slice(5, 7)) - 1, premier = mois - mois % 3;
+      titre = "Régime réel normal, déclaration CA3 trimestrielle puis mensuelle";
+      resume = "Votre chiffre d’affaires de 2026 ne dépasse pas " + EA.eurosEntiers(seuilTrimN1) + "\u202f: vous commencez avec une déclaration CA3 par trimestre. Elle devient mensuelle quand " + EA.eurosEntiers(seuilTrimN) +
+        " sont dépassés en 2027. La première déclaration mensuelle porte sur le mois du dépassement et reprend les opérations depuis le premier jour du trimestre. Avec des ventes régulières toute l’année, ce serait vers " + MOIS[mois] + " 2027, avec une reprise depuis le 1er\u00a0" + MOIS[premier] + ". C’est une estimation.";
+      actions = ["Suivez votre total de 2027 chaque mois. Le mois où il dépasse " + EA.eurosEntiers(seuilTrimN) + ", passez à la déclaration mensuelle."].concat(actions.slice(1));
+    } else if (bascule === "franchise") {
+      estime = jourEstime(p.caN, seuilFranchiseMaj);
+      /* Les deux seuils de 2027 dépassés : le rythme mensuel ne commence qu’au mois où le second l’est. Dans le même mois, il est mensuel d’emblée. */
+      if (regime === "ca3_mensuel") { estimeMensuel = jourEstime(p.caN, seuilTrimN); }
+      var enDeuxTemps = estimeMensuel && estimeMensuel.slice(0, 7) !== estime.slice(0, 7);
+      titre = "Franchise en base de TVA, puis TVA dès le dépassement";
+      resume = "Votre chiffre d’affaires de 2026 ne dépasse pas " + EA.eurosEntiers(seuilFranchise) + "\u202f: vous commencez 2027 sans facturer la TVA, sauf si vous avez choisi de la facturer. Elle est due dès le jour où " + EA.eurosEntiers(seuilFranchiseMaj) +
+        " sont dépassés, avec une déclaration CA3 par " + (enDeuxTemps ? "trimestre, puis par mois quand " + EA.eurosEntiers(seuilTrimN) + " sont dépassés" : regime === "ca3_mensuel" ? "mois" : "trimestre") +
+        ". Avec des ventes régulières toute l’année, ce serait vers le " + EA.dateTexte(estime) + (enDeuxTemps ? ", puis vers " + MOIS[Number(estimeMensuel.slice(5, 7)) - 1] + " pour le rythme mensuel" : "") + ". C’est une estimation.";
+      actions = ["Suivez votre total de 2027. Dès le jour où il dépasse " + EA.eurosEntiers(seuilFranchiseMaj) + ", vos factures doivent porter la TVA.",
+        "Préparez avant ce jour vos modèles de facture et vos prix avec TVA."]
+        .concat(enDeuxTemps ? ["Le mois où votre total dépasse " + EA.eurosEntiers(seuilTrimN) + ", passez à la déclaration mensuelle. La première reprend les opérations depuis le début du trimestre."] : [], actions.slice(1));
+    }
+
     if (annuelle === "oui") {
-      etapes = passage(p.cloture, regime === "ca3_mensuel");
-      if (regime === "ca3_mensuel") { actions.unshift(DEJA_MENSUEL); }
+      etapes = passage(p.cloture, regime === "ca3_mensuel" && !bascule);
+      /* TVA facturée par choix, exercice décalé et second seuil franchi avant la clôture : là aussi, la première CA3 est déjà mensuelle. */
+      if (bascule === "franchise" && estimeMensuel && !etapes.civil && estimeMensuel <= etapes.cloture) { etapes = passage(p.cloture, true); }
+      if (regime === "ca3_mensuel" && bascule !== "franchise") { actions.unshift(DEJA_MENSUEL); }
     }
 
     return {
-      annuelle: annuelle, passage: etapes,
+      annuelle: annuelle, passage: etapes, bascule: bascule, estime: estime, estimeMensuel: enDeuxTemps ? estimeMensuel : null,
       regime: regime, titre: titre, resume: resume, actions: actions, saisie: p,
       seuils: { franchise: seuilFranchise, franchiseMajore: seuilFranchiseMaj, trimestreN1: seuilTrimN1, trimestreN: seuilTrimN }
     };
@@ -120,6 +153,10 @@
 
   function reponse(r) {
     if (r.regime === "franchise") { return "TVA en 2027\u202f: franchise en base, pas de déclaration CA3"; }
+    if (r.bascule === "franchise") { return "TVA due en 2027, dès le jour où " + EA.eurosEntiers(r.seuils.franchiseMajore) + " sont dépassés"; }
+    if (r.bascule === "mensuel") {
+      return (r.passage && !r.passage.civil ? "Après le " + EA.dateTexte(r.passage.cloture) : "TVA en 2027") + "\u202f: CA3 par trimestre, puis par mois";
+    }
     if (r.passage && !r.passage.civil) { return "Après le " + EA.dateTexte(r.passage.cloture) + "\u202f: une déclaration de TVA par " + (r.regime === "ca3_mensuel" ? "mois" : "trimestre"); }
     return r.regime === "ca3_trimestriel" ? "TVA en 2027\u202f: une déclaration CA3 par trimestre" : "TVA en 2027\u202f: une déclaration CA3 par mois";
   }
@@ -136,6 +173,14 @@
     if (r.regime !== "franchise") {
       lignes.push(ligne("Déclaration trimestrielle, 2026", r.saisie.caN1, S.trimestreN1, "tva_ca3_trimestriel_seuil_n1"));
       lignes.push(ligne("Déclaration trimestrielle, 2027", r.saisie.caN, S.trimestreN, "tva_ca3_trimestriel_seuil_n"));
+    }
+    if (r.bascule) {
+      lignes.push({ libelle: "Date probable du dépassement", calcul: EA.eurosEntiers(r.bascule === "franchise" ? S.franchiseMajore : S.trimestreN) + " atteints vers le " + EA.dateTexte(r.estime) + ", pour " + EA.eurosEntiers(r.saisie.caN) + " sur l’année",
+        hypothese: "Hypothèse\u202f: les mêmes ventes chaque jour, du 1er janvier au 31 décembre 2027" });
+      if (r.estimeMensuel) {
+        lignes.push({ libelle: "Passage probable au rythme mensuel", calcul: EA.eurosEntiers(S.trimestreN) + " atteints vers le " + EA.dateTexte(r.estimeMensuel),
+          hypothese: "Hypothèse\u202f: les mêmes ventes chaque jour, du 1er janvier au 31 décembre 2027" });
+      }
     }
     lignes.push({ libelle: "Fin du régime simplifié", calcul: "À partir du " + EA.dateTexte(EA.c("tva_fin_rsi_date").valeur) + (r.passage && !r.passage.civil ? ", après la clôture de votre exercice en cours" : ""), cle: "tva_fin_rsi_date" });
     if (r.passage) {
@@ -164,6 +209,17 @@
         "Le régime simplifié disparaît. Cela ne change rien pour vous tant que vous restez sous ces seuils et que vous n’avez pas choisi de facturer la TVA.",
         "Il reste " + EA.eurosEntiers(S.franchiseMajore - p.caN) + " avant " + EA.eurosEntiers(S.franchiseMajore) + ". Au-delà, la TVA est due dès le jour du dépassement, avec une déclaration tous les trois mois."];
       if (r.passage) { phrases.push("Si vous facturez la TVA par choix, vos dates dépendent de votre exercice. " + passer.join(" ")); }
+    } else if (r.bascule === "franchise") {
+      titre = "En 2027, vous facturez la TVA à partir du jour où vous dépassez " + EA.eurosEntiers(S.franchiseMajore) + ".";
+      phrases = [situation + " En 2026, vous restez sous " + EA.eurosEntiers(S.franchise) + "\u202f: l’année 2027 commence sans TVA à facturer.",
+        "Dès le jour où le total de 2027 dépasse " + EA.eurosEntiers(S.franchiseMajore) + ", la TVA est due, avec une déclaration " + (r.estimeMensuel ? "tous les trois mois, puis chaque mois à partir du mois où " + EA.eurosEntiers(S.trimestreN) + " sont dépassés." : r.regime === "ca3_mensuel" ? "chaque mois." : "tous les trois mois."),
+        "Avec des ventes régulières toute l’année, ce serait vers le " + EA.dateTexte(r.estime) + (r.estimeMensuel ? ", puis vers " + MOIS[Number(r.estimeMensuel.slice(5, 7)) - 1] + " pour le rythme mensuel" : "") + ". C’est une estimation\u202f: suivez votre total réel."];
+      if (r.passage) { phrases.push("Si vous facturez déjà la TVA par choix, vos dates dépendent de votre exercice. " + passer.join(" ")); }
+    } else if (r.bascule === "mensuel") {
+      titre = debut + " vous déclarez la TVA tous les trois mois, puis tous les mois après le dépassement.";
+      phrases = [situation + " En 2027, il dépasse " + EA.eurosEntiers(S.trimestreN) + "\u202f: la déclaration devient mensuelle à partir du mois du dépassement.",
+        "La première déclaration mensuelle reprend les opérations depuis le début du trimestre. Avec des ventes régulières toute l’année, ce serait vers " + MOIS[Number(r.estime.slice(5, 7)) - 1] + " 2027. C’est une estimation\u202f: suivez votre total réel."].concat(passer);
+      if (r.passage) { verifier.push("Votre rythme actuel. Avec ce chiffre d’affaires, vous déclarez peut-être déjà la TVA chaque mois\u202f: dans ce cas, vos dates ne changent pas."); }
     } else if (r.regime === "ca3_trimestriel") {
       titre = debut + " vous déclarez la TVA tous les trois mois.";
       phrases = [situation, passer[0],
@@ -189,13 +245,13 @@
     var x = r.passage, jalons = [{ date: x.cloture, nom: "Fin de votre exercice" }];
     if (x.debut) { jalons.push({ date: x.debut, nom: "Votre première période de déclaration CA3 commence", cle: true }); }
     jalons.push({ date: x.derniere, nom: "Dernière déclaration annuelle, au plus tard" });
-    return { type: "frise", titre: r.regime === "franchise" ? "Votre passage, si vous avez choisi de facturer la TVA" : "Votre passage au nouveau rythme", jalons: jalons, note: x.debut ? undefined : A_CONFIRMER };
+    return { type: "frise", titre: r.regime === "franchise" || r.bascule === "franchise" ? "Votre passage, si vous avez choisi de facturer la TVA" : "Votre passage au nouveau rythme", jalons: jalons, note: x.debut ? undefined : A_CONFIRMER };
   }
 
   /* Les deux années qui décident du rythme, face à leurs seuils. Le seuil de franchise disparaît quand il ne joue plus. */
   function figures(r) {
     if (r.erreur) { return null; }
-    var S = r.seuils, franchise = r.regime === "franchise", mois = r.regime === "ca3_mensuel";
+    var S = r.seuils, franchise = r.regime === "franchise", mois = r.regime === "ca3_mensuel" && r.bascule !== "franchise";
     function jauge(titre, montant, bas, haut) {
       var seuils = mois ? [] : [{ x: bas, nom: "Au-delà, fin de la franchise de TVA" }];
       if (!franchise) { seuils.push({ x: haut, nom: "Au-delà, une déclaration par mois" }); }
@@ -213,6 +269,16 @@
       ["Acomptes de 2027", phraseAcompte(x)]];
   }
 
+  /* La frise montre déjà les dates : la liste, avec les acomptes, se déplie. La vue client a déjà son volet. */
+  var datesOuvertes = false;
+  function plierDates(liste) {
+    if (window.EA_LIEN_CLIENT && window.EA_LIEN_CLIENT.vue) { return liste; }
+    var volet = EA.el("details", { "class": "origines" }, EA.el("summary", null, "Vos dates en détail, acomptes compris"), liste);
+    volet.open = datesOuvertes;
+    volet.addEventListener("toggle", function () { if (volet.isConnected) { datesOuvertes = volet.open; } });
+    return volet;
+  }
+
   function rendre(r) {
     var zone = document.getElementById("resultat-contenu");
     if (r.erreur) {
@@ -227,8 +293,8 @@
         EA.el("p", { "class": "grand" }, reponse(r)),
         EA.el("p", null, EA.el("strong", null, r.titre + "."), " " + r.resume),
         EA.el("h3", null, r.passage ? "Votre passage au nouveau rythme" : r.annuelle === "inconnu" ? "Où vérifier votre régime actuel" : "Vos dates ne changent pas"),
-        r.passage && r.regime === "franchise" ? EA.el("p", null, "Vous déclarez la TVA alors que votre chiffre d’affaires permet de ne pas la facturer\u202f: vous avez sans doute choisi de la facturer. Si vous gardez ce choix, voici vos dates.") : null,
-        r.passage ? EA.el("ul", null, etapes(r.passage).map(function (e) { return EA.el("li", null, EA.el("strong", null, e[0] + "\u202f: "), e[1]); }))
+        r.passage && (r.regime === "franchise" || r.bascule === "franchise") ? EA.el("p", null, "Vous déclarez la TVA alors que votre chiffre d’affaires permet de ne pas la facturer\u202f: vous avez sans doute choisi de la facturer. Si vous gardez ce choix, voici vos dates.") : null,
+        r.passage ? plierDates(EA.el("ul", null, etapes(r.passage).map(function (e) { return EA.el("li", null, EA.el("strong", null, e[0] + "\u202f: "), e[1]); })))
           : EA.el("p", null, phrasesPassage(r)[0]),
         EA.el("h3", null, "Actions à engager"),
         EA.el("ul", null, r.actions.map(function (a) { return EA.el("li", null, a); }))
@@ -269,6 +335,11 @@
     });
   });
 
+  window.EA_EXEMPLES = [
+    { label: "Services · 30 k€", valeurs: { activite: "services", ca_n1: "30000", ca_n: "32000", annuelle: "non" } },
+    { label: "PME · 950 k€ à 1,2 M€", valeurs: { ca_n1: "950000", ca_n: "1200000", annuelle: "non" } },
+    { label: "PME · 1,4 M€", valeurs: { ca_n1: "1400000", ca_n: "1500000", annuelle: "non" } }
+  ];
   window.EA_TVA_2027 = { calculer: calculer, passage: passage, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
   function bornes(id) {
     return function (lire) { var x = Number(lire(id)); return [0, [1500000, 5000000].filter(function (m) { return x <= m; })[0] || Math.ceil(x), 5000]; };

@@ -2,8 +2,8 @@
   "schema": "ea-constantes/1",
   "editeur": "L’Expertise Augmentée",
   "domaine": "expertise-augmentee.fr",
-  "nb_constantes": 145,
-  "verifie_le": "2026-12-23",
+  "nb_constantes": 148,
+  "verifie_le": "2026-12-24",
   "mention_ia": "[IA] L'IA rédige, les sources officielles font foi. Relisez la source avant de décider.",
   "licence": "Sources officielles françaises et européennes ; réutilisation libre avec mention de la source.",
   "constantes": {
@@ -298,7 +298,7 @@
       "libelle": "Majoration du taux de l’intérêt légal deux mois après une décision de justice exécutoire",
       "valeur": 5,
       "unite": "points",
-      "precision": "Ne s’applique qu’après une condamnation ; non calculée par l’outil.",
+      "precision": "Ne s’applique qu’après une condamnation : l’outil la calcule si vous indiquez la date de la décision.",
       "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F783",
       "source_titre": "Service-Public, Taux de l’intérêt légal",
       "verifie_le": "2026-12-08"
@@ -741,6 +741,24 @@
       "source_titre": "Légifrance, Code général des impôts, article 219 (version en vigueur depuis le 21 février 2026)",
       "verifie_le": "2026-12-08"
     },
+    "is_deficit_plafond": {
+      "libelle": "Impôt sur les sociétés : montant des déficits antérieurs déductible chaque année sans autre limite",
+      "valeur": 1000000,
+      "unite": "€",
+      "precision": "S’y ajoute une part du bénéfice qui dépasse ce montant ; le surplus de déficit reste reportable sur les années suivantes.",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23628",
+      "source_titre": "Service-Public Entreprendre, Impôt sur les sociétés : report de déficit",
+      "verifie_le": "2026-12-24"
+    },
+    "is_deficit_part_au_dela": {
+      "libelle": "Impôt sur les sociétés : part du bénéfice au-delà du plafond que les déficits antérieurs peuvent encore effacer",
+      "valeur": 50,
+      "unite": "%",
+      "precision": "S’ajoute au plafond annuel d’imputation des déficits.",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23628",
+      "source_titre": "Service-Public Entreprendre, Impôt sur les sociétés : report de déficit",
+      "verifie_le": "2026-12-24"
+    },
     "is_ca_max_reduit": {
       "libelle": "Impôt sur les sociétés : chiffre d’affaires HT maximal pour le taux réduit",
       "valeur": 10000000,
@@ -977,6 +995,15 @@
       "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
       "source_titre": "EUR-Lex, Règlement (UE) 2024/1689 sur l’intelligence artificielle, articles 50 et 113",
       "verifie_le": "2026-12-11"
+    },
+    "pme_bilan_max": {
+      "libelle": "Petite ou moyenne entreprise : total du bilan maximal quand le chiffre d’affaires dépasse 50 millions d’euros",
+      "valeur": 43000000,
+      "unite": "€",
+      "precision": "Moins de 250 personnes, et un chiffre d’affaires d’au plus 50 millions d’euros ou un total de bilan d’au plus 43 millions d’euros (décret n° 2008-1354).",
+      "source_url": "https://www.insee.fr/fr/metadonnees/definition/c1962",
+      "source_titre": "Insee, définition : petite et moyenne entreprise",
+      "verifie_le": "2026-12-24"
     },
     "csrd_seuil_bilan": {
       "libelle": "CSRD : seuil de total du bilan d’une grande entreprise",

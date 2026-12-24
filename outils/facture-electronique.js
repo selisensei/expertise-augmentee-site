@@ -30,18 +30,28 @@
       : "Réception et émission de factures électroniques obligatoires";
   }
 
-  function origines(liste) {
-    return liste.map(function (e) {
+  /* Marge choisie par le lecteur, en semaines entières (52 au plus, comme le champ) avant l’envoi obligatoire. Null sans marge, ou si l’échéance est passée. */
+  function preparation(liste, semaines, aujourdhui) {
+    var n = Math.min(Math.floor(Number(semaines)), 52), emission = liste[1];
+    if (!(n > 0) || emission.jours <= 0) { return null; }
+    var iso = new Date(Date.parse(emission.date + "T00:00:00Z") - n * 7 * JOUR).toISOString().slice(0, 10);
+    return { semaines: n, texte: n + NBSP + "semaine" + (n > 1 ? "s" : ""), date: iso, jours: ecart(iso, aujourdhui) };
+  }
+
+  function origines(liste, marge) {
+    var lignes = liste.map(function (e) {
       return {
         libelle: e.libelle,
         calcul: EA.dateTexte(e.date) + NNBSP + ": " + (e.jours > 0 ? "dans " + pluriel(e.jours) : (e.jours === 0 ? "aujourd’hui" : "en vigueur depuis " + pluriel(-e.jours))),
         cle: e.cle
       };
     });
+    if (marge) { lignes.push({ libelle: "Votre date de préparation", calcul: EA.dateTexte(liste[1].date) + " moins " + marge.texte + " = " + EA.dateTexte(marge.date), hypothese: "Marge que vous avez choisie, sans valeur officielle" }); }
+    return lignes;
   }
 
   /* Explication à remettre au client : phrases fixes, dates de donnees.json. */
-  function lectureClient(categorie, liste, aujourdhui) {
+  function lectureClient(categorie, liste, aujourdhui, marge) {
     var reception = liste[0], emission = liste[1], phrases = [], verifier = [];
     phrases.push((reception.jours > 0 ? "À partir du " : "Depuis le ") + EA.dateTexte(reception.date) + ", votre entreprise doit pouvoir recevoir des factures électroniques. Cette règle vaut pour toutes les tailles d’entreprise.");
     if (emission.jours > 0) {
@@ -55,6 +65,7 @@
     phrases.push("Pendant le démarrage, l’administration indique ne pas sanctionner les entreprises engagées dans une démarche sérieuse. Ce n’est pas un report" + NNBSP + ": l’obligation existe.");
     verifier.push("La catégorie de votre entreprise" + NNBSP + ": c’est elle qui fixe la date d’envoi.");
     verifier.push("La plateforme agréée par laquelle passeront vos factures.");
+    if (marge) { verifier.push("La date retenue pour être prêt" + NNBSP + ": le " + EA.dateTexte(marge.date) + ", soit " + marge.texte + " avant l’échéance."); }
     return {
       titre: reception.jours > 0
         ? "Vous devrez recevoir des factures électroniques à partir du " + EA.dateTexte(reception.date) + "."
@@ -67,7 +78,7 @@
 
   function isoJour(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   /* Les obligations dans le temps, avec le jour de la visite. Les dates égales font un seul jalon. */
-  function figures(categorie, liste, aujourdhui) {
+  function figures(categorie, liste, aujourdhui, marge) {
     var courts = ["Recevoir", "émettre", "transmettre les données de vente"], dates = {};
     liste.forEach(function (e, i) { (dates[e.date] = dates[e.date] || []).push(courts[i]); });
     var jalons = Object.keys(dates).map(function (iso) {
@@ -76,6 +87,7 @@
     });
     var pme = EA.c("fe_emission_pme_micro").valeur;
     if (categorie === "ge" && !dates[pme]) { jalons.push({ date: pme, nom: "Vos fournisseurs PME et micro-entreprises émettent à leur tour" }); }
+    if (marge) { jalons.push({ date: marge.date, nom: "Être prêt, selon votre marge" }); }
     jalons.push({ date: isoJour(aujourdhui), nom: "Aujourd’hui", cle: true });
     return { type: "frise", titre: "Vos factures électroniques, date par date", jalons: jalons };
   }
@@ -85,25 +97,40 @@
     var aujourdhui = new Date();
     var liste = echeances(categorie, aujourdhui);
     var aVenir = liste.filter(function (e) { return e.jours > 0; }).sort(function (a, b) { return a.jours - b.jours; });
+    var champMarge = document.getElementById("marge"), marge = preparation(liste, champMarge ? champMarge.value : 0, aujourdhui);
     var noeuds = [EA.el("p", { "class": "grand" }, reponse(liste))];
     if (aVenir.length) {
-      noeuds.push(EA.el("p", null, "Prochaine échéance" + NBSP + ": " + aVenir[0].libelle.toLowerCase() + ", le " + EA.dateTexte(aVenir[0].date) + "."));
       noeuds.push(EA.el("p", { "class": "compteur" }, "J-" + aVenir[0].jours));
+      noeuds.push(EA.el("p", null, "avant l’obligation" + NNBSP + ": " + aVenir[0].libelle.toLowerCase() + "."));
+      if (marge) {
+        noeuds.push(EA.el("p", null, marge.jours > 0
+          ? "Avec votre marge de " + marge.texte + ", soyez prêt le " + EA.dateTexte(marge.date) + ", dans " + pluriel(marge.jours) + "."
+          : "Avec votre marge de " + marge.texte + ", la date visée " + (marge.jours < 0 ? "était" : "est") + " le " + EA.dateTexte(marge.date) + ". Commencez dès maintenant."));
+      }
     } else {
       noeuds.push(EA.el("p", { "class": "compteur" }, "En vigueur"));
       noeuds.push(EA.el("p", null, "Toutes vos obligations s’appliquent déjà."));
+      if (champMarge && Number(champMarge.value) > 0) { noeuds.push(EA.el("p", { "class": "aide" }, "Votre marge de préparation ne change rien ici" + NNBSP + ": la date est passée.")); }
     }
+    noeuds.push(EA.el("p", null, EA.el("strong", null, "À faire maintenant" + NNBSP + ":"), " choisissez votre plateforme agréée, l’intermédiaire reconnu par l’administration pour recevoir et envoyer vos factures. ",
+      EA.el("a", { href: "diagnostic-facture-electronique.html" }, "Voir votre plan d’action"), "."));
     noeuds.push(EA.el("p", { "class": "aide" }, "Calculé à la date de votre appareil (" + EA.dateTexte(new Date()) + ")."));
     var zone = document.getElementById("resultat-contenu");
     EA.remplacer(zone, noeuds);
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { figure: figures(categorie, liste, aujourdhui), origines: origines(liste), client: lectureClient(categorie, liste, aujourdhui) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(categorie, liste, aujourdhui, marge), origines: origines(liste, marge), client: lectureClient(categorie, liste, aujourdhui, marge) });
     }
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     Array.prototype.forEach.call(document.querySelectorAll("input[name=categorie]"), function (el) { el.addEventListener("change", rendre); });
+    var champMarge = document.getElementById("marge");
+    if (champMarge) { champMarge.addEventListener("input", rendre); champMarge.addEventListener("change", rendre); }
     rendre();
   });
-  window.EA_FACTURE = { echeances: echeances, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
+  window.EA_EXEMPLES = [
+    { label: "PME · 12 semaines d’avance", valeurs: { categorie: "pme", marge: "12" } },
+    { label: "Grande entreprise ou ETI", valeurs: { categorie: "ge" } }
+  ];
+  window.EA_FACTURE = { preparation: preparation, echeances: echeances, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
 })();

@@ -241,6 +241,12 @@
     };
   }
 
+  /* Achat avant 2018 et vente cette année : la durée ne peut pas être plus courte que l’écart entre les deux. */
+  function dureeIncoherente(s, annee) { return s.avant2018 && s.dureeDetention < annee - 2018; }
+  /* Parts vraiment utilisées par le calcul : un couple en a au moins deux. */
+  function partsRetenues(s) { return Math.max(s.situation === "couple" ? 2 : 1, s.parts); }
+  function meilleure(r) { return r.optionOptimale === "bareme" ? r.bareme : r.pfu; }
+
   function entiers(x) { return EA.eurosEntiers(Math.round(x)); }
 
   /* Impôt total des deux options quand les autres revenus du foyer varient : eux seuls déplacent le barème. */
@@ -292,7 +298,7 @@
   }
 
   function origines(r) {
-    var s = r.saisie, foyer = EA.nombre(s.parts, s.parts % 1 ? 1 : 0) + (s.parts >= 2 ? " parts" : " part");
+    var s = r.saisie, n = partsRetenues(s), foyer = EA.nombre(n, n % 1 ? 1 : 0) + (n >= 2 ? " parts" : " part");
     var lignes = [{ libelle: r.estMoinsValue ? "Résultat de la vente" : "Plus-value", calcul: EA.euros(s.prixCession) + " − " + EA.euros(s.prixAcquisition) + " − " + EA.euros(s.frais) + " = " + EA.euros(r.pvBrute), hypothese: "Prix et frais saisis" }];
     if (r.estMoinsValue) { return lignes; }
     lignes.push({ libelle: "Prélèvements sociaux, dans les deux options", calcul: EA.euros(r.pvBrute) + " × " + EA.pct(r.tauxPs) + " = " + EA.euros(r.pfu.ps), cle: "pfu_taux_ps" });
@@ -344,7 +350,8 @@
 
   function presenter(zone, r) {
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { figure: figure(r), courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figure(r), courbe: courbe(r), origines: origines(r), client: lectureClient(r),
+        montant: { nom: "Impôt et prélèvements à payer", valeur: Math.round(meilleure(r).totalImpot), format: EA.eurosEntiers } });
     }
   }
 
@@ -412,6 +419,16 @@
       titre = "Le PFU coûte " + entiers(r.economie) + " de moins que le barème";
     }
     zone.appendChild(el("p", { className: "grand", textContent: titre }));
+    var m = meilleure(r);
+    zone.appendChild(el("p", { textContent: "Vous payez environ " + entiers(m.totalImpot) + " et vous gardez " + entiers(m.netApresImpot) + " sur " + entiers(r.pvBrute) +
+      " de gain" + (r.alerteCehr ? ", sans compter la contribution sur les hauts revenus." : ".") }));
+    if (dureeIncoherente(r.saisie, new Date().getFullYear())) {
+      zone.appendChild(el("p", { className: "alerte", textContent: "Durée à corriger" + NNBSP + ": des titres achetés avant 2018 et vendus cette année sont détenus depuis au moins " +
+        (new Date().getFullYear() - 2018) + " ans. L’abattement au barème est calculé ici avec la durée saisie." }));
+    }
+    if (partsRetenues(r.saisie) !== r.saisie.parts) {
+      zone.appendChild(el("p", { className: "alerte", textContent: "Un couple imposé ensemble a au moins 2 parts" + NNBSP + ": le calcul en retient 2." }));
+    }
 
     var base = el("p", {
       textContent: "Plus-value brute imposable" + NNBSP + ": " + EA.euros(r.pvBrute) +
@@ -430,7 +447,7 @@
       ]),
       el("li", null, [
         el("strong", { textContent: EA.euros(r.economie) }),
-        "Économie nette de l’option optimale"
+        "Économie avec l’option la moins chère"
       ])
     ]));
 
@@ -446,7 +463,7 @@
     if (r.alerteCehr) {
       zone.appendChild(el("p", {
         className: "alerte",
-        textContent: "Point d’attention CEHR (art. 223 sexies CGI)" + NNBSP + ": le revenu fiscal de référence cumulé dépasse " +
+        textContent: "Revenus élevés (art. 223 sexies CGI)" + NNBSP + ": vos revenus de l’année, vente comprise, dépassent " +
           EA.eurosEntiers(r.seuilCehr) + ". La contribution exceptionnelle sur les hauts revenus (3" + NBSP + "% puis 4" + NBSP +
           "%) peut s’appliquer en supplément, avec mécanisme de lissage éventuel (revenu exceptionnel)."
       }));
@@ -495,8 +512,8 @@
     ]);
     zone.appendChild(el("p", {
       className: "aide",
-      textContent: "Rappel" + NNBSP + ": l’option pour le barème progressif est globale et s’applique à l’ensemble des revenus de capitaux mobiliers et plus-values mobilières de l’année. La CSG déductible (6,8" +
-        NBSP + "%) est déduite du revenu global de l’année de son paiement (N+1) ; son effet fiscal est ici intégré pour comparer les deux options à périmètre équivalent."
+      textContent: "Choisir le barème vaut pour tous vos dividendes, intérêts et ventes de titres de l’année. La CSG déductible (6,8" +
+        NBSP + "%) se déduit en réalité des revenus de l’année de son paiement, l’année suivante. Son effet est compté ici tout de suite, pour comparer les deux options."
     }));
 
     [].concat(plier([base, table])).forEach(function (n) { zone.appendChild(n); });
@@ -508,6 +525,13 @@
   document.addEventListener("DOMContentLoaded", function () {
     var form = document.getElementById("formulaire");
     if (!form) { return; }
+    /* Depuis 2018, la durée ne joue plus sur l’impôt : le champ disparaît. */
+    var achat = document.getElementById("avant_2018"), champDuree = document.getElementById("champ-duree");
+    function basculeDuree() {
+      champDuree.hidden = achat.value !== "avant_2018";
+      document.getElementById("duree_detention").required = !champDuree.hidden;
+    }
+    if (achat && champDuree) { achat.addEventListener("change", basculeDuree); basculeDuree(); }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       rendre(calculer({
@@ -525,9 +549,14 @@
     });
   });
 
-  var api = { calculer: calculer, figure: figure, courbe: courbe, origines: origines, lectureClient: lectureClient };
+  var api = { calculer: calculer, figure: figure, courbe: courbe, origines: origines, lectureClient: lectureClient, dureeIncoherente: dureeIncoherente, partsRetenues: partsRetenues };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   window.EA_CESSION_TITRES = api;
+  window.EA_EXEMPLES = [
+    { label: "Titres récents · seul", valeurs: { prix_cession: "80000", prix_acquisition: "30000", frais: "1000", avant_2018: "apres_2018", autres_revenus: "35000", situation: "seul", parts: "1" } },
+    { label: "Avant 2018 · couple", valeurs: { prix_cession: "250000", prix_acquisition: "50000", frais: "5000", avant_2018: "avant_2018", duree_detention: "15", autres_revenus: "40000", situation: "couple", parts: "2" } },
+    { label: "Départ à la retraite", valeurs: { prix_cession: "900000", prix_acquisition: "100000", frais: "10000", avant_2018: "avant_2018", duree_detention: "25", depart_retraite: "1", autres_revenus: "60000", situation: "couple", parts: "2" } }
+  ];
   window.EA_CURSEURS = {
     prix_cession: function (lire) { return [0, Math.max(1000000, Math.ceil(Number(lire("prix_cession")) / 500000) * 500000 || 0), 5000]; },
     autres_revenus: function () { return [0, 250000, 1000]; }

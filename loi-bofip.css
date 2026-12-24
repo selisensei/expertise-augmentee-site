@@ -1,0 +1,47 @@
+/* « De la loi au BOFiP » (24/12/2026) : l'état en chiffres, puis une ligne par article. Couleurs et tailles : style.css. */
+
+.lb-tete { display: grid; gap: var(--space-l); margin-block: var(--space-m) var(--space-l); }
+.lb-tete h2, .lb-groupe h2 { margin-top: 0; }
+.lb-tete ul, .lb-groupe ul { list-style: none; margin: 0; padding: 0; }
+.lb-chiffres li { font-size: var(--step-0); font-weight: 600; }
+.lb-chiffres li + li { border-top: 1px solid var(--brume); }
+.lb-chiffres a { color: var(--nuit); text-decoration: none; }
+.lb-chiffres a span { text-decoration: underline; text-underline-offset: .2em; }
+.lb-chiffres li, .lb-chiffres a { display: flex; align-items: center; gap: var(--space-xs); min-height: 2.75rem; }
+.lb-chiffres b { min-width: 2ch; font-size: var(--step-3); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.lb-chiffres li:first-child b { font-size: clamp(3.4rem, 2.6rem + 3vw, 5rem); line-height: 1; letter-spacing: -.03em; color: var(--trajectoire); }
+.lb-chiffres li:first-child a { font-size: var(--step-1); }
+.lb-tete section > p { margin-bottom: var(--space-2xs); }
+.lb-chiffres p { margin: 0; font-size: var(--step-m1); line-height: 1.5; }
+.lb-chiffres p a { display: inline-block; min-height: 0; padding: .3rem .15rem; color: var(--trajectoire); text-decoration: underline; }
+.lb-tete form + section li { padding-block: var(--space-2xs); border-top: 1px solid var(--brume); font-size: var(--step-m1); line-height: 1.5; }
+.lb-tete time { display: block; font-weight: 700; }
+
+.lb-filtres { align-self: start; margin: 0; padding: var(--space-s); background: var(--brume); border-radius: var(--rayon-s); }
+.lb-filtres input, .lb-filtres select { width: 100%; min-height: 3.2rem; border-radius: var(--rayon-s); }
+.lb-filtres button[hidden] { display: none; }
+.lb-csv { display: flex; flex-wrap: wrap; gap: 0 var(--space-m); margin-bottom: var(--space-m); }
+.lb-csv a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+.lb-groupe { margin-bottom: var(--space-xl); scroll-margin-top: 6rem; }
+.lb-groupe h2 span { font-weight: 500; }
+.lb-groupe li { max-width: none; display: grid; grid-template-columns: 1fr; gap: var(--space-3xs) var(--space-m); padding-block: var(--space-xs); border-top: 1px solid var(--brume); scroll-margin-top: 6rem; }
+.lb-groupe li[hidden], .lb-groupe[hidden], .lb-filtres[hidden] { display: none; }
+.lb-groupe li:target { background: var(--brume); }
+.lb-groupe li > b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lb-groupe p { margin: 0; line-height: 1.4; }
+.lb-groupe b + p { font-weight: 600; }
+.lb-groupe p + p, .lb-groupe small { font-size: var(--step-m1); font-weight: 400; line-height: 1.75; }
+.lb-groupe small { display: block; line-height: 1.5; }
+
+@media (min-width: 48rem) {
+  .lb-tete { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; gap: var(--space-m) var(--space-2xl); }
+  .lb-tete > section:first-child { grid-row: 1 / 3; }
+  .lb-filtres label { flex: 1 1 12rem; }
+  .lb-groupe li { grid-template-columns: 5.5rem minmax(0, 6fr) minmax(0, 5fr); }
+}
+@media (max-width: 47.99rem) {
+  .lb-filtres label { flex: 1 1 40%; }
+  .lb-filtres label:first-child { flex-basis: 100%; }
+  .lb-tete { gap: var(--space-m); }
+}

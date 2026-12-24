@@ -3,7 +3,7 @@
   "use strict";
 
   var CONTROLES = [
-    { id: "m_identite", label: "Identité vendeur/client, SIREN/RCS et n° TVA", base: "CGI art. 242 nonies A" },
+    { id: "m_identite", label: "Identité du vendeur et du client, SIREN, RCS et numéro de TVA du vendeur", base: "CGI art. 242 nonies A" },
     { id: "m_numero", label: "Date et numérotation chronologique continue", base: "CGI art. 242 nonies A" },
     { id: "m_detail", label: "Détail HT, taux de TVA et total TTC", base: "CGI art. 242 nonies A" },
     { id: "m_penalites", label: "Échéance, pénalités de retard et indemnité 40 €", base: "C. com. art. L.441-9" },
@@ -52,7 +52,7 @@
   var NOUVELLES = ["m_siren_client", "m_livraison", "m_categorie", "m_debits"];
   /* Les mêmes points, dits au client. */
   var CLIENT = {
-    m_identite: "les coordonnées et les numéros d’identification, les vôtres et ceux du client",
+    m_identite: "vos coordonnées et vos numéros d’identification, et les coordonnées du client",
     m_numero: "la date et un numéro qui suit le précédent",
     m_detail: "le détail des prix, de la TVA et du total",
     m_penalites: "la date de paiement et les frais en cas de retard",
@@ -65,12 +65,16 @@
   function points(n) { return n + NBSP + "point" + (n > 1 ? "s" : ""); }
   function manque(r, id) { return r.manquantes.some(function (c) { return c.id === id; }); }
 
-  function dateReforme() { return window.EA.dateTexte(window.EA.c("fe_emission_pme_micro").valeur); }
+  function dateReforme(r) { return window.EA.dateTexte(window.EA.c(cleReforme(r)).valeur); }
+  function cleReforme(r) { return r && r.grande ? "fe_emission_ge_eti" : "fe_emission_pme_micro"; }
+  /* Les nouvelles mentions s’imposent selon la taille et la date de la facture (aaaa-mm-jj). */
+  function reformeExigee(grande, jour) { return jour >= window.EA.c(cleReforme({ grande: grande })).valeur; }
 
   function reponse(r) {
-    if (r.aPrevoir && !r.exigibles.length) { return points(r.aPrevoir) + " à prévoir pour le " + dateReforme() + ", rien à corriger avant"; }
+    if (r.aPrevoir && !r.exigibles.length && r.passee) { return "Rien à corriger à la date de ces factures, " + points(r.aPrevoir) + " à ajouter aux suivantes"; }
+    if (r.aPrevoir && !r.exigibles.length) { return points(r.aPrevoir) + " à prévoir pour le " + dateReforme(r) + ", rien à corriger avant"; }
     if (!r.manquantes.length) { return "Les " + r.nbTotal + " points contrôlés sont présents sur votre modèle"; }
-    return points(r.exigibles.length) + " à compléter sur " + r.nbTotal + NNBSP + ": jusqu’à " + window.EA.euros(r.risqueParFacture) + " d’amende par facture";
+    return points(r.exigibles.length) + " à compléter sur " + r.nbTotal + NNBSP + ": " + (r.plafonne ? "jusqu’à " : "environ ") + window.EA.euros(r.risqueParFacture) + " d’amende par facture";
   }
 
   function origines(r) {
@@ -80,18 +84,19 @@
       { libelle: "Nouvelles mentions de la réforme", calcul: NOUVELLES.length + " des " + r.nbTotal + " points contrôlés", cle: "facture_nouvelles_mentions_decret_2022" }
     ];
     if (r.aPrevoir) {
-      lignes.push({ libelle: "Mentions pas encore exigées", calcul: r.aPrevoir + " à ajouter avant le " + dateReforme() + ", hors du calcul de l’amende", cle: "fe_emission_pme_micro" });
+      lignes.push({ libelle: "Mentions pas encore exigées", calcul: r.aPrevoir + (r.passee ? " à ajouter depuis le " : " à ajouter avant le ") + dateReforme(r) + ", hors du calcul de l’amende", cle: cleReforme(r) });
     }
+    if (r.jour) { lignes.push({ libelle: "Date des factures contrôlées", calcul: "Le " + EA.dateTexte(r.jour) + (r.exigee ? ", après" : ", avant") + " l’entrée en vigueur des nouvelles mentions", hypothese: "Date saisie dans le formulaire" }); }
     if (n) {
       lignes.push({
-        libelle: "Amende maximale par facture",
+        libelle: r.plafonne ? "Amende maximale par facture" : "Amende estimée par facture",
         calcul: r.plafonne
           ? "Un quart de " + EA.euros(r.montantFacture) + " = " + EA.euros(r.risqueParFacture) + ", car " + n + " × " + EA.eurosEntiers(r.amendeParMention) + " dépasserait ce plafond"
           : n + " × " + EA.eurosEntiers(r.amendeParMention) + " = " + EA.euros(r.risqueParFacture) + ", sous le plafond d’un quart de la facture",
         cle: "facture_amende_mention_manquante"
       });
       lignes.push({
-        libelle: "Exposition maximale sur un an",
+        libelle: "Amende estimée sur un an",
         calcul: (r.plafonne ? "Un quart de " + EA.euros(r.montantFacture) : EA.euros(r.risqueParFacture)) + " × " + EA.nombre(r.nbFactures, 0) + (r.nbFactures > 1 ? " factures = " : " facture = ") + EA.euros(r.risqueAnnuel),
         hypothese: "Hypothèse haute" + NNBSP + ": toutes les factures de l’année ont le même défaut"
       });
@@ -109,19 +114,21 @@
       verifier.push("Une facture réellement envoyée, pour confirmer que chaque champ est bien rempli.");
     } else {
       phrases.push("Votre modèle de facture comporte " + r.nbConformes + " des " + r.nbTotal + " points contrôlés. " + (n > 1 ? "Il manque" : "Il ne manque que") + NNBSP + ": " + r.manquantes.map(function (c) { return CLIENT[c.id]; }).join(NNBSP + "; ") + ".");
-      if (r.aPrevoir) { phrases.push((e ? "Parmi ces points, " + (r.aPrevoir > 1 ? r.aPrevoir + " viennent" : "un vient") : (r.aPrevoir > 1 ? "Ces points viennent" : "Ce point vient")) + " de la réforme de la facture électronique. Pour une PME ou une micro-entreprise, " + (r.aPrevoir > 1 ? "ils deviennent obligatoires le " : "il devient obligatoire le ") + dateReforme() + ". " + (r.aPrevoir > 1 ? "Les" : "Le") + " prévoir dès maintenant évite des factures rejetées lors du passage au format électronique."); }
-      if (e) { phrases.push("La loi prévoit une amende de " + EA.eurosEntiers(r.amendeParMention) + " par mention absente ou inexacte, sans dépasser le quart de la facture. Pour une facture de " + EA.euros(r.montantFacture) + ", cela ferait au plus " + EA.euros(r.risqueParFacture) + ".");
-      if (r.nbFactures > 1) phrases.push("Si vos " + EA.nombre(r.nbFactures, 0) + " factures de l’année avaient toutes ce défaut, le maximum serait de " + EA.euros(r.risqueAnnuel) + ". C’est un plafond théorique, pas une prévision."); }
+      if (r.aPrevoir) { phrases.push((e ? "Parmi ces points, " + (r.aPrevoir > 1 ? r.aPrevoir + " viennent" : "un vient") : (r.aPrevoir > 1 ? "Ces points viennent" : "Ce point vient")) + " de la réforme de la facture électronique. " + (r.grande ? "Pour une entreprise de taille intermédiaire ou une grande entreprise, " : "Pour une PME ou une micro-entreprise, ") + (r.passee ? (r.aPrevoir > 1 ? "ils sont obligatoires depuis le " : "il est obligatoire depuis le ") : (r.aPrevoir > 1 ? "ils deviennent obligatoires le " : "il devient obligatoire le ")) + dateReforme(r) + ". " +
+        (r.passee ? "Les factures contrôlées sont plus anciennes" + NNBSP + ": elles ne sont pas concernées, vos factures actuelles le sont." : (r.aPrevoir > 1 ? "Les" : "Le") + " prévoir dès maintenant évite des factures rejetées lors du passage au format électronique.")); }
+      if (e) { phrases.push("La loi prévoit une amende de " + EA.eurosEntiers(r.amendeParMention) + " par mention absente ou inexacte, sans dépasser le quart de la facture. Pour une facture de " + EA.euros(r.montantFacture) + ", cela ferait " + (r.plafonne ? "au plus " + EA.euros(r.risqueParFacture) + "." : EA.euros(r.risqueParFacture) + ", si une seule mention manque par point."));
+      if (r.nbFactures > 1) phrases.push("Si vos " + EA.nombre(r.nbFactures, 0) + " factures de l’année avaient toutes ce défaut, le total serait de " + EA.euros(r.risqueAnnuel) + ". C’est une hypothèse haute, pas une prévision."); }
       if (nouvelles) {
         if (!r.aPrevoir) { phrases.push("Prévoir les nouvelles mentions dès maintenant évite des factures rejetées lors du passage au format électronique."); }
         verifier.push("La taille de votre entreprise\u202f: elle fixe la date à laquelle ces nouvelles mentions deviennent obligatoires.");
       }
+      if (manque(r, "m_penalites")) { verifier.push("L’échéance et les frais de retard" + NNBSP + ": le Code de commerce prévoit une autre sanction, bien plus lourde."); }
       if (manque(r, "m_livraison")) { verifier.push("L’adresse de livraison" + NNBSP + ": elle n’est demandée que si elle diffère de l’adresse de facturation."); }
       if (manque(r, "m_debits")) { verifier.push("L’option de TVA" + NNBSP + ": la mention ne vous concerne que si vous avez choisi cette option."); }
       if (!verifier.length) { verifier.push("Les factures déjà envoyées avec ce modèle."); }
     }
     return {
-      titre: n ? (e ? "Votre modèle de facture est à compléter." : "Votre modèle de facture est à mettre à jour avant le " + dateReforme() + ".") : "Votre modèle de facture contient tous les points contrôlés.",
+      titre: n ? (e ? "Votre modèle de facture est à compléter." : r.passee ? "Ces factures étaient complètes à leur date, mais le modèle est à mettre à jour." : "Votre modèle de facture est à mettre à jour avant le " + dateReforme(r) + ".") : "Votre modèle de facture contient tous les points contrôlés.",
       paragraphes: phrases,
       verifier: verifier,
       reserve: "Contrôle indicatif, établi d’après les cases cochées. Il ne remplace pas l’examen de vos factures."
@@ -133,13 +140,19 @@
     return {
       type: "repartition", titre: "Ce que contient votre modèle", format: points,
       parts: [{ nom: "Présents", valeur: r.nbConformes }, { nom: "À compléter", valeur: r.exigibles.length }, { nom: "À prévoir", valeur: r.aPrevoir }],
-      note: r.aPrevoir ? "Les points à prévoir deviennent obligatoires le " + dateReforme() + "." : null
+      note: r.aPrevoir ? "Les points à prévoir " + (r.passee ? "sont obligatoires depuis le " : "deviennent obligatoires le ") + dateReforme(r) + "." : null
     };
   }
 
-  var api = { CONTROLES: CONTROLES, evaluerConformite: evaluerConformite, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
+  var api = { CONTROLES: CONTROLES, evaluerConformite: evaluerConformite, reformeExigee: reformeExigee, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
-  if (typeof window !== "undefined") { window.EA_MENTIONS_FACTURE = api; }
+  if (typeof window !== "undefined") { window.EA_MENTIONS_FACTURE = api;
+    window.EA_EXEMPLES = [
+      { label: "TPE · délais oubliés", valeurs: { montant_facture: "1500", nb_factures: "120", m_penalites: "0" } },
+      { label: "PME · modèle à jour", valeurs: { montant_facture: "4200", nb_factures: "1200", m_siren_client: "1", m_livraison: "1", m_categorie: "1", m_debits: "1" } },
+      { label: "ETI · modèle ancien", valeurs: { taille_entreprise: "eti_ge", montant_facture: "12000", nb_factures: "5000" } }
+    ];
+  }
   if (typeof document === "undefined") { return; }
 
   var form = document.getElementById("formulaire");
@@ -164,9 +177,15 @@
       ? window.EA_DONNEES.constantes.facture_amende_mention_manquante.valeur
       : 15;
     var taille = document.getElementById("taille_entreprise");
-    var pme = !taille || taille.value !== "eti_ge", jour = new Date();
+    var grande = Boolean(taille && taille.value === "eti_ge"), champDate = document.getElementById("date_factures"), saisie = champDate ? champDate.value : "", jour = new Date();
     var aujourdhui = jour.getFullYear() + "-" + String(jour.getMonth() + 1).padStart(2, "0") + "-" + String(jour.getDate()).padStart(2, "0");
-    var r = evaluerConformite(etat, mt, nb, amende, !pme || aujourdhui >= window.EA.c("fe_emission_pme_micro").valeur);
+    var exigee = reformeExigee(grande, saisie || aujourdhui);
+    var r = evaluerConformite(etat, mt, nb, amende, exigee);
+    r.grande = grande;
+    r.exigee = exigee;
+    r.jour = saisie;
+    /* Factures anciennes, alors que la réforme est déjà en vigueur : on ne parle plus au futur. */
+    r.passee = !exigee && reformeExigee(grande, aujourdhui);
 
     contenu.replaceChildren();
     var top = document.createElement("p");
@@ -178,28 +197,23 @@
     cap.textContent = "Audit des mentions obligatoires";
     var thead = document.createElement("thead");
     var trh = document.createElement("tr");
-    ["Point", "Texte", "Statut"].forEach(function (h) {
+    ["Point", "Statut"].forEach(function (h) {
       var th = document.createElement("th");
+      th.scope = "col";
       th.textContent = h;
       trh.appendChild(th);
     });
     thead.appendChild(trh);
 
     var tbody = document.createElement("tbody");
-    CONTROLES.forEach(function (c) {
-      var tr = document.createElement("tr");
-      var td1 = document.createElement("td");
-      td1.textContent = c.label;
-      var td2 = document.createElement("td");
-      td2.textContent = c.base;
-      var td3 = document.createElement("td");
-      td3.setAttribute("style", "overflow-wrap:break-word");
-      /* Ce qui manque ressort de la colonne : c’est ce que l’on cherche dans le tableau. */
-      var mot = document.createElement(etat[c.id] ? "span" : "strong");
-      mot.textContent = etat[c.id] ? "Présent" : (r.exigibles.indexOf(c) === -1 ? "À prévoir" : "À compléter");
-      td3.appendChild(mot);
-      tr.append(td1, td2, td3);
-      tbody.appendChild(tr);
+    /* Ce qui manque vient d’abord : c’est ce que l’on cherche dans le tableau. */
+    var rang = function (c) { return etat[c.id] ? 2 : r.exigibles.indexOf(c) === -1 ? 1 : 0; };
+    [0, 1, 2].forEach(function (n) {
+      CONTROLES.filter(function (c) { return rang(c) === n; }).forEach(function (c) {
+        tbody.appendChild(window.EA.el("tr", null,
+          window.EA.el("th", { scope: "row" }, c.label, " ", window.EA.el("span", { "class": "aide" }, c.base)),
+          window.EA.el("td", null, window.EA.el(n === 2 ? "span" : "strong", null, ["À" + NBSP + "compléter", "À" + NBSP + "prévoir", "Présent"][n]))));
+      });
     });
     table.append(cap, thead, tbody);
     contenu.append(top, table);
@@ -209,13 +223,18 @@
     if (r.manquantes.length === 0) {
       synthese.textContent = "Modèle complet" + NNBSP + ": l’ensemble des mentions classiques et des 4 nouvelles mentions du décret 2022-1299 sont cochées.";
     } else if (!r.exigibles.length) {
-      synthese.textContent = "Les nouvelles mentions deviennent obligatoires le " + dateReforme() + " pour une PME ou une micro-entreprise. Elles ne sont pas comptées dans l’amende avant cette date.";
+      synthese.textContent = "Les nouvelles mentions " + (r.passee ? "sont obligatoires depuis le " : "deviennent obligatoires le ") + dateReforme(r) + " pour " + (r.grande ? "une entreprise de taille intermédiaire ou une grande entreprise" : "une PME ou une micro-entreprise") + ". Elles ne sont pas comptées dans l’amende avant cette date.";
     } else {
-      synthese.textContent = points(r.exigibles.length) + " à compléter. Exposition théorique (CGI, art. 1737, II)" + NNBSP + ": " + eur(r.risqueParFacture) + " par facture, soit jusqu’à " + eur(r.risqueAnnuel) + " pour " + r.nbFactures + (r.nbFactures > 1 ? " factures par an." : " facture par an.");
+      synthese.textContent = points(r.exigibles.length) + " à compléter. Amende estimée (CGI, art. 1737, II)" + NNBSP + ": " + eur(r.risqueParFacture) + " par facture, soit " + eur(r.risqueAnnuel) + " pour " + r.nbFactures + (r.nbFactures > 1 ? " factures par an" : " facture par an") + ". " + (r.plafonne ? "Le plafond d’un quart de la facture est atteint." : "L’estimation compte une erreur par point" + NNBSP + ": elle augmente si plusieurs mentions manquent dans le même point.");
     }
     contenu.appendChild(synthese);
+    if (r.exigibles.some(function (c) { return c.id === "m_penalites"; })) {
+      contenu.appendChild(window.EA.el("p", { "class": "alerte" }, "L’échéance, les pénalités et l’indemnité de " + window.EA.valeurTexte("indemnite_forfaitaire") + " relèvent du Code de commerce, qui prévoit une autre sanction" + NNBSP + ": jusqu’à " +
+        window.EA.valeurTexte("facture_amende_commerciale_pm") + " pour une société. L’estimation compte ce point au tarif fiscal, faute de pouvoir prévoir cette sanction."));
+    }
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(contenu, { figure: figures(r), origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(contenu, { figure: figures(r), origines: origines(r), client: lectureClient(r),
+        montant: { nom: "Amende estimée par facture", valeur: r.risqueParFacture, format: window.EA.euros } });
     }
     zone.hidden = false;
   });

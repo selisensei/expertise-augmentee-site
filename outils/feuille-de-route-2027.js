@@ -89,6 +89,17 @@
     liste.push({ href: href, label: label, motif: motif });
   }
 
+  /* Un effectif moyen a souvent des décimales : 12,5 ne doit pas s’afficher 13. */
+  function effectifTexte(x) { return EA.nombre(x, x % 1 === 0 ? 0 : (Math.round(x * 100) % 10 ? 2 : 1)); }
+
+  /* Fin du régime simplifié : le 1er janvier 2027, ou le lendemain d’une clôture de 2027. Null si le mois n’en est pas un. */
+  function finSimplifie(mois, dFinRsi) {
+    var n = Number(mois);
+    if (!(n >= 1 && n <= 11) || n % 1) { return null; }
+    var debut = dFinRsi.slice(0, 5) + (n < 9 ? "0" : "") + (n + 1) + "-01", fin = new Date(Date.UTC(Number(dFinRsi.slice(0, 4)), n, 0)).toISOString().slice(0, 10);
+    return { cloture: fin, debut: debut, finTrimestre: n % 3 === 0 };
+  }
+
   function calculer(p) {
     if (!p || typeof p !== "object") {
       return { erreur: "Paramètres de simulation invalides." };
@@ -134,9 +145,19 @@
     var csrdSal = val("csrd_seuil_salaries", 250);
     var csrdOmnibus = val("csrd_omnibus_salaries", 1000), csrdOmnibusCa = val("csrd_omnibus_ca", 450000000);
 
-    var estGeEti = profil === "eti_ge" || effectif >= s250 || caHt > csrdCa;
+    var bilan = p.bilan === undefined || p.bilan === null || p.bilan === "" ? null : Number(p.bilan);
+    if (bilan !== null && (!Number.isFinite(bilan) || bilan < 0)) {
+      return { erreur: "Indiquez un total du bilan positif ou nul, ou laissez vide." };
+    }
+    var decalage = regimeTva === "rsi" ? finSimplifie(p.cloture, dFinRsi) : null;
+
+    /* PME : moins de 250 personnes, et chiffre d’affaires ou total du bilan sous son plafond. Au-delà de 50 millions d’euros de chiffre d’affaires, le bilan décide. */
+    var pmeBilanMax = val("pme_bilan_max", 43000000);
+    var bilanDecide = profil !== "eti_ge" && effectif < s250 && caHt > csrdCa;
     /* Sans le total du bilan, un chiffre d’affaires élevé ne suffit pas à écarter la catégorie PME : on retient la date la plus proche et on le dit. */
-    var tailleADepartager = profil !== "eti_ge" && effectif < s250 && caHt > csrdCa;
+    var tailleADepartager = bilanDecide && bilan === null;
+    var pmeParBilan = bilanDecide && bilan !== null && bilan <= pmeBilanMax;
+    var estGeEti = profil === "eti_ge" || effectif >= s250 || (bilanDecide && !pmeParBilan);
     var estCabinet = profil === "cabinet";
     var estMicro = profil === "micro";
 
@@ -150,13 +171,13 @@
     if (estGeEti) {
       jalons.push({
         chantierCode: "facture_electronique",
-        chantier: "Facture électronique & e-reporting",
+        chantier: "Facture électronique",
         dateIso: dFeEmissionGe,
         echeance: dateLisible(dFeEmissionGe),
         statutCode: "critique",
-        statut: "En vigueur (critique)",
-        action: "Sécuriser la réception, l’émission B2B et l’e-reporting GE/ETI via une plateforme agréée (PA) et contrôler la piste d’audit fiable." +
-          (tailleADepartager ? " À vérifier\u202f: si le total de votre bilan reste limité, vous pouvez garder la catégorie PME, et l’émission ne devient alors obligatoire que le " + dateLisible(dFeEmissionPme) + "." : ""),
+        statut: "En vigueur",
+        action: "Vérifiez que votre plateforme agréée reçoit vos factures, envoie celles destinées aux entreprises et transmet vos données de vente. Contrôlez aussi le lien entre commande, facture et paiement (piste d’audit)." +
+          (tailleADepartager ? " À vérifier\u202f: si le total de votre bilan ne dépasse pas " + EA.eurosEntiers(pmeBilanMax) + ", vous gardez la catégorie PME, et l’émission ne devient alors obligatoire que le " + dateLisible(dFeEmissionPme) + ". Ajoutez-le dans «\u202fPréciser ma situation\u202f» pour conclure." : ""),
         lienHref: "facture-electronique.html",
         lienLabel: "Facture électronique : vos dates"
       });
@@ -167,36 +188,37 @@
         dateIso: dFeReception,
         echeance: dateLisible(dFeReception),
         statutCode: "critique",
-        statut: "En vigueur (réception)",
+        statut: "En vigueur",
         action: estMicro
-          ? "Activer une plateforme agréée (PA) pour recevoir les factures fournisseurs au format structuré, obligatoire même en franchise de TVA."
+          ? "Choisissez une plateforme agréée pour recevoir les factures de vos fournisseurs. C’est obligatoire, même en franchise de TVA."
           : (estCabinet
-            ? "Confirmer la plateforme agréée (PA) du cabinet et vérifier l’équipement en réception de l’ensemble des dossiers clients."
-            : "Confirmer l’inscription sur une plateforme agréée (PA) et fiabiliser l’annuaire SIREN pour la réception des factures fournisseurs."),
+            ? "Confirmez la plateforme agréée du cabinet, puis vérifiez que chaque client peut recevoir ses factures."
+            : "Confirmez votre inscription sur une plateforme agréée. Vérifiez votre numéro SIREN dans l’annuaire, pour recevoir les factures de vos fournisseurs."),
         lienHref: "../fiches/facture-electronique-guide-2026-2027.html",
         lienLabel: "Guide facture électronique 2026–2027"
       });
       jalons.push({
         chantierCode: "facture_electronique",
-        chantier: "Facture électronique (émission & e-reporting)",
+        chantier: "Facture électronique (envoi et données de vente)",
         dateIso: dFeEmissionPme,
         echeance: dateLisible(dFeEmissionPme),
         statutCode: "critique",
-        statut: "Échéance majeure 2027",
+        statut: "À préparer",
         action: estMicro
-          ? "Passer à un logiciel de facturation compatible Factur-X pour émettre les factures B2B et transmettre l’e-reporting B2C à partir du " + dateLisible(dFeEmissionPme) + "."
+          ? "Prenez un logiciel qui crée des factures électroniques. À partir du " + dateLisible(dFeEmissionPme) + ", il devra envoyer vos factures aux entreprises et transmettre vos ventes aux particuliers."
           : (estCabinet
-            ? "Planifier la bascule d’émission B2B et d’e-reporting de tous les clients PME/TPE avant le " + dateLisible(dFeEmissionPme) + " (mentions obligatoires, statuts de cycle de vie)."
-            : "Déployer l’émission au format structuré (Factur-X / UBL / CII) et les flux d’e-reporting B2C/international avant le " + dateLisible(dFeEmissionPme) + "."),
+            ? "Planifiez avant le " + dateLisible(dFeEmissionPme) + " le passage de vos clients PME\u202f: envoi des factures, données de vente, mentions obligatoires et suivi des factures."
+            : "Préparez votre logiciel avant le " + dateLisible(dFeEmissionPme) + "\u202f: envoi des factures aux entreprises, et transmission des ventes aux particuliers et à l’étranger.") +
+          (pmeParBilan ? " Avec " + EA.eurosEntiers(bilan) + " de bilan, vous gardez la catégorie PME malgré votre chiffre d’affaires." : ""),
         lienHref: "facture-electronique.html",
         lienLabel: "Facture électronique : vos dates"
       });
     }
     ajouterLienUnique(liens, liensVus, "facture-electronique.html", "Facture électronique : vos dates", "Décompte exact des dates 2026–2027");
-    ajouterLienUnique(liens, liensVus, "diagnostic-facture-electronique.html", "Facture électronique : ce qu’il vous reste à préparer", "Identifier flux B2B, B2C et e-reporting");
+    ajouterLienUnique(liens, liensVus, "diagnostic-facture-electronique.html", "Facture électronique : ce qu’il vous reste à préparer", "Votre plan d’action en quatre étapes");
     ajouterLienUnique(liens, liensVus, "../fiches/facture-electronique-guide-2026-2027.html", "Fiche : Guide facture électronique 2026–2027", "Préparation plateforme agréée et formats");
 
-    // === 2. FIN DU RSI TVA AU 1ER JANVIER 2027 ===
+    // === 2. FIN DU RÉGIME SIMPLIFIÉ DE TVA AU 1ER JANVIER 2027 ===
     var tvaCible = "";
     var tvaStatutCode = "veille";
     var tvaStatut = "";
@@ -205,18 +227,20 @@
     var tvaLienLabel = "Simulateur Régime TVA 2027";
 
     if (regimeTva === "rsi") {
+      var quandTva = decalage
+        ? " après votre clôture du " + dateLisible(decalage.cloture)
+        : " le " + dateLisible(dFinRsi) + " (après la clôture pour un exercice décalé)";
       if (caHt <= seuilCa3TrimN1) {
         tvaCible = "ca3_trimestrielle";
         tvaStatutCode = "critique";
-        tvaStatut = "Bascule critique (CA3 trimestrielle)";
-        tvaAction = "Fin de la CA12 et des acomptes semestriels : bascule automatique en CA3 trimestrielle le " + dateLisible(dFinRsi) + " (après la clôture pour un exercice décalé ; CA HT ≤ " + EA.eurosEntiers(seuilCa3TrimN1) + "). Caler 4 arrêtés TVA/an" +
-          (estCabinet ? " et réorganiser le planning de production des dossiers au régime simplifié de TVA du cabinet." : " (option CA3 mensuelle conseillée en cas de crédit de TVA).");
+        tvaStatut = "Déclaration chaque trimestre";
+        tvaAction = "La déclaration annuelle (CA12) et ses acomptes disparaissent" + quandTva + ". Avec " + EA.eurosEntiers(seuilCa3TrimN1) + " de chiffre d’affaires au plus, vous déclarerez la TVA chaque trimestre (formulaire CA3). Prévoyez quatre arrêtés de TVA par an" +
+          (estCabinet ? ", et réorganisez le planning de vos dossiers au régime simplifié de TVA." : ". Vous pouvez choisir le rythme mensuel, utile si l’État vous doit souvent de la TVA.");
       } else {
         tvaCible = "ca3_mensuelle";
         tvaStatutCode = "critique";
-        tvaStatut = "Bascule critique (CA3 mensuelle)";
-        tvaAction = "Suppression du régime simplifié de TVA avec CA HT > " + EA.eurosEntiers(seuilCa3TrimN1) + " : passage obligatoire en CA3 mensuelle dès le " + dateLisible(dFinRsi) + " (après la clôture pour un exercice décalé)" +
-          ". Mettre en place une clôture comptable mensuelle et vérifier la trésorerie TVA.";
+        tvaStatut = "Déclaration chaque mois";
+        tvaAction = "Le régime simplifié de TVA disparaît" + quandTva + ". Au-delà de " + EA.eurosEntiers(seuilCa3TrimN1) + " de chiffre d’affaires, vous déclarerez la TVA chaque mois (formulaire CA3). Organisez un arrêté mensuel et vérifiez votre trésorerie.";
       }
       tvaLienHref = "../fiches/fin-rsi-tva-2027.html";
       tvaLienLabel = "Fiche : Fin du régime simplifié de TVA 2027";
@@ -224,57 +248,60 @@
       if (caHt > seuilCa3TrimN1) {
         tvaCible = "ca3_mensuelle";
         tvaStatutCode = "critique";
-        tvaStatut = "Passage obligatoire CA3 mensuelle";
-        tvaAction = "L’ancien seuil de 4" + NNBSP + "000" + NBSP + "€ de TVA due est abrogé : avec un CA HT > " + EA.eurosEntiers(seuilCa3TrimN1) +
-          ", la déclaration CA3 mensuelle devient obligatoire au " + dateLisible(dFinRsi) + ".";
+        tvaStatut = "Déclaration chaque mois";
+        tvaAction = "Avec plus de " + EA.eurosEntiers(seuilCa3TrimN1) + " de chiffre d’affaires, la déclaration de TVA devient mensuelle au " + dateLisible(dFinRsi) + ". L’ancien seuil de 4" + NNBSP + "000" + NBSP + "€ de TVA due ne s’applique plus.";
       } else {
         tvaCible = "ca3_trimestrielle";
         tvaStatutCode = "a_preparer";
-        tvaStatut = "Maintien CA3 trimestrielle";
-        tvaAction = "Maintien en CA3 trimestrielle (CA HT ≤ " + EA.eurosEntiers(seuilCa3TrimN1) + " en N-1 et ≤ " + EA.eurosEntiers(seuilCa3TrimN) + " en N). Vérifier la cohérence des dates d’exigibilité" +
-          (estCabinet ? " et accompagner les clients encore au régime simplifié de TVA." : ".");
+        tvaStatut = "Pas de changement";
+        tvaAction = "Vous continuez à déclarer chaque trimestre, tant que votre chiffre d’affaires ne dépasse pas " + EA.eurosEntiers(seuilCa3TrimN1) + " l’année précédente et " + EA.eurosEntiers(seuilCa3TrimN) + " l’année en cours" +
+          (estCabinet ? ". Accompagnez vos clients encore au régime simplifié de TVA." : ".");
       }
     } else if (regimeTva === "franchise") {
       tvaCible = "franchise";
       if (caHt > seuilFranchiseServ) {
         tvaStatutCode = "prioritaire";
-        tvaStatut = "Vigilance seuils franchise";
-        tvaAction = "Non concerné par la fin du régime simplifié de TVA tant que la franchise s’applique, mais CA déclaré > " + EA.eurosEntiers(seuilFranchiseServ) +
-          " (seuil services ; " + EA.eurosEntiers(seuilFranchiseVent) + " ventes) : vérifier immédiatement le risque de sortie vers la CA3 trimestrielle.";
+        tvaStatut = "Seuil à vérifier";
+        tvaAction = "Votre chiffre d’affaires dépasse " + EA.eurosEntiers(seuilFranchiseServ) + ", le seuil de la franchise pour les services (" + EA.eurosEntiers(seuilFranchiseVent) + " pour les ventes). Vérifiez dès maintenant si vous devez facturer la TVA.";
       } else {
         tvaStatutCode = "veille";
-        tvaStatut = "Non concerné (franchise de TVA)";
-        tvaAction = "Franchise en base maintenue sous " + EA.eurosEntiers(seuilFranchiseServ) + " (services) / " + EA.eurosEntiers(seuilFranchiseVent) +
-          " (ventes). Mention à porter sur les factures à partir du 1er janvier 2027\u202f: «\u202fTVA non applicable, art. L. 233-3 du code des impositions sur les biens et services (CIBS)\u202f» (l’ancienne référence à l’article 293 B du CGI reste possible jusqu’au 30 juin 2028). Bien surveiller le CA cumulé en cours d’année.";
+        tvaStatut = "Franchise de TVA maintenue";
+        tvaAction = "Vous ne facturez pas la TVA tant que vous restez sous " + EA.eurosEntiers(seuilFranchiseServ) + " pour des services, ou " + EA.eurosEntiers(seuilFranchiseVent) +
+          " pour des ventes. Mention à porter sur les factures à partir du 1er janvier 2027\u202f: «\u202fTVA non applicable, art. L. 233-3 du code des impositions sur les biens et services (CIBS)\u202f» (l’ancienne référence à l’article 293 B du CGI reste possible jusqu’au 30 juin 2028). Surveillez votre chiffre d’affaires en cours d’année.";
       }
       tvaLienHref = "franchise-tva.html";
       tvaLienLabel = "Simulateur Franchise TVA";
     } else {
       tvaCible = "ca3_mensuelle";
       tvaStatutCode = estCabinet ? "prioritaire" : "veille";
-      tvaStatut = estCabinet ? "Accompagnement des clients au régime simplifié de TVA" : "Déjà conforme (CA3 mensuelle)";
+      tvaStatut = estCabinet ? "Clients à accompagner" : "Pas de changement";
       tvaAction = estCabinet
-        ? "Le cabinet déclare déjà en CA3 mensuelle : prioriser la migration des dossiers clients au régime simplifié de TVA vers la CA3 trimestrielle ou mensuelle au " + dateLisible(dFinRsi) + ", ou après la clôture pour un exercice décalé."
-        : "Régime déjà aligné en CA3 mensuelle ; préparer la piste d’audit fiable et le rapprochement TVA avec les flux de facturation électronique.";
+        ? "Le cabinet déclare déjà chaque mois. Faites passer vos clients au régime simplifié de TVA à une déclaration trimestrielle ou mensuelle au " + dateLisible(dFinRsi) + ", ou après la clôture pour un exercice décalé."
+        : "Vous déclarez déjà chaque mois. Prévoyez de comparer votre TVA déclarée avec vos factures électroniques.";
+    }
+
+    /* Clôture en cours de trimestre et déclaration trimestrielle : la première période n’est pas inventée. */
+    if (decalage && tvaCible === "ca3_trimestrielle" && !decalage.finTrimestre) {
+      tvaAction += " Votre clôture tombe en cours de trimestre\u202f: confirmez la première période avec votre service des impôts.";
     }
 
     jalons.push({
       chantierCode: "tva_2027",
-      chantier: "Fin du régime simplifié de TVA & bascule CA3",
-      dateIso: dFinRsi,
-      echeance: dateLisible(dFinRsi),
+      chantier: "Fin du régime simplifié de TVA",
+      dateIso: decalage ? decalage.debut : dFinRsi,
+      echeance: dateLisible(decalage ? decalage.debut : dFinRsi),
       statutCode: tvaStatutCode,
       statut: tvaStatut,
       action: tvaAction,
       lienHref: tvaLienHref,
       lienLabel: tvaLienLabel
     });
-    ajouterLienUnique(liens, liensVus, "regime-tva-2027.html", "Régime de TVA 2027 (fin du régime simplifié)", "Déterminer franchise, CA3 trimestrielle ou mensuelle");
+    ajouterLienUnique(liens, liensVus, "regime-tva-2027.html", "Régime de TVA 2027 (fin du régime simplifié)", "Savoir à quel rythme déclarer");
     if (regimeTva === "rsi" || estCabinet) {
       ajouterLienUnique(liens, liensVus, "../fiches/fin-rsi-tva-2027.html", "Fiche : Fin du régime simplifié de TVA au 1er janvier 2027", "Calendrier, trésorerie et organisation comptable");
     }
     if (regimeTva === "franchise" || estMicro) {
-      ajouterLienUnique(liens, liensVus, "franchise-tva.html", "Franchise de TVA : êtes-vous sous les seuils ?", "Suivre les seuils N-1 et seuils majorés N");
+      ajouterLienUnique(liens, liensVus, "franchise-tva.html", "Franchise de TVA : êtes-vous sous les seuils ?", "Suivre les seuils de l’année passée et de l’année en cours");
     }
 
     // === 3. SEUILS SOCIAUX (11 / 20 / 50 / 250 SALARIÉS) ===
@@ -287,7 +314,7 @@
         break;
       }
     }
-    var margeSeuil = prochainSeuil !== null ? Math.round((prochainSeuil - effectif) * 10) / 10 : null;
+    var margeSeuil = prochainSeuil !== null ? Math.round((prochainSeuil - effectif) * 100) / 100 : null;
     var procheProchain = prochainSeuil !== null && (
       (prochainSeuil === s11 && effectif >= 8) ||
       (prochainSeuil === s20 && effectif >= 17) ||
@@ -296,38 +323,38 @@
     );
 
     var socDateIso = effectif >= s50 ? "2027-03-01" : "2027-01-31";
-    var socEcheance = effectif >= s50 ? "1er" + NBSP + "mars 2027" : "Janvier 2027 (EMA N-1)";
+    var socEcheance = effectif >= s50 ? "1er" + NBSP + "mars 2027" : "Janvier 2027";
     var socStatutCode, socStatut, socAction;
 
     if (effectif === 0) {
       socStatutCode = "veille";
-      socStatut = "Aucun seuil franchi (0 salarié)";
-      socAction = "Aucune obligation liée aux seuils d’effectif. En cas de recrutement futur, anticiper la DSN et le premier palier à " + s11 + NBSP + "salariés.";
+      socStatut = "Aucun seuil franchi";
+      socAction = "Aucune obligation liée au nombre de salariés. Si vous recrutez, prévoyez la déclaration sociale chaque mois (DSN). Le premier seuil est à " + s11 + NBSP + "salariés.";
     } else if (effectif >= s250) {
       socStatutCode = "prioritaire";
-      socStatut = "Tous paliers atteints (≥ " + s250 + " sal.)";
-      socAction = "Publier l’index égalité professionnelle F/H au 1er mars 2027, vérifier le référent harcèlement, la CSA apprentissage, la BDESE et le quota OETH (6" + NBSP + "%).";
+      socStatut = "Tous les seuils sont atteints";
+      socAction = "Publiez l’index d’égalité femmes-hommes au 1er" + NBSP + "mars 2027. Vérifiez le référent harcèlement, la contribution supplémentaire à l’apprentissage, la base de données économiques et sociales, et l’emploi de travailleurs handicapés (6" + NBSP + "%).";
     } else if (effectif >= s50) {
       socStatutCode = procheProchain ? "critique" : "prioritaire";
-      socStatut = "Palier " + s50 + " sal. actif (prochain : " + prochainSeuil + ")";
-      socAction = "Publier l’index égalité F/H au 1er mars 2027, maintenir CSE étendu, BDESE et règlement intérieur, et suivre le compteur de gel PACTE (" + gelAns + " ans) pour FNAL 0,50" + NBSP + "%, PEEC et participation. Marge avant " + prochainSeuil + NBSP + "salariés" + NNBSP + ": " + EA.nombre(margeSeuil, 0) + ".";
+      socStatut = "Seuil de " + s50 + " franchi";
+      socAction = "Publiez l’index d’égalité femmes-hommes au 1er" + NBSP + "mars 2027. Tenez à jour le règlement intérieur, le comité social et économique (CSE) et sa base de données. La contribution au Fonds national d’aide au logement à 0,50" + NBSP + "%, l’effort de construction et la participation ne démarrent qu’après " + gelAns + " ans au-dessus du seuil. Il vous reste " + effectifTexte(margeSeuil) + " avant " + prochainSeuil + NBSP + "salariés.";
     } else if (effectif >= s20) {
       socStatutCode = procheProchain ? "prioritaire" : "a_preparer";
-      socStatut = procheProchain ? "Approche du seuil " + s50 + " sal." : "Palier " + s20 + " sal. actif (prochain : " + s50 + ")";
-      socAction = "Suivre la déclaration OETH (6" + NBSP + "%) et le gel PACTE de " + gelAns + " ans (art. L.130-1 CSS). Prochain palier critique" + NNBSP + ": " + s50 + NBSP + "salariés (marge" + NNBSP + ": " + EA.nombre(margeSeuil, 0) + " — FNAL 0,50" + NBSP + "%, PEEC, BDESE, règlement intérieur).";
+      socStatut = procheProchain ? "Seuil de " + s50 + " tout proche" : "Seuil de " + s20 + " franchi";
+      socAction = "Suivez la déclaration des travailleurs handicapés (6" + NBSP + "%) et le délai de " + gelAns + " ans avant l’effet du seuil. Le prochain seuil est à " + s50 + NBSP + "salariés\u202f: il vous reste " + effectifTexte(margeSeuil) + ". Il ajoute surtout la contribution au Fonds national d’aide au logement à 0,50" + NBSP + "%, l’effort de construction, la base de données sociales et le règlement intérieur.";
     } else if (effectif >= s11) {
       socStatutCode = procheProchain ? "prioritaire" : "a_preparer";
-      socStatut = procheProchain ? "Approche du seuil " + s20 + " sal." : "Palier " + s11 + " sal. actif (prochain : " + s20 + ")";
-      socAction = "Vérifier l’élection du CSE (12 mois consécutifs, hors gel), le forfait social 8" + NBSP + "% et la contribution formation 1" + NBSP + "% (gel " + gelAns + " ans). Prochain palier à anticiper" + NNBSP + ": " + s20 + NBSP + "salariés (OETH, marge" + NNBSP + ": " + EA.nombre(margeSeuil, 0) + ").";
+      socStatut = procheProchain ? "Seuil de " + s20 + " tout proche" : "Seuil de " + s11 + " franchi";
+      socAction = "Vérifiez l’élection du comité social et économique (CSE), due après 12 mois de suite. Le forfait social à 8" + NBSP + "% et la contribution formation à 1" + NBSP + "% ne démarrent qu’après " + gelAns + " ans au-dessus du seuil. Le prochain seuil est à " + s20 + NBSP + "salariés (emploi de travailleurs handicapés)\u202f: il vous reste " + effectifTexte(margeSeuil) + ".";
     } else {
       socStatutCode = procheProchain ? "prioritaire" : "veille";
-      socStatut = procheProchain ? "Approche du seuil " + s11 + " sal." : "Sous 11 salariés (prochain : " + s11 + ")";
-      socAction = "Calculer l’effectif moyen annuel (EMA) en janvier 2027. Prochain palier à anticiper" + NNBSP + ": " + s11 + NBSP + "salariés (marge" + NNBSP + ": " + EA.nombre(margeSeuil, 0) + " — CSE sur 12 mois, forfait social 8" + NBSP + "% sous gel " + gelAns + " ans).";
+      socStatut = procheProchain ? "Seuil de " + s11 + " tout proche" : "Sous " + s11 + " salariés";
+      socAction = "Calculez votre effectif moyen de l’année en janvier 2027. Le premier seuil est à " + s11 + NBSP + "salariés\u202f: il vous reste " + effectifTexte(margeSeuil) + ". Il ajoute l’élection du comité social et économique après 12 mois, et le forfait social à 8" + NBSP + "% après " + gelAns + " ans.";
     }
 
     jalons.push({
       chantierCode: "seuils_sociaux",
-      chantier: "Seuils sociaux (11 / 20 / 50 / 250)",
+      chantier: "Seuils sociaux",
       dateIso: socDateIso,
       echeance: socEcheance,
       statutCode: socStatutCode,
@@ -336,9 +363,9 @@
       lienHref: "seuils-sociaux.html",
       lienLabel: "Simulateur Seuils sociaux"
     });
-    ajouterLienUnique(liens, liensVus, "seuils-sociaux.html", "Simulateur Seuils sociaux (11, 20, 50, 250)", "Vérifier obligations déclenchées et gel 5 ans");
+    ajouterLienUnique(liens, liensVus, "seuils-sociaux.html", "Simulateur Seuils sociaux (11, 20, 50, 250)", "Vérifier les obligations et le délai de 5 ans");
     if (effectif >= s11) {
-      ajouterLienUnique(liens, liensVus, "../fiches/controle-urssaf-paie.html", "Fiche : Contrôle URSSAF et paie", "Sécuriser effectifs EMA et cotisations");
+      ajouterLienUnique(liens, liensVus, "../fiches/controle-urssaf-paie.html", "Fiche : Contrôle URSSAF et paie", "Vérifier l’effectif et les cotisations");
     }
 
     // === 4. AI ACT (ART. 4 MAÎTRISE & ART. 50 TRANSPARENCE + CLAUSE LETTRE DE MISSION) ===
@@ -346,35 +373,35 @@
     if (usageIa === "production") {
       aiDateIso = dAiArt50;
       aiStatutCode = "critique";
-      aiStatut = "En vigueur (art. 4 & art. 50)";
+      aiStatut = "En vigueur";
       aiAction = estCabinet
-        ? "Obligations art. 4 (maîtrise IA) et art. 50 (transparence depuis le " + dateLisible(dAiArt50) + ") en vigueur : insérer la clause IA dans les lettres de mission / conventions d’honoraires, signer les contrats RGPD art. 28 zéro réentraînement et tracer la formation des équipes."
-        : "Obligations art. 4 (formation équipes) et art. 50 (transparence et marquage depuis le " + dateLisible(dAiArt50) + ") en vigueur : tenir le registre des outils IA, vérifier les contrats fournisseurs (zéro réentraînement) et afficher les mentions de transparence client.";
+        ? "Formez l’équipe et gardez-en une trace. Depuis le " + dateLisible(dAiArt50) + ", vos clients doivent aussi savoir quand ils échangent avec une IA. Ajoutez une clause à vos lettres de mission ou conventions d’honoraires. Vérifiez que vos fournisseurs n’entraînent pas leur IA avec vos données."
+        : "Formez l’équipe et tenez la liste des outils utilisés. Depuis le " + dateLisible(dAiArt50) + ", vos clients doivent aussi savoir quand ils échangent avec une IA. Vérifiez que vos fournisseurs n’entraînent pas leur IA avec vos données.";
       aiLienHref = estCabinet ? "generateur-clause-ia.html" : "diagnostic-ai-act.html";
       aiLienLabel = estCabinet ? "Clause sur l’IA pour vos contrats" : "Utiliser l’IA au travail : vos obligations";
     } else if (usageIa === "ponctuel") {
       aiDateIso = dAiFormation;
       aiStatutCode = "prioritaire";
-      aiStatut = "À formaliser (art. 4 en vigueur)";
+      aiStatut = "En vigueur, à organiser";
       aiAction = estCabinet
-        ? "L’obligation de maîtrise IA (art. 4) s’applique depuis le " + dateLisible(dAiFormation) + " : adopter une charte interne (zéro pièce client identifiable hors contrat sécurisé), former l’équipe et préparer la clause IA lettre de mission."
-        : "L’obligation de maîtrise IA (art. 4) s’applique depuis le " + dateLisible(dAiFormation) + " : diffuser une charte d’usage IA, sensibiliser les utilisateurs aux risques de confidentialité et préparer le cadre art. 50 avant tout usage client.";
+        ? "Depuis le " + dateLisible(dAiFormation) + ", vous devez développer la maîtrise de l’IA de ceux qui l’utilisent, par exemple par une formation. Écrivez une règle interne\u202f: aucune pièce qui identifie un client sans contrat sécurisé. Préparez aussi la clause pour vos lettres de mission."
+        : "Depuis le " + dateLisible(dAiFormation) + ", vous devez développer la maîtrise de l’IA de ceux qui l’utilisent, par exemple par une formation. Écrivez une règle interne sur les données à ne pas saisir. Avant tout usage avec des clients, prévoyez de les informer.";
       aiLienHref = "diagnostic-ai-act.html";
       aiLienLabel = "Utiliser l’IA au travail : vos obligations";
     } else {
       aiDateIso = dAiFormation;
       aiStatutCode = "veille";
-      aiStatut = "Prévention shadow IA";
-      aiAction = "Même sans déploiement officiel, encadrer les usages spontanés par une note interne interdisant la saisie de données confidentielles sur des services grand public et anticiper la formation art. 4 avant tout projet IA.";
+      aiStatut = "Règle à écrire";
+      aiAction = "Un salarié peut utiliser une IA sans vous le dire. Interdisez par écrit la saisie de données confidentielles dans un service grand public, et formez l’équipe avant tout projet.";
       aiLienHref = "diagnostic-ai-act.html";
       aiLienLabel = "Utiliser l’IA au travail : vos obligations";
     }
 
     jalons.push({
       chantierCode: "ai_act",
-      chantier: "AI Act (art. 4, art. 50 & clause IA)",
+      chantier: "Usage de l’IA (AI Act)",
       dateIso: aiDateIso,
-      echeance: dateLisible(aiDateIso) + " (en vigueur)",
+      echeance: dateLisible(aiDateIso),
       statutCode: aiStatutCode,
       statut: aiStatut,
       action: aiAction,
@@ -383,44 +410,51 @@
     });
     ajouterLienUnique(liens, liensVus, "diagnostic-ai-act.html", "Utiliser l’IA au travail : vos obligations", "Qualifier les usages et risques (art. 4, 5 et 50)");
     if (usageIa !== "aucun" || estCabinet) {
-      ajouterLienUnique(liens, liensVus, "generateur-clause-ia.html", "Clause sur l’IA pour vos contrats", "Rédiger clause lettre de mission et charte interne");
+      ajouterLienUnique(liens, liensVus, "generateur-clause-ia.html", "Clause sur l’IA pour vos contrats", "Rédiger la clause et la charte interne");
     }
     if (estCabinet) {
       ajouterLienUnique(liens, liensVus, "../fiches/ia-au-cabinet.html", "Fiche : IA au cabinet", "Gouvernance, secret professionnel et déontologie");
     }
 
     // === 5. CSRD / NORME VOLONTAIRE VSME ===
+    var nbSeuils = (effectif > csrdSal ? 1 : 0) + (caHt > csrdCa ? 1 : 0) + (bilan !== null && bilan > val("csrd_seuil_bilan", 25000000) ? 1 : 0);
     var csrdStatutCode, csrdStatut, csrdAction, csrdMode;
     if (effectif > csrdOmnibus && caHt > csrdOmnibusCa) {
       csrdMode = "csrd_direct_omnibus";
       csrdStatutCode = "critique";
-      csrdStatut = "CSRD directe (> " + EA.nombre(csrdOmnibus, 0) + " salariés et > " + EA.eurosEntiers(csrdOmnibusCa) + " de CA)";
-      csrdAction = "Les deux seuils de la directive (UE) 2026/470 sont dépassés : piloter la double matérialité, l’audit durabilité CAC/OTI et plafonner les demandes fournisseurs PME au format VSME.";
-    } else if (estGeEti || effectif > csrdSal || caHt > csrdCa) {
+      csrdStatut = "Dans le périmètre du rapport";
+      csrdAction = "Vous dépassez les deux seuils de la directive (UE) 2026/470 (" + EA.nombre(csrdOmnibus, 0) + " salariés et " + EA.eurosEntiers(csrdOmnibusCa) + " de chiffre d’affaires). Analysez vos effets sur le climat et les personnes, et les risques qui en découlent. Choisissez qui certifiera le rapport. Limitez vos demandes aux fournisseurs PME au format volontaire VSME.";
+    } else if (nbSeuils === 1 && bilan === null) {
+      /* Il faut deux seuils sur trois : sans le bilan, la catégorie ne se conclut pas. */
+      csrdMode = "csrd_bilan_manquant";
+      csrdStatutCode = "a_preparer";
+      csrdStatut = "Total du bilan à ajouter";
+      csrdAction = "Vous dépassez un seul des deux seuils examinés ici (" + csrdSal + " salariés et " + EA.eurosEntiers(csrdCa) + " de chiffre d’affaires). Il en faut deux sur trois pour être une grande entreprise. Ajoutez le total du bilan dans «\u202fPréciser ma situation\u202f» pour conclure.";
+    } else if (nbSeuils >= 2) {
       csrdMode = "csrd_transition_omnibus";
       csrdStatutCode = "prioritaire";
-      csrdStatut = "Périmètre CSRD / Omnibus à confirmer";
-      csrdAction = "Seuils grande entreprise atteints ou approchés (" + csrdSal + " salariés / " + EA.eurosEntiers(csrdCa) + " de CA) : vérifier avec le CAC la sortie prévue par la directive (UE) 2026/470, qui réserve l’obligation au-delà de " + EA.nombre(csrdOmnibus, 0) + " salariés et " + EA.eurosEntiers(csrdOmnibusCa) + " de CA, et structurer un socle d’indicateurs VSME.";
+      csrdStatut = "À confirmer";
+      csrdAction = "Vous dépassez au moins deux des trois seuils de la grande entreprise. La directive (UE) 2026/470 réserve le rapport aux sociétés de plus de " + EA.nombre(csrdOmnibus, 0) + " salariés et " + EA.eurosEntiers(csrdOmnibusCa) + " de chiffre d’affaires. Vérifiez votre sortie avec votre commissaire aux comptes, et préparez des données simples au format volontaire VSME.";
     } else if (estCabinet) {
       csrdMode = "vsme_conseil_cabinet";
       csrdStatutCode = "a_preparer";
-      csrdStatut = "Hors CSRD directe (offre VSME)";
-      csrdAction = "Hors champ CSRD direct : préparer une trame d’accompagnement légère sur la norme volontaire VSME pour répondre aux demandes ESG reçues par les clients PME.";
+      csrdStatut = "Pas de rapport obligatoire";
+      csrdAction = "Le cabinet n’a pas de rapport à publier. Vos clients PME peuvent recevoir des questions sociales et environnementales\u202f: préparez un modèle de réponse au format volontaire VSME.";
     } else if (!estMicro && (effectif >= s50 || caHt >= 2000000)) {
       csrdMode = "vsme_recommandee";
       csrdStatutCode = "a_preparer";
-      csrdStatut = "Norme volontaire VSME recommandée";
-      csrdAction = "Hors champ CSRD direct, mais exposition probable via banques et grands comptes : préparer une fiche synthétique VSME (énergie, émissions, effectifs) comme bouclier chaîne de valeur.";
+      csrdStatut = "Réponses à préparer";
+      csrdAction = "Pas de rapport obligatoire. Vos banques et vos grands clients peuvent pourtant vous interroger\u202f: préparez une fiche courte sur l’énergie, les émissions et les effectifs, au format volontaire VSME.";
     } else {
       csrdMode = "hors_champ";
       csrdStatutCode = "veille";
-      csrdStatut = "Hors champ CSRD direct";
-      csrdAction = "Aucune obligation directe CSRD. Archiver simplement les factures d’énergie par exercice et s’appuyer sur le module de base VSME uniquement en cas de sollicitation bancaire ou d’appel d’offres.";
+      csrdStatut = "Pas de rapport obligatoire";
+      csrdAction = "Gardez vos factures d’énergie, classées par exercice. Le format volontaire VSME, un rapport simplifié pour les PME, vous aidera si une banque ou un appel d’offres vous interroge.";
     }
 
     jalons.push({
       chantierCode: "csrd_vsme",
-      chantier: "CSRD / Norme volontaire VSME",
+      chantier: "Rapport de durabilité (CSRD)",
       dateIso: "2027-12-31",
       echeance: "Clôture 2027",
       statutCode: csrdStatutCode,
@@ -429,7 +463,7 @@
       lienHref: "diagnostic-csrd.html",
       lienLabel: "Rapport de durabilité : êtes-vous concerné ?"
     });
-    ajouterLienUnique(liens, liensVus, "diagnostic-csrd.html", "Rapport de durabilité : êtes-vous concerné ?", "Vérifier les seuils et préparer le module VSME");
+    ajouterLienUnique(liens, liensVus, "diagnostic-csrd.html", "Rapport de durabilité : êtes-vous concerné ?", "Vérifier les seuils");
 
     // Tri chronologique strict, puis par sévérité
     jalons.sort(function (a, b) {
@@ -468,16 +502,16 @@
     var prioriteGlobale, prioriteLibelle;
     if (nbCritiques >= 3) {
       prioriteGlobale = "critique";
-      prioriteLibelle = "Priorité critique (" + nbCritiques + " échéances majeures à sécuriser)";
+      prioriteLibelle = "Priorité forte" + NNBSP + ": " + nbCritiques + " échéances proches ou déjà en vigueur";
     } else if (nbCritiques >= 2 || (nbCritiques >= 1 && nbPrioritaires >= 2)) {
       prioriteGlobale = "elevee";
-      prioriteLibelle = "Priorité élevée (" + nbCritiques + " échéance" + (nbCritiques > 1 ? "s" : "") + " critique" + (nbCritiques > 1 ? "s" : "") + ")";
+      prioriteLibelle = "Priorité élevée (" + nbCritiques + " échéance" + (nbCritiques > 1 ? "s" : "") + " proche" + (nbCritiques > 1 ? "s" : "") + " ou déjà en vigueur)";
     } else if (nbCritiques >= 1 || nbPrioritaires >= 1) {
       prioriteGlobale = "moderee";
-      prioriteLibelle = "Priorité modérée (chantiers ciblés à planifier)";
+      prioriteLibelle = "Priorité modérée";
     } else {
       prioriteGlobale = "veille";
-      prioriteLibelle = "Veille active (conformité maîtrisée)";
+      prioriteLibelle = "Rien d’urgent";
     }
 
     return {
@@ -487,6 +521,9 @@
       effectif: effectif,
       regimeTva: regimeTva,
       regimeTvaLibelle: REGIMES_TVA[regimeTva],
+      cloture: decalage ? decalage.cloture : null,
+      bilan: bilan,
+      seuilsGrandeEntreprise: nbSeuils,
       usageIa: usageIa,
       usageIaLibelle: USAGES_IA[usageIa],
       dateReference: refIso,
@@ -502,12 +539,17 @@
       synthese: {
         factureElectronique: {
           estGeEti: estGeEti,
+          bilanDecide: bilanDecide,
+          tailleADepartager: tailleADepartager,
+          emissionSiPme: dFeEmissionPme,
+          pmeBilanMax: pmeBilanMax,
           reception: dFeReception,
           emission: feDateEmission,
           ereporting: feDateEreporting
         },
         tva2027: {
           dateFinRsi: dFinRsi,
+          datePassage: decalage ? decalage.debut : dFinRsi,
           regimeActuel: regimeTva,
           regimeCible: tvaCible
         },
@@ -532,7 +574,7 @@
     };
   }
 
-  function pluriel(n, mot) { return EA.nombre(n, 0) + NBSP + mot + (n > 1 ? "s" : ""); }
+  function pluriel(n, mot) { return effectifTexte(n) + NBSP + mot + (n > 1 ? "s" : ""); }
 
   /* Ce que demande une date, en quelques mots. */
   function quoiFaire(r, j) {
@@ -573,7 +615,13 @@
     var seuilTrim = val("tva_ca3_trimestriel_seuil_n1", 1000000), gel = val("seuil_social_gel_annees", 5);
     lignes.push({ libelle: "Recevoir des factures électroniques", calcul: "Depuis le " + dateLisible(fe.reception) + ", pour toutes les entreprises", cle: "fe_reception_toutes" });
     lignes.push({ libelle: "Émettre des factures électroniques", calcul: dateLisible(fe.emission) + ", calendrier des " + (fe.estGeEti ? "grandes entreprises et ETI" : "PME et micro-entreprises"), cle: fe.estGeEti ? "fe_emission_ge_eti" : "fe_emission_pme_micro" });
+    if (fe.bilanDecide) {
+      lignes.push({ libelle: "Votre catégorie de taille", calcul: fe.tailleADepartager
+        ? "À confirmer" + NNBSP + ": PME si le total du bilan ne dépasse pas " + EA.eurosEntiers(fe.pmeBilanMax)
+        : EA.eurosEntiers(r.bilan) + " de bilan" + (r.bilan > fe.pmeBilanMax ? " > " : " ≤ ") + EA.eurosEntiers(fe.pmeBilanMax) + NNBSP + ": " + (fe.estGeEti ? "au-dessus de la PME" : "PME"), cle: "pme_bilan_max" });
+    }
     if (r.regimeTva === "rsi") { lignes.push({ libelle: "Fin du régime simplifié de TVA", calcul: dateLisible(s.tva2027.dateFinRsi), cle: "tva_fin_rsi_date" }); }
+    if (r.cloture) { lignes.push({ libelle: "Votre passage au nouveau rythme de TVA", calcul: "Clôture du " + dateLisible(r.cloture) + ", puis nouveau rythme dès le " + dateLisible(s.tva2027.datePassage), hypothese: "Mois de clôture que vous avez choisi" }); }
     if (r.regimeTva === "rsi" || r.regimeTva === "reel_trimestriel") {
       lignes.push({ libelle: "Rythme de TVA en 2027", calcul: ca + (r.caHt > seuilTrim ? " > " : " ≤ ") + EA.eurosEntiers(seuilTrim) + NNBSP + ": déclaration chaque " + (r.caHt > seuilTrim ? "mois" : "trimestre"), cle: "tva_ca3_trimestriel_seuil_n1" });
     }
@@ -582,11 +630,12 @@
       lignes.push({ libelle: "Franchise de TVA, seuil des services", calcul: ca + (r.caHt > seuil ? " > " : " ≤ ") + EA.eurosEntiers(seuil), cle: "tva_seuil_services" });
     }
     if (s.seuilsSociaux.prochainSeuil !== null) {
-      lignes.push({ libelle: "Prochain seuil d’effectif", calcul: s.seuilsSociaux.prochainSeuil + " − " + EA.nombre(r.effectif, 0) + " = " + pluriel(s.seuilsSociaux.margeProchainSeuil, "salarié") + " de marge", cle: "seuil_social_" + s.seuilsSociaux.prochainSeuil });
+      lignes.push({ libelle: "Prochain seuil d’effectif", calcul: s.seuilsSociaux.prochainSeuil + " − " + effectifTexte(r.effectif) + " = " + pluriel(s.seuilsSociaux.margeProchainSeuil, "salarié") + " de marge", cle: "seuil_social_" + s.seuilsSociaux.prochainSeuil });
     }
     lignes.push({ libelle: "Délai avant l’effet d’un seuil", calcul: gel + " années civiles de suite au-dessus du seuil", cle: "seuil_social_gel_annees" });
     if (r.usageIa !== "aucun") { lignes.push({ libelle: "Équipe à former à l’IA", calcul: "Depuis le " + dateLisible(s.aiAct.dateArt4), cle: "ai_act_formation_date" }); }
     if (r.usageIa === "production") { lignes.push({ libelle: "Transparence sur l’IA", calcul: "Depuis le " + dateLisible(s.aiAct.dateArt50), cle: "ai_act_art50_date" }); }
+    if (r.bilan !== null) { lignes.push({ libelle: "Grande entreprise ou non", calcul: r.seuilsGrandeEntreprise + (r.seuilsGrandeEntreprise > 1 ? " seuils dépassés" : " seuil dépassé") + " sur 3, avec " + EA.eurosEntiers(r.bilan) + " de bilan", cle: "csrd_seuil_bilan", hypothese: "Total du bilan que vous avez saisi" }); }
     lignes.push({ libelle: "Niveau de priorité", calcul: pluriel(r.compteurs.critiques, "point") + " critique" + (r.compteurs.critiques > 1 ? "s" : "") + ", " + pluriel(r.compteurs.prioritaires, "point") + " prioritaire" + (r.compteurs.prioritaires > 1 ? "s" : ""), hypothese: "Classement propre à cet outil, sans valeur officielle" });
     return lignes;
   }
@@ -595,13 +644,19 @@
   function lectureClient(r) {
     var s = r.synthese, fe = s.factureElectronique, fin = dateLisible(s.tva2027.dateFinRsi), phrases = [], verifier = [], j = r.prochainJalon;
     var emissionFuture = fe.emission > r.dateReference, tvaFuture = s.tva2027.dateFinRsi > r.dateReference;
-    phrases.push("Factures" + NNBSP + ": " + (fe.emission === fe.reception
+    var pmeFuture = fe.emissionSiPme > r.dateReference;
+    phrases.push("Factures" + NNBSP + ": " + (fe.tailleADepartager
+      ? "vous devez pouvoir recevoir des factures électroniques depuis le " + dateLisible(fe.reception) + ". La date d’envoi dépend du total de votre bilan. Au-dessus de " + EA.eurosEntiers(fe.pmeBilanMax) + ", vous " +
+        (emissionFuture ? "devrez en envoyer à partir du " : "devez en envoyer depuis le ") + dateLisible(fe.emission) + ". Sinon, " + (pmeFuture ? "ce sera à partir du " : "c’est depuis le ") + dateLisible(fe.emissionSiPme) + "."
+      : fe.emission === fe.reception
       ? "vous devez recevoir et envoyer des factures électroniques depuis le " + dateLisible(fe.reception) + "."
       : "vous devez pouvoir recevoir des factures électroniques depuis le " + dateLisible(fe.reception) + ". " +
         (emissionFuture ? "Vous devrez aussi en envoyer à partir du " : "Vous devez aussi en envoyer depuis le ") + dateLisible(fe.emission) + "."));
     var rythme = s.tva2027.regimeCible === "ca3_mensuelle" ? "chaque mois" : "chaque trimestre";
     if (r.regimeTva === "rsi") {
-      phrases.push("TVA" + NNBSP + ": la déclaration annuelle " + (tvaFuture ? "disparaît le " : "a disparu le ") + fin + ", ou après la clôture si votre exercice ne finit pas le 31" + NBSP + "décembre. Avec " + EA.eurosEntiers(r.caHt) + " de chiffre d’affaires, vous " + (tvaFuture ? "déclarerez" : "déclarez") + " la TVA " + rythme + ".");
+      var passee = s.tva2027.datePassage <= r.dateReference;
+      if (r.cloture) { phrases.push("TVA" + NNBSP + ": la déclaration annuelle s’arrête pour vous après votre clôture du " + dateLisible(r.cloture) + ". Avec " + EA.eurosEntiers(r.caHt) + " de chiffre d’affaires, vous " + (passee ? "déclarez" : "déclarerez") + " ensuite la TVA " + rythme + "."); }
+      else { phrases.push("TVA" + NNBSP + ": la déclaration annuelle " + (tvaFuture ? "disparaît le " : "a disparu le ") + fin + ", ou après la clôture si votre exercice ne finit pas le 31" + NBSP + "décembre. Avec " + EA.eurosEntiers(r.caHt) + " de chiffre d’affaires, vous " + (tvaFuture ? "déclarerez" : "déclarez") + " la TVA " + rythme + "."); }
     } else if (r.regimeTva === "franchise" && r.caHt > val("tva_seuil_services", 37500)) {
       phrases.push("TVA" + NNBSP + ": vous n’en facturez pas aujourd’hui, mais votre chiffre d’affaires dépasse " + EA.eurosEntiers(val("tva_seuil_services", 37500)) + ", le seuil des services. Pour des ventes, il est de " + EA.eurosEntiers(val("tva_seuil_ventes", 85000)) + ". Votre situation est à vérifier sans attendre.");
     } else if (r.regimeTva === "franchise") {
@@ -622,7 +677,7 @@
     if (r.regimeTva === "rsi" || r.regimeTva === "reel_trimestriel") {
       verifier.push("Votre chiffre d’affaires" + NNBSP + ": au-delà de " + EA.eurosEntiers(val("tva_ca3_trimestriel_seuil_n1", 1000000)) + ", la TVA se déclare chaque mois.");
     }
-    verifier.push("La catégorie de votre entreprise, qui fixe la date d’envoi des factures électroniques.");
+    verifier.push(fe.tailleADepartager ? "Le total de votre bilan" + NNBSP + ": il fixe la date d’envoi des factures électroniques." : "La catégorie de votre entreprise, qui fixe la date d’envoi des factures électroniques.");
     if (soc.procheProchain) { verifier.push("Vos recrutements" + NNBSP + ": vous approchez du seuil de " + soc.prochainSeuil + NBSP + "salariés."); }
     verifier.push("Les demandes de données environnementales de vos banques ou de vos grands clients.");
     return {
@@ -631,7 +686,7 @@
         : reponse(r)) + ".",
       paragraphes: phrases,
       verifier: verifier,
-      reserve: "Plan indicatif d’après cinq réponses. Il ne remplace pas l’étude de votre dossier."
+      reserve: "Plan indicatif d’après " + (r.cloture || r.bilan !== null ? "vos" : "cinq") + " réponses. Il ne remplace pas l’étude de votre dossier."
     };
   }
 
@@ -648,65 +703,55 @@
     }
 
     zone.appendChild(el("p", { className: "grand", textContent: reponse(r) }));
-    if (r.regimeTva === "rsi" && r.prochainJalon && r.prochainJalon.chantierCode === "tva_2027") {
+    if (r.regimeTva === "rsi" && !r.cloture && r.prochainJalon && r.prochainJalon.chantierCode === "tva_2027") {
       zone.appendChild(el("p", null, ["Si votre exercice ne finit pas le 31" + NBSP + "décembre, le changement a lieu après votre clôture. ", el("a", { href: "regime-tva-2027.html", textContent: "Trouver votre date" }), "."]));
     }
     zone.appendChild(el("p", null, [el("strong", { textContent: r.prioriteLibelle + "." })]));
 
     var resumeTexte = r.profilLibelle + " · CA HT" + NNBSP + ": " + EA.eurosEntiers(r.caHt) +
-      " · Effectif" + NNBSP + ": " + EA.nombre(r.effectif, 0) + NBSP + "salarié" + (r.effectif > 1 ? "s" : "") +
+      " · Effectif" + NNBSP + ": " + pluriel(r.effectif, "salarié") +
       " · TVA" + NNBSP + ": " + r.regimeTvaLibelle + ".";
     zone.appendChild(el("p", { textContent: resumeTexte }));
 
     if (r.prochainJalon) {
       zone.appendChild(el("p", {
         className: "alerte",
-        textContent: "Priorité immédiate (" + r.prochainJalon.echeance + " — " + r.prochainJalon.chantier + ")" + NNBSP + ": " + r.prochainJalon.action
+        textContent: "À faire en premier (" + r.prochainJalon.echeance.toLowerCase() + ")" + NNBSP + ": " + r.prochainJalon.chantier + ". " + r.prochainJalon.statut + "."
       }));
     }
 
-    var MOTS_ENTIERS = "overflow-wrap:break-word;padding-inline:.35rem";
+    var MOTS_ENTIERS = "overflow-wrap:break-word";
     var thead = el("thead", null, [
-      el("tr", null, [
-        el("th", { scope: "col", style: MOTS_ENTIERS, textContent: "Échéance" }),
-        el("th", { scope: "col", style: MOTS_ENTIERS, textContent: "Chantier" }),
-        el("th", { scope: "col", style: MOTS_ENTIERS, textContent: "Statut" }),
-        el("th", { scope: "col", style: MOTS_ENTIERS, textContent: "Action prioritaire" }),
-        el("th", { scope: "col", style: MOTS_ENTIERS, textContent: "Outil ou fiche liée" })
-      ])
+      el("tr", null, ["Échéance", "Chantier", "Ce qu’il faut faire"].map(function (nom) { return el("th", { scope: "col", style: MOTS_ENTIERS, textContent: nom }); }))
     ]);
 
-    /* Sur grand écran, les cinq colonnes sont étroites : un mot n’est coupé que s’il ne tient pas seul. */
     /* Sur téléphone, chaque chantier devient une fiche : le nom de la colonne précède la valeur. */
-    function cellule(balise, nom, contenu, attrs) {
+    function cellule(balise, nom, contenus, attrs) {
       attrs = attrs || {};
-      attrs.style = (attrs.style || "") + MOTS_ENTIERS;
-      var c = el(balise, attrs, [el("span", { className: "colonne", "aria-hidden": "true", textContent: nom })]);
-      c.appendChild(typeof contenu === "string" ? document.createTextNode(contenu) : contenu);
-      return c;
+      attrs.style = MOTS_ENTIERS;
+      return el(balise, attrs, [el("span", { className: "colonne", "aria-hidden": "true", textContent: nom })].concat(contenus));
     }
     var tbody = el("tbody");
-    r.jalons.forEach(function (j) {
+    /* Ce qui reste à faire d’abord, de la plus proche date à la plus lointaine ; puis ce qui s’applique déjà. */
+    var aVenir = r.jalons.filter(function (j) { return j.dateIso >= r.dateReference; }), enVigueur = r.jalons.filter(function (j) { return j.dateIso < r.dateReference; });
+    aVenir.concat(enVigueur).forEach(function (j) {
       tbody.appendChild(el("tr", null, [
-        cellule("th", "Échéance", j.echeance, { scope: "row" }),
-        cellule("td", "Chantier", el("strong", { textContent: j.chantier })),
-        cellule("td", "Statut", j.statut),
-        /* La feuille de style masque la 4e colonne sur téléphone ; ici c’est l’action à mener, elle reste lisible. */
-        cellule("td", "Action prioritaire", j.action, { style: "display:revert;" }),
-        cellule("td", "Outil ou fiche liée", el("a", { href: j.lienHref, textContent: j.lienLabel, style: "overflow-wrap:break-word" }))
+        cellule("th", "Échéance", [(j.dateIso < r.dateReference && /^\d/.test(j.echeance) ? "Depuis le " : "") + j.echeance], { scope: "row" }),
+        cellule("td", "Chantier", [el("strong", { textContent: j.chantier }), el("br"), j.statut]),
+        cellule("td", "Ce qu’il faut faire", [j.action + " ", el("a", { href: j.lienHref, textContent: j.lienLabel })])
       ]));
     });
 
-    var table = el("table", { className: "lecture-table", style: "font-size:.8rem" }, [
-      el("caption", { textContent: "Feuille de route chronologique 2026–2027 (" + r.profilLibelle + ")" }),
+    zone.appendChild(el("table", { className: "lecture-table" }, [
+      el("caption", { textContent: "Vos échéances à venir, puis ce qui s’applique déjà" }),
       thead,
       tbody
-    ]);
-    zone.appendChild(el("div", { className: "table-defilante", tabindex: "0", role: "region", "aria-label": "Feuille de route chronologique" }, [table]));
+    ]));
 
-    zone.appendChild(el("h3", { textContent: "Outils et fiches pratiques recommandés" }));
+    zone.appendChild(el("h3", { textContent: "Pour aller plus loin" }));
     var listeLiens = el("ul");
-    r.liensRecommandes.forEach(function (l) {
+    /* Les liens du tableau ne sont pas répétés. */
+    r.liensRecommandes.filter(function (l) { return !r.jalons.some(function (j) { return j.lienHref === l.href; }); }).forEach(function (l) {
       listeLiens.appendChild(el("li", null, [
         el("a", { href: l.href, textContent: l.label }),
         NNBSP + ": " + l.motif + "."
@@ -725,6 +770,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     var form = document.getElementById("formulaire");
     if (!form) { return; }
+    function facultatif(id) { var champ = document.getElementById(id); return champ ? String(champ.value).replace(",", ".") : ""; }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       rendre(calculer({
@@ -732,7 +778,9 @@
         caHt: Number(String(document.getElementById("ca_ht").value).replace(",", ".")),
         effectif: Number(String(document.getElementById("effectif").value).replace(",", ".")),
         regimeTva: document.getElementById("regime_tva").value,
-        usageIa: document.getElementById("usage_ia").value
+        usageIa: document.getElementById("usage_ia").value,
+        cloture: facultatif("cloture"),
+        bilan: facultatif("bilan")
       }));
     });
   });
@@ -740,6 +788,12 @@
   var api = { calculer: calculer, genererPlan: calculer, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   window.EA_FEUILLE_2027 = api;
+  /* Le régime simplifié de TVA ne va pas avec un gros chiffre d’affaires : chaque exemple a une TVA plausible. */
+  window.EA_EXEMPLES = [
+    { label: "TPE · 8 salariés", valeurs: { profil: "pme", ca_ht: "450000", effectif: "8" } },
+    { label: "PME · 48 salariés", valeurs: { profil: "pme", ca_ht: "4800000", effectif: "48", regime_tva: "reel_mensuel" } },
+    { label: "ETI · 280 salariés", valeurs: { profil: "eti_ge", ca_ht: "52000000", effectif: "280", regime_tva: "reel_mensuel" } }
+  ];
   window.EA_CURSEURS = {
     ca_ht: function (lire) { var ge = lire("profil") === "eti_ge", pas = ge ? 1000000 : 10000; return [0, Math.max(ge ? 100000000 : 2000000, Math.ceil((Number(lire("ca_ht")) || 0) / pas) * pas), pas]; },
     effectif: function (lire) { return lire("profil") === "eti_ge" ? [0, 1200, 5] : [0, 300, 1]; }

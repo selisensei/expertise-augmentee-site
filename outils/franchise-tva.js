@@ -45,13 +45,24 @@
     var marges = tests.map(function (t) {
       return { quoi: t.quoi, avantSeuil: t.s.base - t.cours, avantMajore: t.s.majore - t.cours, s: t.s };
     });
+    /* Deux seuils majorés dépassés : la première des deux dates compte. */
+    var estimations = code === "perte-en-cours" ? depasseMajore.map(function (t) { return { jour: jourEstime(N, t.cours, t.s.majore), t: t }; })
+      .sort(function (a, b) { return a.jour < b.jour ? -1 : 1; }) : [];
     var t0 = depassePrec[0] || depasseMajore[0] || depasseBase[0] || null;
     return {
       code: code, verdict: verdict, marges: marges, alerte2027: N >= 2027, annee: N, saisie: p,
       tests: tests.map(function (t) { return { quoi: t.quoi, prec: t.prec, cours: t.cours, base: t.s.base, majore: t.s.majore, cle: t.s.cle, cleMajore: t.s.cleMajore }; }),
       majoresDepasses: depasseMajore.length,
+      estimation: estimations.length ? { jour: estimations[0].jour, montant: estimations[0].t.cours, majore: estimations[0].t.s.majore } : null,
       cause: t0 ? { quoi: t0.quoi, prec: t0.prec, cours: t0.cours, base: t0.s.base, majore: t0.s.majore } : null
     };
+  }
+
+  /* Jour où un seuil est franchi si les ventes sont égales tous les jours de l’année. Une estimation, pas une date de droit. */
+  function jourEstime(annee, total, seuil) {
+    if (!(total > seuil)) { return null; }
+    var jours = (Date.UTC(annee + 1, 0, 1) - Date.UTC(annee, 0, 1)) / 86400000;
+    return new Date(Date.UTC(annee, 0, 1 + Math.floor(seuil * jours / total))).toISOString().slice(0, 10);
   }
 
   function premierJanvier(annee) { return "1er\u00a0janvier " + annee; }
@@ -77,7 +88,15 @@
       lignes.push({ libelle: quoi + ", année " + N + ", premier seuil", calcul: compare(t.cours, t.base, "seuil"), cle: t.cle });
       lignes.push({ libelle: quoi + ", année " + N + ", seuil majoré", calcul: compare(t.cours, t.majore, "seuil majoré"), cle: t.cleMajore });
     });
+    if (r.estimation) {
+      lignes.push({ libelle: "Date probable du dépassement", calcul: EA.eurosEntiers(r.estimation.majore) + " atteints vers le " + EA.dateTexte(r.estimation.jour) + ", pour " + EA.eurosEntiers(r.estimation.montant) + " sur l’année",
+        hypothese: "Hypothèse\u202f: les mêmes ventes chaque jour, du 1er janvier au 31 décembre" });
+    }
     return lignes;
+  }
+
+  function phraseEstimation(r) {
+    return "Avec des ventes régulières toute l’année, ce serait vers le " + EA.dateTexte(r.estimation.jour) + ". C’est une estimation\u202f: suivez votre total réel.";
   }
 
   /* Explication à remettre au client : la date d’abord, puis ce qui la ferait changer. */
@@ -99,6 +118,7 @@
         phrases[1] = "En " + N + ", " + r.tests.map(function (t) { return t.quoi + " dépasse " + EA.eurosEntiers(t.majore); }).join(" et ") + ". La dispense de TVA s’arrête à la première de ces deux dates.";
         phrases.pop();
       }
+      phrases.splice(2, 0, phraseEstimation(r));   // juste après « la dispense s’arrête ce jour-là »
       verifier.push("La date exacte du dépassement\u202f: c’est elle qui fixe le début de la TVA.");
     } else if (r.code === "perte-annee-suivante") {
       var proche = r.tests.reduce(function (a, b) { return b.majore - b.cours < a.majore - a.cours ? b : a; });
@@ -142,15 +162,15 @@
       noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
     } else {
       noeuds.push(EA.el("p", { "class": "grand" }, reponse(r)));
-      noeuds.push(EA.el("p", null, r.verdict));
+      noeuds.push(EA.el("p", null, r.verdict + (r.estimation ? " " + phraseEstimation(r) : "")));
       if (r.code !== "pas-de-franchise") {
         /* La jauge montre déjà ces marges : le tableau reste replié, pour l’export et la fiche imprimée. */
         noeuds.push(EA.el("details", { "class": "origines" }, EA.el("summary", null, "Les marges en tableau"), EA.el("table", null,
           EA.el("caption", null, "Marge restante en " + r.annee),
           EA.el("thead", null, EA.el("tr", null,
-            EA.el("th", { scope: "col" }, "Assiette"),
-            EA.el("th", { scope: "col", "class": "nombre" }, "Avant seuil"),
-            EA.el("th", { scope: "col", "class": "nombre" }, "Avant seuil majoré")
+            EA.el("th", { scope: "col" }, "Montant comparé"),
+            EA.el("th", { scope: "col", "class": "nombre" }, "Reste avant le seuil"),
+            EA.el("th", { scope: "col", "class": "nombre" }, "Reste avant le seuil majoré")
           )),
           EA.el("tbody", null, r.marges.map(function (m) {
             return EA.el("tr", null,
@@ -180,7 +200,20 @@
     Array.prototype.forEach.call(document.querySelectorAll(".bloc-mixte"), function (el) { el.hidden = !mixte; });
   }
 
+  /* Les libellés portent l’année choisie : personne n’a à traduire « année précédente ». */
+  function nommerAnnees() {
+    var N = Number(document.getElementById("annee").value);
+    if (!N) { return; }
+    [["ca-prec", "Chiffre d’affaires de " + (N - 1) + ", hors taxes (€)"], ["ca-prec-services", "dont prestations de services en " + (N - 1) + " (€)"],
+      ["ca-cours", "Chiffre d’affaires de " + N + ", réalisé ou prévu, hors taxes (€)"], ["ca-cours-services", "dont prestations de services en " + N + " (€)"]].forEach(function (x) {
+      var champ = document.getElementById(x[0]), libelle = champ && champ.labels && champ.labels[0];
+      if (libelle) { libelle.textContent = x[1]; }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("annee").addEventListener("change", nommerAnnees);
+    nommerAnnees();
     document.getElementById("activite").addEventListener("change", basculer);
     document.getElementById("formulaire").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -195,6 +228,11 @@
       }));
     });
   });
+  window.EA_EXEMPLES = [
+    { label: "Services · 35 k€", valeurs: { activite: "services", "ca-prec": "30000", "ca-cours": "35000" } },
+    { label: "Services · 40 k€", valeurs: { activite: "services", "ca-prec": "35000", "ca-cours": "40000" } },
+    { label: "Ventes · 100 k€", valeurs: { activite: "ventes", "ca-prec": "80000", "ca-cours": "100000" } }
+  ];
   window.EA_FRANCHISE = { simuler: simuler, reponse: reponse, origines: origines, lectureClient: lectureClient, figures: figures };
   function bornes(id) {
     return function (lire) { var x = Number(lire(id)); return [0, [120000, 300000, 1000000].filter(function (m) { return x <= m; })[0] || Math.ceil(x), 250]; };

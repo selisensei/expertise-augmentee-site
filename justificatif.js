@@ -221,9 +221,14 @@
     var params = new URLSearchParams(hash.slice(3));
     var applied = false;
     function champ(key) { return Array.from(form.elements).find(function (f) { return cleChamp(f) === key; }); }
+    /* Lien abîmé : un choix que la liste ne propose pas est ignoré, elle garde le sien. Sauf dans un lien client :
+       la liste reste vide, et la page avertit le client que ce n'est plus la réponse envoyée. */
+    var client = params.has("ea-client");
+    function inconnu(n, val) { return !client && n.tagName === "SELECT" && !Array.from(n.options).some(function (o) { return o.value === val; }); }
     params.forEach(function (val, key) {
       var byId = champ(key);
       if (byId && byId.matches("input,select") && byId.type !== "radio") {
+        if (inconnu(byId, val)) { return; }
         if (byId.type === "checkbox") { byId.checked = val === "1" || val === "true"; }
         else { byId.value = val; }
         byId.dispatchEvent(new Event("change", { bubbles: true }));
@@ -243,19 +248,40 @@
     /* Changer un mode (euros ou pourcentage) convertit parfois un autre champ : les montants du lien ont le dernier mot. */
     params.forEach(function (val, key) {
       var n = champ(key);
-      if (n && n.matches("input,select") && !/^(radio|checkbox)$/.test(n.type) && n.value !== val) {
+      if (n && n.matches("input,select") && !/^(radio|checkbox)$/.test(n.type) && n.value !== val && !inconnu(n, val)) {
         n.value = val;
         n.dispatchEvent(new Event("input", { bubbles: true }));
       }
     });
     if (applied) {
+      form.dispatchEvent(new CustomEvent("ea:valeurs")); // les chiffres ne sont plus ceux de l'exemple
       var submit = form.querySelector('button[type="submit"]');
       if (submit) {
         form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
       }
     }
   }
+  /* Ce que le lecteur a saisi, écrit comme à l'écran : { cle, nom, valeur, groupe }. « groupe » nomme la question d'un bouton radio. */
+  function champsSaisis() {
+    return Array.from(form.elements).filter(function (field) {
+      return field.matches("input:not([data-curseur-de]),select") && field.type !== "hidden" && field.type !== "file" && !field.disabled && !field.closest("[hidden]") &&
+        field.value && (field.type !== "radio" || field.checked);
+    }).map(function (field) {
+      var label = field.labels && field.labels[0], name = label ? label.textContent.trim() : field.name || field.id, value = field.value, groupe = name;
+      if (field.type === "radio") {
+        value = "";
+        var g = field.closest('[role="radiogroup"][aria-label]'), f = field.closest("fieldset");
+        groupe = g ? g.getAttribute("aria-label") : f && f.querySelector("legend") ? f.querySelector("legend").textContent.trim() : "Votre choix";
+      }
+      if (field.type === "checkbox") { value = field.checked ? "oui" : "non"; }
+      if (field.tagName === "SELECT") { value = field.selectedOptions[0].textContent; }
+      if (field.type === "date") { value = value.split("-").reverse().join("/"); }
+      if (field.type === "number") { value = value.replace(".",","); }
+      return { cle: field.type === "radio" ? field.name : cleChamp(field), nom: name, valeur: value, groupe: groupe };
+    });
+  }
   api.scenario = encodeScenario;
+  api.champsSaisis = champsSaisis;
   api.restaurer = restoreScenario;
   function copyText(text, btn) {
     function done() {
@@ -303,19 +329,7 @@
     paper.replaceChildren(node("p", entete),
       node("h2",document.querySelector("main h1").textContent), client || "", node("h3","Hypothèses saisies"));
     var list = document.createElement("ul");
-    Array.from(form.elements).forEach(function (field) {
-      if (!field.matches("input,select") || field.type === "hidden" || field.type === "file" || field.type === "range" && field.dataset.curseurDe || field.disabled || field.closest("[hidden]") ||
-          !field.value || (field.type === "radio" && !field.checked)) { return; }
-      var label = field.labels && field.labels[0];
-      var name = label ? label.textContent.trim() : field.name || field.id;
-      var value = field.value;
-      if (field.type === "radio") { value = ""; }
-      if (field.type === "checkbox") { value = field.checked ? "oui" : "non"; }
-      if (field.tagName === "SELECT") { value = field.selectedOptions[0].textContent; }
-      if (field.type === "date") { value = value.split("-").reverse().join("/"); }
-      if (field.type === "number") { value = value.replace(".",","); }
-      list.appendChild(node("li",name+(value ? " — "+value : "")));
-    });
+    champsSaisis().forEach(function (c) { list.appendChild(node("li", c.nom + (c.valeur ? " — " + c.valeur : ""))); });
     paper.append(list, node("h3","Résultat"));
     var copy = details.cloneNode(true);
     copy.removeAttribute("id");

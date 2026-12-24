@@ -18,73 +18,17 @@
       { label: "Couple · 78 k€ (2 parts)", valeurs: { situation: "couple", revenu2: "0", revenu: "78000", parts: "2", supplement: "0" } },
       { label: "Prime +10 k€ · 65 k€", valeurs: { situation: "seul", revenu2: "0", revenu: "65000", parts: "1", supplement: "10000" } }
     ],
-    "remuneration-dividendes": [
-      { label: "SASU · 80 k€ (50/50)", valeurs: { benefice: "80000", statut: "sasu", partRemuneration: "50" } },
-      { label: "SASU · 120 k€ (30/70)", valeurs: { benefice: "120000", statut: "sasu", partRemuneration: "30" } },
-      { label: "EURL · 90 k€ (60/40)", valeurs: { benefice: "90000", statut: "eurl", partRemuneration: "60" } }
-    ],
-    "micro-vs-reel": [
-      { label: "Consultant · 55 k€", valeurs: { ca: "55000", charges: "12000" } },
-      { label: "Prestation · 75 k€", valeurs: { ca: "75000", charges: "24000" } },
-      { label: "Commerce · 140 k€", valeurs: { ca: "140000", charges: "95000" } }
-    ],
-    "cession-titres-plus-value": [
-      { label: "Cession · 250 k€", valeurs: { prix_cession: "250000", prix_acquisition: "20000", frais: "5000" } },
-      { label: "Cession · 650 k€", valeurs: { prix_cession: "650000", prix_acquisition: "50000", frais: "15000" } }
-    ],
-    "seuils-sociaux": [
-      { label: "Cap 11 salariés", valeurs: { effectif_actuel: "10", effectif_cible: "12" } },
-      { label: "Cap 50 salariés", valeurs: { effectif_actuel: "48", effectif_cible: "52" } },
-      { label: "Cap 250 salariés", valeurs: { effectif_actuel: "240", effectif_cible: "260" } }
-    ],
-    "seuil-rentabilite-bfr": [
-      { label: "Cabinet · 350 k€", valeurs: { ca: "350000", charges_fixes: "160000", delai_clients: "45", delai_fournisseurs: "30" } },
-      { label: "PME négoce · 1,2 M€", valeurs: { ca: "1200000", charges_fixes: "280000", delai_clients: "60", delai_fournisseurs: "45" } }
-    ],
-    "regime-tva-2027": [
-      { label: "TPE · 180 k€", valeurs: { ca_n1: "180000", ca_n: "210000" } },
-      { label: "PME · 950 k€", valeurs: { ca_n1: "950000", ca_n: "1050000" } },
-      { label: "PME · 1,4 M€", valeurs: { ca_n1: "1400000", ca_n: "1500000" } }
-    ],
-    "feuille-de-route-2027": [
-      { label: "TPE · 8 salariés", valeurs: { profil: "pme", ca_ht: "450000", effectif: "8" } },
-      { label: "PME · 48 salariés", valeurs: { profil: "pme", ca_ht: "4800000", effectif: "48" } },
-      { label: "ETI · 280 salariés", valeurs: { profil: "eti_ge", ca_ht: "52000000", effectif: "280" } }
-    ],
-    "tva-ht-ttc": [
-      { label: "1 000 € HT · 20 %", valeurs: { sens: "ht", montant: "1000", taux: "normal" } },
-      { label: "12 500 € HT · 20 %", valeurs: { sens: "ht", montant: "12500", taux: "normal" } },
-      { label: "2 400 € HT · 10 %", valeurs: { sens: "ht", montant: "2400", taux: "intermediaire" } }
-    ],
-    "penalites-retard": [
-      { label: "Facture 5 000 €", valeurs: { montant: "5000" } },
-      { label: "Facture 24 000 €", valeurs: { montant: "24000" } }
-    ],
-    "amortissement": [
-      { label: "Matériel · 15 k€ / 5 ans", valeurs: { valeur: "15000", duree: "5" } },
-      { label: "Équipement · 60 k€ / 7 ans", valeurs: { valeur: "60000", duree: "7" } }
-    ],
-    "taille-entreprise": [
-      { label: "Petite · 25 sal.", valeurs: { bilan: "1800000", ca: "3200000", salaries: "25" } },
-      { label: "Moyenne · 85 sal.", valeurs: { bilan: "11000000", ca: "19000000", salaries: "85" } }
-    ],
-    "revision-loyer-commercial": [
-      { label: "Boutique · 24 k€ (ILC)", valeurs: { indice_type: "ILC", loyer: "24000", indice_base: "133.66", indice_nouveau: "138.50" } },
-      { label: "Bureaux · 60 k€ (ILAT)", valeurs: { indice_type: "ILAT", loyer: "60000", indice_base: "132.15", indice_nouveau: "138.82" } }
-    ],
     "comparateur-statut-dirigeant": [
       { label: "Consultant · 60 k€", valeurs: { activite: "bnc", ca_ht: "60000", charges: "8000", parts: "1" } },
       { label: "Indépendant · 95 k€", valeurs: { activite: "bnc", ca_ht: "95000", charges: "18000", parts: "1" } },
       { label: "Commerce · 150 k€", valeurs: { activite: "ventes", ca_ht: "150000", charges: "85000", parts: "2" } }
-    ],
-    "controleur-mentions-facture": [
-      { label: "TPE · 120 factures/an", valeurs: { montant_facture: "1500", nb_factures: "120" } },
-      { label: "PME · 1 200 factures/an", valeurs: { montant_facture: "4200", nb_factures: "1200" } }
     ]
   };
 
   function scenariosPour(slug) {
-    return SCENARIOS[String(slug || "").trim()] || [];
+    /* Un simulateur peut déclarer ses propres exemples dans son script (window.EA_EXEMPLES) : ils passent avant cette table. */
+    var propres = typeof window !== "undefined" && window.EA_EXEMPLES;
+    return propres && propres.length ? propres : SCENARIOS[String(slug || "").trim()] || [];
   }
 
   function declencher(el) {
@@ -116,6 +60,12 @@
       }
       var el = document.getElementById(cle) || groupe;
       if (!el) { return; }
+      if (el.type === "checkbox") {
+        el.checked = val === "1" || val === "true";
+        declencher(el);
+        modifie = true;
+        return;
+      }
       if (el.type === "radio") {
         if (appliquerRadio([el], val)) { modifie = true; }
         return;
@@ -140,12 +90,42 @@
     }
     return champ.type !== "range" && champ.value !== champ.defaultValue;
   }
+  /* Chaque champ reprend la valeur écrite dans la page, sauf ceux que l'exemple choisi va remplir. */
+  function remettre(form, sauf) {
+    Array.prototype.slice.call(form.querySelectorAll("input, select, textarea")).forEach(function (champ) {
+      if (champ.hasAttribute("data-curseur-de") || champ.type === "file" || !champModifie(champ)) { return; }
+      if (sauf && (Object.prototype.hasOwnProperty.call(sauf, champ.id) || Object.prototype.hasOwnProperty.call(sauf, champ.name))) { return; }
+      if (champ.type === "checkbox" || champ.type === "radio") { champ.checked = champ.defaultChecked; }
+      else if (champ.tagName === "SELECT") {
+        champ.value = (Array.prototype.filter.call(champ.options, function (o) { return o.defaultSelected; })[0] || champ.options[0]).value;
+      } else { champ.value = champ.defaultValue; }
+      if (champ.type !== "radio" || champ.checked) { declencher(champ); }
+    });
+  }
+  /* Aucun exemple n'est choisi : les chiffres sont ceux de la page, ou ceux du lecteur. */
+  function relacherExemples(form) {
+    form.querySelectorAll('.atelier-scenarios button[aria-pressed="true"]').forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+  }
+  function revenirExemple(form) {
+    remettre(form);
+    relacherExemples(form);
+    if (form.querySelector('button[type="submit"]')) { form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); }
+  }
   function ouvrirPrecisions(volet) {
     var champs = Array.prototype.slice.call(volet.querySelectorAll("input, select, textarea"));
     if (champs.some(function (c) { return champModifie(c) || Boolean(c.validity && !c.validity.valid); })) { volet.open = true; }
   }
 
-  var api = { SCENARIOS: SCENARIOS, champModifie: champModifie, ouvrirPrecisions: ouvrirPrecisions, scenariosPour: scenariosPour, appliquerValeurs: appliquerValeurs };
+  /* Ce qu’un champ accepte, d’après son pas : « 0.1 » veut dire un chiffre après la virgule. */
+  function motifPas(pas) {
+    var n = Number(pas) || 1, decimales = (String(n).split(".")[1] || "").length;
+    if (n === 1) { return "Saisissez un nombre entier."; }
+    if (n === 0.5) { return "Par demi : 1, 1,5, 2…"; }
+    if (decimales && /^0\.0*1$/.test(String(n))) { return (["Un chiffre", "Deux chiffres", "Trois chiffres"][decimales - 1] || decimales + " chiffres") + " après la virgule au maximum."; }
+    return "Valeur attendue par pas de " + String(n).replace(".", ",") + ".";
+  }
+
+  var api = { motifPas: motifPas, SCENARIOS: SCENARIOS, champModifie: champModifie, ouvrirPrecisions: ouvrirPrecisions, remettre: remettre, revenirExemple: revenirExemple, scenariosPour: scenariosPour, appliquerValeurs: appliquerValeurs };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof window !== "undefined") { window.EA_ATELIER = api; }
   if (typeof document === "undefined") { return; }
@@ -185,8 +165,9 @@
         b.className = "atelier-puce";
         b.textContent = sc.label;
         b.addEventListener("click", function () {
-          barre.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+          relacherExemples(form);
           b.setAttribute("aria-pressed", "true");
+          remettre(form, sc.valeurs);
           if (appliquerValeurs(form, sc.valeurs) && submitBtn) {
             form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
           }
@@ -232,6 +213,8 @@
       "controle-fec": "Corrigez dans le logiciel comptable, puis exportez de nouveau le fichier.",
       "facture-impayee": "Joignez toujours la copie de la facture à votre courrier.",
       "mentions-tva-2027": "Pensez aussi à vos devis et à vos factures récurrentes.",
+      "jours-ouvres": "Un jour férié travaillé ou une fermeture change le compte : réglez-les dans « Préciser ma situation ».",
+      "seuils-sociaux": "Un seuil franchi n’oblige pas toujours tout de suite : regardez la date de chaque obligation.",
       "numero-tva-siren": "Un numéro cohérent peut désigner une autre entreprise. Vérifiez le nom."
     };
     var carteMascotte = document.getElementById("mascotte-calcul");
@@ -263,13 +246,53 @@
       dernierEtat = etat;
     }
 
+    /* Une liste dont un choix ne tient pas dans sa case prend toute la ligne. S'il dépasse encore, il s'écrit en entier dessous. */
+    var regle = document.createElement("canvas").getContext("2d");
+    var listes = Array.prototype.slice.call(form.querySelectorAll(".champ select"));
+    function plusLong(liste, textes) {
+      var st = window.getComputedStyle(liste);
+      regle.font = st.fontWeight + " " + st.fontSize + " " + st.fontFamily;
+      return Math.max.apply(null, textes.map(function (t) { return regle.measureText(t).width; })) + parseFloat(st.paddingLeft) + parseFloat(st.paddingRight) + 26;
+    }
+    function ecrireChoix(liste) {
+      var champ = liste.closest(".champ"), note = champ.querySelector(".choix-entier"), o = liste.selectedOptions[0];
+      var depasse = Boolean(o) && liste.clientWidth > 0 && plusLong(liste, [o.textContent]) > liste.offsetWidth;
+      if (depasse && !note) {
+        note = document.createElement("p");
+        note.className = "choix-entier";
+        note.setAttribute("aria-hidden", "true");   /* la liste dit déjà son choix en entier au lecteur d'écran */
+        liste.after(note);
+      }
+      if (note) { note.hidden = !depasse; note.textContent = depasse ? o.textContent : ""; }
+    }
+    function mesurerListes() {
+      if (!regle) { return; }
+      listes.forEach(function (liste) {
+        var champ = liste.closest(".champ");
+        champ.classList.remove("est-long");
+        if (liste.clientWidth && plusLong(liste, Array.prototype.map.call(liste.options, function (o) { return o.textContent; })) > liste.offsetWidth) { champ.classList.add("est-long"); }
+        ecrireChoix(liste);
+      });
+    }
+    mesurerListes();
+    form.addEventListener("change", function (e) { if (regle && listes.indexOf(e.target) !== -1) { ecrireChoix(e.target); } });
+    if ("ResizeObserver" in window && listes.length) {
+      var largeurVue = 0;
+      new ResizeObserver(function (e) { var l = Math.round(e[0].contentRect.width); if (l !== largeurVue) { largeurVue = l; mesurerListes(); } }).observe(form);
+    }
+
     var attente = document.querySelector(".atelier-attente");
     var dejaCalcule = !result.hidden && Boolean(details.textContent.trim());
     /* L’avis « exemple » reste tant que le lecteur n’a rien saisi. Un lien partagé apporte déjà ses propres chiffres. */
     var chiffresDuLecteur = /[#&]s=/.test(location.hash);
     form.addEventListener("input", function (e) {
-      if (e.isTrusted) { chiffresDuLecteur = true; syncEtat(); }
+      if (e.isTrusted) { chiffresDuLecteur = true; relacherExemples(form); syncEtat(); }
     }, true);   /* en capture : le curseur arrête son propre événement avant le formulaire */
+    /* Un clic sur la courbe change aussi un montant, sans événement de saisie du navigateur. */
+    details.addEventListener("click", function (e) {
+      if (e.isTrusted && e.target.closest(".est-reglable")) { chiffresDuLecteur = true; relacherExemples(form); syncEtat(); }
+    }, true);
+    form.addEventListener("ea:valeurs", function () { chiffresDuLecteur = true; relacherExemples(form); syncEtat(); }); // lien, favori ou variante rouverte
     function syncEtat() {
       var texteRes = details.textContent.trim();
       var actif = !result.hidden && Boolean(texteRes);
@@ -301,7 +324,7 @@
       if (v.valueMissing) { return champ.type !== "number" ? "Complétez ce champ." : champ.min === "0" ? "Indiquez une valeur, 0 si elle est nulle." : "Indiquez une valeur."; }
       if (v.rangeUnderflow) { return "Valeur trop petite : minimum " + String(champ.min).replace(".", ",") + "."; }
       if (v.rangeOverflow) { return "Valeur trop grande : maximum " + String(champ.max).replace(".", ",") + "."; }
-      if (v.stepMismatch) { return champ.step === "0.01" ? "Deux chiffres après la virgule au maximum." : champ.step === "0.5" ? "Par demi : 1, 1,5, 2…" : "Saisissez un nombre entier."; }
+      if (v.stepMismatch) { return motifPas(champ.step); }
       return "Vérifiez cette valeur.";
     }
     function signaler() {

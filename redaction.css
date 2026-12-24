@@ -1,0 +1,148 @@
+/* La rédaction à visiter et la page « L’IA a-t-elle raison ? » (24/12/2026, ea_media/redaction_accueil.py). Chargée après
+   style.css : couleurs, rayons et titres viennent de ses variables. Sur nuit, le texte est blanc. L'état sans script et sans 3D
+   est complet : cinq grands portraits qui mènent aux cinq sujets. */
+
+.redaction { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; margin-inline: calc(50% - 50vw); padding: clamp(1.4rem, 2.6vw, 2.2rem) max(1.12rem, calc(50vw - 38.5rem)) 1.4rem; background: var(--nuit); color: var(--blanc); overflow: hidden; }
+.redaction :focus-visible { outline-color: var(--blanc); }
+.rd-scene { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; touch-action: pan-y; cursor: grab; }
+.redaction > :not(.rd-scene) { position: relative; }
+.rd-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); gap: 1.2rem 3rem; align-items: start; }
+.redaction h1 { margin: 0 0 .7rem; max-width: 17em; color: var(--blanc); font-size: clamp(2.05rem, 3.7vw, 3.3rem); font-weight: 820; line-height: 1.04; letter-spacing: -.048em; text-wrap: balance; }
+.rd-tete p { margin: 0; max-width: 34em; font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.45; }
+.rd-une { display: block; padding: 1rem 1.2rem 1.1rem; border-radius: var(--rayon-m); background: var(--blanc); color: var(--nuit); text-decoration: none; }
+.rd-une span { display: block; margin-bottom: .3rem; font-size: .92rem; font-weight: 600; }
+.rd-une strong { display: block; font-size: 1.15rem; font-weight: 760; line-height: 1.25; letter-spacing: -.02em; text-wrap: pretty; }
+.rd-une:hover strong { text-decoration: underline; text-decoration-color: var(--trajectoire); text-underline-offset: .2em; }
+.rd-reglages { display: flex; flex-wrap: wrap; gap: .5rem; }
+.rd-retour { margin: 0; }
+.rd-retour:not(:has(button:not([hidden]))) { display: none; }
+.rd-reglages button, .rd-reglages button:hover, .rd-retour button, .rd-retour button:hover { min-height: 2.75rem; margin: 0; padding: .4rem 1.1rem; background: var(--nuit); color: var(--blanc); border: 1.5px solid var(--signal); font-size: .95rem; }
+.rd-reglages button:hover, .rd-retour button:hover, .rd-reglages button[aria-pressed="true"] { border-color: var(--blanc); }
+
+/* Les cinq sujets : grands portraits d'abord ; une rangée basse quand le décor est là. */
+.rd-portes ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .7rem; list-style: none; margin: 0; padding: 0; max-width: none; }
+.rd-portes li { display: flex; margin: 0; }
+.rd-portes a { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: .7rem; padding: 1.2rem .8rem; border: 3px solid var(--blanc); border-radius: var(--rayon-m); background: var(--blanc); color: var(--nuit); text-align: center; text-decoration: none; }
+.rd-portes img { flex: none; width: 7rem; height: 7rem; border-radius: var(--rayon-pilule); background: var(--brume); }
+.rd-portes strong { display: block; font-size: 1.05rem; font-weight: 740; line-height: 1.2; letter-spacing: -.01em; }
+.rd-portes strong + span { display: block; margin-top: .15rem; font-size: .9rem; line-height: 1.3; }
+.rd-portes a:hover strong { text-decoration: underline; text-decoration-color: var(--trajectoire); text-underline-offset: .2em; }
+.rd-portes a[aria-current="true"] { background: var(--brume); border-color: var(--trajectoire); }
+.rd-note { position: absolute; top: -.7rem; right: .6rem; padding: .15rem .65rem; border-radius: var(--rayon-pilule); background: var(--trajectoire); color: var(--blanc); font-size: .82rem; font-weight: 700; }
+
+/* Un bureau ouvert : une fiche blanche à côté du personnage. */
+.rd-bureau { padding: 1.4rem 1.6rem 1.5rem; border-radius: var(--rayon-m); background: var(--blanc); color: var(--nuit); overflow-y: auto; }
+.rd-bureau[hidden], .rd-bureau [hidden] { display: none; }
+.rd-bureau:focus, .rd-bureau h2:focus, .rd-verdict:focus { outline: 0; }
+.rd-bureau :focus-visible { outline-color: var(--trajectoire); }
+.rd-bureau p { margin: 0 0 .7rem; max-width: none; }
+.rd-bureau .rd-qui { margin-bottom: .9rem; padding-bottom: .7rem; border-bottom: 1px solid var(--signal); font-weight: 700; }
+.rd-bureau .rd-genre { margin-bottom: .3rem; font-size: .95rem; }
+.rd-bureau h2 { margin: 0 0 .8rem; font-size: 1.4rem; font-weight: 780; line-height: 1.2; letter-spacing: -.03em; text-wrap: pretty; }
+.rd-bureau h2 a { color: inherit; text-decoration-color: var(--trajectoire); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.rd-decision strong, .rd-client strong { display: block; font-size: .95rem; }
+.redaction blockquote, .rd-epreuve blockquote { margin: 0 0 1rem; padding: .9rem 1.1rem; border: 0; border-radius: var(--rayon-m); background: var(--brume); color: var(--nuit); font-style: normal; }
+.redaction blockquote p, .rd-epreuve blockquote p { margin: 0 0 .3rem; font-size: 1.08rem; line-height: 1.45; }
+.redaction blockquote footer, .rd-epreuve blockquote footer { margin: 0; padding: 0; background: none; color: var(--nuit); font-size: .92rem; font-weight: 600; }
+.rd-choix, .rd-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.rd-choix { margin-bottom: 1rem; }
+.rd-tout { display: inline-flex; align-items: center; color: var(--nuit); font-weight: 700; text-decoration-color: var(--trajectoire); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.rd-choix button, .rd-actions > * { flex: 1 1 9rem; justify-content: center; min-height: 3.2rem; margin: 0; font-size: 1rem; text-align: center; }
+.rd-officiel { font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 830; letter-spacing: -.045em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.rd-bureau .rd-client { padding: .8rem 1.1rem; border-radius: var(--rayon-m); background: var(--brume); }
+.rd-source { font-size: .92rem; }
+.rd-score { font-size: 1.3rem; font-weight: 780; }
+
+/* Avec le décor. */
+@media screen {
+  .avec-3d .rd-scene { visibility: visible; }
+  .redaction:not(.sans-3d) .rd-tete, .avec-3d .rd-tete { pointer-events: none; }
+  .redaction .rd-une { pointer-events: auto; }
+  @media (scripting: enabled) {
+    .redaction:not(.sans-3d) { height: clamp(40rem, calc(100svh - 7.6rem), 52rem); }
+    .redaction:not(.sans-3d) .rd-tete { margin-bottom: auto; }
+    .redaction:not(.sans-3d) .rd-portes a { flex-direction: row; gap: .7rem; padding: .5rem .7rem; min-height: 5rem; text-align: left; }
+    .redaction:not(.sans-3d) .rd-portes img { width: 3.2rem; height: 3.2rem; }
+  }
+  .est-ouvert .rd-tete { display: none; }
+  .avec-3d .rd-retour { position: absolute; z-index: 1; }
+  .avec-3d .rd-actions { position: sticky; bottom: -1.5rem; margin: 0 -1.6rem -1.5rem; padding: .8rem 1.6rem 1.2rem; background: var(--blanc); }
+  .avec-3d.est-ouvert .rd-portes strong + span { display: none; }
+  .avec-3d.est-ouvert .rd-portes a { min-height: 4rem; }
+  .avec-3d .rd-retour, .avec-3d .rd-bureaux { pointer-events: none; }
+  .avec-3d .rd-retour button, .avec-3d .rd-bureau { pointer-events: auto; }
+  .avec-3d.est-ouvert .rd-bureaux { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: flex-end; }
+  .avec-3d .rd-bureau { width: min(31rem, 43vw); max-height: 100%; }
+  .avec-3d .rd-bureau p { font-size: 1.02rem; line-height: 1.5; }
+  .avec-3d .rd-bureau .rd-officiel { font-size: 2.3rem; line-height: 1.1; }
+  .avec-3d .rd-bureau h2 { font-size: 1.3rem; }
+  .sans-3d .rd-bureau { max-width: 46rem; }
+}
+@media (scripting: none) { .rd-reglages { display: none; } }
+
+/* La question du lecteur. */
+.rd-question { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.rd-question h2 { margin: 0; font-size: var(--titre-2); letter-spacing: -.035em; }
+.rd-question label { margin: 0; font: inherit; letter-spacing: inherit; }
+.rd-question form { display: flex; gap: .6rem; margin: 0; max-width: 52rem; }
+.rd-question input[type="search"] { flex: 1; min-width: 0; min-height: 3.6rem; margin: 0; padding: .6rem 1.2rem; font-size: 1.15rem; }
+.rd-question form button { flex: none; min-height: 3.6rem; margin: 0; font-size: 1.05rem; }
+.rd-question ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; list-style: none; margin: 0; padding: 0; max-width: none; }
+.rd-question li { margin: 0; }
+.rd-question li a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--nuit); font-weight: 640; text-underline-offset: .25em; }
+
+/* La page simple. */
+.rd-epreuve { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0 1.6rem; margin-block: 0; padding-block: 2rem; border-top: 1px solid var(--signal); }
+.rd-epreuve > img { width: 6rem; height: 6rem; border-radius: var(--rayon-pilule); background: var(--brume); }
+.rd-epreuve h2 { margin: 0 0 .9rem; font-size: var(--titre-3); }
+.rd-epreuve .rd-officiel { margin: 0 0 .5rem; }
+.rd-officiel > span { display: block; font-size: 1.05rem; letter-spacing: 0; line-height: 1.4; }
+
+@media (max-width: 60rem) {
+  .rd-tete { grid-template-columns: minmax(0, 1fr); }
+  .rd-une { max-width: 34rem; }
+}
+@media screen and (max-width: 60rem) {
+  /* La rangée glisse sous le doigt ; le sujet suivant dépasse toujours, pour montrer qu'il y en a d'autres. */
+  .redaction:not(.sans-3d) .rd-portes { margin-inline: -1.12rem; overflow-x: auto; scroll-snap-type: x proximity; padding: .8rem 1.12rem .4rem; }
+  .redaction:not(.sans-3d) .rd-portes ul { display: flex; }
+  .redaction:not(.sans-3d) .rd-portes li { flex: 0 0 15.5rem; scroll-snap-align: center; }
+  .sans-3d .rd-portes ul { grid-template-columns: minmax(0, 1fr); }
+  .sans-3d .rd-portes a { flex-direction: row; text-align: left; }
+  .sans-3d .rd-portes img { width: 4.4rem; height: 4.4rem; }
+  .redaction:not(.sans-3d) { height: clamp(46.5rem, calc(100svh - 5rem), 54rem); }
+  .redaction:not(.sans-3d) .rd-tete { display: contents; }
+  body:has(.est-ouvert) .assistant-lanceur { visibility: hidden; }
+  .redaction:not(.sans-3d) .rd-tete > div { margin-bottom: auto; position: relative; }
+  .redaction:not(.sans-3d) .rd-une { order: 1; position: relative; max-width: none; }
+  .redaction:not(.sans-3d) .rd-reglages { order: 2; }
+  .est-ouvert .rd-portes, .est-ouvert .rd-tete > *, .est-ouvert .rd-reglages .bouton-calme { display: none; }
+  .avec-3d.est-ouvert .rd-bureaux { align-items: flex-end; margin-top: 12.5rem; margin-inline: -.5rem; }
+  .avec-3d .rd-bureau { flex: 1; width: auto; padding: 1.1rem 1.1rem 1.2rem; }
+  .avec-3d .rd-actions { bottom: -1.2rem; margin: 0 -1.1rem -1.2rem; padding: .7rem 1.1rem 1rem; }
+  .rd-bureau .rd-qui { margin-bottom: .7rem; padding-bottom: .5rem; }
+  .avec-3d .rd-bureau h2 { font-size: 1.18rem; }
+  .avec-3d .rd-bureau p { font-size: 1rem; }
+}
+/* Sur téléphone, les deux réglages tiennent sur deux lignes : la scène gagne cette hauteur, les visages restent dégagés. */
+@media screen and (max-width: 40rem) and (prefers-reduced-motion: no-preference) {
+  .redaction:not(.sans-3d) { height: clamp(49.5rem, calc(100svh - 2rem), 57rem); }
+}
+/* Sans script, pas de décor : la page reprend la colonne de cartes, hauteur libre. Sélecteurs aussi précis que ceux du décor. */
+@media screen and (scripting: none) and (max-width: 60rem) {
+  .redaction:not(.sans-3d) { height: auto; }
+  .redaction:not(.sans-3d) .rd-tete { display: grid; }
+  .redaction:not(.sans-3d) .rd-portes { margin-inline: 0; padding: 0; overflow: visible; }
+  .redaction:not(.sans-3d) .rd-portes ul { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .rd-portes a { flex-direction: row; text-align: left; }
+  .rd-portes img { width: 4.4rem; height: 4.4rem; }
+}
+@media (max-width: 40rem) {
+  .rd-reglages { padding-right: 4.5rem; }  /* la place du bouton rond de l'assistant */
+  .rd-reglages button, .rd-reglages button:hover { padding-inline: .8rem; font-size: .88rem; }
+  .rd-question form { flex-wrap: wrap; }
+  .rd-question input[type="search"] { flex-basis: 100%; }
+  .rd-question form button { flex: 1; }
+  .rd-epreuve { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+}
+@media print { .rd-scene, .rd-reglages, .rd-question { display: none; } .redaction { padding: 0; margin: 0; } .rd-portes ul { grid-template-columns: repeat(5, minmax(0, 1fr)); } }

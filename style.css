@@ -268,7 +268,7 @@ footer.pied .marque-pied { font-weight: 800; font-size: var(--step-1); margin-bo
 .pied-canaux { display: flex; flex-wrap: wrap; gap: .5rem; }
 footer.pied .pied-canaux a { padding: .3rem 1.05rem; border: 1px solid var(--signal); border-radius: var(--rayon-pilule); font-weight: 650; }
 footer.pied .pied-canaux a:hover { background: var(--blanc); color: var(--nuit); text-decoration: none; }
-.pied-colonnes { margin-top: var(--space-l); padding-top: var(--space-m); border-top: 1px solid color-mix(in srgb, var(--signal) 45%, transparent); display: grid; gap: var(--space-m) var(--space-l); grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr)); }
+.pied-colonnes { margin-top: var(--space-l); padding-top: var(--space-m); border-top: 1px solid color-mix(in srgb, var(--signal) 45%, transparent); display: grid; gap: var(--space-m) var(--space-l); grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr)); }
 .pied-colonnes li a { padding: .4rem 0; font-size: .95rem; line-height: 1.35; }
 footer.pied h2 { font-size: 1rem; margin: 0 0 .35rem; color: var(--blanc); letter-spacing: -.01em; }
 @media screen and (max-width: 48rem) {
@@ -2706,7 +2706,7 @@ h2.cat-mascotte small {
 
 /* Plan du site en cinq univers (21/12/2026) : menu par univers avec la mascotte, pages d'univers, plan filtrable.
    Mêmes règles que la charte : texte nuit, liens trajectoire, cibles de 44 px, aucun texte trajectoire sur fond nuit. */
-nav.menu ul.menu-entrees { gap: var(--space-3xs) clamp(1.5rem, 3.4vw, 3.2rem); }
+nav.menu ul.menu-entrees { gap: var(--space-3xs) clamp(1.1rem, 2.4vw, 3.2rem); }
 @media screen and (max-width: 88rem) { .entete-interne > .signature { display: none; } }
 
 .univers-famille { margin-block: var(--space-l); }

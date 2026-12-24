@@ -84,6 +84,12 @@
       return { erreur: "Indiquez un taux de TVA moyen valide." };
     }
 
+    /* Facultatifs : retard des clients à tester (15 jours par défaut) et résultat visé (0 par défaut). */
+    var retardTeste = p.retardTeste === undefined || p.retardTeste === null ? 15 : p.retardTeste;
+    if (!(retardTeste >= 1 && retardTeste <= 365)) { return { erreur: "Indiquez un retard à tester de 1 à 365 jours." }; }
+    var resultatVise = p.resultatVise || 0;
+    if (!(resultatVise >= 0 && Number.isFinite(resultatVise))) { return { erreur: "Indiquez un résultat visé positif ou nul." }; }
+
     var cvEuros = modeCv === "pct" ? centimes(p.ca * p.chargesVariables / 100) : centimes(p.chargesVariables);
     var mcv = centimes(p.ca - cvEuros);
     if (mcv <= 0) {
@@ -93,8 +99,9 @@
     var tauxMcv = Math.round((mcv / p.ca) * 10000) / 100;
     var seuilRentabilite = centimes(p.chargesFixes / (mcv / p.ca));
     var pointMortJours = Math.round(((seuilRentabilite / p.ca) * 365) * 10) / 10;
-    var datePointMort = datePointMortTexte(pointMortJours);
     var margeSecurite = centimes(p.ca - seuilRentabilite);
+    /* S’il manque quelques euros, le jour arrondi vaut 365,0 : c’est le manque qui dit que l’équilibre n’est pas atteint. */
+    var datePointMort = datePointMortTexte(margeSecurite < 0 ? Math.max(pointMortJours, 366) : pointMortJours);
     var indiceSecurite = Math.round((margeSecurite / p.ca) * 10000) / 100;
     var resultatExploitation = centimes(mcv - p.chargesFixes);
 
@@ -106,7 +113,7 @@
     var bfr = centimes(creancesClients + stocks - dettesFournisseurs);
     var bfrJoursCa = Math.round(((bfr / p.ca) * 365) * 10) / 10;
 
-    var retardStressJours = 15;
+    var retardStressJours = retardTeste;
     var creancesStress = centimes(p.ca * coeffTva * (p.delaiClients + retardStressJours) / 365);
     var impactCashStress = centimes(creancesStress - creancesClients);
     var bfrStress = centimes(bfr + impactCashStress);
@@ -123,6 +130,8 @@
       mcv: mcv,
       tauxMcv: tauxMcv,
       seuilRentabilite: seuilRentabilite,
+      resultatVise: resultatVise,
+      caVise: centimes((p.chargesFixes + resultatVise) / (mcv / p.ca)),
       pointMortJours: pointMortJours,
       datePointMort: datePointMort,
       margeSecurite: margeSecurite,
@@ -190,7 +199,7 @@
       valeur: r.ca,
       seuils: [{ x: r.seuilRentabilite, nom: "Seuil de rentabilité" }],
       format: entiers,
-      note: r.pointMortJours > 0 && r.pointMortJours <= 365 ? "Avec des ventes régulières, vous gagnez de l’argent à partir du " + r.datePointMort + "."
+      note: r.pointMortJours > 0 && r.margeSecurite >= 0 ? "Avec des ventes régulières, vous gagnez de l’argent à partir du " + r.datePointMort + "."
         : "Sous ce seuil, l’activité perd de l’argent."
     } : null;
     var bfr = Math.max(r.creancesClients, r.stocks, r.dettesFournisseurs) > 0 ? {
@@ -202,7 +211,7 @@
         { nom: "Vous devez à vos fournisseurs", valeur: r.dettesFournisseurs, cle: true }
       ].filter(function (l) { return l.valeur > 0; }),
       note: Math.round(r.bfr) === 0 ? "Les montants s’équilibrent" + NNBSP + ": rien à avancer."
-        : r.bfr > 0 ? "Il reste " + entiers(r.bfr) + " à avancer" + NNBSP + ": c’est le besoin en fonds de roulement. Il monte à " + entiers(r.stress.bfrStress) + " si vos clients paient " + r.stress.retardJours + NBSP + "jours plus tard."
+        : r.bfr > 0 ? "Il reste " + entiers(r.bfr) + " à avancer" + NNBSP + ": c’est le besoin en fonds de roulement. Il monte à " + entiers(r.stress.bfrStress) + " si vos clients paient " + jours(r.stress.retardJours) + " plus tard."
         : "Vos fournisseurs financent " + entiers(-r.bfr) + " de votre trésorerie."
     } : null;
     return [seuil, bfr].filter(Boolean);
@@ -210,6 +219,7 @@
 
   function origines(r) {
     var ttc = " × " + EA.nombre(1 + r.tauxTva / 100, r.tauxTva % 1 ? 3 : 2);
+    var vise = r.resultatVise > 0 ? [{ libelle: "Chiffre d’affaires pour le résultat visé", calcul: "(" + EA.euros(r.chargesFixes) + " + " + EA.euros(r.resultatVise) + ") ÷ (" + EA.euros(r.mcv) + " ÷ " + EA.euros(r.ca) + ") = " + EA.euros(r.caVise), hypothese: "Hypothèse" + NNBSP + ": résultat visé que vous avez saisi" }] : [];
     var tva = { "20": "tva_taux_normal", "10": "tva_taux_intermediaire", "5.5": "tva_taux_reduit" }[String(r.tauxTva)];
     var base = r.chargesVariables > 0 ? r.chargesVariables : r.ca;
     return [
@@ -220,8 +230,8 @@
       { libelle: "Stock", calcul: EA.euros(base) + " × " + jours(r.joursStock) + " ÷ 365 = " + EA.euros(r.stocks), hypothese: "Durée saisie, appliquée " + (r.chargesVariables > 0 ? "aux charges variables" : "au chiffre d’affaires, faute de charges variables") },
       { libelle: "Dettes fournisseurs", calcul: EA.euros(r.chargesVariables) + ttc + " × " + jours(r.delaiFournisseurs) + " ÷ 365 = " + EA.euros(r.dettesFournisseurs), cle: tva, hypothese: "Sans TVA, selon votre choix" },
       { libelle: "Besoin en fonds de roulement", calcul: EA.euros(r.creancesClients) + " + " + EA.euros(r.stocks) + " − " + EA.euros(r.dettesFournisseurs) + " = " + EA.euros(r.bfr) },
-      { libelle: "Effet d’un retard des clients", calcul: EA.euros(r.creancesStress) + " − " + EA.euros(r.creancesClients) + " = " + EA.euros(r.stress.impactCash), hypothese: "Hypothèse" + NNBSP + ": tous les clients paient " + r.stress.retardJours + NBSP + "jours plus tard" }
-    ];
+      { libelle: "Effet d’un retard des clients", calcul: EA.euros(r.creancesStress) + " − " + EA.euros(r.creancesClients) + " = " + EA.euros(r.stress.impactCash), hypothese: "Hypothèse" + NNBSP + ": tous les clients paient " + jours(r.stress.retardJours) + " plus tard" }
+    ].concat(vise);
   }
 
   /* Explication à remettre au client : phrases fixes, montants du calcul arrondis à l’euro. */
@@ -232,12 +242,12 @@
     if (!sansFixes) { phrases.push(manque
       ? "Vous prévoyez " + entiers(r.ca) + " de ventes. Il en faudrait " + entiers(r.seuilRentabilite) + NNBSP + ": avec ces chiffres, l’année se termine sur une perte d’environ " + entiers(-r.resultatExploitation) + "."
       : "Vous prévoyez " + entiers(r.ca) + " de ventes, soit " + entiers(r.margeSecurite) + " de plus que ce minimum." +
-        (r.pointMortJours > 0 && r.pointMortJours <= 365 ? " Avec des ventes régulières, vos charges de l’année sont couvertes vers le " + r.datePointMort + "." : "")); }
+        (r.pointMortJours > 0 && r.margeSecurite >= 0 ? " Avec des ventes régulières, vos charges de l’année sont couvertes vers le " + r.datePointMort + "." : "")); }
     phrases.push(Math.round(r.bfr) === 0 ? "Vos encaissements et vos règlements s’équilibrent" + NNBSP + ": aucune avance à prévoir."
       : r.bfr > 0
       ? "Vos clients paient en " + jours(r.delaiClients) + " et vous réglez vos fournisseurs en " + jours(r.delaiFournisseurs) + ". " + (r.stocks > 0 ? "Avec votre stock, ce" : "Ce") + " décalage vous oblige à avancer environ " + entiers(r.bfr) + "."
       : "Vous encaissez vos clients avant de régler vos fournisseurs. Ce décalage laisse environ " + entiers(-r.bfr) + " à votre disposition, de façon provisoire.");
-    phrases.push("Si vos clients payaient " + r.stress.retardJours + NBSP + "jours plus tard, il faudrait trouver environ " + entiers(r.stress.impactCash) + " de plus.");
+    phrases.push("Si vos clients payaient " + jours(r.stress.retardJours) + " plus tard, il faudrait trouver environ " + entiers(r.stress.impactCash) + " de plus.");
     var verifier = ["Le partage entre charges fixes et charges qui suivent les ventes" + NNBSP + ": il change directement le résultat.",
       "Les périodes creuses" + NNBSP + ": le calcul suppose la même activité toute l’année."];
     if (r.alerteDelaiLegal) { verifier.push("Les délais de paiement" + NNBSP + ": l’un d’eux dépasse " + r.delaiMaxLegal + NBSP + "jours, le maximum entre professionnels à partir de la date de facture."); }
@@ -278,9 +288,12 @@
         : r.seuilRentabilite === 0 ? "Aucune charge fixe à couvrir" + NNBSP + ": équilibre dès la première vente" : "Équilibre atteint à " + entiers(r.seuilRentabilite) + " de chiffre d’affaires HT"
     }));
 
-    var resume = "Point mort atteint en " + EA.nombre(r.pointMortJours, 1) + " jours calendaires (" + r.datePointMort +
-      ") · Taux de marge sur coûts variables" + NNBSP + ": " + EA.pct(r.tauxMcv) +
-      " · BFR estimé" + NNBSP + ": " + EA.euros(r.bfr) + " (" + EA.nombre(r.bfrJoursCa, 1) + " jours de CA HT).";
+    var resume = (r.seuilRentabilite === 0 ? "" : r.margeSecurite < 0 ? "Avec ces chiffres, l’équilibre n’est pas atteint dans l’année. "
+      : "Avec des ventes régulières, vous l’atteignez vers le " + r.datePointMort + ". ") +
+      (Math.round(r.bfr) === 0 ? "Vos délais de paiement s’équilibrent" + NNBSP + ": rien à avancer."
+        : r.bfr > 0 ? "Vos délais de paiement vous obligent à avancer " + entiers(r.bfr) + " (besoin en fonds de roulement, BFR)."
+        : "Vos délais de paiement laissent " + entiers(-r.bfr) + " à votre disposition, de façon provisoire.");
+    if (r.resultatVise > 0) { resume += " Pour dégager " + entiers(r.resultatVise) + " de résultat, il faut " + entiers(r.caVise) + " de chiffre d’affaires" + (r.caVise > r.ca ? ", soit " + entiers(r.caVise - r.ca) + " de plus que prévu." : "" + NNBSP + ": votre prévision suffit."); }
     zone.appendChild(el("p", { textContent: resume }));
 
     zone.appendChild(el("ul", { className: "chiffres" }, [
@@ -294,11 +307,11 @@
       ]),
       el("li", null, [
         el("strong", { textContent: EA.euros(r.bfr) }),
-        "BFR (" + EA.nombre(r.bfrJoursCa, 1) + " jours de CA HT)"
+        "Besoin en fonds de roulement (" + EA.nombre(r.bfrJoursCa, 1) + " jours de chiffre d’affaires)"
       ]),
       el("li", null, [
         el("strong", { textContent: "+" + EA.euros(r.stress.impactCash) }),
-        "Impact trésorerie si +15 jours de retard client"
+        "Trésorerie à trouver si vos clients paient " + jours(r.stress.retardJours) + " plus tard"
       ])
     ]));
 
@@ -316,17 +329,16 @@
       zone.appendChild(el("p", {
         className: "alerte",
         textContent: "Alerte délai légal de paiement (art. L.441-10 C. com.)" + NNBSP + ": un délai supérieur à " +
-          r.delaiMaxLegal + " jours date de facture expose l’entreprise aux sanctions administratives de la DGCCRF (jusqu’à 2 millions d’euros pour une personne morale)."
+          r.delaiMaxLegal + " jours à partir de la facture (ou " + val("delai_fdm_jours", 45) + " jours fin de mois si le contrat le prévoit) expose l’entreprise aux sanctions administratives de la DGCCRF (jusqu’à 2 millions d’euros pour une personne morale)."
       }));
     }
 
     var stress = el("p", {
       className: "carte",
-      textContent: "Scénario de stress trésorerie (+15 jours de retard client, DSO porté à " + r.stress.delaiClientsStress +
-        " jours)" + NNBSP + ": les créances clients passent de " + EA.euros(r.creancesClients) + " à " +
+      textContent: "Si vos clients paient " + jours(r.stress.retardJours) + " plus tard (" + jours(r.stress.delaiClientsStress) + " en tout)" + NNBSP + ": les créances clients passent de " + EA.euros(r.creancesClients) + " à " +
         EA.euros(r.stress.creancesStress) + ", ce qui mobilise " + EA.euros(r.stress.impactCash) +
-        " de cash supplémentaire et porte le BFR à " + EA.euros(r.stress.bfrStress) + " (" +
-        EA.nombre(r.stress.bfrStressJoursCa, 1) + " jours de CA HT)."
+        " de trésorerie en plus et porte le besoin en fonds de roulement à " + EA.euros(r.stress.bfrStress) + " (" +
+        EA.nombre(r.stress.bfrStressJoursCa, 1) + " jours de chiffre d’affaires)."
     });
 
     function ligne(lib, valeur, detail, gras) {
@@ -339,22 +351,22 @@
 
     var tbody = el("tbody", null, [
       ligne("Chiffre d’affaires annuel HT", EA.euros(r.ca), "Base 12 mois / 365 jours", false),
-      ligne("Charges variables annuelles HT", EA.euros(r.chargesVariables), EA.pct(100 - r.tauxMcv) + " du CA HT", false),
-      ligne("Marge sur coûts variables (MCV)", EA.euros(r.mcv), "Taux de MCV : " + EA.pct(r.tauxMcv), false),
+      ligne("Charges variables annuelles HT", EA.euros(r.chargesVariables), EA.pct(100 - r.tauxMcv) + " du chiffre d’affaires", false),
+      ligne("Marge sur coûts variables", EA.euros(r.mcv), EA.pct(r.tauxMcv) + " du chiffre d’affaires", false),
       ligne("Charges fixes annuelles HT", EA.euros(r.chargesFixes), "Coûts de structure à couvrir", false),
-      ligne("Résultat prévisionnel", EA.euros(r.resultatExploitation), "MCV − Charges fixes", false),
-      ligne("Seuil de rentabilité (CA HT d’équilibre)", EA.euros(r.seuilRentabilite), "Charges fixes ÷ Taux de MCV", true),
-      ligne("Point mort (en jours calendaires)", EA.nombre(r.pointMortJours, 1) + " jours", "Date estimée : " + r.datePointMort, false),
-      ligne("Marge de sécurité", EA.euros(r.margeSecurite), "Indice de sécurité : " + EA.pct(r.indiceSecurite), false),
-      ligne("Créances clients (TTC, TVA " + EA.pct(r.tauxTva) + ")", EA.euros(r.creancesClients), "DSO : " + r.delaiClients + " jours", false),
-      ligne("Stock moyen (HT)", EA.euros(r.stocks), "Rotation : " + r.joursStock + " jours", false),
-      ligne("Dettes fournisseurs (TTC, TVA " + EA.pct(r.tauxTva) + ")", "−" + EA.euros(r.dettesFournisseurs), "DPO : " + r.delaiFournisseurs + " jours", false),
-      ligne("Besoin en fonds de roulement (BFR)", EA.euros(r.bfr), EA.nombre(r.bfrJoursCa, 1) + " jours de CA HT", true),
-      ligne("BFR sous stress (+15 jours retard client)", EA.euros(r.stress.bfrStress), "Besoin de cash supplémentaire : +" + EA.euros(r.stress.impactCash) + " (" + EA.nombre(r.stress.bfrStressJoursCa, 1) + " j de CA)", true)
+      ligne("Résultat prévisionnel", EA.euros(r.resultatExploitation), "Marge moins charges fixes", false),
+      ligne("Seuil de rentabilité", EA.euros(r.seuilRentabilite), "Charges fixes ÷ taux de marge", true),
+      ligne("Point mort (jour où l’équilibre est atteint)", r.margeSecurite < 0 ? "Au-delà d’un an" : EA.nombre(r.pointMortJours, 1) + " jours", r.datePointMort, false),
+      ligne("Marge de sécurité", EA.euros(r.margeSecurite), EA.pct(r.indiceSecurite) + " du chiffre d’affaires", false),
+      ligne("Créances clients (TTC, TVA " + EA.pct(r.tauxTva) + ")", EA.euros(r.creancesClients), "Payées en " + jours(r.delaiClients), false),
+      ligne("Stock moyen (HT)", EA.euros(r.stocks), jours(r.joursStock) + (r.chargesVariables > 0 ? " de charges variables" : " de chiffre d’affaires"), false),
+      ligne("Dettes fournisseurs (TTC, TVA " + EA.pct(r.tauxTva) + ")", "−" + EA.euros(r.dettesFournisseurs), "Réglées en " + jours(r.delaiFournisseurs), false),
+      ligne("Besoin en fonds de roulement (BFR)", EA.euros(r.bfr), EA.nombre(r.bfrJoursCa, 1) + " jours de chiffre d’affaires", true),
+      ligne("Le même besoin, avec " + jours(r.stress.retardJours) + " de retard des clients", EA.euros(r.stress.bfrStress), EA.euros(r.stress.impactCash) + " de plus", true)
     ]);
 
     var table = el("table", null, [
-      el("caption", { textContent: "Tableau financier : seuil de rentabilité, point mort, BFR et stress trésorerie" }),
+      el("caption", { textContent: "Du chiffre d’affaires au besoin de trésorerie" }),
       el("thead", null, [
         el("tr", null, [
           el("th", { scope: "col", textContent: "Indicateur" }),
@@ -367,11 +379,18 @@
     [].concat(plier([table, stress])).forEach(function (n) { zone.appendChild(n); });
 
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
-      window.EA_LECTURE.presenter(zone, { figure: figures(r), courbe: courbe(r), origines: origines(r), client: lectureClient(r) });
+      window.EA_LECTURE.presenter(zone, { figure: figures(r), courbe: courbe(r), origines: origines(r), client: lectureClient(r),
+        montant: { nom: "Seuil de rentabilité", valeur: Math.round(r.seuilRentabilite), format: EA.eurosEntiers } });
     }
 
     res.hidden = false;
     res.focus();
+  }
+
+  /* Réglage facultatif : champ vide ou absent, null. */
+  function facultatif(id) {
+    var n = document.getElementById(id), x = n && n.value !== undefined ? String(n.value).replace(",", ".").trim() : "";
+    return x === "" ? null : Number(x);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -382,7 +401,7 @@
     function majLabel() {
       if (!modeSel || !lblCv) { return; }
       lblCv.textContent = modeSel.value === "pct"
-        ? "Charges variables (% du CA HT)"
+        ? "Charges variables (% du chiffre d’affaires)"
         : "Charges variables annuelles HT (€)";
     }
     if (modeSel) {
@@ -406,7 +425,9 @@
         delaiClients: Number(String(document.getElementById("delai_clients").value).replace(",", ".")),
         delaiFournisseurs: Number(String(document.getElementById("delai_fournisseurs").value).replace(",", ".")),
         joursStock: Number(String(document.getElementById("jours_stock").value).replace(",", ".")),
-        tauxTva: Number(String(document.getElementById("taux_tva").value).replace(",", "."))
+        tauxTva: Number(String(document.getElementById("taux_tva").value).replace(",", ".")),
+        retardTeste: facultatif("retard_teste"),
+        resultatVise: facultatif("resultat_vise")
       }));
     });
   });
@@ -414,6 +435,11 @@
   var api = { calculer: calculer, figures: figures, courbe: courbe, origines: origines, lectureClient: lectureClient };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   window.EA_SR_BFR = api;
+  window.EA_EXEMPLES = [
+    { label: "Cabinet · 300 k€", valeurs: { ca: "300000", mode_cv: "pct", charges_variables: "5", charges_fixes: "220000", delai_clients: "45", delai_fournisseurs: "30", jours_stock: "0", taux_tva: "20" } },
+    { label: "Commerce · 500 k€", valeurs: { ca: "500000", mode_cv: "pct", charges_variables: "60", charges_fixes: "170000", delai_clients: "0", delai_fournisseurs: "30", jours_stock: "45", taux_tva: "20" } },
+    { label: "Industrie · 2 M€", valeurs: { ca: "2000000", mode_cv: "pct", charges_variables: "55", charges_fixes: "820000", delai_clients: "60", delai_fournisseurs: "45", jours_stock: "60", taux_tva: "20" } }
+  ];
   window.EA_CURSEURS = {
     ca: function (lire) { return [0, Math.max(1000000, Math.ceil(Number(lire("ca")) / 500000) * 500000 || 0), 5000]; },
     charges_fixes: function (lire) { return [0, Math.max(500000, Math.ceil(Number(lire("charges_fixes")) / 250000) * 250000 || 0), 1000]; },
