@@ -62,7 +62,7 @@
       var pme = EA.c("fe_emission_pme_micro").valeur;
       if (categorie === "ge" && ecart(pme, aujourdhui) > 0) { phrases.push("Vos fournisseurs PME et micro-entreprises ont jusqu’au " + EA.dateTexte(pme) + " pour envoyer les leurs. Vous ne pouvez pas le leur imposer plus tôt au titre de la réforme."); }
     }
-    phrases.push("Pendant le démarrage, l’administration indique ne pas sanctionner les entreprises engagées dans une démarche sérieuse. Ce n’est pas un report" + NNBSP + ": l’obligation existe.");
+    phrases.push("L’administration indique qu’elle ne sanctionnera pas les manquements de 2026. Ensuite, une difficulté de mise en route n’entraînera pas de sanction automatique. Ce n’est pas un report" + NNBSP + ": l’obligation existe, et les sanctions restent prévues par la loi.");
     verifier.push("La catégorie de votre entreprise" + NNBSP + ": c’est elle qui fixe la date d’envoi.");
     verifier.push("La plateforme agréée par laquelle passeront vos factures.");
     if (marge) { verifier.push("La date retenue pour être prêt" + NNBSP + ": le " + EA.dateTexte(marge.date) + ", soit " + marge.texte + " avant l’échéance."); }

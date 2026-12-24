@@ -1746,11 +1746,6 @@ body.mode-embed .avec-guide .tete-grille { grid-template-columns: minmax(0, 1fr)
   .baremes-barre, .comp-modes, .actions-calcul, .bandeau-embed, .barre-progression, .atelier-scenarios, .atelier-attente, .orientateur-ia { display: none; }
 }
 
-/* « Lire sans animation » : le bouton des pages animées. Le comportement est dans motion.js. */
-.bouton-calme { min-height: 2.75rem; padding: .4rem 1rem; border: 1.5px solid currentColor; background: transparent; color: inherit; font-size: .9rem; font-weight: 650; }
-.bouton-calme:hover { background: var(--brume); border-color: var(--nuit); color: var(--nuit); }
-@media (scripting: none) { .bouton-calme { display: none; } }
-@media (prefers-reduced-motion: reduce) { .bouton-calme { display: none; } }
 .sans-mouvement *, .sans-mouvement ::before, .sans-mouvement ::after { animation: none !important; transition: none !important; }
 html.sans-mouvement .ea-reveler { opacity: 1; transform: none; }
 

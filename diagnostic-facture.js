@@ -27,11 +27,11 @@
     lignes.push("Émission électronique & 4 nouvelles mentions : " + echeanceEmission + ".");
 
     if (pa === "non") {
-      actions.push("Choisir et raccorder rapidement une Plateforme Agréée (PA, ex-PDP) pour sécuriser votre canal de réception (obligatoire depuis le 1er septembre 2026) et préparer l’émission.");
+      actions.push("Choisir et raccorder rapidement une Plateforme Agréée (PA, ex-PDP) pour sécuriser votre canal de réception (obligatoire depuis le 1er septembre 2026) et " + (estPme ? "préparer l’émission." : "émettre vos factures : l’émission est déjà obligatoire pour vous."));
     } else if (pa === "encours") {
       actions.push("Finaliser le raccordement à votre Plateforme Agréée et vérifier votre inscription dans l’annuaire central des entreprises.");
     } else {
-      actions.push("Tester la réception et la validation d’une facture Factur-X sur votre Plateforme Agréée et préparer le basculement en émission.");
+      actions.push("Tester la réception et la validation d’une facture Factur-X sur votre Plateforme Agréée" + (estPme ? " et préparer le basculement en émission." : ", puis vérifier que vos factures partent bien par ce canal."));
     }
 
     if (tva === "rsi") {
@@ -52,9 +52,9 @@
     }
 
     if (siren !== "oui") {
-      actions.push("Fiabiliser votre base clients (numéro SIREN obligatoire sur chaque facture B2B, adresse de livraison si distincte, catégorie d’opération) avant l’échéance d’émission.");
+      actions.push("Fiabiliser votre base clients (numéro SIREN obligatoire sur chaque facture B2B, adresse de livraison si distincte, catégorie d’opération)" + (estPme ? " avant l’échéance d’émission." : " : vos factures doivent déjà porter ces mentions."));
     }
-    actions.push("Garder une trace écrite de vos démarches de mise en conformité (amendes CGI art. 1737 : 50 € par facture non conforme, plafonnée à 15 000 €/an ; 500 € par défaut d’e-reporting).");
+    actions.push("Garder une trace écrite de vos démarches de mise en conformité. Amendes prévues : 50 € par facture non électronique (article 1737 du CGI) et 500 € par transmission d’e-reporting manquante (article 1788 D du CGI), chacune plafonnée à 15 000 € par année civile.");
 
     contenu.textContent = "";
     var hCal = document.createElement("h3");
@@ -83,7 +83,7 @@
         lignes.map(function (l) { return "- " + l; }).join("\n") +
         "\nPriorités :\n" +
         actions.map(function (a, i) { return (i + 1) + ". " + a; }).join("\n") +
-        "\nSources officielles : CGI art. 289 bis & 1737, impots.gouv.fr, entreprendre.service-public.gouv.fr.\n" +
+        "\nSources officielles : CGI art. 289 bis, 1737 et 1788 D, impots.gouv.fr, entreprendre.service-public.gouv.fr.\n" +
         "Outil indicatif : https://expertise-augmentee.fr/reperes/diagnostic-facture-2027.html";
     }
     zone.hidden = false;

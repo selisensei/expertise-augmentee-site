@@ -1,7 +1,7 @@
 /* Les filtres et les choix restent dans la page. Aucun appel réseau. */
 (function () {
   "use strict";
-  function rappel(date, titre, id, url, now) {
+  function rappel(date, titre, id, url, now, fin) {
     var esc = function (s) {
       return s.replace(/\\/g,"\\\\").replace(/\r?\n|\r/g,"\\n").replace(/[,;]/g, "\\$&");
     };
@@ -16,10 +16,17 @@
       return line;
     };
     var stamp = now.toISOString().slice(0,19).replace(/[-:]/g,"") + "Z";
+    /* Une période (fin : son dernier jour) s’étend jusqu’au lendemain, car DTEND est exclu dans un agenda. */
+    var dtend = [];
+    if (fin) {
+      var lendemain = new Date(fin+"T00:00:00Z");
+      lendemain.setUTCDate(lendemain.getUTCDate()+1);
+      dtend.push("DTEND;VALUE=DATE:"+lendemain.toISOString().slice(0,10).replace(/-/g,""));
+    }
     return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Expertise Augmentee//Agenda//FR","BEGIN:VEVENT",
-      "UID:"+esc(id),"DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+date.replace(/-/g,""),
+      "UID:"+esc(id),"DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+date.replace(/-/g,"")].concat(dtend, [
       "SUMMARY:"+esc("À vérifier · "+titre),"DESCRIPTION:"+esc("Rappel indicatif. Vérifiez la date et votre situation auprès de la source. "+url),
-      "STATUS:TENTATIVE","TRANSP:TRANSPARENT","END:VEVENT","END:VCALENDAR",""].map(fold).join("\r\n");
+      "STATUS:TENTATIVE","TRANSP:TRANSPARENT","END:VEVENT","END:VCALENDAR",""]).map(fold).join("\r\n");
   }
   if (typeof module !== "undefined" && module.exports) { module.exports = {rappel:rappel}; }
   if (typeof document === "undefined") { return; }
@@ -59,7 +66,7 @@
     b.addEventListener("click", function () {
       var url = row.querySelector("a").getAttribute("href");
       if (!url.startsWith("https://")) { url = "https://expertise-augmentee.fr/reperes/calendrier-fiscal-2027.html"; }
-      var ics = rappel(date, title, row.dataset.uid, url, new Date());
+      var ics = rappel(date, title, row.dataset.uid, url, new Date(), row.dataset.fin);
       var a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar;charset=utf-8"}));
       a.download = "EA-"+date+".ics";

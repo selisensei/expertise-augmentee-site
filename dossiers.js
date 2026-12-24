@@ -20,12 +20,12 @@
   const questions = {
     factures: ["Qui vérifie la réception et qui peut le remplacer ?", "Comment retrouver une facture rejetée ?", "Quel test confirme le passage en comptabilité ?"],
     impayes: ["Quelles pièces établissent la créance et son échéance ?", "Quels échanges ont déjà eu lieu ?", "Qui décide de la prochaine relance ?"],
-    "tva-2027": ["Quels clients déclarent encore la TVA une fois par an (régime simplifié, CA12) avant le 1er janvier 2027 ?", "Quels dossiers dépassent 1 000 000 € de CA HT ou ont intérêt à opter pour la CA3 mensuelle ?", "Le nouveau régime TVA est-il mis à jour dans l’outil comptable et sur la plateforme agréée ?"],
-    "ai-act": ["Quels outils d’IA sont utilisés au cabinet et à quel niveau de risque ?", "Les collaborateurs sont-ils formés à la maîtrise de l’IA exigée par l’article 4 ?", "La charte interne et les lettres de mission encadrent-elles le secret professionnel et le RGPD ?"],
+    "tva-2027": ["Quels clients déclarent encore la TVA une fois par an (régime simplifié, CA12) avant le 1er janvier 2027 ?", "Quels dossiers dépassent 1 000 000 € de CA HT l’année précédente ou 1 100 000 € l’année en cours, ou ont intérêt à opter pour la CA3 mensuelle ?", "Le nouveau régime TVA est-il mis à jour dans l’outil comptable et sur la plateforme agréée ?"],
+    "ai-act": ["Quels outils d’IA sont utilisés au cabinet et à quel niveau de risque ?", "Quelles mesures avez-vous prises pour développer la maîtrise de l’IA dans l’équipe (article 4) ?", "La charte interne et les lettres de mission encadrent-elles le secret professionnel et le RGPD ?"],
     cloture: ["Quelles pièces manquent encore ?", "Quels comptes demandent une justification ?", "Qui valide les derniers arbitrages ?"],
     ia: ["Quels usages sont réellement pratiqués ?", "Quelles données doivent rester au cabinet ?", "Qui vérifie les résultats avant leur utilisation ?"],
     "controle-fiscal": ["Le FEC conforme aux 18 champs obligatoires est-il prêt à être remis dès la première intervention, ou sous 15 jours en examen de comptabilité ?", "Les rapprochements CA, TVA et liasse fiscale sont-ils documentés ?", "Quels justificatifs sensibles restent à réunir avant la première intervention ?"],
-    "controle-urssaf": ["Quels exercices entrent dans la prescription de 3 ans plus l’année en cours ?", "Les frais professionnels, indemnités kilométriques et avantages en nature sont-ils justifiés ?", "Les seuils de 11, 20 et 50 salariés ont-ils été recalculés sur cinq années civiles ?"]
+    "controle-urssaf": ["Les justificatifs des trois années civiles précédentes sont-ils réunis ?", "Les frais professionnels, indemnités kilométriques et avantages en nature sont-ils justifiés ?", "L’effectif a-t-il été recalculé avec le délai propre à chaque obligation, 12 mois pour le CSE et cinq années civiles pour certaines cotisations ?"]
   };
   function ordreDuJour(id, titre, reste) {
     const listeQuestions = questions[id] || [

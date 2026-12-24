@@ -51,7 +51,7 @@
       if (cotee && p.salaries > seuilEip) {
         statutCsrd = "Dans le champ direct de la CSRD (vague 1, grande entreprise cotée de plus de " + seuilEip + " salariés).";
       } else {
-        statutCsrd = "Au-dessus des seuils de grande entreprise du Code de commerce (au moins 2 seuils sur 3 dépassés).";
+        statutCsrd = "Au-dessus des seuils de grande entreprise du Code de commerce (au moins 2 seuils sur 3 dépassés). Sauf si vous êtes une entité d’intérêt public de plus de 500 salariés (certaines banques ou certains assureurs, par exemple), aucun rapport n’est à publier avant 2028. L’obligation dépendra ensuite de la transposition française des nouveaux seuils.";
       }
       if (auDessusOmnibus) {
         noteOmnibus = "Vous dépassez les deux seuils de la directive (UE) 2026/470 (" + deuxSeuils() + ")" + NNBSP + ": votre société reste dans le périmètre.";
@@ -87,11 +87,11 @@
         ? "Micro-entreprise exclue du champ direct de la CSRD malgré la cotation."
         : "Hors du champ d’application direct de la CSRD (" + tailleLibelle + " non cotée).";
       if (chaineValeur) {
-        noteOmnibus = "Vous n’avez pas d’obligation légale directe, mais vos grands clients soumis à la CSRD peuvent vous demander des données sociales et environnementales. La norme volontaire européenne, issue de la VSME, plafonne ces demandes pour les exercices ouverts à partir du " + EA.dateTexte(v("csrd_plafond_chaine_valeur_date")) + ".";
+        noteOmnibus = "Vous n’avez pas d’obligation légale directe, mais vos grands clients soumis à la CSRD peuvent vous demander des données sociales et environnementales. La norme volontaire européenne, issue de la VSME, plafonne ce qu’ils peuvent exiger pour leur rapport de durabilité, pour les exercices ouverts à partir du " + EA.dateTexte(v("csrd_plafond_chaine_valeur_date")) + ".";
         actions = [
           "Préparez une fiche synthétique au format volontaire VSME (module de base" + NNBSP + ": énergie, émissions directes, effectifs, santé-sécurité) pour répondre une seule fois à tous vos grands clients.",
           "Identifiez dans vos factures comptables et votre paie les cinq données les plus demandées par les grands clients (kWh consommés, carburant, déchets, accidents du travail, parité).",
-          "Opposez le cadre volontaire VSME si un questionnaire client exige des indicateurs disproportionnés par rapport à votre taille."
+          "Si un client soumis à la CSRD demande plus que la norme volontaire, demandez-lui à quoi servent ces données. Le plafond ne vaut que pour son rapport de durabilité, pas pour ses autres obligations légales."
         ];
       } else {
         noteOmnibus = "Aucune obligation directe CSRD et exposition limitée aujourd’hui. La norme volontaire VSME reste une référence simple si une banque, un assureur ou un appel d’offres public vous interroge.";
@@ -166,12 +166,13 @@
       phrases = [
         "Ce rapport, prévu par la directive européenne CSRD, décrit les effets de votre activité sur le climat et sur les personnes, et les risques qui en découlent.",
         "Vous dépassez " + (r.seuilsDepasses > 2 ? "les trois seuils" : "deux des trois seuils") + " de la grande entreprise\u202f: " + troisSeuils("csrd_seuil_") + ".",
-        "Une directive européenne de 2026 réserve l’obligation aux entreprises qui dépassent à la fois " + deuxSeuils() + ". Vous avez " + valeur("salaries", r.saisie.salaries) + " et " + EA.eurosEntiers(r.saisie.ca) + " de chiffre d’affaires\u202f: " + (r.dansPerimetreOmnibus ? "les deux seuils sont dépassés." : "les deux seuils ne sont pas dépassés ensemble.") + " " + (r.dansPerimetreOmnibus ? "La France doit encore adapter sa loi, au plus tard le " + limite + "." : "La France doit adapter sa loi au plus tard le " + limite + ". D’ici là, les seuils français actuels restent écrits dans la loi."),
+        "Une directive européenne de 2026 réserve l’obligation aux entreprises qui dépassent à la fois " + deuxSeuils() + ". Vous avez " + valeur("salaries", r.saisie.salaries) + " et " + EA.eurosEntiers(r.saisie.ca) + " de chiffre d’affaires\u202f: " + (r.dansPerimetreOmnibus ? "les deux seuils sont dépassés." : "les deux seuils ne sont pas dépassés ensemble.") + " " + (r.dansPerimetreOmnibus ? "La France doit encore adapter sa loi, au plus tard le " + limite + "." : "La France doit adapter sa loi au plus tard le " + limite + ". D’ici là, les seuils français actuels restent écrits dans la loi.") +
+          (r.vague1 ? "" : " Si vous n’étiez pas encore soumis, vous n’avez aucun rapport à publier avant 2028\u202f: vous avez un report. Les entités d’intérêt public de plus de 500 salariés, comme certaines banques ou certains assureurs, publient déjà."),
         r.dansPerimetreOmnibus ? "En attendant, vous pouvez déjà réunir vos données d’énergie, d’effectifs et de sécurité." : vsme + " Il aide à répondre à vos banques et à vos clients."
       ];
       verifier = [
         "Les règles françaises en vigueur à la date de clôture de vos comptes\u202f: la directive de 2026 change les seuils et le calendrier.",
-        "Un rapport déjà publié\u202f: l’obligation peut demeurer pour l’exercice 2026.",
+        "Un rapport déjà publié\u202f: l’obligation peut demeurer pour l’exercice 2026, sans attendre 2028.",
         "Vos deux derniers exercices\u202f: la catégorie ne change qu’après deux clôtures de suite.",
         "L’appartenance à un groupe\u202f: les seuils se calculent alors sur l’ensemble."
       ];
@@ -256,12 +257,12 @@
         )));
       if (r.vsmeRecommandee) {
         noeuds.push(EA.el("p", { "class": "aide" },
-          "Norme volontaire VSME, un rapport simplifié prévu pour les PME" + NNBSP + ": ",
+          "Norme volontaire VSME, un rapport simplifié ouvert aux entreprises sans obligation" + NNBSP + ": ",
           EA.el("strong", null, "recommandée"),
           " pour structurer vos réponses sans charge excessive."
         ));
       } else {
-        noeuds.push(EA.el("p", { "class": "aide" }, "Norme volontaire VSME, un rapport simplifié prévu pour les PME" + NNBSP + ": facultative dans votre cas, utile comme référence légère."));
+        noeuds.push(EA.el("p", { "class": "aide" }, "Norme volontaire VSME, un rapport simplifié ouvert aux entreprises sans obligation" + NNBSP + ": facultative dans votre cas, utile comme référence légère."));
       }
     }
     EA.remplacer(zone, noeuds);

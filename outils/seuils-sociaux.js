@@ -108,24 +108,24 @@
         seuil: s50,
         nom: "Règlement intérieur obligatoire",
         categorie: "Droit du travail",
-        regle: "12_mois",
-        regleTexte: "Due quand le seuil est atteint pendant 12 mois de suite",
+        regle: "12_mois_puis_12",
+        regleTexte: "Seuil à atteindre pendant 12 mois de suite\u202f; l’employeur a ensuite 12 mois pour établir le règlement",
         reference: "Art. L.1311-2 C. trav."
       },
       {
         seuil: s50,
         nom: "CSE au rôle élargi et base de données économiques, sociales et environnementales (BDESE)",
         categorie: "Représentation du personnel",
-        regle: "12_mois",
-        regleTexte: "Due quand le seuil est atteint pendant 12 mois de suite",
+        regle: "12_mois_puis_12",
+        regleTexte: "Seuil à atteindre pendant 12 mois de suite\u202f; le CSE exerce son rôle élargi 12 mois plus tard, ou plus tard encore si son mandat se termine bientôt ou s’il vient d’être créé. Délai propre à la BDESE à vérifier",
         reference: "Art. L.2312-2 et L.2312-18 C. trav."
       },
       {
         seuil: s50,
         nom: "Index de l’égalité professionnelle femmes-hommes (publication annuelle au 1er mars)",
         categorie: "Emploi & RH",
-        regle: "immediat_annuel",
-        regleTexte: "Applicable dès 50 salariés (délai de 3 ans pour les corrections)",
+        regle: "3_ans",
+        regleTexte: "À déclarer dans les 3 ans qui suivent le passage à 50 salariés, puis chaque année",
         reference: "Art. L.1142-8 C. trav."
       }
     ];
@@ -138,6 +138,17 @@
         regle: "pacte_5ans",
         regleTexte: "Due après " + gel + " années civiles de suite au seuil ou au-dessus",
         reference: "Art. L.3322-2 C. trav."
+      });
+    }
+
+    if (!estAssociation) {
+      liste.push({
+        seuil: s250,
+        nom: "Seuil d’effectif « grande entreprise » (CSRD : seuils actuels, relevés par la directive (UE) 2026/470 une fois transposée)",
+        categorie: "Extra-financier & conformité",
+        regle: "a_verifier",
+        regleTexte: estEI ? "Conditionné aux autres critères de taille" : "Apprécié avec le bilan et le CA (art. D.230-1 C. com.)",
+        reference: "Art. D.230-1 C. com."
       });
     }
 
@@ -161,12 +172,12 @@
       {
         seuil: s250,
         nom: estAssociation
-          ? "Bilan des émissions de gaz à effet de serre (BEGES)\u202f: seuil de 250 pour personnes morales de droit public / 500 secteur privé"
-          : "Seuil d’effectif « grande entreprise » (CSRD : seuils actuels, relevés par la directive (UE) 2026/470 une fois transposée) et préparation Bilan GES (obligatoire à 500 salariés privé)",
+          ? "Bilan des gaz à effet de serre\u202f: 250 salariés pour les personnes morales de droit public\u202f; dans le secteur privé, 500 salariés dans l’Hexagone et 250 outre-mer"
+          : "Bilan des gaz à effet de serre\u202f: 500 salariés dans l’Hexagone, 250 outre-mer",
         categorie: "Extra-financier & conformité",
         regle: "a_verifier",
-        regleTexte: estEI ? "Conditionné aux autres critères de taille" : "Apprécié avec le bilan et le CA (art. D.230-1 C. com.)",
-        reference: "Art. D.230-1 C. com. / L.229-25 C. env."
+        regleTexte: "Le seuil dépend du lieu d’implantation",
+        reference: "Art. L.229-25 C. env."
       }
     );
 
@@ -245,6 +256,18 @@
         } else {
           etat = "delai_12_mois";
           etatLibelle = "À préparer, due après 12 mois";
+          nb12Mois += 1;
+        }
+      } else if (ob.regle === "12_mois_puis_12" || ob.regle === "3_ans") {
+        /* Règlement intérieur et CSE élargi : 12 mois au seuil, puis 12 mois. Index d’égalité : 3 ans pour la première déclaration. */
+        var delaiAns = ob.regle === "3_ans" ? 3 : 2;
+        if (!nouvellementFranchi && anneesAu(ob.seuil) >= delaiAns) {
+          etat = "declenchee";
+          etatLibelle = "S’applique";
+          nbDeclenchees += 1;
+        } else {
+          etat = "delai_12_mois";
+          etatLibelle = ob.regle === "3_ans" ? "À préparer, à déclarer dans les 3 ans" : "À préparer, 12 mois après les 12 mois au seuil";
           nb12Mois += 1;
         }
       } else if (ob.regle === "a_verifier") {
@@ -368,8 +391,8 @@
     11: { "12_mois": ["élire un comité social et économique (CSE)"],
       pacte_5ans: ["des cotisations plus élevées pour la formation et la prévoyance", "le versement mobilité selon votre zone"] },
     20: { pacte_5ans: ["l’obligation d’employer 6\u00a0% de travailleurs handicapés"] },
-    50: { immediat_annuel: ["publier chaque année l’index d’égalité entre les femmes et les hommes"],
-      "12_mois": ["écrire un règlement intérieur", "donner au CSE un rôle et des informations plus larges"],
+    50: { "12_mois_puis_12": ["écrire un règlement intérieur", "donner au CSE un rôle et des informations plus larges"],
+      "3_ans": ["déclarer votre premier index d’égalité entre les femmes et les hommes"],
       pacte_5ans: ["des cotisations plus élevées pour le logement"] },
     250: { immediat_annuel: ["nommer un référent contre le harcèlement sexuel"],
       pacte_5ans: ["une contribution pour l’apprentissage, si vous avez moins de 5\u00a0% d’alternants"] }
@@ -392,7 +415,11 @@
       titre = "En passant à " + salaries(r.effectifCible) + ", vous franchissez " + lesSeuils(r.nouveauxSeuils) + ".";
       var tout = enClair(r, "immediat_annuel"), mois = enClair(r, "12_mois"), ans = enClair(r, "pacte_5ans");
       if (tout.length) { phrases.push("Dès le franchissement, il faudra " + enumerer(tout) + "."); }
-      if (mois.length) { phrases.push("Si l’effectif reste à ce niveau pendant 12 mois de suite, il faudra aussi " + enumerer(mois) + "."); }
+      var delais = [];
+      if (mois.length) { delais.push("Si l’effectif reste à ce niveau pendant 12 mois de suite, il faudra aussi " + enumerer(mois) + "."); }
+      if (enClair(r, "12_mois_puis_12").length) { delais.push((mois.length ? "Après ces 12 mois" : "Si l’effectif reste à ce niveau pendant 12 mois de suite") + ", vous aurez encore 12 mois pour écrire le règlement intérieur. Le CSE exercera aussi un rôle plus large 12 mois plus tard, ou plus tard encore si son mandat se termine bientôt ou s’il vient d’être créé."); }
+      if (enClair(r, "3_ans").length) { delais.push("Vous aurez 3 ans pour déclarer votre premier index d’égalité entre les femmes et les hommes."); }
+      if (delais.length) { phrases.push(delais.join(" ")); }
       if (ans.length) { phrases.push("Le reste ne s’applique qu’après " + r.gelAnnees + " années civiles de suite au niveau du seuil ou au-dessus\u202f: " + enumerer(ans) + "."); }
     } else if (!r.seuilsAtteints.length) {
       titre = "Vous n’atteignez aucun seuil social.";
@@ -401,7 +428,7 @@
       titre = quittes.length ? "Vous repassez sous le seuil de " + quittes[0] + " salariés." : "Vous ne franchissez pas de nouveau seuil.";
       phrases.push("À ce niveau, " + (k.declenchees > 1 ? k.declenchees + " obligations s’appliquent" : (k.declenchees ? "une obligation s’applique" : "aucune obligation ne s’applique encore")) +
         (k.neutralisees ? ". " + (k.neutralisees > 1 ? k.neutralisees + (k.declenchees ? " autres" : "") + " sont suspendues" : (k.declenchees ? "Une autre" : "Une") + " est suspendue") + " tant que vous n’avez pas passé " + r.gelAnnees + " années de suite au-dessus du seuil" : "") + ".");
-      if (k.delai12Mois) { phrases.push((k.delai12Mois > 1 ? k.delai12Mois + " autres sont à préparer" : "Une autre est à préparer") + " si l’effectif se maintient 12 mois de suite."); }
+      if (k.delai12Mois) { phrases.push((k.delai12Mois > 1 ? k.delai12Mois + " autres sont à préparer" : "Une autre est à préparer") + "\u202f: le délai prévu n’est pas terminé."); }
     }
     var verifier = ["Votre effectif\u202f: c’est une moyenne sur l’année, sans les apprentis ni les contrats de professionnalisation."];
     if (r.seuilsAtteints.length) {
@@ -431,9 +458,10 @@
         note: r.variation === 0 ? null : "Effectif actuel\u202f: " + salaries(r.effectifActuel) + "." },
       { type: "barres", titre: "Où en sont les obligations de ces seuils", format: function (x) { return EA.nombre(x, 0); }, lignes: [
         { nom: "S’appliquent déjà, ou dès le franchissement", valeur: r.compteurs.declenchees, cle: true },
-        { nom: "À préparer\u202f: après 12 mois de suite au seuil", valeur: r.compteurs.delai12Mois },
+        { nom: "À préparer\u202f: délai de 12 mois à 3 ans", valeur: r.compteurs.delai12Mois },
         { nom: "Suspendues\u202f: gel de " + r.gelAnnees + " ans", valeur: r.compteurs.neutralisees }],
-        note: r.compteurs.aVerifier ? "Une autre reste à vérifier\u202f: l’effectif seul ne suffit pas à dire si elle est due." : null }
+        note: r.compteurs.aVerifier > 1 ? r.compteurs.aVerifier + " autres restent à vérifier\u202f: l’effectif seul ne suffit pas à dire si elles sont dues."
+          : r.compteurs.aVerifier ? "Une autre reste à vérifier\u202f: l’effectif seul ne suffit pas à dire si elle est due." : null }
     ];
   }
 
@@ -454,8 +482,8 @@
     if (r.nouveauxSeuils.length > 0) {
       zone.appendChild(el("p", {
         className: "alerte",
-        textContent: "Deux délais à ne pas confondre" + NNBSP + ": les cotisations suspendues attendent " + r.gelAnnees +
-          " années civiles de suite (art. L.130-1 CSS). Le comité social et économique (CSE) et le règlement intérieur n’attendent que 12 mois de suite."
+        textContent: "Des délais à ne pas confondre" + NNBSP + ": les cotisations suspendues attendent " + r.gelAnnees +
+          " années civiles de suite (art. L.130-1 CSS). À 11 salariés, le comité social et économique (CSE) est dû après 12 mois de suite. D’autres obligations ont leur propre délai."
       }));
     } else if (r.compteurs.neutralisees > 0) {
       zone.appendChild(el("p", {

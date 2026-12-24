@@ -24,7 +24,7 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="alternate" type="application/atom+xml" title="L’Expertise Augmentée" href="../flux.xml">
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=1f54a45c02">
+<link rel="stylesheet" href="../style.css?v=b1dde301a4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://expertise-augmentee.fr/", "name": "Accueil", "position": 1}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/reperes/index.html", "name": "Repères", "position": 2}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/reperes/diagnostic-facture-2027.html", "name": "Diagnostic Facture électronique 2027 : feuille de route PME et cabinets", "position": 3}]}</script>
 </head>
 <body>
@@ -41,7 +41,7 @@
 </header>
 <script defer src="../navigation.js?v=56638611b6" data-racine="../"></script>
 <script defer src="../palette-recherche.js?v=ffec9d6d63" data-racine="../"></script>
-<script defer src="../motion.js?v=2ca3809cd3"></script>
+<script defer src="../motion.js?v=badc04be96"></script>
 <main id="contenu">
 <div class="tete-page avec-guide"><div class="tete-grille">
     <div class="tete-texte">
@@ -61,7 +61,7 @@
   </nav>
   <form id="diag-facture-form" novalidate>
     <fieldset><legend>Votre situation (calcul local dans votre navigateur, aucune donnée transmise)</legend>
-      <div class="champ"><label for="df-taille">1. Taille de l’entreprise</label><select id="df-taille"><option value="pme">PME, TPE ou micro-entreprise (&lt; 250 salariés)</option><option value="ge">ETI ou Grande entreprise (250 salariés ou plus)</option></select></div>
+      <div class="champ"><label for="df-taille">1. Taille de l’entreprise</label><select id="df-taille" aria-describedby="df-taille-aide"><option value="pme">PME ou micro-entreprise&#8239;: moins de 250 salariés, et un chiffre d’affaires de 50 M€ au plus ou un bilan de 43 M€ au plus</option><option value="ge">Toutes les autres&#8239;: entreprise de taille intermédiaire ou grande entreprise</option></select><p class="aide" id="df-taille-aide">Le nombre de salariés ne suffit pas. Regardez le dernier exercice clos avant le 1er&nbsp;janvier 2025 ou, à défaut, le premier exercice clos à partir de cette date (<a href="https://www.impots.gouv.fr/facturation-electronique-qu-est-ce-que-ca-change-pour-moi">impots.gouv.fr</a>).</p></div>
       <div class="champ"><label for="df-tva">2. Régime de TVA</label><select id="df-tva"><option value="mensuel">Réel normal mensuel (CA3 chaque mois)</option><option value="trimestriel">Réel normal trimestriel (CA3 chaque trimestre)</option><option value="rsi">Régime simplifié de TVA (une déclaration par an, supprimé au 1er janvier 2027)</option><option value="franchise">Franchise en base de TVA</option></select></div>
       <div class="champ"><label for="df-clients">3. Types de clients facturés</label><select id="df-clients"><option value="b2b">Entreprises françaises uniquement (B2B)</option><option value="mixte">Mixte (entreprises françaises + particuliers ou étranger)</option><option value="b2c">Particuliers ou clients étrangers uniquement (B2C / export)</option></select></div>
       <div class="champ"><label for="df-pa">4. Plateforme Agréée (PA, ex-PDP)</label><select id="df-pa"><option value="non">Pas encore choisie</option><option value="encours">En cours de sélection ou de raccordement</option><option value="oui">Déjà choisie et raccordée</option></select></div>
@@ -77,7 +77,7 @@
   </section>
   <p class="renvoi"><a href="facture-electronique.html">Lire le dossier complet Facture électronique</a> · <a href="../outils/diagnostic-facture-electronique.html">Diagnostic détaillé e-reporting</a> · <a href="../outils/facture-electronique.html">Compte à rebours 2027</a> · <a href="changements-2027.html">Tout ce qui change en 2027 →</a></p>
   <p class="avertissement">[IA] L&#x27;IA rédige, les sources officielles font foi. Relisez la source avant de décider. <a href="../methode.html">Méthode</a></p>
-  <script defer src="../diagnostic-facture.js?v=aaf6ac53a0"></script><script defer src="../partage-cabinet.js?v=6f822e1b77"></script>
+  <script defer src="../diagnostic-facture.js?v=8194fa4b96"></script><script defer src="../partage-cabinet.js?v=6f822e1b77"></script>
 
   <div class="bloc"><p><a class="suivre" href="https://www.linkedin.com/company/136095639/">Suivre L’Expertise Augmentée sur LinkedIn</a></p><p>Chaque publication renvoie au document officiel qui la fonde.</p></div>
 </main>

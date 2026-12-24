@@ -14,6 +14,7 @@
 .rd-une strong { display: block; font-size: 1.15rem; font-weight: 760; line-height: 1.25; letter-spacing: -.02em; text-wrap: pretty; }
 .rd-une:hover strong { text-decoration: underline; text-decoration-color: var(--trajectoire); text-underline-offset: .2em; }
 .rd-reglages { display: flex; flex-wrap: wrap; gap: .5rem; }
+.rd-reglages:not(:has(button:not([hidden]))) { display: none; }
 .rd-retour { margin: 0; }
 .rd-retour:not(:has(button:not([hidden]))) { display: none; }
 .rd-reglages button, .rd-reglages button:hover, .rd-retour button, .rd-retour button:hover { min-height: 2.75rem; margin: 0; padding: .4rem 1.1rem; background: var(--nuit); color: var(--blanc); border: 1.5px solid var(--signal); font-size: .95rem; }
@@ -116,7 +117,7 @@
   .redaction:not(.sans-3d) .rd-tete > div { margin-bottom: auto; position: relative; }
   .redaction:not(.sans-3d) .rd-une { order: 1; position: relative; max-width: none; }
   .redaction:not(.sans-3d) .rd-reglages { order: 2; }
-  .est-ouvert .rd-portes, .est-ouvert .rd-tete > *, .est-ouvert .rd-reglages .bouton-calme { display: none; }
+  .est-ouvert .rd-portes, .est-ouvert .rd-tete > * { display: none; }
   .avec-3d.est-ouvert .rd-bureaux { align-items: flex-end; margin-top: 12.5rem; margin-inline: -.5rem; }
   .avec-3d .rd-bureau { flex: 1; width: auto; padding: 1.1rem 1.1rem 1.2rem; }
   .avec-3d .rd-actions { bottom: -1.2rem; margin: 0 -1.1rem -1.2rem; padding: .7rem 1.1rem 1rem; }

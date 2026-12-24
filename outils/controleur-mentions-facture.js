@@ -28,8 +28,10 @@
       }
     });
     var exigibles = manquantes.filter(function (c) { return reformeExigee !== false || NOUVELLES.indexOf(c.id) === -1; });
+    /* L’amende fiscale ne compte que les mentions du code général des impôts et de son décret. */
+    var fiscales = exigibles.filter(function (c) { return HORS_AMENDE.indexOf(c.id) === -1; });
     var score = Math.round((coches / CONTROLES.length) * 100);
-    var risqueParFacture = Math.min(exigibles.length * amende, mt * 0.25);
+    var risqueParFacture = Math.min(fiscales.length * amende, mt * 0.25);
     var risqueAnnuel = Math.round(risqueParFacture * nb * 100) / 100;
     return {
       score: score,
@@ -37,19 +39,23 @@
       nbTotal: CONTROLES.length,
       manquantes: manquantes,
       exigibles: exigibles,
+      fiscales: fiscales,
       aPrevoir: manquantes.length - exigibles.length,
       risqueParFacture: Math.round(risqueParFacture * 100) / 100,
       risqueAnnuel: risqueAnnuel,
       montantFacture: mt,
       nbFactures: nb,
       amendeParMention: amende,
-      plafonne: exigibles.length * amende > mt * 0.25
+      plafonne: fiscales.length * amende > mt * 0.25
     };
   }
 
   var NBSP = "\u00a0", NNBSP = "\u202f";
   /* Les quatre points issus de la réforme de la facture électronique. */
   var NOUVELLES = ["m_siren_client", "m_livraison", "m_categorie", "m_debits"];
+  /* Échéance, pénalités et indemnité relèvent du Code de commerce : rien n’établit que l’amende fiscale les vise. */
+  var HORS_AMENDE = ["m_penalites"];
+  var COMMERCE = "L’échéance, les pénalités de retard et l’indemnité de 40" + NBSP + "€ relèvent du Code de commerce, qui prévoit sa propre amende. Le simulateur ne la chiffre pas.";
   /* Les mêmes points, dits au client. */
   var CLIENT = {
     m_identite: "vos coordonnées et vos numéros d’identification, et les coordonnées du client",
@@ -74,11 +80,12 @@
     if (r.aPrevoir && !r.exigibles.length && r.passee) { return "Rien à corriger à la date de ces factures, " + points(r.aPrevoir) + " à ajouter aux suivantes"; }
     if (r.aPrevoir && !r.exigibles.length) { return points(r.aPrevoir) + " à prévoir pour le " + dateReforme(r) + ", rien à corriger avant"; }
     if (!r.manquantes.length) { return "Les " + r.nbTotal + " points contrôlés sont présents sur votre modèle"; }
+    if (!r.fiscales.length) { return points(r.exigibles.length) + " à compléter sur " + r.nbTotal + ", sans amende chiffrée ici"; }
     return points(r.exigibles.length) + " à compléter sur " + r.nbTotal + NNBSP + ": " + (r.plafonne ? "jusqu’à " : "environ ") + window.EA.euros(r.risqueParFacture) + " d’amende par facture";
   }
 
   function origines(r) {
-    var EA = window.EA, n = r.exigibles.length;
+    var EA = window.EA, n = r.fiscales.length;
     var lignes = [
       { libelle: "Points à compléter", calcul: r.nbTotal + " points contrôlés − " + r.nbConformes + " présents = " + r.manquantes.length, hypothese: "D’après les cases cochées. Un point peut regrouper plusieurs mentions" + NNBSP + "; il compte ici pour une seule" },
       { libelle: "Nouvelles mentions de la réforme", calcul: NOUVELLES.length + " des " + r.nbTotal + " points contrôlés", cle: "facture_nouvelles_mentions_decret_2022" }
@@ -101,12 +108,13 @@
         hypothese: "Hypothèse haute" + NNBSP + ": toutes les factures de l’année ont le même défaut"
       });
     }
+    if (r.exigibles.length > n) { lignes.push({ libelle: "Point du Code de commerce", calcul: "Hors du calcul de l’amende", hypothese: COMMERCE }); }
     return lignes;
   }
 
   /* Explication à remettre au client : phrases fixes, montants du contrôle. */
   function lectureClient(r) {
-    var EA = window.EA, n = r.manquantes.length, e = r.exigibles.length, phrases = [], verifier = [];
+    var EA = window.EA, n = r.manquantes.length, e = r.exigibles.length, x = r.fiscales.length, phrases = [], verifier = [];
     var nouvelles = r.manquantes.filter(function (c) { return NOUVELLES.indexOf(c.id) !== -1; }).length;
     if (!n) {
       phrases.push("Votre modèle de facture comporte les " + r.nbTotal + " points contrôlés, y compris les " + NOUVELLES.length + " nouveautés liées à la facture électronique.");
@@ -116,13 +124,13 @@
       phrases.push("Votre modèle de facture comporte " + r.nbConformes + " des " + r.nbTotal + " points contrôlés. " + (n > 1 ? "Il manque" : "Il ne manque que") + NNBSP + ": " + r.manquantes.map(function (c) { return CLIENT[c.id]; }).join(NNBSP + "; ") + ".");
       if (r.aPrevoir) { phrases.push((e ? "Parmi ces points, " + (r.aPrevoir > 1 ? r.aPrevoir + " viennent" : "un vient") : (r.aPrevoir > 1 ? "Ces points viennent" : "Ce point vient")) + " de la réforme de la facture électronique. " + (r.grande ? "Pour une entreprise de taille intermédiaire ou une grande entreprise, " : "Pour une PME ou une micro-entreprise, ") + (r.passee ? (r.aPrevoir > 1 ? "ils sont obligatoires depuis le " : "il est obligatoire depuis le ") : (r.aPrevoir > 1 ? "ils deviennent obligatoires le " : "il devient obligatoire le ")) + dateReforme(r) + ". " +
         (r.passee ? "Les factures contrôlées sont plus anciennes" + NNBSP + ": elles ne sont pas concernées, vos factures actuelles le sont." : (r.aPrevoir > 1 ? "Les" : "Le") + " prévoir dès maintenant évite des factures rejetées lors du passage au format électronique.")); }
-      if (e) { phrases.push("La loi prévoit une amende de " + EA.eurosEntiers(r.amendeParMention) + " par mention absente ou inexacte, sans dépasser le quart de la facture. Pour une facture de " + EA.euros(r.montantFacture) + ", cela ferait " + (r.plafonne ? "au plus " + EA.euros(r.risqueParFacture) + "." : EA.euros(r.risqueParFacture) + ", si une seule mention manque par point."));
+      if (x) { phrases.push("La loi prévoit une amende de " + EA.eurosEntiers(r.amendeParMention) + " par mention absente ou inexacte, sans dépasser le quart de la facture. Pour une facture de " + EA.euros(r.montantFacture) + ", cela ferait " + (r.plafonne ? "au plus " + EA.euros(r.risqueParFacture) + "." : EA.euros(r.risqueParFacture) + ", si une seule mention manque par point."));
       if (r.nbFactures > 1) phrases.push("Si vos " + EA.nombre(r.nbFactures, 0) + " factures de l’année avaient toutes ce défaut, le total serait de " + EA.euros(r.risqueAnnuel) + ". C’est une hypothèse haute, pas une prévision."); }
       if (nouvelles) {
         if (!r.aPrevoir) { phrases.push("Prévoir les nouvelles mentions dès maintenant évite des factures rejetées lors du passage au format électronique."); }
         verifier.push("La taille de votre entreprise\u202f: elle fixe la date à laquelle ces nouvelles mentions deviennent obligatoires.");
       }
-      if (manque(r, "m_penalites")) { verifier.push("L’échéance et les frais de retard" + NNBSP + ": le Code de commerce prévoit une autre sanction, bien plus lourde."); }
+      if (manque(r, "m_penalites")) { verifier.push("L’échéance et les frais de retard" + NNBSP + ": ils relèvent du Code de commerce, qui prévoit sa propre amende. Le simulateur ne la chiffre pas."); }
       if (manque(r, "m_livraison")) { verifier.push("L’adresse de livraison" + NNBSP + ": elle n’est demandée que si elle diffère de l’adresse de facturation."); }
       if (manque(r, "m_debits")) { verifier.push("L’option de TVA" + NNBSP + ": la mention ne vous concerne que si vous avez choisi cette option."); }
       if (!verifier.length) { verifier.push("Les factures déjà envoyées avec ce modèle."); }
@@ -224,13 +232,14 @@
       synthese.textContent = "Modèle complet" + NNBSP + ": l’ensemble des mentions classiques et des 4 nouvelles mentions du décret 2022-1299 sont cochées.";
     } else if (!r.exigibles.length) {
       synthese.textContent = "Les nouvelles mentions " + (r.passee ? "sont obligatoires depuis le " : "deviennent obligatoires le ") + dateReforme(r) + " pour " + (r.grande ? "une entreprise de taille intermédiaire ou une grande entreprise" : "une PME ou une micro-entreprise") + ". Elles ne sont pas comptées dans l’amende avant cette date.";
+    } else if (!r.fiscales.length) {
+      synthese.textContent = points(r.exigibles.length) + " à compléter, sans amende fiscale chiffrée.";
     } else {
       synthese.textContent = points(r.exigibles.length) + " à compléter. Amende estimée (CGI, art. 1737, II)" + NNBSP + ": " + eur(r.risqueParFacture) + " par facture, soit " + eur(r.risqueAnnuel) + " pour " + r.nbFactures + (r.nbFactures > 1 ? " factures par an" : " facture par an") + ". " + (r.plafonne ? "Le plafond d’un quart de la facture est atteint." : "L’estimation compte une erreur par point" + NNBSP + ": elle augmente si plusieurs mentions manquent dans le même point.");
     }
     contenu.appendChild(synthese);
     if (r.exigibles.some(function (c) { return c.id === "m_penalites"; })) {
-      contenu.appendChild(window.EA.el("p", { "class": "alerte" }, "L’échéance, les pénalités et l’indemnité de " + window.EA.valeurTexte("indemnite_forfaitaire") + " relèvent du Code de commerce, qui prévoit une autre sanction" + NNBSP + ": jusqu’à " +
-        window.EA.valeurTexte("facture_amende_commerciale_pm") + " pour une société. L’estimation compte ce point au tarif fiscal, faute de pouvoir prévoir cette sanction."));
+      contenu.appendChild(window.EA.el("p", { "class": "alerte" }, COMMERCE + " Elle peut aller jusqu’à " + window.EA.valeurTexte("facture_amende_commerciale_pm") + " pour une société."));
     }
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
       window.EA_LECTURE.presenter(contenu, { figure: figures(r), origines: origines(r), client: lectureClient(r),

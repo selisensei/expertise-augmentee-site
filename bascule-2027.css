@@ -106,7 +106,7 @@
 @keyframes b27-glisse { from { transform: translateY(.45em); } }
 
 @media print {
-  .b27-dates, .b27-voix img, .b27-calme { display: none; }
+  .b27-dates, .b27-voix img { display: none; }
   .b27-scene, .b27-scene :is(h3, p, li, a, strong) { background: none; color: var(--nuit); }
   .b27-tuile { border-color: var(--nuit); break-inside: avoid; }
   .b27-schema { position: static; }

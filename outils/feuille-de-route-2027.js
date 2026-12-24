@@ -333,11 +333,11 @@
     } else if (effectif >= s250) {
       socStatutCode = "prioritaire";
       socStatut = "Tous les seuils sont atteints";
-      socAction = "Publiez l’index d’égalité femmes-hommes au 1er" + NBSP + "mars 2027. Vérifiez le référent harcèlement, la contribution supplémentaire à l’apprentissage, la base de données économiques et sociales, et l’emploi de travailleurs handicapés (6" + NBSP + "%).";
+      socAction = "Publiez l’index d’égalité femmes-hommes au 1er" + NBSP + "mars 2027\u202f; le premier est à déclarer dans les 3 ans qui suivent le passage à 50" + NBSP + "salariés. Vérifiez le référent harcèlement, la contribution supplémentaire à l’apprentissage, la base de données économiques et sociales, et l’emploi de travailleurs handicapés (6" + NBSP + "%).";
     } else if (effectif >= s50) {
       socStatutCode = procheProchain ? "critique" : "prioritaire";
       socStatut = "Seuil de " + s50 + " franchi";
-      socAction = "Publiez l’index d’égalité femmes-hommes au 1er" + NBSP + "mars 2027. Tenez à jour le règlement intérieur, le comité social et économique (CSE) et sa base de données. La contribution au Fonds national d’aide au logement à 0,50" + NBSP + "%, l’effort de construction et la participation ne démarrent qu’après " + gelAns + " ans au-dessus du seuil. Il vous reste " + effectifTexte(margeSeuil) + " avant " + prochainSeuil + NBSP + "salariés.";
+      socAction = "Publiez l’index d’égalité femmes-hommes au 1er" + NBSP + "mars 2027\u202f; le premier est à déclarer dans les 3 ans qui suivent le passage à 50" + NBSP + "salariés. Tenez à jour le règlement intérieur, le comité social et économique (CSE) et sa base de données. La contribution au Fonds national d’aide au logement à 0,50" + NBSP + "%, l’effort de construction et la participation ne démarrent qu’après " + gelAns + " ans au-dessus du seuil. Il vous reste " + effectifTexte(margeSeuil) + " avant " + prochainSeuil + NBSP + "salariés.";
     } else if (effectif >= s20) {
       socStatutCode = procheProchain ? "prioritaire" : "a_preparer";
       socStatut = procheProchain ? "Seuil de " + s50 + " tout proche" : "Seuil de " + s20 + " franchi";
@@ -363,7 +363,7 @@
       lienHref: "seuils-sociaux.html",
       lienLabel: "Simulateur Seuils sociaux"
     });
-    ajouterLienUnique(liens, liensVus, "seuils-sociaux.html", "Simulateur Seuils sociaux (11, 20, 50, 250)", "Vérifier les obligations et le délai de 5 ans");
+    ajouterLienUnique(liens, liensVus, "seuils-sociaux.html", "Simulateur Seuils sociaux (11, 20, 50, 250)", "Vérifier les obligations et leurs délais");
     if (effectif >= s11) {
       ajouterLienUnique(liens, liensVus, "../fiches/controle-urssaf-paie.html", "Fiche : Contrôle URSSAF et paie", "Vérifier l’effectif et les cotisations");
     }
@@ -384,8 +384,8 @@
       aiStatutCode = "prioritaire";
       aiStatut = "En vigueur, à organiser";
       aiAction = estCabinet
-        ? "Depuis le " + dateLisible(dAiFormation) + ", vous devez développer la maîtrise de l’IA de ceux qui l’utilisent, par exemple par une formation. Écrivez une règle interne\u202f: aucune pièce qui identifie un client sans contrat sécurisé. Préparez aussi la clause pour vos lettres de mission."
-        : "Depuis le " + dateLisible(dAiFormation) + ", vous devez développer la maîtrise de l’IA de ceux qui l’utilisent, par exemple par une formation. Écrivez une règle interne sur les données à ne pas saisir. Avant tout usage avec des clients, prévoyez de les informer.";
+        ? "Depuis le " + dateLisible(dAiFormation) + ", vous devez prendre des mesures pour développer la maîtrise de l’IA chez ceux qui l’utilisent, par exemple une formation. Écrivez une règle interne\u202f: aucune pièce qui identifie un client sans contrat sécurisé. Préparez aussi la clause pour vos lettres de mission."
+        : "Depuis le " + dateLisible(dAiFormation) + ", vous devez prendre des mesures pour développer la maîtrise de l’IA chez ceux qui l’utilisent, par exemple une formation. Écrivez une règle interne sur les données à ne pas saisir. Avant tout usage avec des clients, prévoyez de les informer.";
       aiLienHref = "diagnostic-ai-act.html";
       aiLienLabel = "Utiliser l’IA au travail : vos obligations";
     } else {
@@ -449,7 +449,7 @@
       csrdMode = "hors_champ";
       csrdStatutCode = "veille";
       csrdStatut = "Pas de rapport obligatoire";
-      csrdAction = "Gardez vos factures d’énergie, classées par exercice. Le format volontaire VSME, un rapport simplifié pour les PME, vous aidera si une banque ou un appel d’offres vous interroge.";
+      csrdAction = "Gardez vos factures d’énergie, classées par exercice. Le format volontaire VSME, un rapport simplifié ouvert aux entreprises sans obligation, vous aidera si une banque ou un appel d’offres vous interroge.";
     }
 
     jalons.push({
@@ -632,8 +632,8 @@
     if (s.seuilsSociaux.prochainSeuil !== null) {
       lignes.push({ libelle: "Prochain seuil d’effectif", calcul: s.seuilsSociaux.prochainSeuil + " − " + effectifTexte(r.effectif) + " = " + pluriel(s.seuilsSociaux.margeProchainSeuil, "salarié") + " de marge", cle: "seuil_social_" + s.seuilsSociaux.prochainSeuil });
     }
-    lignes.push({ libelle: "Délai avant l’effet d’un seuil", calcul: gel + " années civiles de suite au-dessus du seuil", cle: "seuil_social_gel_annees" });
-    if (r.usageIa !== "aucun") { lignes.push({ libelle: "Équipe à former à l’IA", calcul: "Depuis le " + dateLisible(s.aiAct.dateArt4), cle: "ai_act_formation_date" }); }
+    lignes.push({ libelle: "Délai pour les cotisations liées à l’effectif", calcul: gel + " années civiles de suite au seuil ou au-dessus", cle: "seuil_social_gel_annees" });
+    if (r.usageIa !== "aucun") { lignes.push({ libelle: "Mesures pour la maîtrise de l’IA", calcul: "Depuis le " + dateLisible(s.aiAct.dateArt4), cle: "ai_act_formation_date" }); }
     if (r.usageIa === "production") { lignes.push({ libelle: "Transparence sur l’IA", calcul: "Depuis le " + dateLisible(s.aiAct.dateArt50), cle: "ai_act_art50_date" }); }
     if (r.bilan !== null) { lignes.push({ libelle: "Grande entreprise ou non", calcul: r.seuilsGrandeEntreprise + (r.seuilsGrandeEntreprise > 1 ? " seuils dépassés" : " seuil dépassé") + " sur 3, avec " + EA.eurosEntiers(r.bilan) + " de bilan", cle: "csrd_seuil_bilan", hypothese: "Total du bilan que vous avez saisi" }); }
     lignes.push({ libelle: "Niveau de priorité", calcul: pluriel(r.compteurs.critiques, "point") + " critique" + (r.compteurs.critiques > 1 ? "s" : "") + ", " + pluriel(r.compteurs.prioritaires, "point") + " prioritaire" + (r.compteurs.prioritaires > 1 ? "s" : ""), hypothese: "Classement propre à cet outil, sans valeur officielle" });
@@ -672,10 +672,10 @@
         ? "Tous les seuils suivis ici sont atteints."
         : "De nouvelles obligations peuvent s’ajouter à partir de " + soc.prochainSeuil + NBSP + "salariés."));
     if (r.usageIa !== "aucun") {
-      phrases.push("IA" + NNBSP + ": les personnes qui l’utilisent doivent être formées depuis le " + dateLisible(s.aiAct.dateArt4) + (r.usageIa === "production" ? ". Vos clients doivent aussi savoir quand ils échangent avec une IA, depuis le " + dateLisible(s.aiAct.dateArt50) + "." : "."));
+      phrases.push("IA" + NNBSP + ": depuis le " + dateLisible(s.aiAct.dateArt4) + ", vous devez prendre des mesures pour développer la maîtrise de l’IA chez ceux qui l’utilisent. Une formation est un moyen possible" + (r.usageIa === "production" ? ". Vos clients doivent aussi savoir quand ils échangent avec une IA, depuis le " + dateLisible(s.aiAct.dateArt50) + "." : "."));
     }
     if (r.regimeTva === "rsi" || r.regimeTva === "reel_trimestriel") {
-      verifier.push("Votre chiffre d’affaires" + NNBSP + ": au-delà de " + EA.eurosEntiers(val("tva_ca3_trimestriel_seuil_n1", 1000000)) + ", la TVA se déclare chaque mois.");
+      verifier.push("Votre chiffre d’affaires" + NNBSP + ": au-delà de " + EA.eurosEntiers(val("tva_ca3_trimestriel_seuil_n1", 1000000)) + " l’année précédente, ou de " + EA.eurosEntiers(val("tva_ca3_trimestriel_seuil_n", 1100000)) + " l’année en cours, la TVA se déclare chaque mois.");
     }
     verifier.push(fe.tailleADepartager ? "Le total de votre bilan" + NNBSP + ": il fixe la date d’envoi des factures électroniques." : "La catégorie de votre entreprise, qui fixe la date d’envoi des factures électroniques.");
     if (soc.procheProchain) { verifier.push("Vos recrutements" + NNBSP + ": vous approchez du seuil de " + soc.prochainSeuil + NBSP + "salariés."); }

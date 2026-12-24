@@ -62,7 +62,7 @@
       "verifie_le": "2026-12-19"
     },
     "majoration_points": {
-      "libelle": "Majoration du taux BCE pour le taux légal des pénalités (à défaut de clause contraire)",
+      "libelle": "Majoration du taux BCE pour les pénalités de retard (à défaut de clause contraire)",
       "valeur": 10,
       "unite": "points",
       "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038414392",
@@ -763,7 +763,7 @@
       "libelle": "Impôt sur les sociétés : chiffre d’affaires HT maximal pour le taux réduit",
       "valeur": 10000000,
       "unite": "€",
-      "precision": "Avec un capital entièrement libéré et détenu pour 75 % au moins par des personnes physiques.",
+      "precision": "Avec un capital entièrement libéré et détenu en continu à 75 % au moins par des personnes physiques, ou par des sociétés qui respectent le même plafond de chiffre d’affaires et dont le capital, entièrement libéré, est détenu directement à 75 % au moins par des personnes physiques.",
       "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23575",
       "source_titre": "Entreprendre.Service-Public, Impôt sur les sociétés (IS) : taux, déclaration, paiement",
       "verifie_le": "2026-12-08"
@@ -789,7 +789,7 @@
       "libelle": "Contribution sociale sur l’IS : chiffre d’affaires HT jusqu’auquel les PME en sont exonérées",
       "valeur": 7630000,
       "unite": "€",
-      "precision": "Avec un capital entièrement libéré et détenu pour 75 % au moins par des personnes physiques.",
+      "precision": "Avec un capital entièrement libéré et détenu pour 75 % au moins par des personnes physiques, directement ou par une société éligible.",
       "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23510",
       "source_titre": "Entreprendre.Service-Public, Contribution sociale sur l’impôt sur les sociétés",
       "verifie_le": "2026-12-08"
@@ -981,12 +981,13 @@
       "verifie_le": "2026-12-11"
     },
     "ai_act_formation_date": {
-      "libelle": "AI Act : obligation de maîtrise de l’IA du personnel (article 4)",
+      "libelle": "AI Act : mesures pour développer la maîtrise de l’IA du personnel (article 4)",
       "valeur": "2025-02-02",
       "unite": "date",
-      "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
-      "source_titre": "EUR-Lex, Règlement (UE) 2024/1689 sur l’intelligence artificielle, articles 4 et 113",
-      "verifie_le": "2026-12-11"
+      "precision": "Article modifié en juillet 2026 : prendre des mesures, sans garantir un niveau précis.",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/fra",
+      "source_titre": "EUR-Lex, Règlement (UE) 2024/1689, article 4, modifié par le règlement (UE) 2026/1744",
+      "verifie_le": "2026-12-24"
     },
     "ai_act_art50_date": {
       "libelle": "AI Act : entrée en application des obligations de transparence (article 50)",
@@ -1223,47 +1224,47 @@
       "valeur": 11,
       "unite": "salariés",
       "texte": "11 salariés",
-      "precision": "Effectif moyen annuel apprécié selon l’article L130-1 du Code de la sécurité sociale ; le CSE est mis en place si le seuil de 11 salariés est atteint pendant 12 mois consécutifs.",
-      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F24332",
-      "source_titre": "Entreprendre.Service-Public, Franchissement des seuils d’effectif",
-      "verifie_le": "2026-12-16"
+      "precision": "CSE : 11 salariés pendant 12 mois consécutifs (effectif du Code du travail). Forfait social et contribution formation : effectif « sécurité sociale », avec le délai de cinq ans.",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F31415",
+      "source_titre": "Entreprendre.Service-Public, Effectifs de l’entreprise : obligations sociales selon les seuils",
+      "verifie_le": "2026-12-24"
     },
     "seuil_social_20": {
       "libelle": "Seuil d’effectif social : obligation d’emploi des travailleurs handicapés (OETH 6 %)",
       "valeur": 20,
       "unite": "salariés",
       "texte": "20 salariés",
-      "precision": "Soumis à la règle de neutralisation de 5 années civiles consécutives (article L130-1 du Code de la sécurité sociale).",
-      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F24332",
-      "source_titre": "Entreprendre.Service-Public, Franchissement des seuils d’effectif",
-      "verifie_le": "2026-12-16"
+      "precision": "Effectif « sécurité sociale » : le seuil doit être atteint pendant cinq années civiles consécutives.",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F31415",
+      "source_titre": "Entreprendre.Service-Public, Effectifs de l’entreprise : obligations sociales selon les seuils",
+      "verifie_le": "2026-12-24"
     },
     "seuil_social_50": {
       "libelle": "Seuil d’effectif social : FNAL 0,50 %, PEEC, règlement intérieur, BDESE et index égalité F/H",
       "valeur": 50,
       "unite": "salariés",
       "texte": "50 salariés",
-      "precision": "Déclenche les attributions étendues du CSE, la participation aux résultats, la PEEC (Action Logement), le FNAL à 0,50 %, le règlement intérieur et l’index égalité professionnelle.",
-      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F24332",
-      "source_titre": "Entreprendre.Service-Public, Franchissement des seuils d’effectif",
-      "verifie_le": "2026-12-16"
+      "precision": "Le délai dépend de l’obligation : 12 mois consécutifs pour le règlement intérieur, cinq années civiles pour le FNAL à 0,50 % et la PEEC, 3 ans pour déclarer l’index d’égalité professionnelle.",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F31415",
+      "source_titre": "Entreprendre.Service-Public, Effectifs de l’entreprise : obligations sociales selon les seuils",
+      "verifie_le": "2026-12-24"
     },
     "seuil_social_250": {
-      "libelle": "Seuil d’effectif social : référent harcèlement, bilan GES et seuil grande entreprise",
+      "libelle": "Seuil d’effectif social : référent harcèlement et seuil de grande entreprise",
       "valeur": 250,
       "unite": "salariés",
       "texte": "250 salariés",
-      "precision": "Seuil de grande entreprise au sens de l’article D230-1 du Code de commerce (combiné au bilan et au chiffre d’affaires) et d’obligations RH et extra-financières renforcées.",
+      "precision": "Seuil de grande entreprise au sens de l’article D230-1 du Code de commerce (combiné au bilan et au chiffre d’affaires). Le bilan des gaz à effet de serre concerne les entreprises à partir de 500 salariés dans l’Hexagone et de 250 outre-mer.",
       "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F24332",
       "source_titre": "Entreprendre.Service-Public, Franchissement des seuils d’effectif",
       "verifie_le": "2026-12-16"
     },
     "seuil_social_gel_annees": {
-      "libelle": "Règle de neutralisation des seuils d’effectif (gel PACTE)",
+      "libelle": "Gel de cinq ans des seuils (effectif « sécurité sociale », hors CSE et règlement intérieur)",
       "valeur": 5,
       "unite": "ans",
       "texte": "5 années civiles consécutives",
-      "precision": "Le franchissement à la hausse d’un seuil d’effectif n’est pris en compte que lorsqu’il est atteint ou dépassé pendant 5 années civiles consécutives (article L130-1, II du Code de la sécurité sociale).",
+      "precision": "Pour l’effectif « sécurité sociale », le franchissement à la hausse d’un seuil n’est pris en compte que lorsqu’il est atteint ou dépassé pendant 5 années civiles consécutives (article L130-1, II du Code de la sécurité sociale). Le CSE et le règlement intérieur suivent d’autres délais.",
       "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038589919",
       "source_titre": "Légifrance, Code de la sécurité sociale, article L130-1",
       "verifie_le": "2026-12-16"

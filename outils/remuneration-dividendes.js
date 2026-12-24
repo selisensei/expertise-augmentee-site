@@ -56,7 +56,7 @@
 
     var psDiv = centimes(divPS * v("pfu_taux_ps") / 100);
     var cotisTnsDiv = centimes(divTNS * tauxSurDividendes(p));
-    var irDiv;
+    var irDiv, baseIrDiv = 0;
     if (p.optionFiscale === "pfu") {
       irDiv = centimes(dividendesBruts * v("pfu_taux_ir") / 100);
     } else {
@@ -64,7 +64,8 @@
       var csgDed = v("dividendes_csg_deductible") / 100;
       var baseIrDivPS = Math.max(0, centimes(divPS * (1 - abat) - divPS * csgDed));
       var baseIrDivTNS = centimes(divTNS * (1 - abat));
-      irDiv = centimes((baseIrDivPS + baseIrDivTNS) * p.tmi / 100);
+      baseIrDiv = centimes(baseIrDivPS + baseIrDivTNS);
+      irDiv = centimes(baseIrDiv * p.tmi / 100);
     }
     var prelevementsDiv = centimes(psDiv + cotisTnsDiv + irDiv);
     var divNetApresIR = centimes(dividendesBruts - prelevementsDiv);
@@ -92,6 +93,7 @@
       divTNS: divTNS,
       psDiv: psDiv,
       cotisTnsDiv: cotisTnsDiv,
+      baseIrDiv: baseIrDiv,
       irDiv: irDiv,
       prelevementsDiv: prelevementsDiv,
       divNetApresIR: divNetApresIR,
@@ -140,6 +142,15 @@
       toutDividendes: toutDividendes
     };
   }
+
+  /* Au barème, un seul taux ne peut pas couvrir des dividendes plus larges que la tranche choisie (pour une part). */
+  function depasseTranche(r) {
+    var p = r.parametres, bornes = [0, 1, 2, 3, 4].map(function (n) { return n ? v("ir_tranche_" + n + "_max") : 0; });
+    var i = [0, 11, 30, 41].indexOf(p.tmi);
+    return p.optionFiscale === "bareme" && i >= 0 && r.choix.baseIrDiv > bornes[i + 1] - bornes[i];
+  }
+  /* À quoi le calcul applique la tranche choisie : les dividendes n’y sont soumis qu’au barème. */
+  function assiette(p) { return "toute la rémunération" + (p.optionFiscale === "bareme" ? " et à tous les dividendes" : ""); }
 
   function entiers(x) { return EA.eurosEntiers(Math.round(x)); }
   function part(x) { x = centimes(x); return EA.nombre(x, x % 1 ? (centimes(x * 10) % 1 ? 2 : 1) : 0) + NBSP + "%"; }
@@ -218,7 +229,7 @@
       }
       l.push(p.optionFiscale === "pfu"
         ? { libelle: "Impôt sur les dividendes au PFU", calcul: EA.euros(c.dividendesBruts) + " × " + EA.pct(v("pfu_taux_ir")) + " = " + EA.euros(c.irDiv), cle: "pfu_taux_ir" }
-        : { libelle: "Impôt sur les dividendes au barème", calcul: "Après abattement de " + part(v("dividendes_abattement_bareme")) + " et CSG déductible, × " + part(p.tmi) + " = " + EA.euros(c.irDiv), cle: "dividendes_abattement_bareme" });
+        : { libelle: "Impôt sur les dividendes au barème", calcul: "Après abattement de " + part(v("dividendes_abattement_bareme")) + " et CSG déductible, × " + part(p.tmi) + " = " + EA.euros(c.irDiv) + ". Hypothèse" + NNBSP + ": tranche choisie appliquée à tous les dividendes", cle: "dividendes_abattement_bareme" });
     }
     l.push({ libelle: "Net disponible", calcul: EA.euros(c.remNetteApresIR) + " de rémunération + " + EA.euros(c.divNetApresIR) + " de dividendes = " + EA.euros(c.netDisponible) });
     return l;
@@ -235,7 +246,7 @@
     phrases.push(sasu ? "Le montant net ne dit pas tout" + NNBSP + ": vos dividendes ne vous donnent ni trimestre de retraite ni indemnités en cas d’arrêt de travail."
       : (c.divTNS > 0 ? "Une partie de vos dividendes, " + entiers(c.divTNS) + ", supporte des cotisations sociales, car elle dépasse " + part(v("dividendes_tns_seuil_capital")) + " de votre capital et des sommes laissées en compte courant."
         : "Vos dividendes supporteraient des cotisations sociales s’ils dépassaient " + part(v("dividendes_tns_seuil_capital")) + " de votre capital et des sommes laissées en compte courant."));
-    var verifier = ["Votre impôt réel" + NNBSP + ": le calcul applique " + part(p.tmi) + " à toute la rémunération, alors que l’impôt augmente par paliers et dépend de votre foyer.",
+    var verifier = ["Votre impôt réel" + NNBSP + ": le calcul applique " + part(p.tmi) + " à " + assiette(p) + ", alors que l’impôt augmente par paliers et dépend de votre foyer.",
       p.tauxCotisations === null ? "Vos cotisations réelles, estimées ici avec un taux moyen." : "Vos cotisations réelles, calculées ici avec le taux saisi de " + part(p.tauxCotisations) + " du coût total" +
         (r.toutDividendes.divTNS > 0 ? ". Pour les dividendes soumis à cotisations, il équivaut à " + part(tauxSurDividendes(p) * 100) + " de leur montant." : ".")];
     verifier.push(sasu && c.partRemuneration === 0 ? "Votre protection sociale sans rémunération, et la cotisation maladie qui peut alors vous être demandée." : "Votre protection sociale" + NNBSP + ": retraite, arrêt de travail, prévoyance.");
@@ -312,10 +323,13 @@
       if (p.statut === "eurl" && c.divTNS > 0) {
         noeuds.push(EA.el("p", { "class": "alerte" }, "En EURL, " + EA.euros(c.divTNS) + " de dividendes dépassent 10" + NBSP + "% de votre capital et compte courant" + NNBSP + ": cette fraction supporte les cotisations sociales TNS (estimées à " + EA.euros(c.cotisTnsDiv) + ", " + (p.tauxCotisations === null ? "au taux moyen de " + part(TAUX_TNS_EURL * 100) : "soit " + part(tauxSurDividendes(p) * 100) + " de cette somme d’après votre taux") + ") au lieu des " + EA.pct(v("pfu_taux_ps")) + " de prélèvements sociaux."));
       }
+      if (depasseTranche(r)) {
+        noeuds.push(EA.el("p", { "class": "alerte" }, "Pour une part fiscale, vos dividendes ne tiennent pas tous dans la tranche à " + part(p.tmi) + NNBSP + ": un seul taux donne un résultat faux. Votre impôt réel peut être plus élevé ou plus bas. Calculez-le avec le barème complet avant de choisir."));
+      }
       if (p.statut === "sasu" && c.partRemuneration === 0) {
         noeuds.push(EA.el("p", { "class": "alerte" }, "En SASU sans rémunération, les dividendes ne valident aucun trimestre de retraite et peuvent exposer à la cotisation subsidiaire maladie (PUMA)."));
       }
-      noeuds.push(EA.el("p", { "class": "aide" }, "Calcul pour un " + libStatut + ", dividendes au " + libOpt + ". Estimation indicative" + NNBSP + ": votre tranche de " + p.tmi + NBSP + "% est appliquée à toute la rémunération, sans tenir compte des paliers du barème, du quotient familial ni des autres revenus du foyer."), tableaux);
+      noeuds.push(EA.el("p", { "class": "aide" }, "Calcul pour un " + libStatut + ", dividendes au " + libOpt + ". Estimation indicative" + NNBSP + ": votre tranche de " + p.tmi + NBSP + "% est appliquée à " + assiette(p) + ", sans tenir compte des paliers du barème, du quotient familial ni des autres revenus du foyer."), tableaux);
     }
     EA.remplacer(zone, noeuds);
     if (!r.erreur && window.EA_LECTURE && window.EA_LECTURE.presenter) {
@@ -353,7 +367,7 @@
     });
   });
 
-  window.EA_REM_DIV = { calculer: calculer, figure: figure, courbe: courbe, origines: origines, lectureClient: lectureClient };
+  window.EA_REM_DIV = { calculer: calculer, depasseTranche: depasseTranche, figure: figure, courbe: courbe, origines: origines, lectureClient: lectureClient };
   window.EA_EXEMPLES = [
     { label: "SASU · 60 k€", valeurs: { benefice: "60000", statut: "sasu", partRemuneration: "60", tmi: "11" } },
     { label: "EURL · 100 k€", valeurs: { benefice: "100000", statut: "eurl", partRemuneration: "70", tmi: "30", capital: "10000" } },

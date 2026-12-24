@@ -24,8 +24,8 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="alternate" type="application/atom+xml" title="L’Expertise Augmentée" href="../flux.xml">
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=1f54a45c02">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "applicationCategory": "BusinessApplication", "description": "Une grille à remplir pour comparer trois plateformes de facturation électronique ou trois outils d’IA, critère officiel par critère officiel.", "inLanguage": "fr", "name": "Choisir sa plateforme de facturation ou son outil d’IA", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "operatingSystem": "Web", "url": "https://expertise-augmentee.fr/comparateur/index.html"}</script>
+<link rel="stylesheet" href="../style.css?v=b1dde301a4">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "applicationCategory": "BusinessApplication", "description": "Une grille à remplir pour comparer trois plateformes de facturation électronique ou trois outils d’IA.", "inLanguage": "fr", "name": "Choisir sa plateforme de facturation ou son outil d’IA", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "operatingSystem": "Web", "url": "https://expertise-augmentee.fr/comparateur/index.html"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://expertise-augmentee.fr/", "name": "Accueil", "position": 1}, {"@type": "ListItem", "item": "https://expertise-augmentee.fr/comparateur/index.html", "name": "Grille de choix", "position": 2}]}</script>
 </head>
 <body>
@@ -42,20 +42,20 @@
 </header>
 <script defer src="../navigation.js?v=56638611b6" data-racine="../"></script>
 <script defer src="../palette-recherche.js?v=ffec9d6d63" data-racine="../"></script>
-<script defer src="../motion.js?v=2ca3809cd3"></script>
+<script defer src="../motion.js?v=badc04be96"></script>
 <main id="contenu">
 <div class="tete-page avec-guide"><div class="tete-grille">
     <div class="tete-texte">
     <nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../">Accueil</a></li><li aria-current="page">Grille de choix</li></ol></nav>
     <h1>Grille pour choisir votre plateforme de facturation ou votre outil d’IA</h1>
     <noscript><p class="alerte">Cette page calcule dans votre navigateur et a besoin de JavaScript. La règle et les sources restent lisibles ici.</p></noscript>
-<p class="chapo">Saisissez le nom de vos trois candidats, notez chaque critère officiel, puis imprimez la grille. Cette page ne note aucun produit à votre place.</p>
+<p class="chapo">Saisissez le nom de vos trois candidats, notez chaque critère, puis imprimez la grille. Certains critères viennent de textes officiels, d’autres sont des critères de choix retenus par la rédaction, comme les poids. Cette page ne note aucun produit à votre place.</p>
     </div>
     <a class="tete-guide" data-univers="claire" href="../univers/factures-et-regles.html"><img src="../mascottes/claire.webp" width="112" height="112" alt="Claire, juriste" fetchpriority="high"><span><strong>Factures et règles</strong><span>avec Claire, juriste</span></span></a>
 </div></div>
   <div class="comp-modes" role="group" aria-label="Choisir la grille d’évaluation">
     <button type="button" id="mode-pdp" data-comp-mode="pdp" aria-pressed="true">Plateformes Agréées (PA / PDP) — Facture électronique</button>
-    <button type="button" id="mode-ia" data-comp-mode="ia" aria-pressed="false">Outils IA conformes au secret professionnel</button>
+    <button type="button" id="mode-ia" data-comp-mode="ia" aria-pressed="false">Outils d’IA pour un cabinet</button>
   </div>
   <div class="comp-candidats" role="group" aria-label="Nommer les solutions à comparer">
     <label for="cand-0">Solution A<input id="cand-0" type="text" value="Solution A" maxlength="60"></label>
@@ -65,12 +65,13 @@
   <div class="table-defilante" tabindex="0" role="region" aria-label="Grille de comparaison pondérée">
     <table class="baremes-table comp-table" id="comp-table">
       <caption id="comp-caption">Grille d’évaluation — Plateformes Agréées (PA / PDP)</caption>
-      <thead><tr><th scope="col">Critère officiel &amp; référence</th><th scope="col">Poids</th><th scope="col" id="th-cand-0">Solution A</th><th scope="col" id="th-cand-1">Solution B</th><th scope="col" id="th-cand-2">Solution C</th></tr></thead>
+      <thead><tr><th scope="col">Critère et référence</th><th scope="col">Poids</th><th scope="col" id="th-cand-0">Solution A</th><th scope="col" id="th-cand-1">Solution B</th><th scope="col" id="th-cand-2">Solution C</th></tr></thead>
       <tbody id="comp-tbody"></tbody>
     </table>
   </div>
   <section class="comp-synthese" aria-labelledby="titre-comp-synthese">
     <h2 id="titre-comp-synthese">Synthèse pondérée (sur 100 points)</h2>
+    <p class="note">Ce score dépend de vos notes et des poids choisis par la rédaction. Il ne prouve pas la conformité.</p>
     <div class="comp-scores" id="comp-scores" aria-live="polite"></div>
     <div class="actions-calcul">
       <button type="button" id="comp-imprimer">Imprimer le dossier de sélection</button>
@@ -81,15 +82,15 @@
   <section class="sources" aria-labelledby="titre-sources-comp">
     <h2 id="titre-sources-comp">Références officielles de la grille</h2>
     <ul>
-      <li><a href="https://www.impots.gouv.fr/facturation-electronique-et-plateformes-partenaires" rel="noopener">DGFiP — Annuaire officiel et exigences des Plateformes Agréées (PA/PDP) ↗</a></li>
-      <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" rel="noopener">Règlement (UE) 2024/1689 sur l’intelligence artificielle (AI Act — art. 4 &amp; 50) ↗</a></li>
+      <li><a href="https://www.impots.gouv.fr/facturation-electronique-et-plateformes-agreees" rel="noopener">DGFiP — Annuaire officiel et exigences des Plateformes Agréées (PA/PDP) ↗</a></li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" rel="noopener">Règlement (UE) 2024/1689 sur l’intelligence artificielle (AI Act — art. 4 &amp; 50) ↗</a>, modifié par le <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj/fra" rel="noopener">règlement (UE) 2026/1744 ↗</a></li>
       <li><a href="https://www.cnil.fr/fr/intelligence-artificielle" rel="noopener">CNIL — Fiches pratiques IA et conformité RGPD ↗</a></li>
       <li><a href="https://www.cnb.avocat.fr/" rel="noopener">Conseil national des barreaux — Déontologie et secret professionnel ↗</a></li>
     </ul>
   </section>
   <p class="renvoi"><a href="../outils/diagnostic-facture-electronique.html">Facture électronique : ce qu’il vous reste à préparer →</a> · <a href="../outils/generateur-clause-ia.html">Clause sur l’IA pour vos contrats →</a> · <a href="../dossiers/reformes-2027.html">Synthèse : ce qui change en 2027 →</a></p>
   <p class="avertissement">L’IA rédige, les sources officielles font foi. Calcul exécuté localement dans votre navigateur : aucune donnée n’est envoyée ni stockée. <a href="../methode.html">Méthode</a></p>
-  <script defer src="../comparateur-cabinet.js?v=474c7217c9"></script>
+  <script defer src="../comparateur-cabinet.js?v=b9fb5e5af5"></script>
 
   <div class="bloc"><p><a class="suivre" href="https://www.linkedin.com/company/136095639/">Suivre L’Expertise Augmentée sur LinkedIn</a></p><p>Chaque publication renvoie au document officiel qui la fonde.</p></div>
 </main>

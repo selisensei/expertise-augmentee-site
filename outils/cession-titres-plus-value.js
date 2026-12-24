@@ -293,7 +293,7 @@
       type: "repartition",
       titre: Math.round(r.economie) === 0 ? "Où va votre gain, au PFU comme au barème" : "Où va votre gain avec " + (bareme ? "le barème" : "le PFU") + ", l’option la moins chère",
       parts: [{ nom: "Vous gardez", valeur: o.netApresImpot }, { nom: "Prélèvements sociaux", valeur: o.ps }, { nom: "Impôt sur le revenu", valeur: o.ir }],
-      note: r.alerteCehr ? "Sans la contribution sur les hauts revenus, qui peut s’ajouter." : null
+      note: r.alerteCehr ? "Sans les deux contributions sur les hauts revenus, qui peuvent s’ajouter." : null
     };
   }
 
@@ -340,7 +340,7 @@
     var verifier = ["Vos dividendes, intérêts et autres ventes de titres de l’année" + NNBSP + ": choisir le barème s’applique à tous à la fois."];
     if (s.departRetraite) { verifier.push("Les conditions de l’abattement de départ à la retraite, à réunir toutes."); }
     if (r.bareme.tauxAbattement) { verifier.push("La date d’achat des titres" + NNBSP + ": la réduction pour durée de détention est réservée à ceux acquis avant 2018."); }
-    if (r.alerteCehr) { verifier.push("La contribution sur les hauts revenus, qui peut s’ajouter au-delà de " + EA.eurosEntiers(r.seuilCehr) + " de revenus et n’est pas comptée ici."); }
+    if (r.alerteCehr) { verifier.push("Les deux contributions sur les hauts revenus, qui peuvent s’ajouter au-delà de " + EA.eurosEntiers(r.seuilCehr) + " de revenus et ne sont pas comptées ici."); }
     if (verifier.length < 4) { verifier.push("Le prix d’achat et les frais, avec leurs justificatifs."); }
     return {
       titre: egal ? "Les deux façons d’imposer votre gain se valent." : (bareme ? "Le barème de l’impôt" : "L’impôt forfaitaire") + " vous coûte moins cher pour cette vente.",
@@ -421,7 +421,7 @@
     zone.appendChild(el("p", { className: "grand", textContent: titre }));
     var m = meilleure(r);
     zone.appendChild(el("p", { textContent: "Vous payez environ " + entiers(m.totalImpot) + " et vous gardez " + entiers(m.netApresImpot) + " sur " + entiers(r.pvBrute) +
-      " de gain" + (r.alerteCehr ? ", sans compter la contribution sur les hauts revenus." : ".") }));
+      " de gain" + (r.alerteCehr ? ", sans les deux contributions sur les hauts revenus, qui peuvent s’ajouter." : ".") }));
     if (dureeIncoherente(r.saisie, new Date().getFullYear())) {
       zone.appendChild(el("p", { className: "alerte", textContent: "Durée à corriger" + NNBSP + ": des titres achetés avant 2018 et vendus cette année sont détenus depuis au moins " +
         (new Date().getFullYear() - 2018) + " ans. L’abattement au barème est calculé ici avec la durée saisie." }));
@@ -465,7 +465,9 @@
         className: "alerte",
         textContent: "Revenus élevés (art. 223 sexies CGI)" + NNBSP + ": vos revenus de l’année, vente comprise, dépassent " +
           EA.eurosEntiers(r.seuilCehr) + ". La contribution exceptionnelle sur les hauts revenus (3" + NBSP + "% puis 4" + NBSP +
-          "%) peut s’appliquer en supplément, avec mécanisme de lissage éventuel (revenu exceptionnel)."
+          "%) peut s’appliquer en supplément, avec mécanisme de lissage éventuel (revenu exceptionnel). Une seconde contribution existe, la contribution différentielle. Elle vise les foyers domiciliés en France dont le revenu fiscal de référence dépasse " +
+          EA.eurosEntiers(250000) + " pour une personne seule ou " + EA.eurosEntiers(500000) + " pour un couple imposé ensemble. Elle complète l’impôt quand il reste sous un minimum proche de 20" + NBSP +
+          "% de ce revenu. Cet outil ne la calcule pas. Si vous pensez la devoir pour vos revenus de 2026, un acompte était à payer entre le 1er et le 15" + NBSP + "décembre 2026."
       }));
     }
 

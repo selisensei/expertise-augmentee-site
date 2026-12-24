@@ -45,22 +45,22 @@
 
     if (p.usage === "biometrie_emotions") {
       niveau = "interdit";
-      titreNiveau = "Risque inacceptable : pratique interdite (article 5)";
-      resume = "Cet usage entre dans les pratiques interdites par l’article 5 du règlement (UE) 2024/1689, en vigueur depuis le " + EA.dateTexte(dInterdit) + ". Il ne peut pas être déployé dans votre organisation.";
-      alerte = "Arrêt ou refus immédiat recommandé : la reconnaissance des émotions sur le lieu de travail, la notation sociale et la catégorisation biométrique sensible sont prohibées dans l’Union européenne.";
-      marquageArt50 = "Sans objet : le système est interdit et ne doit pas être mis en service.";
+      titreNiveau = "Risque inacceptable : pratique en principe interdite (article 5)";
+      resume = "Cet usage entre dans les pratiques interdites par l’article 5 du règlement (UE) 2024/1689, en vigueur depuis le " + EA.dateTexte(dInterdit) + ". Sauf exception prévue par ce texte, il ne peut pas être déployé dans votre organisation.";
+      alerte = "Arrêt ou refus immédiat recommandé. La reconnaissance des émotions au travail est interdite, sauf pour des raisons médicales ou de sécurité. La notation sociale l’est quand elle entraîne un traitement défavorable injustifié, disproportionné ou sans rapport avec le contexte d’origine.";
+      marquageArt50 = "Sans objet : sauf exception, le système ne doit pas être mis en service.";
     } else if (p.usage === "scoring_rh") {
       niveau = "haut_risque";
       titreNiveau = "Système d’IA à haut risque (annexe III)";
       resume = "Le recrutement, la gestion ou l’évaluation des salariés et l’évaluation de la solvabilité de personnes physiques relèvent de la catégorie haut risque (annexe III). Les obligations spécifiques s’appliquent à partir du " + EA.dateTexte(EA.c("ai_act_haut_risque_annexe3_date").valeur) + ", mais la préparation et le RGPD s’imposent dès maintenant.";
       alerte = "Exigences renforcées : vérifiez la conformité du fournisseur, assignez un contrôle humain compétent, informez les personnes concernées (salariés, candidats ou clients), réalisez une analyse d’impact RGPD (AIPD) et conservez les journaux d’activité.";
-      marquageArt50 = "Si une interaction directe avec une IA a lieu ou si un contenu est généré pour les personnes concernées, informez-les clairement conformément à l’article 50 (en vigueur depuis le " + EA.dateTexte(dArt50) + ").";
+      marquageArt50 = "Si les personnes concernées échangent directement avec une IA, elles doivent le savoir, sauf si c’est évident (article 50, en vigueur depuis le " + EA.dateTexte(dArt50) + ").";
     } else if (p.usage === "contenu_public") {
       niveau = "transparence";
       titreNiveau = "Risque limité : obligation de transparence (article 50)";
-      resume = "Les obligations de transparence de l’article 50 s’appliquent depuis le " + EA.dateTexte(dArt50) + " (avec fin du délai transitoire fournisseurs au 2" + NBSP + "décembre 2026).";
-      alerte = "Signalez clairement toute interaction directe avec une IA (agent conversationnel) et tout contenu généré ou modifié par IA diffusé au public sans contrôle éditorial humain effectif.";
-      marquageArt50 = "Obligatoire : affichez une mention claire (ou l’icône européenne dédiée) lorsque le contenu informe le public sans responsabilité éditoriale humaine, ou lorsqu’une image, un audio ou une vidéo synthétique est diffusé. Pour une note client relue et assumée par un professionnel, la mention reste une bonne pratique de transparence.";
+      resume = "Les obligations de transparence de l’article 50 s’appliquent depuis le " + EA.dateTexte(dArt50) + " (délai jusqu’au 2" + NBSP + "décembre 2026 pour le marquage par les fournisseurs d’outils déjà sur le marché avant cette date).";
+      alerte = "Une personne qui échange avec une IA doit le savoir, sauf si c’est évident. Signalez les hypertrucages. Signalez aussi les textes produits par IA qui informent le public sur un sujet d’intérêt général, sauf s’ils ont été relus par une personne et si quelqu’un assume la responsabilité éditoriale.";
+      marquageArt50 = "Mention obligatoire pour les hypertrucages : images, sons ou vidéos qui imitent le réel. Obligatoire aussi pour un texte produit par IA et publié pour informer le public sur un sujet d’intérêt général, sauf s’il a été relu par une personne et si quelqu’un assume la responsabilité éditoriale. Le marquage technique des contenus revient au fournisseur. Pour une note client relue et assumée par un professionnel, la mention reste une bonne pratique de transparence.";
     } else if (p.usage === "tri_pieces") {
       niveau = "minimal";
       titreNiveau = "Risque minimal AI Act (vigilance forte sur les données)";
@@ -89,7 +89,7 @@
         detail: metier.secret + (sensible ? " Priorité haute : vous avez indiqué saisir des données clients ou personnelles sensibles." : " Vous indiquez travailler sans données identifiantes : inscrivez cette règle dans votre charte pour éviter toute dérive.")
       },
       {
-        titre: "Encadrement contractuel et lettre de mission",
+        titre: "Encadrement contractuel et lettre de mission (conseillé)",
         detail: metier.clause
       },
       {
@@ -101,7 +101,7 @@
     /* Un usage interdit ne se met pas en conformité : il ne reste que l’arrêt, l’information et la trace. */
     if (niveau === "interdit") {
       obligations = [
-        { titre: "Pratique interdite (article 5, AI Act)", detail: "En vigueur depuis le " + EA.dateTexte(dInterdit) + ". L’outil ne doit être ni installé, ni utilisé, même à titre d’essai." },
+        { titre: "Pratique en principe interdite (article 5, AI Act)", detail: "En vigueur depuis le " + EA.dateTexte(dInterdit) + ". Sauf exception prévue par le règlement, l’outil ne doit être ni installé, ni utilisé." },
         { titre: "Outils déjà en place", detail: "Vérifiez qu’aucun logiciel déjà souscrit ne propose cette fonction, et désactivez-la s’il y en a une." },
         { titre: "Trace de la décision", detail: "Notez le refus dans votre registre interne des usages IA, et prévenez l’équipe par écrit." }
       ];
@@ -110,7 +110,8 @@
     var checklist = [];
     if (niveau === "interdit") {
       checklist.push("Suspendre ou refuser tout déploiement de cet usage interdit par l’article 5 de l’AI Act.");
-      checklist.push("Informer les équipes par écrit que cette pratique est prohibée et l’inscrire dans la charte IA interne.");
+      checklist.push("Informer les équipes par écrit que cette pratique est en principe interdite et l’inscrire dans la charte IA interne.");
+      checklist.push("Vérifier si l’usage est médical ou de sécurité, seule exception prévue pour les émotions au travail.");
       checklist.push("Vérifier qu’aucun outil déjà souscrit n’active ce type de module par défaut.");
       checklist.push("Documenter la décision de refus dans votre registre interne de gouvernance IA.");
     } else {
@@ -125,7 +126,7 @@
         checklist.push("Réaliser une analyse d’impact (AIPD RGPD et impact droits fondamentaux), désigner un superviseur humain et informer les personnes évaluées.");
         checklist.push("Exiger du fournisseur sa documentation de conformité AI Act et activer la conservation des journaux (logs).");
       } else if (niveau === "transparence") {
-        checklist.push("Mettre en place le marquage clair des contenus générés ou modifiés par IA (article 50) et vérifier la chaîne de validation éditoriale humaine.");
+        checklist.push("Signaler les hypertrucages et les textes d’intérêt général, sauf s’ils sont relus et si quelqu’un assume leur publication (article 50). Noter qui relit et qui assume la publication.");
       } else {
         checklist.push("Imposer une relecture humaine systématique des chiffres, articles de loi, références fiscales et jurisprudences avant toute utilisation.");
       }
@@ -152,17 +153,17 @@
 
   /* La réponse en une phrase : le niveau, l’obligation et sa date. */
   function reponse(r) {
-    if (r.niveau === "interdit") { return "Usage interdit par l’AI Act depuis le " + EA.dateTexte(r.dates.interdictions); }
+    if (r.niveau === "interdit") { return "Usage en principe interdit par l’AI Act depuis le " + EA.dateTexte(r.dates.interdictions); }
     if (r.niveau === "haut_risque") { return "Haut risque" + NNBSP + ": règles renforcées à partir du " + EA.dateTexte(EA.c("ai_act_haut_risque_annexe3_date").valeur); }
     if (r.niveau === "transparence") { return "Transparence sur l’IA exigée depuis le " + EA.dateTexte(r.dates.art50); }
-    return "Risque minimal" + NNBSP + ": maîtrise de l’IA exigée depuis le " + EA.dateTexte(r.dates.formation);
+    return "Risque minimal" + NNBSP + ": des mesures à prendre depuis le " + EA.dateTexte(r.dates.formation);
   }
 
   function origines(r) {
     var article = { interdit: "l’article 5", haut_risque: "l’annexe III", transparence: "l’article 50" }[r.niveau];
     var lignes = [{
       libelle: "Niveau de risque",
-      calcul: article ? "Usage coché, comparé à " + article + " du règlement (UE) 2024/1689" : "Usage coché, hors des cas de l’article 5, de l’article 50 et de l’annexe III",
+      calcul: article ? "Usage coché, comparé à " + article + " du règlement (UE) 2024/1689, modifié par le règlement (UE) 2026/1744" : "Usage coché, hors des cas de l’article 5, de l’article 50 et de l’annexe III",
       hypothese: "Classement d’après vos trois réponses, à confirmer sur l’outil réel"
     }];
     lignes.push({ libelle: "Pratiques interdites (article 5)", calcul: "En vigueur depuis le " + EA.dateTexte(r.dates.interdictions), cle: "ai_act_interdictions_date" });
@@ -180,13 +181,13 @@
     var formation = EA.dateTexte(r.dates.formation), art50 = EA.dateTexte(r.dates.art50);
     var titre, phrases, verifier = [];
     if (r.niveau === "interdit") {
-      titre = "Cet usage de l’IA est interdit.";
+      titre = "Cet usage de l’IA est en principe interdit.";
       phrases = [
-        "L’Union européenne interdit depuis le " + EA.dateTexte(r.dates.interdictions) + " de reconnaître les émotions au travail, de noter les personnes selon leur comportement social et de les classer d’après des données biométriques sensibles.",
-        qui + " ne peut donc pas mettre en place cet outil.",
-        "La réponse changerait seulement si l’outil ne faisait rien de tout cela. Il faudrait alors refaire le diagnostic."
+        "L’Union européenne interdit depuis le " + EA.dateTexte(r.dates.interdictions) + " de reconnaître les émotions au travail, sauf pour des raisons médicales ou de sécurité. Elle interdit aussi certaines notations des personnes selon leur comportement social, et certains classements d’après des données biométriques sensibles.",
+        qui + " ne peut donc pas mettre en place cet outil, sauf si une exception s’applique.",
+        "Si l’outil ne fait rien de tout cela, refaites le diagnostic."
       ];
-      verifier = ["Les outils déjà installés" + NNBSP + ": certains peuvent proposer ce type de fonction."];
+      verifier = ["Un usage médical ou de sécurité, seule exception prévue pour les émotions au travail.", "Les outils déjà installés" + NNBSP + ": certains peuvent proposer ce type de fonction."];
     } else {
       if (r.niveau === "haut_risque") {
         titre = "Cet usage de l’IA touche des personnes" + NNBSP + ": il est très encadré.";
@@ -196,9 +197,9 @@
         ];
         verifier.push("La façon dont les personnes évaluées sont informées.", "Le nom de la personne qui contrôle les résultats de l’outil.");
       } else if (r.niveau === "transparence") {
-        titre = "Vous devez savoir quand une IA vous répond ou a produit un contenu.";
+        titre = "Vous devez savoir quand une IA vous répond, et certains contenus doivent être signalés.";
         phrases = [
-          "Depuis le " + art50 + ", une personne qui échange avec une IA doit en être informée. Les images, sons et vidéos créés par une IA doivent aussi être signalés.",
+          "Depuis le " + art50 + ", une personne qui échange avec une IA doit en être informée, sauf si c’est évident. Les images, sons et vidéos qui imitent le réel (hypertrucages) doivent aussi être signalés.",
           "Pour un texte relu et assumé par un professionnel, la mention reste une bonne pratique."
         ];
         verifier.push("L’endroit où la mention apparaît, sur le site ou sur le document.");
@@ -206,7 +207,7 @@
         titre = "L’IA aide à préparer le travail. Une personne vérifie et décide.";
         phrases = [
           qui + (r.usage === "tri_pieces" ? " peut utiliser l’IA pour trier des pièces ou en extraire des informations." : " peut utiliser l’IA pour chercher, résumer ou aider à rédiger.") + " La règle européenne classe cet usage au niveau de risque le plus bas.",
-          "Depuis le " + formation + ", les personnes qui utilisent ces outils doivent en connaître les limites et vérifier les résultats.",
+          "Depuis le " + formation + ", " + (r.codeMetier === "daf" ? "votre entreprise" : "votre cabinet") + " doit prendre des mesures pour développer la maîtrise de l’IA de ses équipes. Il est conseillé d’expliquer les limites de l’outil et de vérifier les résultats.",
           "La réponse changerait si l’outil servait à noter des personnes ou à publier des contenus sans relecture."
         ];
       }
@@ -228,7 +229,7 @@
   /* Le calendrier du règlement ; en bleu, la date qui concerne l’usage coché. */
   function figures(r, aujourdhui) {
     var visee = { interdit: "interdictions", minimal: "formation", transparence: "art50", haut_risque: "annexe3" }[r.niveau], dates = {};
-    [["formation", r.dates.formation, "Équipe à former à l’IA"], ["interdictions", r.dates.interdictions, "Pratiques interdites"],
+    [["formation", r.dates.formation, "Mesures pour la maîtrise de l’IA"], ["interdictions", r.dates.interdictions, "Pratiques interdites"],
       ["art50", r.dates.art50, "Transparence sur l’IA"], ["annexe3", EA.c("ai_act_haut_risque_annexe3_date").valeur, "Règles du haut risque"]].forEach(function (d) {
       var j = dates[d[1]] = dates[d[1]] || { date: d[1], noms: [], cle: false };
       j.noms.push(d[2] + (d[0] === visee ? " (votre usage)" : ""));

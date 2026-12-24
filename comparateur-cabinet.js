@@ -1,4 +1,4 @@
-/* Comparateur factuel PA/PDP et Outils IA de cabinet. Pure DOM, 0 cookie, 0 réseau. */
+/* Grille à remplir : plateformes agréées et outils d’IA. L’utilisateur note, la page ne contrôle aucun produit. Pure DOM, 0 cookie, 0 réseau. */
 (function () {
   "use strict";
   var GRILLES = {
@@ -7,7 +7,7 @@
       fichier: "comparateur-pdp-expertise-augmentee.csv",
       criteres: [
         { id: "immat", libelle: "Immatriculation active à l’annuaire officiel DGFiP (PA / ex-PDP)", ref: "Art. 290 B CGI · DGFiP", poids: 15 },
-        { id: "iso", libelle: "Certification ISO 27001 couvrant le périmètre de facturation", ref: "Exigence immatriculation DGFiP", poids: 12 },
+        { id: "iso", libelle: "Certification ISO 27001 couvrant le périmètre de facturation", ref: "Critère de choix de la rédaction", poids: 12 },
         { id: "normes", libelle: "Prise en charge native Factur-X, UBL, CII et norme AFNOR XP Z12-012", ref: "Norme AFNOR XP Z12-012", poids: 12 },
         { id: "secnum", libelle: "Hébergement Union européenne et qualification SecNumCloud / équivalent", ref: "Exigence sécurité DGFiP / ANSSI", poids: 10 },
         { id: "erep", libelle: "Gestion complète du e-reporting (B2C, international, encaissements)", ref: "Réforme 2026–2027 · DGFiP", poids: 10 },
@@ -19,12 +19,12 @@
       ]
     },
     ia: {
-      titre: "Grille d’évaluation — Outils IA conformes au secret professionnel",
+      titre: "Grille d’évaluation : outils d’IA pour un cabinet",
       fichier: "comparateur-outils-ia-expertise-augmentee.csv",
       criteres: [
         { id: "no_train", libelle: "Engagement contractuel de zéro réentraînement sur les données clients", ref: "Secret professionnel · RGPD", poids: 16 },
         { id: "ue_dpa", libelle: "Hébergement dans l’UE et accord de sous-traitance RGPD (DPA) signé", ref: "Art. 28 RGPD · CNIL", poids: 14 },
-        { id: "ai_act", libelle: "Documentation compatible AI Act (transparence art. 50, maîtrise art. 4)", ref: "Règlement (UE) 2024/1689", poids: 12 },
+        { id: "ai_act", libelle: "Documentation compatible AI Act (transparence art. 50, maîtrise art. 4)", ref: "Règlement (UE) 2024/1689, modifié par (UE) 2026/1744", poids: 12 },
         { id: "deonto", libelle: "Compatibilité avec le secret professionnel (OEC / CNB) et cloisonnement dossiers", ref: "Ordonnance 1945 · RIN avocats", poids: 14 },
         { id: "sources", libelle: "Traçabilité systématique des sources et vérification exacte des citations", ref: "Maîtrise du risque d’erreur", poids: 12 },
         { id: "secu", libelle: "Chiffrement en transit/au repos et certification ISO 27001 / SecNumCloud", ref: "Recommandations ANSSI / CNIL", poids: 10 },
@@ -51,6 +51,19 @@
     });
   }
 
+  /* Points à lever avant de regarder le score. Pour l’IA, c’est un choix de la rédaction, pas une liste officielle. */
+  var INDISPENSABLES = { pdp: ["immat"], ia: ["ue_dpa", "no_train", "deonto"] };
+  function niveau(mode, matriceNotes, col, score) {
+    var criteres = (GRILLES[mode] || GRILLES.pdp).criteres;
+    function note(i) { return Number((matriceNotes[i] && matriceNotes[i][col]) || 0); }
+    if (!criteres.some(function (c, i) { return note(i) > 0; })) { return "À remplir"; }
+    if (criteres.some(function (c, i) { return INDISPENSABLES[mode === "ia" ? "ia" : "pdp"].indexOf(c.id) !== -1 && note(i) !== 2; })) {
+      return mode === "ia" ? "Point à confirmer avant d’y mettre des dossiers clients"
+        : "Immatriculation à confirmer sur la liste officielle. Sans elle, cette solution doit passer par une plateforme agréée.";
+    }
+    return score >= 80 ? "Score élevé\u202f: relisez les points encore à confirmer" : (score >= 50 ? "Plusieurs points à éclaircir" : "Grille incomplète ou score faible");
+  }
+
   function echapperCsv(val) {
     var s = String(val == null ? "" : val).replace(/\r\n|\r|\n/g, " ").trim();
     if (/[;"\r\n]/.test(s)) { return '"' + s.replace(/"/g, '""') + '"'; }
@@ -61,7 +74,7 @@
     var g = GRILLES[mode] || GRILLES.pdp;
     var scores = calculerScores(g.criteres, matriceNotes);
     var lignes = [
-      ["Critère officiel", "Référence", "Poids", noms[0], noms[1], noms[2]].map(echapperCsv).join(";")
+      ["Critère", "Référence", "Poids", noms[0], noms[1], noms[2]].map(echapperCsv).join(";")
     ];
     g.criteres.forEach(function (c, idx) {
       var nRow = matriceNotes[idx] || [0, 0, 0];
@@ -78,7 +91,7 @@
     return "\uFEFF" + lignes.join("\r\n") + "\r\n";
   }
 
-  var api = { GRILLES: GRILLES, calculerScores: calculerScores, genererCsvComparateur: genererCsvComparateur };
+  var api = { GRILLES: GRILLES, calculerScores: calculerScores, niveau: niveau, genererCsvComparateur: genererCsvComparateur };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof window !== "undefined") { window.EA_COMPARATEUR = api; }
   if (typeof document === "undefined") { return; }
@@ -122,7 +135,7 @@
       val.textContent = scores[i] + " / 100";
       var niv = document.createElement("span");
       niv.className = "note";
-      niv.textContent = scores[i] >= 80 ? "Conforme aux exigences prioritaires" : (scores[i] >= 50 ? "Points de vigilance à lever" : "Évaluation incomplète ou insuffisante");
+      niv.textContent = niveau(modeActif, etat[modeActif], i, scores[i]);
       carte.append(titre, val, niv);
       scoresBox.appendChild(carte);
     });

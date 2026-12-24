@@ -64,8 +64,8 @@
       : "Les données sont hébergées au sein de l’Union européenne ou, à défaut, encadrées par les clauses contractuelles types (CCT) de la Commission européenne et une évaluation de transfert.";
 
     var blocTransp = p.transparence === "mention"
-      ? "Conformément aux obligations de transparence issues de l’article 50 du règlement (UE) 2024/1689 (en vigueur depuis le " + dArt50 + "), toute synthèse ou note préparée avec assistance IA porte une mention explicite d’usage d’IA après relecture humaine."
-      : "Tous les livrables remis au client font l’objet d’une révision humaine systématique et d’une responsabilité professionnelle complète ; sur simple demande, le client est informé des catégories d’outils d’assistance utilisés (article 50 du règlement (UE) 2024/1689, en vigueur depuis le " + dArt50 + ").";
+      ? "Toute synthèse ou note préparée avec assistance IA porte une mention explicite d’usage d’IA après relecture humaine. Cet engagement s’ajoute aux obligations de transparence de l’article 50 du règlement (UE) 2024/1689 (en vigueur depuis le " + dArt50 + "), qui ne visent que certains échanges et contenus."
+      : "Tous les livrables remis au client font l’objet d’une révision humaine systématique et d’une responsabilité professionnelle complète ; sur simple demande, le client est informé des catégories d’outils d’assistance utilisés. Les obligations de transparence de l’article 50 du règlement (UE) 2024/1689 (en vigueur depuis le " + dArt50 + ") sont appliquées aux échanges et contenus qu’elles visent.";
 
     var clause = [
       cadre.titreClause,
@@ -76,7 +76,7 @@
       "",
       "3. Supervision humaine et transparence — " + cadre.responsabilite + " " + blocTransp,
       "",
-      "4. Maîtrise de l’IA — Conformément à l’article 4 du règlement (UE) 2024/1689 (en vigueur depuis le " + dForm + "), les collaborateurs habilités sont formés aux limites, risques d’erreur factuelle et règles de vérification propres aux systèmes d’IA.",
+      "4. Maîtrise de l’IA — Conformément à l’article 4 du règlement (UE) 2024/1689 (applicable depuis le " + dForm + ", modifié en juillet 2026 par le règlement (UE) 2026/1744), des mesures sont prises pour développer la maîtrise de l’IA. Les collaborateurs habilités sont formés aux limites, risques d’erreur factuelle et règles de vérification propres aux systèmes d’IA.",
       "",
       "Texte indicatif généré localement sur expertise-augmentee.fr — à relire et adapter avant signature."
     ].join("\n");
@@ -85,7 +85,7 @@
       "TRAME DE CHARTE INTERNE D’USAGE DE L’IA",
       "",
       "1. Outils autorisés : seuls les outils validés par la direction et inscrits au registre interne des usages IA peuvent être utilisés. Tout compte personnel ou service grand public gratuit est interdit pour les dossiers." + (tous ? "" : " Seuls usages autorisés : " + liste + "."),
-      "2. Pratiques prohibées (AI Act art. 5, en vigueur depuis le " + dInterdit + ") : toute reconnaissance des émotions au travail, notation sociale ou catégorisation biométrique sensible est strictement interdite.",
+      "2. Pratiques exclues : " + (p.metier === "daf" ? "l’entreprise" : "le cabinet") + " s’interdit toute reconnaissance des émotions, notation sociale ou catégorisation biométrique sensible. L’article 5 du règlement européen (AI Act), en vigueur depuis le " + dInterdit + ", interdit ces pratiques, avec des exceptions limitées.",
       "3. Règle sur les données : " + blocDonnees + " " + blocHeb,
       "4. Contrôle humain obligatoire : aucune citation légale, référence jurisprudentielle, montant ou date généré par une IA ne peut être repris sans vérification directe dans la source officielle (Légifrance, BOFiP, Urssaf, pièce comptable).",
       "5. Formation et traçabilité (AI Act art. 4, en vigueur depuis le " + dForm + ") : chaque utilisateur suit la session annuelle de sensibilisation (limites, biais, confidentialité) et signale immédiatement tout incident de saisie au référent IA / DPO.",

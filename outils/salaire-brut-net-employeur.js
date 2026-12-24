@@ -212,6 +212,10 @@
     ];
   }
 
+  /* La réduction générale s’arrête à 3 Smic : le taux moyen des deux profils du privé ne la compte pas. */
+  var RESERVE_REDUCTION = "Ce coût est une estimation haute pour les salaires inférieurs à environ 3\u00a0Smic. L’employeur a souvent droit à une réduction de cotisations, qui diminue quand le salaire augmente. Elle n’est pas comptée ici.";
+  function coutHaut(r) { return (r.statut === "non_cadre" || r.statut === "cadre") && r.tauxPatronal === null && r.brutMensuel < 3 * c("smic_mensuel_brut", 1897.35); }
+
   function sousLeSmic(r) { return r.statut !== "public" && r.brutMensuel < c("smic_mensuel_brut", 1897.35) - 0.005; }
 
   /* Le client est ici l’employeur. */
@@ -234,6 +238,7 @@
     var verifier = [];
     if (sousLeSmic(r)) { verifier.push("La durée du travail\u202f: ce salaire est inférieur au Smic mensuel à temps plein, " + smic + " brut."); }
     if (r.statut === "smic" && r.tauxPatronal === null) { verifier.push("Le niveau du salaire\u202f: le coût réduit retenu ici ne vaut que près du Smic, " + smic + " brut par mois à temps plein."); }
+    if (coutHaut(r)) { verifier.push(RESERVE_REDUCTION); }
     verifier.push("Les cotisations réelles\u202f: elles dépendent de la convention collective, de la prévoyance et de la taille de votre entreprise.");
     verifier.push("L’impôt du salarié\u202f: il est estimé avec ce seul salaire et " + partsTexte(r.parts) + ". Les autres revenus du foyer peuvent le changer.");
     return {
@@ -275,6 +280,7 @@
         EA.el("p", { "class": "grand" }, phraseReponse(r)),
         sousLeSmic(r) ? EA.el("p", { "class": "alerte" }, "Brut mensuel de " + EA.euros(r.brutMensuel) + ", sous le Smic mensuel à temps plein (" + EA.euros(c("smic_mensuel_brut", 1897.35)) + ")\u202f: vérifiez la durée du travail.") : null,
         autreProfil(r) ? EA.el("p", { "class": r.statut === "smic" ? "aide" : "alerte" }, autreProfil(r)) : null,
+        coutHaut(r) ? EA.el("p", { "class": "aide" }, RESERVE_REDUCTION) : null,
         r.statut === "smic" && r.tauxPatronal === null ? EA.el("p", { "class": "aide" }, "Profil proche du Smic\u202f: le taux patronal réduit ne vaut qu’autour de " + EA.euros(c("smic_mensuel_brut", 1897.35)) + " brut par mois à temps plein. Ici, le brut mensuel est de " + EA.euros(r.brutMensuel) + ".") : null,
         EA.el("p", null,
           "Sur l’année, le poste vous coûte environ ",

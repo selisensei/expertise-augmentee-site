@@ -10,9 +10,9 @@
       "url": "https://expertise-augmentee.fr/publications/20261220-la-duree-des-arrets-de-travail-plafonnee-depuis.html",
       "date": "2026-12-24T08:30:50.859000+01:00",
       "rubrique": "Social et paie",
-      "titre": "Un arrêt maladie a désormais un plafond. Sa prolongation aussi.",
-      "accroche": "Arrêt maladie : 31 jours au plus au départ, 62 jours par prolongation",
-      "decision": "Dater chaque arrêt reçu, suivre la durée du premier arrêt et de chaque prolongation, et prévenir le salarié que la prolongation se décide avec son médecin.",
+      "titre": "Arrêt maladie : 31 jours au départ, 62 jours par prolongation, sauf durée plus longue justifiée",
+      "accroche": "Le premier arrêt est limité à 31 jours et chaque prolongation à 62 jours, sauf exception justifiée par le prescripteur. Pour un employeur, un arrêt plus long n’est donc pas forcément une erreur.",
+      "decision": "Dater chaque arrêt reçu et distinguer le premier arrêt des prolongations, sans traiter une durée plus longue comme une erreur.",
       "chiffres_sources": 4,
       "sources": [
         {
@@ -21,6 +21,13 @@
           "date": "2026-09-01",
           "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18962?xtor=RSS-112",
           "sha256": "987c941103faf5e4"
+        },
+        {
+          "editeur": "Assurance maladie (ameli.fr)",
+          "titre": "De nouvelles règles de prescription d’arrêt de travail en vigueur depuis le 1er septembre",
+          "date": "2026-09-03",
+          "url": "https://www.ameli.fr/exercice-coordonne/actualites/de-nouvelles-regles-de-prescription-d-arret-de-travail-en-vigueur-depuis-le-1er-septembre",
+          "sha256": ""
         }
       ]
     },
@@ -29,9 +36,9 @@
       "url": "https://expertise-augmentee.fr/publications/20261219-entreprises-nouvelles-la-delivrance-de-lattestat.html",
       "date": "2026-12-23T08:30:52.167000+01:00",
       "rubrique": "Fiscalité",
-      "titre": "Entreprise neuve : l'attestation fiscale s'assouplit.",
-      "accroche": "Vous décidez si votre jeune entreprise candidate à un marché public. Depuis l'annonce du 8 juillet 2026, son manque d'historique fiscal ne doit plus la freiner.",
-      "decision": "Décider si une candidature à un marché public est envisageable pour votre jeune entreprise, relever les pièces fiscales demandées et vous renseigner sur la démarche auprès de l'administration fiscale.",
+      "titre": "Marché public : une entreprise neuve peut obtenir son attestation fiscale",
+      "accroche": "Une entreprise nouvelle peut obtenir son attestation de régularité fiscale même si elle n’a aucune échéance de déclaration ou de paiement au jour de sa demande. L’administration fiscale l’a précisé le 8 juillet 2026. Si des échéances sont déjà passées, elle doit les avoir respectées.",
+      "decision": "Vérifier si des échéances fiscales sont déjà passées, puis demander l’attestation avant de déposer une candidature.",
       "chiffres_sources": 1,
       "sources": [
         {
@@ -40,6 +47,13 @@
           "date": "2026-07-20",
           "url": "https://entreprendre.service-public.gouv.fr/actualites/A18999?xtor=RSS-112",
           "sha256": "23e8b29e49afad60"
+        },
+        {
+          "editeur": "BOFiP",
+          "titre": "DJC - Attestation de régularité fiscale",
+          "date": "2026-07-08",
+          "url": "https://bofip.impots.gouv.fr/bofip/8485-PGP.html/identifiant=BOI-DJC-ARF-20260708",
+          "sha256": ""
         }
       ]
     },
@@ -48,10 +62,10 @@
       "url": "https://expertise-augmentee.fr/publications/20261219-bulletins-de-paie-changements-a-anticiper-au-1er.html",
       "date": "2026-12-22T08:30:48.857000+01:00",
       "rubrique": "Social et paie",
-      "titre": "Deux réglages à contrôler sur les bulletins de janvier.",
-      "accroche": "Paie dès le 1er janvier 2027 : le net social intègre les contributions patronales",
-      "decision": "Faire contrôler le calcul du montant net social dans le logiciel de paie, repérer les mutuelles financées en partie par le CSE et consulter le nouveau code APE de chaque établissement.",
-      "chiffres_sources": 4,
+      "titre": "Deux réglages à contrôler sur les salaires versés dès le 1er janvier 2027",
+      "accroche": "Le net social intègre les contributions patronales de santé, de prévoyance et de retraite supplémentaire. La part de la cotisation salariale de mutuelle obligatoire payée par le CSE y entre aussi. Le bulletin porte en plus un nouveau code APE.",
+      "decision": "Faire contrôler le calcul du net social et le code APE de chaque établissement avant le premier versement de l’année.",
+      "chiffres_sources": 3,
       "sources": [
         {
           "editeur": "Service Public Entreprendre",
@@ -87,7 +101,7 @@
       "date": "2026-12-18T08:31:01.004000+01:00",
       "rubrique": "Financement",
       "titre": "Crédit : en un an, les PME ont perdu leur avantage de taux sur les ETI",
-      "accroche": "En octobre 2026, une PME emprunte en moyenne à 3,84 %, pratiquement comme une entreprise de taille intermédiaire. Un an plus tôt, elle payait 0,22 point de moins. Le commentaire officiel ne relève pas ce rapprochement. L’écart avec les grandes entreprises, plus visible, varie trop d’un mois à l’autre pour servir de repère.",
+      "accroche": "En octobre 2026, une PME emprunte en moyenne à 3,84 %, pratiquement comme une entreprise de taille intermédiaire (ETI). Un an plus tôt, son taux était inférieur de 0,22 point à celui des ETI. Le commentaire officiel ne relève pas ce rapprochement. L’écart avec les grandes entreprises, plus visible, varie trop d’un mois à l’autre pour servir de repère.",
       "decision": "Rapprocher votre prochain crédit du dernier prêt comparable obtenu par l’entreprise, puis demander à la banque ce qui explique l’écart.",
       "chiffres_sources": 13,
       "sources": [
@@ -105,8 +119,8 @@
       "url": "https://expertise-augmentee.fr/publications/20261217-les-micro-entrepreneurs-ne-peuvent-pas-payer-lur.html",
       "date": "2026-12-17T08:30:29.252000+01:00",
       "rubrique": "Social et paie",
-      "titre": "Urssaf : dès 1 580 € par mois, un prestataire qui paie au trimestre ne peut plus utiliser sa carte",
-      "accroche": "Les micro-entrepreneurs ne peuvent plus régler l’Urssaf par carte à partir de 1 000 €. Ramené au chiffre d’affaires, ce plafond atteint des activités modestes dès qu’un paiement couvre trois mois.",
+      "titre": "Urssaf : dès environ 1 580 € par mois, un artisan qui paie au trimestre ne peut plus utiliser sa carte",
+      "accroche": "Les micro-entrepreneurs ne peuvent plus régler l’Urssaf par carte à partir de 1 000 €. Ramené au chiffre d’affaires, ce plafond atteint des activités modestes dès qu’un paiement couvre trois mois. Ce calcul vaut pour des prestations commerciales ou artisanales, au taux de cotisation de 21,2 %.",
       "decision": "Repérer les clients dont une échéance Urssaf peut atteindre 1 000 € et préparer leur passage au virement sécurisé (PIS).",
       "chiffres_sources": 2,
       "sources": [

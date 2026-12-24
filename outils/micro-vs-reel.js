@@ -341,7 +341,7 @@
     var verifier = [r.reglages.compta > 0 ? "Les frais de comptabilité au réel, comptés ici pour " + entiers(r.reglages.compta) + " par an."
       : "Les frais de comptabilité, qui ne sont pas comptés ici" + NNBSP + ": au réel, ils s’ajoutent à vos dépenses."];
     if (r.depassePlafondMicro) { verifier.push("Le plafond de la micro-entreprise, " + EA.eurosEntiers(r.plafondMicro) + ", est dépassé" + NNBSP + ": la micro n’est plus ouverte après deux années de dépassement."); }
-    if (r.statutTva === "depasse_majore") { verifier.push("La TVA" + NNBSP + ": au-delà de " + EA.eurosEntiers(r.seuilTvaMajore) + ", elle doit être facturée aux clients."); }
+    if (r.statutTva === "depasse_majore") { verifier.push("La TVA" + NNBSP + ": au-delà de " + EA.eurosEntiers(r.seuilTvaMajore) + " dans l’année, elle est due dès le jour du dépassement. Si vos recettes de l’an dernier dépassaient déjà " + EA.eurosEntiers(r.seuilTva) + ", elle est due depuis le 1er janvier."); }
     if (r.statutTva === "depasse_normal") { verifier.push("La TVA" + NNBSP + ": au-delà de " + EA.eurosEntiers(r.seuilTva) + ", elle sera à facturer à partir du 1er janvier suivant."); }
     verifier.push("Les autres revenus du foyer, qui peuvent changer l’impôt.");
     return {

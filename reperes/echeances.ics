@@ -35,11 +35,13 @@ DTEND;VALUE=DATE:20270106
 SUMMARY:Déclaration sociale (DSN) de décembre · employeurs de 50 salari
  és ou plus
 DESCRIPTION:Déclaration sociale nominative des salaires de décembre\, à 
- envoyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autr
- e date.\nSource officielle : https://entreprendre.service-public.gouv.fr/v
- osdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr
- /reperes/calendrier-2027-01.html\nL’IA rédige\, les sources officielles
-  font foi.
+ envoyer au plus tard le 5 du mois suivant. Au régime général\, le paiem
+ ent se fait le 5 si les salaires sont versés dans le mois travaillé\, le
+  15 s’ils sont versés le mois suivant. Le régime agricole a ses propre
+ s dates.\nSource officielle : https://entreprendre.service-public.gouv.fr/
+ vosdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.f
+ r/reperes/calendrier-2027-01.html\nL’IA rédige\, les sources officielle
+ s font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -49,19 +51,54 @@ BEGIN:VEVENT
 UID:ea-20270115-0b2a8c144641@expertise-augmentee.fr
 DTSTAMP:20270115T000000Z
 DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:Période à vérifier · Taxes annuelles sur les véhicules de tour
- isme (CO₂ et ancienneté) : annexe 3310 A\, pour les…
+DTEND;VALUE=DATE:20270126
+SUMMARY:Taxes annuelles sur les véhicules de tourisme (CO₂ et anciennet
+ é) : annexe 3310 A\, pour les…
 DESCRIPTION:Taxes annuelles sur les véhicules de tourisme (CO₂ et ancien
  neté) : annexe 3310 A\, pour les redevables au réel normal de TVA (Éch
- éance : Entre le 15 et le 25 janvier). Date provisoire\, à vérifier sur
-  votre espace professionnel.\nSource officielle : https://www.impots.gouv.
- fr/professionnel/calendrier-fiscal/2027-01\nToutes les dates du mois : htt
- ps://expertise-augmentee.fr/reperes/calendrier-2027-01.html\nL’IA rédig
- e\, les sources officielles font foi.
+ éance : Entre le 15 et le 25 janvier). Votre date exacte est dans votre e
+ space professionnel.\nSource officielle : https://www.impots.gouv.fr/profe
+ ssionnel/calendrier-fiscal/2027-01\nToutes les dates du mois : https://exp
+ ertise-augmentee.fr/reperes/calendrier-2027-01.html\nL’IA rédige\, les 
+ sources officielles font foi.
 CATEGORIES:TVA
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-01
-STATUS:TENTATIVE
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270115-3aa0b2589aaa@expertise-augmentee.fr
+DTSTAMP:20270115T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270126
+SUMMARY:TVA de décembre 2026 (déclaration mensuelle) ou du 4e trimestre 2
+ 026 (trimestrielle)
+DESCRIPTION:TVA de décembre 2026 (déclaration mensuelle) ou du 4e trimest
+ re 2026 (trimestrielle) (Échéance : Entre le 15 et le 25 janvier). Votre
+  date exacte est dans votre espace professionnel.\nSource officielle : htt
+ ps://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-01\nToutes le
+ s dates du mois : https://expertise-augmentee.fr/reperes/calendrier-2027-0
+ 1.html\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:TVA
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-01
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270115-52c3439b4d0f@expertise-augmentee.fr
+DTSTAMP:20270115T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Solde de l’IS si l’exercice est clos le 30 septembre 2026 (rele
+ vé n° 2572)
+DESCRIPTION:Solde de l’IS si l’exercice est clos le 30 septembre 2026 (
+ relevé n° 2572) (Échéance : 15 janvier).\nSource officielle : https://
+ www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-01\nToutes les dat
+ es du mois : https://expertise-augmentee.fr/reperes/calendrier-2027-01.htm
+ l\nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:IS
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-01
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -89,11 +126,12 @@ DTEND;VALUE=DATE:20270116
 SUMMARY:Déclaration sociale (DSN) de décembre · employeurs de moins de 5
  0 salariés
 DESCRIPTION:Déclaration sociale nominative des salaires de décembre\, à 
- envoyer au plus tard le 15 du mois suivant. Le paiement peut avoir une aut
- re date.\nSource officielle : https://entreprendre.service-public.gouv.fr/
- vosdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.f
- r/reperes/calendrier-2027-01.html\nL’IA rédige\, les sources officielle
- s font foi.
+ envoyer au plus tard le 15 du mois suivant. Au régime général\, le paie
+ ment se fait à la même date\, sauf option trimestrielle sous 11 salarié
+ s. Le régime agricole a ses propres dates.\nSource officielle : https://e
+ ntreprendre.service-public.gouv.fr/vosdroits/F34059\nToutes les dates du m
+ ois : https://expertise-augmentee.fr/reperes/calendrier-2027-01.html\nL’
+ IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -107,13 +145,32 @@ DTEND;VALUE=DATE:20270206
 SUMMARY:Déclaration sociale (DSN) de janvier · employeurs de 50 salariés
   ou plus
 DESCRIPTION:Déclaration sociale nominative des salaires de janvier\, à en
- voyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autre 
- date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vos
- droits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/r
- eperes/calendrier-2027-02.html\nL’IA rédige\, les sources officielles f
- ont foi.
+ voyer au plus tard le 5 du mois suivant. Au régime général\, le paiemen
+ t se fait le 5 si les salaires sont versés dans le mois travaillé\, le 1
+ 5 s’ils sont versés le mois suivant. Le régime agricole a ses propres 
+ dates.\nSource officielle : https://entreprendre.service-public.gouv.fr/vo
+ sdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/
+ reperes/calendrier-2027-02.html\nL’IA rédige\, les sources officielles 
+ font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270215-89d27a7eca90@expertise-augmentee.fr
+DTSTAMP:20270215T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270225
+SUMMARY:TVA de janvier (déclaration mensuelle)
+DESCRIPTION:TVA de janvier (déclaration mensuelle) (Échéance : Entre le 
+ 15 et le 24 février). Votre date exacte est dans votre espace professionn
+ el.\nSource officielle : https://www.impots.gouv.fr/professionnel/calendri
+ er-fiscal/2027-02\nToutes les dates du mois : https://expertise-augmentee.
+ fr/reperes/calendrier-2027-02.html\nL’IA rédige\, les sources officiell
+ es font foi.
+CATEGORIES:TVA
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-02
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -125,11 +182,12 @@ DTEND;VALUE=DATE:20270216
 SUMMARY:Déclaration sociale (DSN) de janvier · employeurs de moins de 50 
  salariés
 DESCRIPTION:Déclaration sociale nominative des salaires de janvier\, à en
- voyer au plus tard le 15 du mois suivant. Le paiement peut avoir une autre
-  date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vo
- sdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/
- reperes/calendrier-2027-02.html\nL’IA rédige\, les sources officielles 
- font foi.
+ voyer au plus tard le 15 du mois suivant. Au régime général\, le paieme
+ nt se fait à la même date\, sauf option trimestrielle sous 11 salariés.
+  Le régime agricole a ses propres dates.\nSource officielle : https://ent
+ reprendre.service-public.gouv.fr/vosdroits/F34059\nToutes les dates du moi
+ s : https://expertise-augmentee.fr/reperes/calendrier-2027-02.html\nL’IA
+  rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -153,6 +211,27 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:ea-20270215-d6e0048c4031@expertise-augmentee.fr
+DTSTAMP:20270215T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270225
+SUMMARY:Première déclaration CA3 après le régime simplifié\, sur janvi
+ er 2027
+DESCRIPTION:Première déclaration CA3 après le régime simplifié\, sur j
+ anvier 2027. Pour vous si vous déclarez chaque mois et si votre exercice 
+ a fini le 31 décembre 2026 (Échéance : Entre le 15 et le 24 février). 
+ Votre date exacte est dans votre espace professionnel.\nSource officielle 
+ : https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la-
+ tva-est-supprime-compter-du-1er-janvier-2027\nToutes les dates du mois : h
+ ttps://expertise-augmentee.fr/reperes/calendrier-2027-02.html\nL’IA réd
+ ige\, les sources officielles font foi.
+CATEGORIES:TVA
+URL:https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la
+ -tva-est-supprime-compter-du-1er-janvier-2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:ea-20270305-8ec89ac5a2c9@expertise-augmentee.fr
 DTSTAMP:20270305T000000Z
 DTSTART;VALUE=DATE:20270305
@@ -160,13 +239,32 @@ DTEND;VALUE=DATE:20270306
 SUMMARY:Déclaration sociale (DSN) de février · employeurs de 50 salarié
  s ou plus
 DESCRIPTION:Déclaration sociale nominative des salaires de février\, à e
- nvoyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autre
-  date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vo
- sdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/
- reperes/calendrier-2027-03.html\nL’IA rédige\, les sources officielles 
- font foi.
+ nvoyer au plus tard le 5 du mois suivant. Au régime général\, le paieme
+ nt se fait le 5 si les salaires sont versés dans le mois travaillé\, le 
+ 15 s’ils sont versés le mois suivant. Le régime agricole a ses propres
+  dates.\nSource officielle : https://entreprendre.service-public.gouv.fr/v
+ osdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr
+ /reperes/calendrier-2027-03.html\nL’IA rédige\, les sources officielles
+  font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270315-547845ed2fc8@expertise-augmentee.fr
+DTSTAMP:20270315T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Solde de l’IS si l’exercice est clos le 30 novembre 2026 (relev
+ é n° 2572)
+DESCRIPTION:Solde de l’IS si l’exercice est clos le 30 novembre 2026 (r
+ elevé n° 2572) (Échéance : 15 mars).\nSource officielle : https://www.
+ impots.gouv.fr/professionnel/calendrier-fiscal/2027-03\nToutes les dates d
+ u mois : https://expertise-augmentee.fr/reperes/calendrier-2027-03.html\nL
+ ’IA rédige\, les sources officielles font foi.
+CATEGORIES:IS
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-03
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -178,13 +276,31 @@ DTEND;VALUE=DATE:20270316
 SUMMARY:Déclaration sociale (DSN) de février · employeurs de moins de 50
   salariés
 DESCRIPTION:Déclaration sociale nominative des salaires de février\, à e
- nvoyer au plus tard le 15 du mois suivant. Le paiement peut avoir une autr
- e date.\nSource officielle : https://entreprendre.service-public.gouv.fr/v
- osdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr
- /reperes/calendrier-2027-03.html\nL’IA rédige\, les sources officielles
-  font foi.
+ nvoyer au plus tard le 15 du mois suivant. Au régime général\, le paiem
+ ent se fait à la même date\, sauf option trimestrielle sous 11 salariés
+ . Le régime agricole a ses propres dates.\nSource officielle : https://en
+ treprendre.service-public.gouv.fr/vosdroits/F34059\nToutes les dates du mo
+ is : https://expertise-augmentee.fr/reperes/calendrier-2027-03.html\nL’I
+ A rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270315-6f40b148abed@expertise-augmentee.fr
+DTSTAMP:20270315T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270325
+SUMMARY:TVA de février (déclaration mensuelle)
+DESCRIPTION:TVA de février (déclaration mensuelle) (Échéance : Entre le
+  15 et le 24 mars). Votre date exacte est dans votre espace professionnel.
+ \nSource officielle : https://www.impots.gouv.fr/professionnel/calendrier-
+ fiscal/2027-03\nToutes les dates du mois : https://expertise-augmentee.fr/
+ reperes/calendrier-2027-03.html\nL’IA rédige\, les sources officielles 
+ font foi.
+CATEGORIES:TVA
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-03
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -213,11 +329,13 @@ DTEND;VALUE=DATE:20270406
 SUMMARY:Déclaration sociale (DSN) de mars · employeurs de 50 salariés ou
   plus
 DESCRIPTION:Déclaration sociale nominative des salaires de mars\, à envoy
- er au plus tard le 5 du mois suivant. Le paiement peut avoir une autre dat
- e.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdro
- its/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/repe
- res/calendrier-2027-04.html\nL’IA rédige\, les sources officielles font
-  foi.
+ er au plus tard le 5 du mois suivant. Au régime général\, le paiement s
+ e fait le 5 si les salaires sont versés dans le mois travaillé\, le 15 s
+ ’ils sont versés le mois suivant. Le régime agricole a ses propres dat
+ es.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdr
+ oits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/rep
+ eres/calendrier-2027-04.html\nL’IA rédige\, les sources officielles fon
+ t foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -248,11 +366,12 @@ DTEND;VALUE=DATE:20270416
 SUMMARY:Déclaration sociale (DSN) de mars · employeurs de moins de 50 sal
  ariés
 DESCRIPTION:Déclaration sociale nominative des salaires de mars\, à envoy
- er au plus tard le 15 du mois suivant. Le paiement peut avoir une autre da
- te.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdr
- oits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/rep
- eres/calendrier-2027-04.html\nL’IA rédige\, les sources officielles fon
- t foi.
+ er au plus tard le 15 du mois suivant. Au régime général\, le paiement 
+ se fait à la même date\, sauf option trimestrielle sous 11 salariés. Le
+  régime agricole a ses propres dates.\nSource officielle : https://entrep
+ rendre.service-public.gouv.fr/vosdroits/F34059\nToutes les dates du mois :
+  https://expertise-augmentee.fr/reperes/calendrier-2027-04.html\nL’IA r
+ édige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -262,39 +381,39 @@ BEGIN:VEVENT
 UID:ea-20270415-82b0b51e9863@expertise-augmentee.fr
 DTSTAMP:20270415T000000Z
 DTSTART;VALUE=DATE:20270415
-DTEND;VALUE=DATE:20270416
-SUMMARY:Période à vérifier · TVA du 1er trimestre 2027 pour les entrepr
- ises au réel normal trimestriel
-DESCRIPTION:TVA du 1er trimestre 2027 pour les entreprises au réel normal 
- trimestriel (Échéance : Entre le 15 et le 26 avril). Date provisoire\, 
- à vérifier sur votre espace professionnel.\nSource officielle : https://
- www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-04\nToutes les dat
- es du mois : https://expertise-augmentee.fr/reperes/calendrier-2027-04.htm
- l\nL’IA rédige\, les sources officielles font foi.
+DTEND;VALUE=DATE:20270427
+SUMMARY:TVA du 1er trimestre 2027 (déclaration trimestrielle) ou de mars (
+ déclaration mensuelle)
+DESCRIPTION:TVA du 1er trimestre 2027 (déclaration trimestrielle) ou de ma
+ rs (déclaration mensuelle) (Échéance : Entre le 15 et le 26 avril). Vot
+ re date exacte est dans votre espace professionnel.\nSource officielle : h
+ ttps://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-04\nToutes 
+ les dates du mois : https://expertise-augmentee.fr/reperes/calendrier-2027
+ -04.html\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:TVA
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-04
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:ea-20270501-eed5c268a17b@expertise-augmentee.fr
-DTSTAMP:20270501T000000Z
-DTSTART;VALUE=DATE:20270501
-DTEND;VALUE=DATE:20270502
-SUMMARY:Période à vérifier · DAS2 : déclaration des honoraires\, commi
- ssions et vacations versés en 2026
-DESCRIPTION:DAS2 : déclaration des honoraires\, commissions et vacations v
- ersés en 2026. Principe : avant le 1er mai\, ou dans les 90 jours de la c
- lôture (Échéance : Début mai\, à confirmer). Date provisoire\, à vé
- rifier sur votre espace professionnel.\nSource officielle : https://www.im
- pots.gouv.fr/qui-sont-les-tiers-declarants-quels-revenus-et-comment-les-de
- clarer\nToutes les dates du mois : https://expertise-augmentee.fr/reperes/
- calendrier-2027-05.html\nL’IA rédige\, les sources officielles font foi
- .
-CATEGORIES:Fiscalité
-URL:https://www.impots.gouv.fr/qui-sont-les-tiers-declarants-quels-revenus-
- et-comment-les-declarer
-STATUS:TENTATIVE
+UID:ea-20270415-a14079ce2dec@expertise-augmentee.fr
+DTSTAMP:20270415T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270427
+SUMMARY:Première déclaration CA3 après le régime simplifié\, sur le 1e
+ r trimestre 2027
+DESCRIPTION:Première déclaration CA3 après le régime simplifié\, sur l
+ e 1er trimestre 2027. Pour vous si vous déclarez chaque trimestre et si v
+ otre exercice a fini le 31 décembre 2026 (Échéance : Entre le 15 et le 
+ 26 avril). Votre date exacte est dans votre espace professionnel.\nSource 
+ officielle : https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimp
+ osition-la-tva-est-supprime-compter-du-1er-janvier-2027\nToutes les dates 
+ du mois : https://expertise-augmentee.fr/reperes/calendrier-2027-04.html\n
+ L’IA rédige\, les sources officielles font foi.
+CATEGORIES:TVA
+URL:https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la
+ -tva-est-supprime-compter-du-1er-janvier-2027
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -363,11 +482,13 @@ DTEND;VALUE=DATE:20270506
 SUMMARY:Déclaration sociale (DSN) d’avril · employeurs de 50 salariés 
  ou plus
 DESCRIPTION:Déclaration sociale nominative des salaires d’avril\, à env
- oyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autre d
- ate.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosd
- roits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/re
- peres/calendrier-2027-05.html\nL’IA rédige\, les sources officielles fo
- nt foi.
+ oyer au plus tard le 5 du mois suivant. Au régime général\, le paiement
+  se fait le 5 si les salaires sont versés dans le mois travaillé\, le 15
+  s’ils sont versés le mois suivant. Le régime agricole a ses propres d
+ ates.\nSource officielle : https://entreprendre.service-public.gouv.fr/vos
+ droits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/r
+ eperes/calendrier-2027-05.html\nL’IA rédige\, les sources officielles f
+ ont foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -382,11 +503,12 @@ SUMMARY:Déclaration sociale (DSN) d’avril · employeurs de moins de 50 s
  alariés
 DESCRIPTION:Déclaration sociale nominative des salaires d’avril\, à env
  oyer au plus tard le 15 du mois suivant. Le 15 n’est pas un jour ouvré
-  : la date est reportée au jour ouvré suivant. Le paiement peut avoir 
- une autre date.\nSource officielle : https://entreprendre.service-public.g
- ouv.fr/vosdroits/F34059\nToutes les dates du mois : https://expertise-augm
- entee.fr/reperes/calendrier-2027-05.html\nL’IA rédige\, les sources off
- icielles font foi.
+  : la date est reportée au jour ouvré suivant. Au régime général\, 
+ le paiement se fait à la même date\, sauf option trimestrielle sous 11 s
+ alariés. Le régime agricole a ses propres dates.\nSource officielle : ht
+ tps://entreprendre.service-public.gouv.fr/vosdroits/F34059\nToutes les dat
+ es du mois : https://expertise-augmentee.fr/reperes/calendrier-2027-05.htm
+ l\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -411,6 +533,23 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:ea-20270518-47c6d045b29b@expertise-augmentee.fr
+DTSTAMP:20270518T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270525
+SUMMARY:TVA d’avril (déclaration mensuelle)
+DESCRIPTION:TVA d’avril (déclaration mensuelle) (Échéance : Entre le 1
+ 8 et le 24 mai). Votre date exacte est dans votre espace professionnel.\nS
+ ource officielle : https://www.impots.gouv.fr/professionnel/calendrier-fis
+ cal/2027-05\nToutes les dates du mois : https://expertise-augmentee.fr/rep
+ eres/calendrier-2027-05.html\nL’IA rédige\, les sources officielles fon
+ t foi.
+CATEGORIES:TVA
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-05
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:ea-20270605-ecea3719774a@expertise-augmentee.fr
 DTSTAMP:20270607T000000Z
 DTSTART;VALUE=DATE:20270607
@@ -419,11 +558,13 @@ SUMMARY:Déclaration sociale (DSN) de mai · employeurs de 50 salariés ou
  plus
 DESCRIPTION:Déclaration sociale nominative des salaires de mai\, à envoye
  r au plus tard le 5 du mois suivant. Le 5 n’est pas un jour ouvré : l
- a date est reportée au jour ouvré suivant. Le paiement peut avoir une au
- tre date.\nSource officielle : https://entreprendre.service-public.gouv.fr
- /vosdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.
- fr/reperes/calendrier-2027-06.html\nL’IA rédige\, les sources officiell
- es font foi.
+ a date est reportée au jour ouvré suivant. Au régime général\, le pai
+ ement se fait le 5 si les salaires sont versés dans le mois travaillé\, 
+ le 15 s’ils sont versés le mois suivant. Le régime agricole a ses prop
+ res dates.\nSource officielle : https://entreprendre.service-public.gouv.f
+ r/vosdroits/F34059\nToutes les dates du mois : https://expertise-augmentee
+ .fr/reperes/calendrier-2027-06.html\nL’IA rédige\, les sources officiel
+ les font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -437,13 +578,48 @@ DTEND;VALUE=DATE:20270616
 SUMMARY:Déclaration sociale (DSN) de mai · employeurs de moins de 50 sala
  riés
 DESCRIPTION:Déclaration sociale nominative des salaires de mai\, à envoye
- r au plus tard le 15 du mois suivant. Le paiement peut avoir une autre dat
- e.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdro
- its/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/repe
- res/calendrier-2027-06.html\nL’IA rédige\, les sources officielles font
-  foi.
+ r au plus tard le 15 du mois suivant. Au régime général\, le paiement s
+ e fait à la même date\, sauf option trimestrielle sous 11 salariés. Le 
+ régime agricole a ses propres dates.\nSource officielle : https://entrepr
+ endre.service-public.gouv.fr/vosdroits/F34059\nToutes les dates du mois : 
+ https://expertise-augmentee.fr/reperes/calendrier-2027-06.html\nL’IA ré
+ dige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270615-2d5ae82a38ba@expertise-augmentee.fr
+DTSTAMP:20270615T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:Solde de l’IS si l’exercice est clos le 28 février 2027 (relev
+ é n° 2572)
+DESCRIPTION:Solde de l’IS si l’exercice est clos le 28 février 2027 (r
+ elevé n° 2572) (Échéance : 15 juin).\nSource officielle : https://www.
+ impots.gouv.fr/professionnel/calendrier-fiscal/2027-06\nToutes les dates d
+ u mois : https://expertise-augmentee.fr/reperes/calendrier-2027-06.html\nL
+ ’IA rédige\, les sources officielles font foi.
+CATEGORIES:IS
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-06
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270615-4e059de0e32c@expertise-augmentee.fr
+DTSTAMP:20270615T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270625
+SUMMARY:TVA de mai (déclaration mensuelle)
+DESCRIPTION:TVA de mai (déclaration mensuelle) (Échéance : Entre le 15 e
+ t le 24 juin). Votre date exacte est dans votre espace professionnel.\nSou
+ rce officielle : https://www.impots.gouv.fr/professionnel/calendrier-fisca
+ l/2027-06\nToutes les dates du mois : https://expertise-augmentee.fr/reper
+ es/calendrier-2027-06.html\nL’IA rédige\, les sources officielles font 
+ foi.
+CATEGORIES:TVA
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-06
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -484,25 +660,6 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:ea-20270615-defb557f59c6@expertise-augmentee.fr
-DTSTAMP:20270615T000000Z
-DTSTART;VALUE=DATE:20270615
-DTEND;VALUE=DATE:20270616
-SUMMARY:Période à vérifier · Acompte de CFE (50 % de la CFE de l’ann
- ée précédente)\, si votre CFE dépasse 3 000 €
-DESCRIPTION:Acompte de CFE (50 % de la CFE de l’année précédente)\, si
-  votre CFE dépasse 3 000 €. En 2026\, il était dû entre le 26 mai et 
- le 16 juin (Échéance : Mi-juin\, date 2027 à confirmer). Date provisoir
- e\, à vérifier sur votre espace professionnel.\nSource officielle : http
- s://entreprendre.service-public.gouv.fr/vosdroits/F23547\nToutes les dates
-  du mois : https://expertise-augmentee.fr/reperes/calendrier-2027-06.html\
- nL’IA rédige\, les sources officielles font foi.
-CATEGORIES:CFE
-URL:https://entreprendre.service-public.gouv.fr/vosdroits/F23547
-STATUS:TENTATIVE
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:ea-20270705-223ce81a1355@expertise-augmentee.fr
 DTSTAMP:20270705T000000Z
 DTSTART;VALUE=DATE:20270705
@@ -510,11 +667,13 @@ DTEND;VALUE=DATE:20270706
 SUMMARY:Déclaration sociale (DSN) de juin · employeurs de 50 salariés ou
   plus
 DESCRIPTION:Déclaration sociale nominative des salaires de juin\, à envoy
- er au plus tard le 5 du mois suivant. Le paiement peut avoir une autre dat
- e.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdro
- its/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/repe
- res/calendrier-2027-07.html\nL’IA rédige\, les sources officielles font
-  foi.
+ er au plus tard le 5 du mois suivant. Au régime général\, le paiement s
+ e fait le 5 si les salaires sont versés dans le mois travaillé\, le 15 s
+ ’ils sont versés le mois suivant. Le régime agricole a ses propres dat
+ es.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdr
+ oits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/rep
+ eres/calendrier-2027-07.html\nL’IA rédige\, les sources officielles fon
+ t foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -524,18 +683,18 @@ BEGIN:VEVENT
 UID:ea-20270715-2813a59fd4ec@expertise-augmentee.fr
 DTSTAMP:20270715T000000Z
 DTSTART;VALUE=DATE:20270715
-DTEND;VALUE=DATE:20270716
-SUMMARY:Période à vérifier · TVA du 2e trimestre pour les entreprises a
- u réel normal trimestriel
-DESCRIPTION:TVA du 2e trimestre pour les entreprises au réel normal trimes
- triel (Échéance : Entre le 15 et le 26 juillet). Date provisoire\, à v
- érifier sur votre espace professionnel.\nSource officielle : https://www.
- impots.gouv.fr/professionnel/calendrier-fiscal/2027-07\nToutes les dates d
- u mois : https://expertise-augmentee.fr/reperes/calendrier-2027-07.html\nL
- ’IA rédige\, les sources officielles font foi.
+DTEND;VALUE=DATE:20270727
+SUMMARY:TVA du 2e trimestre 2027 (déclaration trimestrielle) ou de juin (d
+ éclaration mensuelle)
+DESCRIPTION:TVA du 2e trimestre 2027 (déclaration trimestrielle) ou de jui
+ n (déclaration mensuelle) (Échéance : Entre le 15 et le 26 juillet). Vo
+ tre date exacte est dans votre espace professionnel.\nSource officielle : 
+ https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-07\nToutes
+  les dates du mois : https://expertise-augmentee.fr/reperes/calendrier-202
+ 7-07.html\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:TVA
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-07
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -546,13 +705,31 @@ DTEND;VALUE=DATE:20270716
 SUMMARY:Déclaration sociale (DSN) de juin · employeurs de moins de 50 sal
  ariés
 DESCRIPTION:Déclaration sociale nominative des salaires de juin\, à envoy
- er au plus tard le 15 du mois suivant. Le paiement peut avoir une autre da
- te.\nSource officielle : https://entreprendre.service-public.gouv.fr/vosdr
- oits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/rep
- eres/calendrier-2027-07.html\nL’IA rédige\, les sources officielles fon
- t foi.
+ er au plus tard le 15 du mois suivant. Au régime général\, le paiement 
+ se fait à la même date\, sauf option trimestrielle sous 11 salariés. Le
+  régime agricole a ses propres dates.\nSource officielle : https://entrep
+ rendre.service-public.gouv.fr/vosdroits/F34059\nToutes les dates du mois :
+  https://expertise-augmentee.fr/reperes/calendrier-2027-07.html\nL’IA r
+ édige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270715-cfe0fc6b966e@expertise-augmentee.fr
+DTSTAMP:20270715T000000Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270716
+SUMMARY:Solde de l’IS si l’exercice est clos le 31 mars 2027 (relevé n
+ ° 2572)
+DESCRIPTION:Solde de l’IS si l’exercice est clos le 31 mars 2027 (relev
+ é n° 2572) (Échéance : 15 juillet).\nSource officielle : https://www.i
+ mpots.gouv.fr/professionnel/calendrier-fiscal/2027-07\nToutes les dates du
+  mois : https://expertise-augmentee.fr/reperes/calendrier-2027-07.html\nL
+ ’IA rédige\, les sources officielles font foi.
+CATEGORIES:IS
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-07
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -564,11 +741,13 @@ DTEND;VALUE=DATE:20270806
 SUMMARY:Déclaration sociale (DSN) de juillet · employeurs de 50 salariés
   ou plus
 DESCRIPTION:Déclaration sociale nominative des salaires de juillet\, à en
- voyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autre 
- date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vos
- droits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/r
- eperes/calendrier-2027-08.html\nL’IA rédige\, les sources officielles f
- ont foi.
+ voyer au plus tard le 5 du mois suivant. Au régime général\, le paiemen
+ t se fait le 5 si les salaires sont versés dans le mois travaillé\, le 1
+ 5 s’ils sont versés le mois suivant. Le régime agricole a ses propres 
+ dates.\nSource officielle : https://entreprendre.service-public.gouv.fr/vo
+ sdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/
+ reperes/calendrier-2027-08.html\nL’IA rédige\, les sources officielles 
+ font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -583,11 +762,12 @@ SUMMARY:Déclaration sociale (DSN) de juillet · employeurs de moins de 50
  salariés
 DESCRIPTION:Déclaration sociale nominative des salaires de juillet\, à en
  voyer au plus tard le 15 du mois suivant. Le 15 n’est pas un jour ouvré
-  : la date est reportée au jour ouvré suivant. Le paiement peut avoir 
- une autre date.\nSource officielle : https://entreprendre.service-public.g
- ouv.fr/vosdroits/F34059\nToutes les dates du mois : https://expertise-augm
- entee.fr/reperes/calendrier-2027-08.html\nL’IA rédige\, les sources off
- icielles font foi.
+  : la date est reportée au jour ouvré suivant. Au régime général\, 
+ le paiement se fait à la même date\, sauf option trimestrielle sous 11 s
+ alariés. Le régime agricole a ses propres dates.\nSource officielle : ht
+ tps://entreprendre.service-public.gouv.fr/vosdroits/F34059\nToutes les dat
+ es du mois : https://expertise-augmentee.fr/reperes/calendrier-2027-08.htm
+ l\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -606,6 +786,40 @@ DESCRIPTION:Vérifier la date applicable à votre établissement.\nSource o
 CATEGORIES:Fiscalité
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-08
 STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270816-59352fd98788@expertise-augmentee.fr
+DTSTAMP:20270816T000000Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270825
+SUMMARY:TVA de juillet (déclaration mensuelle)
+DESCRIPTION:TVA de juillet (déclaration mensuelle) (Échéance : Entre le 
+ 16 et le 24 août). Votre date exacte est dans votre espace professionnel.
+ \nSource officielle : https://www.impots.gouv.fr/professionnel/calendrier-
+ fiscal/2027-08\nToutes les dates du mois : https://expertise-augmentee.fr/
+ reperes/calendrier-2027-08.html\nL’IA rédige\, les sources officielles 
+ font foi.
+CATEGORIES:TVA
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-08
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270816-8ce17d94306d@expertise-augmentee.fr
+DTSTAMP:20270816T000000Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+SUMMARY:Solde de l’IS si l’exercice est clos le 30 avril 2027 (relevé 
+ n° 2572)
+DESCRIPTION:Solde de l’IS si l’exercice est clos le 30 avril 2027 (rele
+ vé n° 2572) (Échéance : 16 août).\nSource officielle : https://www.im
+ pots.gouv.fr/professionnel/calendrier-fiscal/2027-08\nToutes les dates du 
+ mois : https://expertise-augmentee.fr/reperes/calendrier-2027-08.html\nL
+ ’IA rédige\, les sources officielles font foi.
+CATEGORIES:IS
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-08
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -635,11 +849,13 @@ SUMMARY:Déclaration sociale (DSN) d’août · employeurs de 50 salariés
  ou plus
 DESCRIPTION:Déclaration sociale nominative des salaires d’août\, à env
  oyer au plus tard le 5 du mois suivant. Le 5 n’est pas un jour ouvré 
- : la date est reportée au jour ouvré suivant. Le paiement peut avoir une
-  autre date.\nSource officielle : https://entreprendre.service-public.gouv
- .fr/vosdroits/F34059\nToutes les dates du mois : https://expertise-augment
- ee.fr/reperes/calendrier-2027-09.html\nL’IA rédige\, les sources offici
- elles font foi.
+ : la date est reportée au jour ouvré suivant. Au régime général\, le 
+ paiement se fait le 5 si les salaires sont versés dans le mois travaillé
+ \, le 15 s’ils sont versés le mois suivant. Le régime agricole a ses p
+ ropres dates.\nSource officielle : https://entreprendre.service-public.gou
+ v.fr/vosdroits/F34059\nToutes les dates du mois : https://expertise-augmen
+ tee.fr/reperes/calendrier-2027-09.html\nL’IA rédige\, les sources offic
+ ielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -689,13 +905,48 @@ DTEND;VALUE=DATE:20270916
 SUMMARY:Déclaration sociale (DSN) d’août · employeurs de moins de 50 s
  alariés
 DESCRIPTION:Déclaration sociale nominative des salaires d’août\, à env
- oyer au plus tard le 15 du mois suivant. Le paiement peut avoir une autre 
- date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vos
- droits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/r
- eperes/calendrier-2027-09.html\nL’IA rédige\, les sources officielles f
- ont foi.
+ oyer au plus tard le 15 du mois suivant. Au régime général\, le paiemen
+ t se fait à la même date\, sauf option trimestrielle sous 11 salariés. 
+ Le régime agricole a ses propres dates.\nSource officielle : https://entr
+ eprendre.service-public.gouv.fr/vosdroits/F34059\nToutes les dates du mois
+  : https://expertise-augmentee.fr/reperes/calendrier-2027-09.html\nL’IA 
+ rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270915-bd8c47070458@expertise-augmentee.fr
+DTSTAMP:20270915T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Solde de l’IS si l’exercice est clos le 31 mai 2027 (relevé n
+ ° 2572)
+DESCRIPTION:Solde de l’IS si l’exercice est clos le 31 mai 2027 (relev
+ é n° 2572) (Échéance : 15 septembre).\nSource officielle : https://www
+ .impots.gouv.fr/professionnel/calendrier-fiscal/2027-09\nToutes les dates 
+ du mois : https://expertise-augmentee.fr/reperes/calendrier-2027-09.html\n
+ L’IA rédige\, les sources officielles font foi.
+CATEGORIES:IS
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-09
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20270915-bde24192643f@expertise-augmentee.fr
+DTSTAMP:20270915T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270925
+SUMMARY:TVA d’août (déclaration mensuelle)
+DESCRIPTION:TVA d’août (déclaration mensuelle) (Échéance : Entre le 1
+ 5 et le 24 septembre). Votre date exacte est dans votre espace professionn
+ el.\nSource officielle : https://www.impots.gouv.fr/professionnel/calendri
+ er-fiscal/2027-09\nToutes les dates du mois : https://expertise-augmentee.
+ fr/reperes/calendrier-2027-09.html\nL’IA rédige\, les sources officiell
+ es font foi.
+CATEGORIES:TVA
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-09
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -707,11 +958,13 @@ DTEND;VALUE=DATE:20271006
 SUMMARY:Déclaration sociale (DSN) de septembre · employeurs de 50 salari
  és ou plus
 DESCRIPTION:Déclaration sociale nominative des salaires de septembre\, à 
- envoyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autr
- e date.\nSource officielle : https://entreprendre.service-public.gouv.fr/v
- osdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr
- /reperes/calendrier-2027-10.html\nL’IA rédige\, les sources officielles
-  font foi.
+ envoyer au plus tard le 5 du mois suivant. Au régime général\, le paiem
+ ent se fait le 5 si les salaires sont versés dans le mois travaillé\, le
+  15 s’ils sont versés le mois suivant. Le régime agricole a ses propre
+ s dates.\nSource officielle : https://entreprendre.service-public.gouv.fr/
+ vosdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.f
+ r/reperes/calendrier-2027-10.html\nL’IA rédige\, les sources officielle
+ s font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -721,18 +974,18 @@ BEGIN:VEVENT
 UID:ea-20271015-215efe7457d3@expertise-augmentee.fr
 DTSTAMP:20271015T000000Z
 DTSTART;VALUE=DATE:20271015
-DTEND;VALUE=DATE:20271016
-SUMMARY:Période à vérifier · TVA du 3e trimestre pour les entreprises a
- u réel normal trimestriel
-DESCRIPTION:TVA du 3e trimestre pour les entreprises au réel normal trimes
- triel (Échéance : Entre le 15 et le 25 octobre). Date provisoire\, à v
- érifier sur votre espace professionnel.\nSource officielle : https://www.
- impots.gouv.fr/professionnel/calendrier-fiscal/2027-10\nToutes les dates d
- u mois : https://expertise-augmentee.fr/reperes/calendrier-2027-10.html\nL
- ’IA rédige\, les sources officielles font foi.
+DTEND;VALUE=DATE:20271026
+SUMMARY:TVA du 3e trimestre 2027 (déclaration trimestrielle) ou de septemb
+ re (déclaration mensuelle)
+DESCRIPTION:TVA du 3e trimestre 2027 (déclaration trimestrielle) ou de sep
+ tembre (déclaration mensuelle) (Échéance : Entre le 15 et le 25 octobre
+ ). Votre date exacte est dans votre espace professionnel.\nSource officiel
+ le : https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-10\nT
+ outes les dates du mois : https://expertise-augmentee.fr/reperes/calendrie
+ r-2027-10.html\nL’IA rédige\, les sources officielles font foi.
 CATEGORIES:TVA
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-10
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -760,13 +1013,31 @@ DTEND;VALUE=DATE:20271016
 SUMMARY:Déclaration sociale (DSN) de septembre · employeurs de moins de 5
  0 salariés
 DESCRIPTION:Déclaration sociale nominative des salaires de septembre\, à 
- envoyer au plus tard le 15 du mois suivant. Le paiement peut avoir une aut
- re date.\nSource officielle : https://entreprendre.service-public.gouv.fr/
- vosdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.f
- r/reperes/calendrier-2027-10.html\nL’IA rédige\, les sources officielle
- s font foi.
+ envoyer au plus tard le 15 du mois suivant. Au régime général\, le paie
+ ment se fait à la même date\, sauf option trimestrielle sous 11 salarié
+ s. Le régime agricole a ses propres dates.\nSource officielle : https://e
+ ntreprendre.service-public.gouv.fr/vosdroits/F34059\nToutes les dates du m
+ ois : https://expertise-augmentee.fr/reperes/calendrier-2027-10.html\nL’
+ IA rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20271015-3204a2449738@expertise-augmentee.fr
+DTSTAMP:20271015T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Solde de l’IS si l’exercice est clos le 30 juin 2027 (relevé n
+ ° 2572)
+DESCRIPTION:Solde de l’IS si l’exercice est clos le 30 juin 2027 (relev
+ é n° 2572) (Échéance : 15 octobre).\nSource officielle : https://www.i
+ mpots.gouv.fr/professionnel/calendrier-fiscal/2027-10\nToutes les dates du
+  mois : https://expertise-augmentee.fr/reperes/calendrier-2027-10.html\nL
+ ’IA rédige\, les sources officielles font foi.
+CATEGORIES:IS
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-10
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -778,11 +1049,13 @@ DTEND;VALUE=DATE:20271106
 SUMMARY:Déclaration sociale (DSN) d’octobre · employeurs de 50 salarié
  s ou plus
 DESCRIPTION:Déclaration sociale nominative des salaires d’octobre\, à e
- nvoyer au plus tard le 5 du mois suivant. Le paiement peut avoir une autre
-  date.\nSource officielle : https://entreprendre.service-public.gouv.fr/vo
- sdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr/
- reperes/calendrier-2027-11.html\nL’IA rédige\, les sources officielles 
- font foi.
+ nvoyer au plus tard le 5 du mois suivant. Au régime général\, le paieme
+ nt se fait le 5 si les salaires sont versés dans le mois travaillé\, le 
+ 15 s’ils sont versés le mois suivant. Le régime agricole a ses propres
+  dates.\nSource officielle : https://entreprendre.service-public.gouv.fr/v
+ osdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr
+ /reperes/calendrier-2027-11.html\nL’IA rédige\, les sources officielles
+  font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -796,13 +1069,31 @@ DTEND;VALUE=DATE:20271116
 SUMMARY:Déclaration sociale (DSN) d’octobre · employeurs de moins de 50
   salariés
 DESCRIPTION:Déclaration sociale nominative des salaires d’octobre\, à e
- nvoyer au plus tard le 15 du mois suivant. Le paiement peut avoir une autr
- e date.\nSource officielle : https://entreprendre.service-public.gouv.fr/v
- osdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr
- /reperes/calendrier-2027-11.html\nL’IA rédige\, les sources officielles
-  font foi.
+ nvoyer au plus tard le 15 du mois suivant. Au régime général\, le paiem
+ ent se fait à la même date\, sauf option trimestrielle sous 11 salariés
+ . Le régime agricole a ses propres dates.\nSource officielle : https://en
+ treprendre.service-public.gouv.fr/vosdroits/F34059\nToutes les dates du mo
+ is : https://expertise-augmentee.fr/reperes/calendrier-2027-11.html\nL’I
+ A rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20271115-7f2c1e635a79@expertise-augmentee.fr
+DTSTAMP:20271115T000000Z
+DTSTART;VALUE=DATE:20271115
+DTEND;VALUE=DATE:20271125
+SUMMARY:TVA d’octobre (déclaration mensuelle)
+DESCRIPTION:TVA d’octobre (déclaration mensuelle) (Échéance : Entre le
+  15 et le 24 novembre). Votre date exacte est dans votre espace profession
+ nel.\nSource officielle : https://www.impots.gouv.fr/professionnel/calendr
+ ier-fiscal/2027-11\nToutes les dates du mois : https://expertise-augmentee
+ .fr/reperes/calendrier-2027-11.html\nL’IA rédige\, les sources officiel
+ les font foi.
+CATEGORIES:TVA
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-11
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -832,11 +1123,13 @@ SUMMARY:Déclaration sociale (DSN) de novembre · employeurs de 50 salarié
  s ou plus
 DESCRIPTION:Déclaration sociale nominative des salaires de novembre\, à e
  nvoyer au plus tard le 5 du mois suivant. Le 5 n’est pas un jour ouvré
-  : la date est reportée au jour ouvré suivant. Le paiement peut avoir 
- une autre date.\nSource officielle : https://entreprendre.service-public.g
- ouv.fr/vosdroits/F34059\nToutes les dates du mois : https://expertise-augm
- entee.fr/reperes/calendrier-2027-12.html\nL’IA rédige\, les sources off
- icielles font foi.
+  : la date est reportée au jour ouvré suivant. Au régime général\, 
+ le paiement se fait le 5 si les salaires sont versés dans le mois travail
+ lé\, le 15 s’ils sont versés le mois suivant. Le régime agricole a se
+ s propres dates.\nSource officielle : https://entreprendre.service-public.
+ gouv.fr/vosdroits/F34059\nToutes les dates du mois : https://expertise-aug
+ mentee.fr/reperes/calendrier-2027-12.html\nL’IA rédige\, les sources of
+ ficielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
 STATUS:CONFIRMED
@@ -855,6 +1148,23 @@ DESCRIPTION:4e acompte d’IS et de la contribution de 3\,3 % (relevé n°
   : https://expertise-augmentee.fr/reperes/calendrier-2027-12.html\nL’IA 
  rédige\, les sources officielles font foi.
 CATEGORIES:IS
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-12
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20271215-4e986ed291e6@expertise-augmentee.fr
+DTSTAMP:20271215T000000Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271225
+SUMMARY:TVA de novembre (déclaration mensuelle)
+DESCRIPTION:TVA de novembre (déclaration mensuelle) (Échéance : Entre le
+  15 et le 24 décembre). Votre date exacte est dans votre espace professio
+ nnel.\nSource officielle : https://www.impots.gouv.fr/professionnel/calend
+ rier-fiscal/2027-12\nToutes les dates du mois : https://expertise-augmente
+ e.fr/reperes/calendrier-2027-12.html\nL’IA rédige\, les sources officie
+ lles font foi.
+CATEGORIES:TVA
 URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-12
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -885,13 +1195,31 @@ DTEND;VALUE=DATE:20271216
 SUMMARY:Déclaration sociale (DSN) de novembre · employeurs de moins de 50
   salariés
 DESCRIPTION:Déclaration sociale nominative des salaires de novembre\, à e
- nvoyer au plus tard le 15 du mois suivant. Le paiement peut avoir une autr
- e date.\nSource officielle : https://entreprendre.service-public.gouv.fr/v
- osdroits/F34059\nToutes les dates du mois : https://expertise-augmentee.fr
- /reperes/calendrier-2027-12.html\nL’IA rédige\, les sources officielles
-  font foi.
+ nvoyer au plus tard le 15 du mois suivant. Au régime général\, le paiem
+ ent se fait à la même date\, sauf option trimestrielle sous 11 salariés
+ . Le régime agricole a ses propres dates.\nSource officielle : https://en
+ treprendre.service-public.gouv.fr/vosdroits/F34059\nToutes les dates du mo
+ is : https://expertise-augmentee.fr/reperes/calendrier-2027-12.html\nL’I
+ A rédige\, les sources officielles font foi.
 CATEGORIES:DSN
 URL:https://entreprendre.service-public.gouv.fr/vosdroits/F34059
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ea-20271215-f6678c0bd6e8@expertise-augmentee.fr
+DTSTAMP:20271215T000000Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:Solde de l’IS si l’exercice est clos le 31 août 2027 (relevé 
+ n° 2572)
+DESCRIPTION:Solde de l’IS si l’exercice est clos le 31 août 2027 (rele
+ vé n° 2572) (Échéance : 15 décembre).\nSource officielle : https://ww
+ w.impots.gouv.fr/professionnel/calendrier-fiscal/2027-12\nToutes les dates
+  du mois : https://expertise-augmentee.fr/reperes/calendrier-2027-12.html\
+ nL’IA rédige\, les sources officielles font foi.
+CATEGORIES:IS
+URL:https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-12
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT

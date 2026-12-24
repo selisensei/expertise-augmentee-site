@@ -1,30 +1,10 @@
-/* Mouvement du site : bouton « Lire sans animation », barre de progression, apparition au défilement. DOM pur, rien d'enregistré. */
+/* Mouvement du site : barre de progression, apparition au défilement. DOM pur, rien d'enregistré. */
 (function () {
   "use strict";
 
-  /* Contrat commun aux pages animées : <button type="button" class="bouton-calme" data-sans-mouvement aria-pressed="false">.
-     La classe « sans-mouvement » sur <html> suffit : les animations s'écrivent sous « html:not(.sans-mouvement) ». */
-  var ARRET = "Lire sans animation", REPRISE = "Remettre les animations";
-  function basculer(racine, boutons) {
-    var calme = !racine.classList.contains("sans-mouvement");
-    racine.classList.toggle("sans-mouvement", calme);
-    Array.prototype.forEach.call(boutons, function (b) {
-      b.setAttribute("aria-pressed", String(calme));
-      b.textContent = calme ? REPRISE : ARRET;
-    });
-    return calme;
-  }
-
-  var api = { basculer: basculer };
-  if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof document === "undefined") { return; }
 
   var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  document.addEventListener("click", function (e) {
-    var b = e.target && typeof e.target.closest === "function" ? e.target.closest("[data-sans-mouvement]") : null;
-    if (b) { basculer(document.documentElement, document.querySelectorAll("[data-sans-mouvement]")); }
-  });
 
   // 1. Barre de progression de lecture (2 px) sur les analyses, fiches et dossiers. Son mouvement est écrit en CSS.
   function initProgression() {

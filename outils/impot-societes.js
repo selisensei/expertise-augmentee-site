@@ -6,7 +6,7 @@
   function v(cle) { return EA.c(cle).valeur; }
 
   /* Calcul pur, exposé pour les tests : p = { benefice, mois (durée de l’exercice), ca (chiffre d’affaires HT ramené à 12 mois),
-     capital (true si le capital est entièrement libéré et détenu pour 75 % au moins par des personnes physiques),
+     capital (true si le capital est entièrement libéré et détenu à 75 % au moins par des personnes physiques, directement ou par une société éligible),
      deficit (déficits antérieurs encore reportables) et acomptes (déjà versés), tous deux facultatifs }.
      La loi limite les déficits déduits chaque année : un montant fixe, plus une part du bénéfice au-delà. Le surplus reste reportable. */
   function limiteDeficit(benefice) {
@@ -162,11 +162,11 @@
         : r.base25 > 0
         ? "Les premiers " + entiers(r.base15) + " de bénéfice sont imposés à " + taux(v("is_taux_reduit")) + ". Le reste, " + entiers(r.base25) + ", est imposé à " + taux(v("is_taux_normal")) + "."
         : "Tout votre bénéfice" + (r.deficit > 0 ? " restant" : "") + " est imposé à " + taux(v("is_taux_reduit")) + ". Au-delà de " + entiers(r.plafond) + ", le taux passe à " + taux(v("is_taux_normal")) + " sur la partie qui dépasse.");
-      verifier.push("Le capital de la société\u202f: il doit être entièrement versé et détenu pour 75\u00a0% au moins par des personnes physiques." + (r.imposable > 0 ? " Sinon, l’impôt serait de " + entiers(impotSi(p.benefice, false)) + "." : ""));
+      verifier.push("Le capital de la société\u202f: il doit être entièrement versé et détenu à 75\u00a0% au moins par des personnes physiques, directement ou par une société éligible." + (r.imposable > 0 ? " Sinon, l’impôt serait de " + entiers(impotSi(p.benefice, false)) + "." : ""));
     } else {
       phrases.push((r.imposable > 0 ? "Tout votre bénéfice" + (r.deficit > 0 ? " restant" : "") + " est imposé à " : "Un bénéfice serait imposé à ") + taux(v("is_taux_normal")) + "\u202f: le taux réduit de " + taux(v("is_taux_reduit")) + " n’est pas appliqué.");
       if (!p.capital && p.ca <= v("is_ca_max_reduit") && r.imposable > 0) {
-        phrases.push("Si le capital est entièrement versé et détenu pour 75\u00a0% au moins par des personnes physiques, l’impôt descend à " + entiers(impotSi(p.benefice, true)) + ".");
+        phrases.push("Si le capital est entièrement versé et détenu à 75\u00a0% au moins par des personnes physiques, directement ou par une société éligible, l’impôt descend à " + entiers(impotSi(p.benefice, true)) + ".");
       } else if (p.ca > v("is_ca_max_reduit")) {
         phrases.push("Le taux réduit est réservé aux sociétés dont le chiffre d’affaires ne dépasse pas " + EA.eurosEntiers(v("is_ca_max_reduit")) + ".");
       }
@@ -218,13 +218,14 @@
       ));
       var tableau = EA.el("table", null, EA.el("caption", null, "Détail"), EA.el("tbody", null, lignes));
       if (!r.reduit) {
-        noeuds.push(EA.el("p", { "class": "alerte" }, "Taux réduit non appliqué" + NBSP + ": il suppose un chiffre d’affaires d’au plus " + EA.eurosEntiers(v("is_ca_max_reduit")) + " et un capital entièrement libéré, détenu pour 75" + NBSP + "% au moins par des personnes physiques."));
+        noeuds.push(EA.el("p", { "class": "alerte" }, "Taux réduit non appliqué" + NBSP + ": il suppose un chiffre d’affaires d’au plus " + EA.eurosEntiers(v("is_ca_max_reduit")) + " et un capital entièrement libéré, détenu à 75" + NBSP + "% au moins par des personnes physiques, directement ou par une société éligible. " +
+          [r.saisie.ca > v("is_ca_max_reduit") ? "Votre chiffre d’affaires dépasse ce plafond." : "", r.saisie.capital ? "" : "Vous avez indiqué que le capital ne remplit pas cette condition."].filter(Boolean).join(" ")));
       }
       if (r.csbMotif === "exoneree") {
         noeuds.push(EA.el("p", null,
           "Contribution sociale sur l’IS" + NBSP + ": ",
           EA.el("strong", null, "non due"),
-          " (chiffre d’affaires d’au plus " + EA.eurosEntiers(v("is_csb_ca_exoneration")) + " et capital détenu par des personnes physiques)."
+          " (chiffre d’affaires d’au plus " + EA.eurosEntiers(v("is_csb_ca_exoneration")) + " et capital détenu à 75" + NBSP + "% au moins par des personnes physiques, directement ou par une société éligible)."
         ));
       } else if (r.csbMotif === "duree") {
         noeuds.push(EA.el("p", null, "Contribution sociale sur l’IS" + NBSP + ": non calculée pour un exercice qui ne dure pas 12 mois."));
