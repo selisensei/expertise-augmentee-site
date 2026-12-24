@@ -3,8 +3,27 @@
   "editeur": "L’Expertise Augmentée",
   "domaine": "expertise-augmentee.fr",
   "mention_ia": "[IA] L'IA rédige, les sources officielles font foi. Relisez la source avant de décider.",
-  "nombre": 10,
+  "nombre": 11,
   "publications": [
+    {
+      "id": "20261220-la-duree-des-arrets-de-travail-plafonnee-depuis",
+      "url": "https://expertise-augmentee.fr/publications/20261220-la-duree-des-arrets-de-travail-plafonnee-depuis.html",
+      "date": "2026-12-24T08:30:50.859000+01:00",
+      "rubrique": "Social et paie",
+      "titre": "Un arrêt maladie a désormais un plafond. Sa prolongation aussi.",
+      "accroche": "Arrêt maladie : 31 jours au plus au départ, 62 jours par prolongation",
+      "decision": "Dater chaque arrêt reçu, suivre la durée du premier arrêt et de chaque prolongation, et prévenir le salarié que la prolongation se décide avec son médecin.",
+      "chiffres_sources": 4,
+      "sources": [
+        {
+          "editeur": "Service Public Entreprendre",
+          "titre": "La durée des arrêts de travail plafonnée depuis le 1er septembre",
+          "date": "2026-09-01",
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18962?xtor=RSS-112",
+          "sha256": "987c941103faf5e4"
+        }
+      ]
+    },
     {
       "id": "20261219-entreprises-nouvelles-la-delivrance-de-lattestat",
       "url": "https://expertise-augmentee.fr/publications/20261219-entreprises-nouvelles-la-delivrance-de-lattestat.html",

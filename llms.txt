@@ -217,6 +217,7 @@
 - `tva_taux_reduit` : 5.5 % (vérifié le 2026-12-08)
 
 ## Dernières analyses publiées
+- [Un arrêt maladie a désormais un plafond. Sa prolongation aussi.](https://expertise-augmentee.fr/publications/20261220-la-duree-des-arrets-de-travail-plafonnee-depuis.html) (2026-12-24T08:30:50.859000+01:00 · Social et paie)
 - [Entreprise neuve : l'attestation fiscale s'assouplit.](https://expertise-augmentee.fr/publications/20261219-entreprises-nouvelles-la-delivrance-de-lattestat.html) (2026-12-23T08:30:52.167000+01:00 · Fiscalité)
 - [Deux réglages à contrôler sur les bulletins de janvier.](https://expertise-augmentee.fr/publications/20261219-bulletins-de-paie-changements-a-anticiper-au-1er.html) (2026-12-22T08:30:48.857000+01:00 · Social et paie)
 - [Accise sur les carburants : contrôler l’état mensuel avant de valider la TVA](https://expertise-augmentee.fr/publications/20261217-transfert-a-la-dgfip-de-l-accise-sur-les-produit.html) (2026-12-21T08:31:27.624000+01:00 · Fiscalité)

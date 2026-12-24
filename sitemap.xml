@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://expertise-augmentee.fr/a-propos.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/accessibilite.html</loc><lastmod>2026-12-22</lastmod></url>
-<url><loc>https://expertise-augmentee.fr/api/index.html</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://expertise-augmentee.fr/api/index.html</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/baremes/index.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/cas-pratiques/controleur-mentions-facture.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/cas-pratiques/feuille-de-route-2027.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -20,10 +20,10 @@
 <url><loc>https://expertise-augmentee.fr/confidentialite.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/contact.html</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/corrections.html</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://expertise-augmentee.fr/dossiers/controles-risques.html</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://expertise-augmentee.fr/dossiers/dirigeant-remuneration.html</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://expertise-augmentee.fr/dossiers/ia-au-cabinet.html</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://expertise-augmentee.fr/dossiers/index.html</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://expertise-augmentee.fr/dossiers/controles-risques.html</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://expertise-augmentee.fr/dossiers/dirigeant-remuneration.html</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://expertise-augmentee.fr/dossiers/ia-au-cabinet.html</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://expertise-augmentee.fr/dossiers/index.html</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/dossiers/reformes-2027.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/fiches/cloture-annuelle.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/fiches/controle-fiscal-fec.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -42,8 +42,8 @@
 <url><loc>https://expertise-augmentee.fr/kits/index.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/lettre/2026-S50.html</loc><lastmod>2026-12-11T08:30:36.662000+01:00</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/lettre/2026-S51.html</loc><lastmod>2026-12-18T08:31:01.004000+01:00</lastmod></url>
-<url><loc>https://expertise-augmentee.fr/lettre/2026-S52.html</loc><lastmod>2026-12-23T08:30:52.167000+01:00</lastmod></url>
-<url><loc>https://expertise-augmentee.fr/lettre/index.html</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://expertise-augmentee.fr/lettre/2026-S52.html</loc><lastmod>2026-12-24T08:30:50.859000+01:00</lastmod></url>
+<url><loc>https://expertise-augmentee.fr/lettre/index.html</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/mentions-legales.html</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/methode.html</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/outils/amortissement.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -81,7 +81,7 @@
 <url><loc>https://expertise-augmentee.fr/outils/taille-entreprise.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/outils/tva-ht-ttc.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/partenariats/index.html</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://expertise-augmentee.fr/plan-du-site.html</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://expertise-augmentee.fr/plan-du-site.html</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/pour/avocat.html</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/pour/direction-financiere.html</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/pour/expert-comptable.html</loc><lastmod>2026-12-24</lastmod></url>
@@ -96,7 +96,8 @@
 <url><loc>https://expertise-augmentee.fr/publications/20261217-transfert-a-la-dgfip-de-l-accise-sur-les-produit.html</loc><lastmod>2026-12-21T08:31:27.624000+01:00</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/publications/20261219-bulletins-de-paie-changements-a-anticiper-au-1er.html</loc><lastmod>2026-12-22T08:30:48.857000+01:00</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/publications/20261219-entreprises-nouvelles-la-delivrance-de-lattestat.html</loc><lastmod>2026-12-23T08:30:52.167000+01:00</lastmod></url>
-<url><loc>https://expertise-augmentee.fr/publications/index.html</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://expertise-augmentee.fr/publications/20261220-la-duree-des-arrets-de-travail-plafonnee-depuis.html</loc><lastmod>2026-12-24T08:30:50.859000+01:00</lastmod></url>
+<url><loc>https://expertise-augmentee.fr/publications/index.html</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/recherche.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/reperes/acre-micro-entrepreneur.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/reperes/agenda.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -122,7 +123,7 @@
 <url><loc>https://expertise-augmentee.fr/reperes/observatoire.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/reperes/plafond-securite-sociale-2027.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/reperes/quiz-veille.html</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://expertise-augmentee.fr/reperes/radar.html</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://expertise-augmentee.fr/reperes/radar.html</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/reperes/smic-2027.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/reperes/taux-baremes.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/rubriques/comptabilite.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -134,7 +135,7 @@
 <url><loc>https://expertise-augmentee.fr/rubriques/ia-et-transformation-finance.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/rubriques/index.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/rubriques/profession-et-deontologie.html</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://expertise-augmentee.fr/rubriques/social-et-paie.html</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://expertise-augmentee.fr/rubriques/social-et-paie.html</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/rubriques/tresorerie.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/simulations/dividendes-10000-impot.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/simulations/dividendes-100000-impot.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -153,6 +154,6 @@
 <url><loc>https://expertise-augmentee.fr/univers/agenda-et-nouveautes.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/univers/factures-et-regles.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/univers/impots-et-tva.html</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://expertise-augmentee.fr/univers/salaries-et-paie.html</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://expertise-augmentee.fr/univers/salaries-et-paie.html</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://expertise-augmentee.fr/univers/tresorerie-et-dirigeant.html</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

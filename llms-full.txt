@@ -215,7 +215,14 @@
 - `tva_taux_particulier` — TVA : taux particulier : **2.1 %** ; Notamment les médicaments remboursables et la presse. ; source : [economie.gouv.fr, Entreprises : ce que vous devez savoir sur la TVA](https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/entreprises-ce-que-vous-devez-savoir-sur-la-tva) ; vérifié le 2026-12-08
 - `tva_taux_reduit` — TVA : taux réduit : **5.5 %** ; Notamment la plupart des produits alimentaires, certains travaux de rénovation énergétique. ; source : [economie.gouv.fr, Entreprises : ce que vous devez savoir sur la TVA](https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/entreprises-ce-que-vous-devez-savoir-sur-la-tva) ; vérifié le 2026-12-08
 
-## 4. Analyses publiées (10)
+## 4. Analyses publiées (11)
+
+### Un arrêt maladie a désormais un plafond. Sa prolongation aussi.
+- URL : https://expertise-augmentee.fr/publications/20261220-la-duree-des-arrets-de-travail-plafonnee-depuis.html
+- Date : 2026-12-24T08:30:50.859000+01:00 | Rubrique : Social et paie
+- Synthèse : Arrêt maladie : 31 jours au plus au départ, 62 jours par prolongation
+- À décider : Dater chaque arrêt reçu, suivre la durée du premier arrêt et de chaque prolongation, et prévenir le salarié que la prolongation se décide avec son médecin.
+- Source officielle : Service Public Entreprendre — [La durée des arrêts de travail plafonnée depuis le 1er septembre](https://www.service-public.gouv.fr/particuliers/actualites/A18962?xtor=RSS-112)
 
 ### Entreprise neuve : l'attestation fiscale s'assouplit.
 - URL : https://expertise-augmentee.fr/publications/20261219-entreprises-nouvelles-la-delivrance-de-lattestat.html
