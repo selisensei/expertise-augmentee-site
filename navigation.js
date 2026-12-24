@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const up = document.currentScript.dataset.racine;
-  const lots = 1;
+  const lots = 2;
   function element(tag, texte) {
     const e = document.createElement(tag);
     if (texte) e.textContent = texte;
@@ -188,9 +188,10 @@
   plus.href = up + "recherche.html";
   recherche.append(champ, info, liste, plus);
   const raccourcis = [
-    {titre:"Cocher une liste d’étapes", url:"reperes/dossiers.html"},
-    {titre:"Voir les dates de 2027", url:"reperes/agenda.html"},
-    {titre:"Trouver un simulateur", url:"outils/index.html"}
+    {titre:"Tous les simulateurs", url:"outils/index.html"},
+    {titre:"Agenda 2027 : dates limites", url:"reperes/agenda.html"},
+    {titre:"Taux, seuils et montants officiels", url:"baremes/index.html"},
+    {titre:"Modèles d’e-mails", url:"kits/index.html"}
   ];
   let index, attente;
   function charger(nom) {
@@ -225,12 +226,15 @@
       return;
     }
     const resultats = texte ? window.EA_RECHERCHE_UI.rechercher(index, texte, "tout").filter(autorise) : raccourcis;
-    info.textContent = !texte ? "Accès directs" : !resultats.length ? "Aucun résultat. Essayez un terme plus court." :
+    info.textContent = !texte ? "Accès directs" : !resultats.length ? "Aucune page trouvée avec ces mots. Essayez un seul mot." :
+      window.EA_RECHERCHE_UI.rechercher.partiel ? "Aucune page ne contient tous ces mots. Les plus proches :" :
       resultats.length > 6 ? "6 premiers résultats sur " + resultats.length :
       resultats.length + (resultats.length === 1 ? " résultat" : " résultats");
     resultats.slice(0, 6).forEach(item => {
       const a = element("a", item.titre);
       a.href = up + item.url;
+      const sorte = texte && window.EA_RECHERCHE_UI.LABELS[item.type];
+      if (sorte) a.prepend(element("span", sorte));
       const li = element("li");
       li.append(a);
       liste.append(li);
@@ -238,14 +242,19 @@
   }
   champ.oninput = afficher;
   champ.onkeydown = e => {
+    // Échap ferme la fenêtre du premier coup, au lieu de vider seulement le champ.
+    if (e.key === "Escape") { e.preventDefault(); recherche.close(); }
     if (e.key === "Enter" && !e.isComposing && liste.firstChild) liste.querySelector("a").click();
   };
   function ouvrir() {
     mobile.close();
+    if (recherche.open) return champ.select();
     afficher();
     recherche.showModal();
     champ.select();
   }
+  // Une seule fenêtre de recherche : palette-recherche.js ouvre celle-ci quand elle existe.
+  window.EA_RECHERCHE_RAPIDE = ouvrir;
   lien.title = "Recherche rapide (Ctrl + K)";
   lien.setAttribute("aria-keyshortcuts", "Control+k Meta+k");
   [lien, nav.querySelector('a[href$="recherche.html"]')].forEach(a => {
@@ -258,8 +267,7 @@
   document.addEventListener("keydown", e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && !e.altKey && !e.shiftKey) {
       e.preventDefault();
-      if (!recherche.open) ouvrir();
-      else champ.select();
+      ouvrir();
     }
   });
 })();

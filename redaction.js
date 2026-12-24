@@ -8,7 +8,7 @@
   var tous = function (s, p) { return Array.prototype.slice.call((p || scene).querySelectorAll(s)); };
   var portes = tous(".rd-portes a"), bureaux = tous(".rd-bureau"), retour = un("[data-retour]"), voix = un("[data-voix]");
   var rangee = un(".rd-portes"), annonce = un("[data-annonce]"), total = Number(un(".rd-bureaux").getAttribute("data-total"));
-  var ouvert = -1, decor = null, pret = null, perdu = false, son = null, avis = {};
+  var ouvert = -1, decor = null, pret = null, perdu = false, son = null, avis = {}, enRetour = false;
 
   function calme() {
     return document.documentElement.classList.contains("sans-mouvement") || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -49,6 +49,24 @@
       portes[avant].focus({ preventScroll: true });
       if (horsVue(portes[avant])) { portes[avant].scrollIntoView({ block: "center", behavior: "instant" }); }
     }
+  }
+
+  /* Un bureau ouvert a son adresse (#bureau-claire) : le bouton « retour » du navigateur le referme au lieu de quitter l'accueil. */
+  function choisir(i) {
+    if (i === ouvert || enRetour) { return; }
+    if (i < 0) {
+      /* Un second appui avant la fin du retour ne doit pas quitter l'accueil. */
+      if (history.state && history.state.bureau) { enRetour = true; history.back(); return; }
+      history.replaceState(null, "", location.pathname + location.search);
+    } else {
+      history[ouvert < 0 ? "pushState" : "replaceState"]({ bureau: true }, "", "#" + bureaux[i].id);
+    }
+    montrer(i);
+  }
+  function selonAdresse() {
+    enRetour = false;
+    var i = bureaux.map(function (b) { return "#" + b.id; }).indexOf(location.hash);
+    if (i !== ouvert) { montrer(i); }
   }
 
   /* Sur téléphone, le décor suit la rangée des sujets : le bureau montré est celui de la première carte entière. */
@@ -116,16 +134,16 @@
     p.addEventListener("click", function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) { return; }
       e.preventDefault();
-      montrer(i === ouvert ? -1 : i);
+      choisir(i === ouvert ? -1 : i);
     });
   });
   scene.addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b) { return; }
-    if (b.hasAttribute("data-retour")) { montrer(-1); }
+    if (b.hasAttribute("data-retour")) { choisir(-1); }
     if (b.hasAttribute("data-tester")) { tester(ouvert); }
     if (b.hasAttribute("data-avis")) { repondre(ouvert, b.getAttribute("data-avis")); }
-    if (b.hasAttribute("data-suivant")) { var j = suivant(ouvert); montrer(j); if (j >= 0) { tester(j); } }
+    if (b.hasAttribute("data-suivant")) { var j = suivant(ouvert); choisir(j); if (j >= 0) { tester(j); } }
     if (b === voix) {
       var actif = voix.getAttribute("aria-pressed") !== "true";
       voix.setAttribute("aria-pressed", String(actif));
@@ -133,7 +151,9 @@
       if (actif && ouvert >= 0 && enDefi(bureaux[ouvert])) { dire(ouvert, avis[ouvert] === undefined ? 1 : 2); } else { taire(); }
     }
   });
-  scene.addEventListener("keydown", function (e) { if (e.key === "Escape" && ouvert >= 0) { montrer(-1); } });
+  scene.addEventListener("keydown", function (e) { if (e.key === "Escape" && ouvert >= 0) { choisir(-1); } });
+  window.addEventListener("popstate", selonAdresse);
+  selonAdresse();
   voix.hidden = total === 0;
   rangee.addEventListener("scroll", suivreRangee, { passive: true });
 
@@ -160,7 +180,7 @@
     import(lien.href).then(function (m) {
       return m.creer(un(".rd-scene"), {
         sujets: portes.map(function (p, i) { return { cle: bureaux[i].getAttribute("data-bureau"), titre: un("strong", p).textContent }; }),
-        fil: scene.getAttribute("data-fil"), calme: calme, choisir: montrer,
+        fil: scene.getAttribute("data-fil"), calme: calme, choisir: choisir,
         /* La puce graphique peut reprendre sa mémoire à tout moment : les portraits reviennent, puis le décor s'il est rendu. */
         perdre: function () { perdu = true; sansDecor(); },
         rendre: function () { perdu = false; if (pret) { avecDecor(); } }

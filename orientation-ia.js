@@ -24,14 +24,25 @@
     var racine = mot.length > 4 ? mot.replace(/[sx]$/, "") : mot;
     return (" " + texte).indexOf(" " + racine) !== -1;
   }
+  /* Le mot entier, sans la marque du pluriel : « paie » ne vaut ni « payer » ni « paiement ». */
+  function entier(texte, mot) {
+    var racine = mot.length > 4 ? mot.replace(/[sx]$/, "") : mot;
+    return new RegExp("(^| )" + racine.replace(/[^a-z0-9]/g, "\\$&") + "[sx]?( |$)").test(texte);
+  }
   /* Les lignes à garder : celles qui répondent au plus grand nombre de mots de la question. Sans mot utile, toutes. */
-  function choisir(textes, requete) {
+  /* « Paie » désigne aussi un sujet entier : ses simulateurs passent avant « un client paie en retard ». `sujets` : le titre du groupe
+     de chaque ligne. */
+  var NOMS_DE_SUJET = { paie: 1, paies: 1 };
+  function choisir(textes, requete, sujets) {
     var mots = tokens(requete), haut = 0;
     if (!mots.length) { return textes.map(function () { return true; }); }
-    var notes = textes.map(function (t) {
+    /* Un mot court que la liste écrit en entier ne se cherche plus par son début. */
+    var exacts = mots.map(function (m) { return m.length < 6 && textes.some(function (t) { return entier(t, m); }); });
+    var notes = textes.map(function (t, k) {
       /* Le mot écrit compte double de son équivalent : « IS » trouve l'impôt sur les sociétés avant les autres impôts. */
-      var n = mots.reduce(function (somme, m) {
-        return somme + (contient(t, m) ? 2 : (Object.prototype.hasOwnProperty.call(TERMES, m) && contient(t, TERMES[m]) ? 1 : 0));
+      var n = mots.reduce(function (somme, m, i) {
+        if (sujets && Object.prototype.hasOwnProperty.call(NOMS_DE_SUJET, m) && entier(sujets[k], m.replace(/s$/, ""))) { return somme + 3; }
+        return somme + ((exacts[i] ? entier(t, m) : contient(t, m)) ? 2 : (Object.prototype.hasOwnProperty.call(TERMES, m) && contient(t, TERMES[m]) ? 1 : 0));
       }, 0);
       haut = Math.max(haut, n);
       return n;
@@ -99,9 +110,10 @@
     var compte = document.getElementById("orient-compte"), dire;
     var lignes = [];
     listes.forEach(function (ul) {
+      var groupe = ul.previousElementSibling, sujet = groupe ? normaliser(groupe.textContent) : "";
       Array.prototype.slice.call(ul.children).forEach(function (li) {
         var a = li.querySelector("a"), nom = a.querySelector("strong"), texte = a.querySelector(".vt-texte");
-        lignes.push({ li: li, page: a.getAttribute("href"),
+        lignes.push({ li: li, sujet: sujet, page: a.getAttribute("href"),
           texte: normaliser(nom.textContent + " " + (texte ? texte.textContent : a.textContent) + " " + (li.getAttribute("data-mots") || "")) });
       });
     });
@@ -139,7 +151,7 @@
     function afficher(q) {
       var texte = String(q || "").trim();
       if (btnEff) { btnEff.hidden = !texte; }
-      var garde = choisir(lignes.map(function (l) { return l.texte; }), texte);
+      var garde = choisir(lignes.map(function (l) { return l.texte; }), texte, lignes.map(function (l) { return l.sujet; }));
       var top = texte ? proposer(graphe, texte, lignes.filter(function (l, i) { return garde[i]; }).map(function (l) { return l.page; })) : null;
       zone.replaceChildren();
       zone.hidden = !top;

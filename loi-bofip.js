@@ -40,6 +40,7 @@
     if (!form) { return; }
     var q = document.getElementById("lb-q"), g = document.getElementById("lb-g"), t = document.getElementById("lb-t");
     var compteur = document.getElementById("lb-n"), tout = document.getElementById("lb-tout"), loi = form.getAttribute("data-loi");
+    var recents = document.querySelector("#lb-filtres + section");
     var groupes = [].slice.call(document.querySelectorAll(".lb-groupe"));
     function filtrer() {
       var total = 0;
@@ -58,10 +59,16 @@
       compteur.textContent = total ? total + (total > 1 ? " articles affichés" : " article affiché")
         : "Aucun résultat. Essayez un numéro d’article ou un autre mot : la liste est une sélection, pas la loi entière.";
       tout.hidden = !(q.value || g.value || t.value);
+      /* La réponse suit le champ : « Ce qui a changé récemment » s'efface pendant une recherche. */
+      if (recents) { recents.hidden = !tout.hidden; }
     }
     function vider() { q.value = ""; g.value = ""; t.value = ""; filtrer(); }
     form.hidden = false;
-    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var premier = document.querySelector(".lb-groupe:not([hidden])");   /* « Entrée » amène à la réponse, souvent sous l'écran */
+      if (premier && q.value) { premier.scrollIntoView({ block: "start" }); }
+    });
     [q, g, t].forEach(function (champ) { champ.addEventListener("input", filtrer); });
     tout.addEventListener("click", function () { vider(); q.focus(); });
     /* Un lien vers une ligne ou un groupe masqué l'affiche de nouveau. */
@@ -70,7 +77,11 @@
       var cible = lien && document.getElementById(lien.getAttribute("href").slice(1));
       if (cible && cible.closest("[hidden]")) { vider(); }
     });
+    /* La recherche du site mène à « #a23 ». Un article absent de la sélection : la page le dit au lieu de rester muette. */
+    var demande = /^#a(\d{1,3})$/.exec(location.hash);
+    if (demande && !document.getElementById("a" + demande[1])) { q.value = demande[1]; }
     filtrer();
+    if (demande && q.value) { form.scrollIntoView({ block: "start" }); }
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", brancher); } else { brancher(); }
 })();

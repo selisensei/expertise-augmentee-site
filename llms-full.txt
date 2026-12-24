@@ -12,7 +12,7 @@
 - TikTok : https://www.tiktok.com/@expertise.augmentee
 - Dernière vérification des constantes : 2026-12-24
 
-## 1. Calculateurs gratuits (33 outils sans inscription)
+## 1. Simulateurs gratuits (33 outils sans inscription)
 - [Facture électronique : vos dates](https://expertise-augmentee.fr/outils/facture-electronique.html) — thèmes : facture electronique, facturation electronique, factures electroniques
 - [Pénalités pour une facture payée en retard](https://expertise-augmentee.fr/outils/penalites-retard.html) — thèmes : retard de paiement, retards de paiement, penalites de retard, delai de paiement, delais de paiement
 - [Franchise de TVA : êtes-vous sous les seuils ?](https://expertise-augmentee.fr/outils/franchise-tva.html) — thèmes : franchise en base, franchise de tva, franchise tva
@@ -47,10 +47,10 @@
 - [Mentions de TVA sur les factures en 2027](https://expertise-augmentee.fr/outils/mentions-tva-2027.html) — thèmes : mention de tva, mentions de tva, 293 b, cibs, autoliquidation, tva non applicable
 - [Contrôle du fichier des écritures comptables (FEC)](https://expertise-augmentee.fr/outils/controle-fec.html) — thèmes : fichier des ecritures comptables, fec, controle fiscal, comptabilite informatisee
 
-## 2. E-mails clients, comparatifs et synthèses 2027
-- [E-mails prêts à envoyer à vos clients](https://expertise-augmentee.fr/kits/index.html)
-- [E-mails clients : facture électronique 2026–2027](https://expertise-augmentee.fr/kits/facture-electronique-2027.html)
-- [E-mails clients : fin du régime simplifié de TVA 2027](https://expertise-augmentee.fr/kits/fin-rsi-tva-2027.html)
+## 2. Modèles d’e-mails, comparatifs et synthèses 2027
+- [Modèles d’e-mails pour vos clients](https://expertise-augmentee.fr/kits/index.html)
+- [Modèles d’e-mails : facture électronique 2026–2027](https://expertise-augmentee.fr/kits/facture-electronique-2027.html)
+- [Modèles d’e-mails : fin du régime simplifié de TVA 2027](https://expertise-augmentee.fr/kits/fin-rsi-tva-2027.html)
 - [Exemples déjà calculés (brut/net, micro, dividendes, IS PME, IK)](https://expertise-augmentee.fr/simulations/index.html)
 - [Comparatifs fiscaux et juridiques 2027](https://expertise-augmentee.fr/comparatifs/index.html)
 - [SASU ou EURL en 2027](https://expertise-augmentee.fr/comparatifs/sasu-ou-eurl-2027.html)
@@ -62,7 +62,7 @@
 - [Diagnostic interactif Facture électronique 2027](https://expertise-augmentee.fr/reperes/diagnostic-facture-2027.html)
 - [2027 : ce qui change, avant et après](https://expertise-augmentee.fr/reperes/changements-2027.html)
 - [Tableau de bord des barèmes](https://expertise-augmentee.fr/baremes/index.html)
-- [Intégrer un calculateur (iframe)](https://expertise-augmentee.fr/integrer/index.html)
+- [Intégrer un simulateur (iframe)](https://expertise-augmentee.fr/integrer/index.html)
 - [Synthèse : ce qui change en 2027](https://expertise-augmentee.fr/dossiers/reformes-2027.html)
 - [Synthèse : Dirigeant & rémunération](https://expertise-augmentee.fr/dossiers/dirigeant-remuneration.html)
 - [Synthèse : Contrôles & risques](https://expertise-augmentee.fr/dossiers/controles-risques.html)

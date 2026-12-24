@@ -267,7 +267,7 @@
       var noms = s.absents.map(nomSemestre).join(", ");
       return ["Taux de la Banque centrale européenne non vérifié par cet outil : " + noms + ". " +
         (s.r ? "Les pénalités s’arrêtent donc au " + EA.dateTexte(s.arret) + ". La suite reste à calculer." : "Les pénalités ne sont pas calculées.") +
-        (s.absents.length === 1 ? " Vous pouvez saisir ce taux dans le formulaire." : " Calculez chaque semestre séparément avec le calculateur de pénalités.")];
+        (s.absents.length === 1 ? " Vous pouvez saisir ce taux dans le formulaire." : " Calculez chaque semestre séparément avec le simulateur de pénalités.")];
     }
     return s.r.alertes;
   }

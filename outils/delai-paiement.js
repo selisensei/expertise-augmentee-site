@@ -136,7 +136,7 @@
       if (/^(samedi|dimanche)$/.test(jourSemaine(r.echeance))) { noeuds.push(EA.el("p", null, "Cette date tombe un " + jourSemaine(r.echeance) + ". L’outil ne la reporte pas" + NNBSP + ": lisez votre contrat, et tenez compte du délai de votre banque pour le virement.")); }
       noeuds.push(EA.el("p", null,
         "Les pénalités de retard et l’indemnité forfaitaire de recouvrement sont dues à partir du " + EA.dateTexte(r.penalites) + " si la facture n’est pas réglée. Calculez-les avec le ",
-        EA.el("a", { href: "penalites-retard.html" }, "calculateur de pénalités de retard"),
+        EA.el("a", { href: "penalites-retard.html" }, "simulateur de pénalités de retard"),
         "."
       ));
       if (/^(60j|45fdm-[ab])$/.test(p.mode)) {

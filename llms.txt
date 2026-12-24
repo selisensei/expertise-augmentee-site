@@ -4,12 +4,12 @@
 
 ## Accès structurés et données ouvertes
 - [Portail Open Data et documentation API](https://expertise-augmentee.fr/api/index.html) : endpoints JSON, flux Atom, calendrier .ics et intégration iframe gratuite.
-- [Tableau de bord Barèmes & Indices en vigueur](https://expertise-augmentee.fr/baremes/index.html) : les valeurs de référence filtrables en 1 page.
+- [Taux, seuils et montants officiels](https://expertise-augmentee.fr/baremes/index.html) : les valeurs de référence filtrables en 1 page.
 - [Grille pour choisir une plateforme de facturation ou un outil d’IA](https://expertise-augmentee.fr/comparateur/index.html) : grille à remplir, avec des critères tirés de textes officiels et des critères choisis par la rédaction.
-- [E-mails prêts à envoyer à vos clients](https://expertise-augmentee.fr/kits/index.html) : Facture électronique 2026–2027 et Fin du régime simplifié de TVA.
+- [Modèles d’e-mails pour vos clients](https://expertise-augmentee.fr/kits/index.html) : Facture électronique 2026–2027 et Fin du régime simplifié de TVA.
 - [Exemples déjà calculés (brut/net, micro, dividendes, IS PME, IK)](https://expertise-augmentee.fr/simulations/index.html) : 11 pages calculées sur barèmes officiels.
 - [Comparatifs fiscaux et juridiques 2027](https://expertise-augmentee.fr/comparatifs/index.html) : SASU vs EURL, PFU vs barème progressif, Micro vs Réel.
-- [Intégrer gratuitement les calculateurs (iframe)](https://expertise-augmentee.fr/integrer/index.html) : code HTML prêt à coller pour les sites de cabinets.
+- [Intégrer gratuitement les simulateurs (iframe)](https://expertise-augmentee.fr/integrer/index.html) : code HTML prêt à coller pour les sites de cabinets.
 - [Registre JSON des constantes officielles](https://expertise-augmentee.fr/api/v1/constantes.json) : seuils TVA, taux légaux, indemnités et barèmes sourcés et datés.
 - [Index JSON des analyses publiées](https://expertise-augmentee.fr/api/v1/publications.json) : résumés sourcés et empreintes SHA-256.
 - [Calendrier fiscal et social 2027 (.ics)](https://expertise-augmentee.fr/reperes/calendrier-2027.ics) : sélection d’échéances prête à importer dans un agenda.
@@ -19,7 +19,7 @@
 - [Quiz : cinq questions sur les règles 2026-2027](https://expertise-augmentee.fr/reperes/quiz-veille.html)
 - [Méthode de vérification et transparence IA](https://expertise-augmentee.fr/methode.html)
 
-## Calculateurs gratuits (sans inscription, intégrables par les cabinets)
+## Simulateurs gratuits (sans inscription, intégrables par les cabinets)
 - [Facture électronique : vos dates](https://expertise-augmentee.fr/outils/facture-electronique.html)
 - [Pénalités pour une facture payée en retard](https://expertise-augmentee.fr/outils/penalites-retard.html)
 - [Franchise de TVA : êtes-vous sous les seuils ?](https://expertise-augmentee.fr/outils/franchise-tva.html)

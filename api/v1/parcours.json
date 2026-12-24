@@ -606,19 +606,19 @@
       "champ": "montant",
       "titre": "Facture impayée : que faire et quoi écrire",
       "page": "outils/facture-impayee.html",
-      "guide": "claire",
-      "nom": "Claire",
+      "guide": "hugo",
+      "nom": "Hugo",
       "verifier": {
         "page": "outils/penalites-retard.html",
         "titre": "Pénalités pour une facture payée en retard",
-        "guide": "hugo",
-        "nom": "Hugo"
+        "guide": "auguste",
+        "nom": "Auguste"
       },
       "comparer": {
         "page": "outils/delai-paiement.html",
         "titre": "Date limite pour payer une facture",
-        "guide": "hugo",
-        "nom": "Hugo"
+        "guide": "auguste",
+        "nom": "Auguste"
       }
     },
     "mentions-tva-2027": {

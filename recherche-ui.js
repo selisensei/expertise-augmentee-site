@@ -2,14 +2,47 @@
 (function () {
   "use strict";
 
+  /* Le nom de chaque sorte de page, le même que dans le menu. */
   var LABELS = {
-    publication: "Publication",
-    outil: "Outil",
+    sujet: "Sujet",
+    publication: "Analyse",
+    constante: "Chiffre officiel",
+    outil: "Simulateur",
+    exemple: "Exemple déjà calculé",
     fiche: "Fiche pratique",
+    dossier: "Synthèse",
+    comparatif: "Comparatif",
+    modele: "Modèle",
     repere: "Repère",
-    video: "Cas pratique vidéo",
-    glossaire: "Glossaire"
+    video: "Vidéo",
+    glossaire: "Glossaire",
+    service: "Le site"
   };
+  /* Ce que chaque filtre rassemble. */
+  var GROUPES = {
+    fiche: ["fiche", "dossier", "comparatif", "modele", "video", "exemple"],
+    repere: ["repere", "constante", "sujet"]
+  };
+  /* Les mots qui désignent une sorte de page : « analyses », « dernier décryptage social ». */
+  var SORTES = {
+    publication: "analyse decryptage article actualite publication", outil: "simulateur calculateur calcul outil", exemple: "exemple calcule",
+    fiche: "fiche pratique", dossier: "synthese dossier", comparatif: "comparatif comparer", modele: "modele email mail lettre",
+    video: "video film", glossaire: "glossaire definition"
+  };
+  /* Le lecteur nomme la sorte de page qu'il veut : « outils paie », « e-mail facture électronique », « dernier décryptage social ».
+     Ce mot choisit la sorte ; les autres mots cherchent le sujet. */
+  var DEMANDES = [
+    [/^(outils?|simulateurs?|simulations?|calculateurs?|calculs?|calculer)$/, ["outil", "sujet"]],
+    [/^(emails?|e|mails?|courriels?|modeles?)$/, ["modele"]],
+    [/^(decryptages?|analyses|actualites?)$/, ["publication"]]
+  ];
+  var MOIS = "janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre".split(" ");
+  /* À correspondance égale, la page qui répond passe avant celle qui définit. */
+  var POIDS = { sujet: 14, outil: 5, fiche: 4, comparatif: 3, modele: 3, dossier: 2, repere: 2 };
+  var VIDES = " le la les un une des de du d l et ou en au aux a pour sur par dans mon ma mes son sa ses je j qui que qu quel quelle quels quelles est sont ce cette se s comment combien quand avec ai vous votre vos il elle on nos notre faut faire dois doit peut dernier derniere derniers dernieres prochain prochaine prochains prochaines recent recents recente recentes ";
+
+  /* Trop courants pour désigner une page à eux seuls : « taux AT/MP » ne mène pas aux intérêts au taux légal. */
+  var COURANTS = /^(tau|date|limit|delai|montant|regl)$/;   /* des racines : « taux » devient « tau » */
 
   function normaliser(texte) {
     return String(texte || "")
@@ -22,6 +55,9 @@
       .trim();
   }
 
+  /* Deux façons d'écrire la même demande, ramenées au mot qu'emploient les pages. */
+  function lireRequete(texte) { return normaliser(texte).replace(/\bdeep ?fakes?\b/g, "hypertrucage").replace(/\bfacturx\b/g, "factur x"); }
+
   function urlSure(url) {
     var u = String(url || "").trim();
     if (!u) { return false; }
@@ -29,9 +65,29 @@
     return true;
   }
 
-  function preparer(entrees) {
+  /* Un mot sans la marque du pluriel, puis sans l'e final : « taxes » et « taxe », « congés » et « congé » se valent ; « paie » et
+     « paiement » non. Le singulier et le pluriel passent par la même règle, sinon l'un des deux ne trouve plus rien. */
+  function racine(mot) {
+    var singulier = mot.length < 4 ? mot : mot.replace(/[sx]$/, "");
+    return singulier.length < 5 ? singulier : singulier.replace(/e$/, "");
+  }
+  function decouper(texte) { return normaliser(texte).split(" ").filter(Boolean).map(racine); }
+
+  /* Les douze mois du calendrier gardent leurs places dans l'index, mais dans l'ordre du temps, à partir du mois en cours. */
+  function ordonnerMois(items, jour) {
+    var mois = items.filter(function (i) { return /calendrier-\d{4}-\d\d\.html$/.test(i.url); });
+    var places = mois.map(function (i) { return i.idx; }), ici = jour.getFullYear() * 12 + jour.getMonth();
+    function quand(i) {
+      var m = /calendrier-(\d{4})-(\d\d)/.exec(i.url), n = Number(m[1]) * 12 + Number(m[2]) - 1;
+      return n < ici ? n + 1200 : n;
+    }
+    mois.sort(function (a, b) { return quand(a) - quand(b); }).forEach(function (i, n) { i.idx = places[n]; });
+    return items;
+  }
+
+  function preparer(entrees, jour) {
     if (!Array.isArray(entrees)) { return []; }
-    return entrees.map(function (item, idx) {
+    return ordonnerMois(entrees.map(function (item, idx) {
       return {
         idx: idx,
         type: String(item.type || ""),
@@ -44,56 +100,85 @@
         origine: String(item.origine || ""),
         editeur: String(item.editeur || ""),
         extrait: String(item.extrait || ""),
-        nTitre: normaliser(item.titre),
-        nResume: normaliser(item.resume),
-        nMots: normaliser(item.mots),
-        nRubrique: normaliser(item.rubrique)
+        nTitre: " " + normaliser(item.titre) + " ",
+        nResume: " " + normaliser(item.resume) + " ",
+        champs: [[decouper(item.titre), 18, 10], [decouper(item.resume), 5, 3], [decouper(item.rubrique), 4, 2],
+          [decouper(item.mots), 4, 2], [decouper(item.cite), 1, 0], [decouper(SORTES[item.type]), 6, 0]]
       };
-    });
+    }), jour || new Date());
   }
 
-  function marquerScore(item, requete, jetons) {
+  /* Mot entier, ou début de mot quand il est assez long ou qu'aucune page n'emploie le mot entier. */
+  function noter(item, jeton, entier) {
+    return item.champs.reduce(function (somme, c, n) {
+      if (n === 4 && somme) { return somme; }   /* le texte de la page ne compte que si rien d'autre n'a répondu */
+      if (c[0].indexOf(jeton) !== -1) { return somme + c[1]; }
+      return somme + (!entier && c[2] && c[0].some(function (m) { return m.indexOf(jeton) === 0; }) ? c[2] : 0);
+    }, 0);
+  }
+
+  function marquerScore(item, phrases, jetons, entiers, rares, partiel) {
     if (!jetons.length) { return 1; }
-    var score = 0;
-    if (requete.length >= 2 && item.nTitre.indexOf(requete) !== -1) {
-      score += 40;
-    } else if (requete.length >= 2 && item.nResume.indexOf(requete) !== -1) {
-      score += 12;
-    }
+    var score = 0, trouves = 0, net = false;
+    function porte(texte) { return phrases.some(function (p) { return p.length >= 2 && texte.indexOf(" " + p + " ") !== -1; }); }
+    if (porte(item.nTitre)) { score += 40; } else if (porte(item.nResume)) { score += 12; }
     for (var i = 0; i < jetons.length; i += 1) {
-      var tok = jetons[i];
-      var s = 0;
-      if (item.nTitre.indexOf(tok) !== -1) {
-        s += 12;
-        if (item.nTitre === tok || item.nTitre.indexOf(tok) === 0 || item.nTitre.indexOf(" " + tok) !== -1) {
-          s += 6;
-        }
-      }
-      if (item.nResume.indexOf(tok) !== -1) {
-        s += 5;
-      }
-      if (item.nRubrique && item.nRubrique.indexOf(tok) !== -1) {
-        s += 4;
-      }
-      if (item.nMots.indexOf(tok) !== -1) {
-        s += 2;
-      }
-      if (s === 0) {
-        return 0;
-      }
+      var s = noter(item, jetons[i], entiers[i] || (partiel && jetons[i].length < 3));
+      if (s === 0 && !partiel) { return 0; }
+      if (s) { trouves += 1; net = net || rares[i] || (!COURANTS.test(jetons[i]) && item.champs[0][0].indexOf(jetons[i]) !== -1); }
       score += s;
     }
-    return score;
+    /* Page proche : plus de la moitié des mots, ou un mot qui la désigne vraiment (dans son titre, ou presque introuvable ailleurs). */
+    if (!trouves || (partiel && trouves * 2 <= jetons.length && !net)) { return 0; }
+    if (partiel) { score += trouves * 100; }
+    return item.type === "glossaire" ? score * 0.4 : score + (POIDS[item.type] || 0);
   }
 
-  // À défaut de correspondance littérale, orienter vers des ressources éditoriales existantes.
+  // Les questions du métier et les pages choisies pour y répondre, dans l'ordre. La première règle qui convient s'applique.
   var parcours = [
+    [/^(outils?|simulateurs?|calculateurs?)$/,["outils/index.html"]],
+    [/^(analyses?|decryptages?|articles?|actualites?)$/,["publications/index.html","reperes/radar.html"]],
+    [/^(modeles?|e?mails?|e mails?)$/,["kits/index.html"]],
+    [/^factur\w* electroniques?( 20\d\d)?$/,["reperes/facture-electronique.html","outils/facture-electronique.html","outils/diagnostic-facture-electronique.html","reperes/dossier-factures.html"]],
+    [/\b(dates?|limites?|echeances?|quand)\b.*\b(das ?2|cfe|cvae|is|ca ?12|taxes? sur les salaires|honoraires)\b|\b(das ?2|cfe|cvae|is|ca ?12|taxes? sur les salaires|honoraires)\b.*\b(dates?|limites?|echeances?|quand)\b|\btaxes? sur les salaires\b/,
+      ["reperes/agenda.html","reperes/calendrier-fiscal-2027.html"]],
+    [/\bai act\b|\bia act\b|\bhypertrucages?\b/,["outils/diagnostic-ai-act.html","fiches/ia-au-cabinet.html"]],
+    [/\b(csrd|vsme|durabilite)\b/,["outils/diagnostic-csrd.html","dossiers/reformes-2027.html"]],
+    [/\bfactures? impayees?\b/,["outils/facture-impayee.html","fiches/recouvrement-impayes.html","outils/penalites-retard.html","outils/delai-paiement.html"]],
+    [/\bseuils?\b.*\btva\b|\btva\b.*\bseuils?\b|\bfranchise\b/,["outils/franchise-tva.html","outils/regime-tva-2027.html"]],
+    [/\bcalcul\w*\b.*\btva\b|\btva\b.*\bcalcul\w*\b/,["outils/tva-ht-ttc.html","outils/franchise-tva.html"]],
+    [/\blettres? de relance\b|\brelances?\b|\bmises? en demeure\b/,["outils/facture-impayee.html","fiches/recouvrement-impayes.html","outils/penalites-retard.html"]],
+    [/^penalites?$|\bpenalites?\b.*\b(retards?|paiements?|factures?)\b/,["outils/penalites-retard.html","outils/delai-paiement.html"]],
+    [/\b(echeances?|dates?|quand|prochaines?|calendrier|agenda|declar\w*)\b.*\btva\b|\btva\b.*\b(echeances?|dates?|quand|prochaines?|calendrier|agenda)\b/,
+      ["reperes/agenda.html","outils/regime-tva-2027.html","fiches/fin-rsi-tva-2027.html"]],
+    [/\btva mensuel\w*\b/,["reperes/agenda.html","outils/regime-tva-2027.html"]],
+    [/\bchomage\b.*\bpartiel\b|\bactivite partielle\b/,
+      ["glossaire.html#activite-partielle","publications/20261214-quelles-sont-les-mesures-pour-preserver-l-emploi.html"]],
+    [/^(?!.*\btaux\b).*(?:\bchomage\b.*\b(ruptures?|licencie\w*)\b|\b(ruptures?|licencie\w*)\b.*\bchomage\b)/,
+      ["comparatifs/rupture-conventionnelle-ou-licenciement-2027.html","outils/rupture-conventionnelle.html"]],
+    [/^(?!.*\btaux\b).*(?:\bchomage\b.*\b(sasu|eurl)\b|\b(sasu|eurl)\b.*\bchomage\b)/,["comparatifs/sasu-ou-eurl-2027.html"]],
+    [/^tva$/,["univers/impots-et-tva.html","outils/regime-tva-2027.html","outils/franchise-tva.html"]],
+    [/^paies?$|\b(bulletins?|fiches?) de paie\b/,["univers/salaries-et-paie.html","outils/salaire-brut-net-employeur.html","outils/rupture-conventionnelle.html",
+      "outils/indemnite-licenciement.html","outils/seuils-sociaux.html","outils/jours-ouvres.html"]],
+    [/\bfec\b/,["outils/controle-fec.html","fiches/controle-fiscal-fec.html"]],
+    [/\bnotes? de frais\b/,["outils/indemnites-kilometriques.html","comparatifs/ik-ou-vehicule-societe-2026.html"]],
+    [/\bcong\w* payes?\b|\bconges?\b/,["outils/jours-ouvres.html"]],
+    [/\b(auto ?entrepreneurs?|micro ?entrepreneurs?|micro ?entreprises?)\b/,
+      ["outils/micro-vs-reel.html","comparatifs/micro-entreprise-ou-reel-2027.html","outils/franchise-tva.html","reperes/acre-micro-entrepreneur.html"]],
+    [/\b(acomptes? (d )?is|is acomptes?|impots? (sur les )?societes?|^is)\b/,["outils/impot-societes.html","reperes/calendrier-fiscal-2027.html"]],
+    [/\bliasses?\b/,["fiches/cloture-annuelle.html","reperes/calendrier-fiscal-2027.html"]],
+    [/\bcomptes? courants?\b/,["outils/remuneration-dividendes.html","comparatifs/sasu-ou-eurl-2027.html"]],
+    [/\blettres? de mission\b/,["outils/generateur-clause-ia.html","fiches/modeles-cabinet.html"]],
+    [/\bheures? sup\w*\b/,["reperes/smic-2027.html"]],
+    [/\bplateformes? agre\w*\b|\b(pdp|pa)\b/,["comparateur/index.html","reperes/facture-electronique.html","outils/diagnostic-facture-electronique.html"]],
+    [/\bdividendes?\b/,["outils/remuneration-dividendes.html","comparatifs/pfu-ou-bareme-progressif-2026.html"]],
+    [/\bbofip\b|\blois? de finances\b/,["reperes/loi-de-finances-*-bofip.html"]],   /* * : l'année demandée, sinon la plus récente */
     [/\b(sal+aires?|embauch\w*|bulletins?|fiches? de paie|charges sociales|cout employeur)\b/,
       ["outils/salaire-brut-net-employeur.html","cas-pratiques/salaire-brut-net-employeur.html","outils/seuils-sociaux.html"]],
     [/\b(bfr|rentabilite|rentable|tresorerie|fonds de roulement)\b/,
       ["outils/seuil-rentabilite-bfr.html","cas-pratiques/seuil-rentabilite-bfr.html","outils/delai-paiement.html"]],
     [/\b(en retard|retard de (reglement|paiement)|facture impayee)\b/,
-      ["outils/penalites-retard.html","fiches/recouvrement-impayes.html","outils/delai-paiement.html"]],
+      ["outils/penalites-retard.html","outils/facture-impayee.html","fiches/recouvrement-impayes.html","outils/delai-paiement.html"]],
     [/\b(loyers?|ilat|ilc)\b/,["outils/revision-loyer-commercial.html"]],
     [/\b(indemnites? de depart|quitter mon emploi|fin de contrat)\b/,
       ["outils/rupture-conventionnelle.html","outils/indemnite-licenciement.html"]],
@@ -105,7 +190,7 @@
       ["outils/controleur-mentions-facture.html","cas-pratiques/controleur-mentions-facture.html"]],
     [/\b(videos?|films?|cas pratiques?)\b/,["cas-pratiques/index.html"]],
     [/\b(impaye|impayes|recouvrer|relance|relancer|recouvrement|ne pai[et]|ne regl[e]|non paye|pas paye|non reglee)\b/,
-      ["fiches/recouvrement-impayes.html","outils/penalites-retard.html","outils/delai-paiement.html"]],
+      ["fiches/recouvrement-impayes.html","outils/facture-impayee.html","outils/penalites-retard.html","outils/delai-paiement.html"]],
     [/\b(bilan|cloture|cloturer|inventaire)\b/,["fiches/cloture-annuelle.html","outils/amortissement.html"]],
     [/\b(recrut\w*|chomage|embauch\w*)\b/,["reperes/observatoire.html","outils/jours-ouvres.html"]],
     [/\b(factur\w*|plateformes?)\b.*\b(electroniqu\w*|recept\w*|emettre|recevoir|agree\w*)\b|\b(recevoir|emettre|reception)\b.*\bfactures?\b/,
@@ -115,30 +200,85 @@
     [/\b(interets|interet legal)\b/,["outils/interets-taux-legal.html"]],
     [/\b(tva|ht|ttc)\b/,["outils/tva-ht-ttc.html","outils/franchise-tva.html"]]
   ];
+  /* « échéances janvier » : la page de ce mois. « article 23 BOFiP » : la ligne de l'article dans le relevé. */
+  function moisDemande(requete) {
+    if (!/^(\w+( 20\d\d)?)$|\b(echeances?|dates?|calendrier|agenda|declar\w*|limites?)\b/.test(requete)) { return ""; }
+    var n = requete.split(" ").reduce(function (trouve, m) { return trouve < 0 ? MOIS.indexOf(m) : trouve; }, -1);
+    return n < 0 ? "" : ("0" + (n + 1)).slice(-2);
+  }
+  function choisies(index, requete, reste) {
+    var regle = parcours.find(function (p) { return p[0].test(requete); }) || parcours.find(function (p) { return p[0].test(reste); });
+    var annee = (/\b20\d\d\b/.exec(requete) || [""])[0], mois = moisDemande(requete);
+    var urls = (regle ? regle[1] : []).map(function (url) {
+      if (url.indexOf("*") === -1) { return url; }
+      var bouts = url.split("*"), pages = index.map(function (i) { return i.url; }).filter(function (u) {
+        return u.indexOf(bouts[0]) === 0 && /^\d{4}$/.test(u.slice(bouts[0].length, -bouts[1].length)) && u.slice(-bouts[1].length) === bouts[1];
+      }).sort();
+      return pages.find(function (u) { return annee && u.indexOf(annee) !== -1; }) || pages.pop();
+    });
+    var page = mois && index.find(function (i) { return new RegExp("calendrier-" + (annee || "\\d{4}") + "-" + mois + "\\.html$").test(i.url); });
+    return page ? [page.url].concat(urls) : urls;
+  }
+
+  /* `rechercher.partiel` : vrai quand aucune page n'a tous les mots, et que les plus proches sont montrées. */
   function rechercher(index, requeteBrute, filtre) {
-    var requete = normaliser(requeteBrute);
-    var jetons = requete ? requete.split(" ") : [];
-    var correspondances = [];
-    var parcoursTrouve = parcours.find(function (p) { return p[0].test(requete); });
-    for (var i = 0; i < index.length; i += 1) {
-      var item = index[i];
-      if (filtre && filtre !== "tout" && item.type !== filtre && !(filtre === "repere" && item.type === "video")) {
-        continue;
-      }
-      var score = marquerScore(item, requete, jetons);
-      if (parcoursTrouve) {
-        var place = parcoursTrouve[1].indexOf(item.url);
-        if (place >= 0) { score = Math.max(score, 9 - place); }
-      }
-      if (score > 0) {
-        correspondances.push({ item: item, score: score });
-      }
+    var requete = lireRequete(requeteBrute);
+    var mots = requete ? requete.split(" ") : [];
+    var utiles = mots.filter(function (m) { return VIDES.indexOf(" " + m + " ") === -1; });
+    var nouveau = /\b(derni\w*|recent\w*)\b/.test(requete);
+    function demande(m) {
+      if (nouveau && /^(analyse|article|publication)s?$/.test(m)) { return DEMANDES[2]; }
+      return DEMANDES.find(function (d) { return d[0].test(m) && (m !== "e" || /\be mails?\b/.test(requete)); });
     }
+    var voulus = utiles.map(demande).filter(Boolean)[0];
+    var sujet = utiles.filter(function (m) { return !demande(m); });
+    var reste = sujet.join(" ");
+    var sortes = voulus && reste ? voulus[1] : [];
+    var recent = nouveau && voulus === DEMANDES[2];
+    var jetons = (reste ? sujet : utiles.length ? utiles : mots).map(racine);
+    var combien = jetons.map(function (j) {
+      return index.filter(function (i) { return i.champs.some(function (c) { return c[0].indexOf(j) !== -1; }); }).length;
+    });
+    var entiers = jetons.map(function (j, n) { return j.length < 5 && combien[n] > 0; });
+    var rares = combien.map(function (n) { return n > 0 && n <= 3; });
+    var liste = choisies(index, requete, reste);
+    var types = GROUPES[filtre] || [filtre];
+    function passe(partiel) {
+      var sortie = index.reduce(function (notes, item) {
+        if (filtre && filtre !== "tout" && types.indexOf(item.type) === -1) { return notes; }
+        var score = marquerScore(item, reste && reste !== requete ? [requete, reste] : [requete], jetons, entiers, rares, partiel);
+        /* Une page choisie à la main pour cette question passe devant ; un simple chiffre qui y mène ne prend pas sa place. */
+        var place = item.type === "constante" ? -1 : liste.indexOf(item.url);
+        if (place >= 0) { score += 100 - 8 * place; }
+        if (score > 0 && sortes.indexOf(item.type) !== -1 && (item.type !== "sujet" || place >= 0)) { score += 150; }
+        /* « dernier » : les analyses de ce sujet, la plus récente d'abord (l'index est déjà dans cet ordre). */
+        if (score > 0 && recent && item.type === "publication") {
+          score = !reste || jetons.every(function (j) { return item.champs[0][0].concat(item.champs[2][0]).indexOf(j) !== -1; }) ? 900 : 800;
+        }
+        if (score > 0) { notes.push({ item: item, score: score, place: place }); }
+        return notes;
+      }, []);
+      /* Entre elles, les pages choisies gardent l'ordre choisi, même si le titre de la deuxième répète la question. */
+      if (!recent) {
+        var tenues = sortie.filter(function (c) { return c.place >= 0 && (!sortes.length || sortes.indexOf(c.item.type) !== -1); });
+        var points = tenues.map(function (c) { return c.score; }).sort(function (a, b) { return b - a; });
+        tenues.sort(function (a, b) { return a.place - b.place; }).forEach(function (c, n) { c.score = points[n]; });
+      }
+      return sortie;
+    }
+    var correspondances = passe(false);
+    rechercher.partiel = !correspondances.length && jetons.length > 1;
+    if (rechercher.partiel) { correspondances = passe(true); }
     correspondances.sort(function (a, b) {
       if (b.score !== a.score) { return b.score - a.score; }
+      if (a.place >= 0 && b.place >= 0 && a.place !== b.place) { return a.place - b.place; }
       return a.item.idx - b.item.idx;
     });
-    return correspondances.map(function (c) { return c.item; });
+    var article = /\barticles? (\d{1,3})\b/.exec(requete);
+    return correspondances.map(function (c) {
+      if (!article || !/loi-de-finances-\d{4}-bofip\.html$/.test(c.item.url)) { return c.item; }
+      return Object.assign({}, c.item, { titre: c.item.titre + " · article " + article[1], url: c.item.url + "#a" + article[1] });
+    });
   }
 
   function vider(noeud) {
@@ -154,7 +294,7 @@
     var surtitre = document.createElement("p");
     surtitre.className = "surtitre";
     var etiquette = LABELS[item.type] || item.type;
-    surtitre.textContent = item.rubrique ? etiquette + " · " + item.rubrique : etiquette;
+    surtitre.textContent = etiquette;
     article.appendChild(surtitre);
 
     var h2 = document.createElement("h2");
@@ -270,7 +410,7 @@
           step.textContent = guide + " · " + instruction;
           const link = document.createElement("a");
           link.href = "outils/" + slug + ".html";
-          link.textContent = "Ouvrir l’outil · " + title + " →";
+          link.textContent = "Ouvrir le simulateur · " + title + " →";
           next.replaceChildren(link,button("Autre hypothèse", () => select(key,false)));
           link.focus();
         }));
@@ -430,17 +570,19 @@
       orienter(requete, filtreActif);
       var resultats = rechercher(index, requete, filtreActif);
       vider(conteneur);
-      if (suivant !== true) { guider(requete.trim().length > 2 && resultats[0]); }
+      var guide = document.getElementById("reponse") && requete.trim().length > 2 && resultats[0], deja = guide ? 1 : 0;
+      if (suivant !== true) { guider(guide); }
 
       if (!resultats.length) {
         statut.textContent = document.getElementById("avis-guides") && !document.getElementById("avis-guides").hidden
           ? "Plusieurs sujets repérés. Suivez les étapes proposées ou précisez votre question."
-          : "Aucun résultat pour cette recherche. Essayez un autre terme ou affichez tous les types de contenu.";
+          : "Aucune page trouvée avec ces mots. Essayez un seul mot, ou choisissez un sujet dans le menu.";
         return;
       }
 
       var pluriel = resultats.length > 1 ? "résultats" : "résultat";
-      statut.textContent = resultats.length + " " + pluriel + (requete.trim() ? " pour « " + requete.trim() + " »." : " disponibles sur le site.");
+      statut.textContent = rechercher.partiel ? "Aucune page ne contient tous ces mots. Les plus proches : " + resultats.length + " " + pluriel + "." :
+        resultats.length + " " + pluriel + (requete.trim() ? " pour « " + requete.trim() + " »." : " disponibles sur le site.");
 
       var fragment = document.createDocumentFragment();
       var fin = suite ? Math.min(limite, resultats.length) : resultats.length;
@@ -449,12 +591,12 @@
         suite.textContent = "Afficher la suite (" + (resultats.length - fin) + " restants)";
         statut.textContent += " Les " + fin + " premiers sont affichés.";
       }
-      for (var i = 0; i < fin; i += 1) {
+      for (var i = deja; i < fin; i += 1) {   /* la première réponse est déjà dans « Par où commencer » */
         fragment.appendChild(creerCarte(resultats[i]));
       }
       conteneur.appendChild(fragment);
-      if (suivant === true && conteneur.children[limite - 12]) {
-        var lien = conteneur.children[limite - 12].querySelector("a");
+      if (suivant === true && conteneur.children[limite - 12 - deja]) {
+        var lien = conteneur.children[limite - 12 - deja].querySelector("a");
         if (lien) { lien.focus(); }
       }
     }
@@ -482,6 +624,7 @@
   }
 
   window.EA_RECHERCHE_UI = {
+    LABELS: LABELS,
     normaliser: normaliser,
     preparer: preparer,
     rechercher: rechercher

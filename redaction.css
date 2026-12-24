@@ -47,7 +47,9 @@
 .redaction blockquote footer, .rd-epreuve blockquote footer { margin: 0; padding: 0; background: none; color: var(--nuit); font-size: .92rem; font-weight: 600; }
 .rd-choix, .rd-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .rd-choix { margin-bottom: 1rem; }
-.rd-tout { display: inline-flex; align-items: center; color: var(--nuit); font-weight: 700; text-decoration-color: var(--trajectoire); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.rd-tout { display: inline-flex; align-items: center; padding: .4rem 1.1rem; border-radius: var(--rayon-pilule); background: var(--trajectoire); color: var(--blanc); font-weight: 700; text-decoration: none; }
+.rd-tout:hover { background: var(--nuit); }
+.rd-tete p a { color: inherit; font-weight: 700; text-underline-offset: .2em; }
 .rd-choix button, .rd-actions > * { flex: 1 1 9rem; justify-content: center; min-height: 3.2rem; margin: 0; font-size: 1rem; text-align: center; }
 .rd-officiel { font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 830; letter-spacing: -.045em; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .rd-bureau .rd-client { padding: .8rem 1.1rem; border-radius: var(--rayon-m); background: var(--brume); }
@@ -58,7 +60,7 @@
 @media screen {
   .avec-3d .rd-scene { visibility: visible; }
   .redaction:not(.sans-3d) .rd-tete, .avec-3d .rd-tete { pointer-events: none; }
-  .redaction .rd-une { pointer-events: auto; }
+  .redaction .rd-une, .rd-tete p a { pointer-events: auto; }
   @media (scripting: enabled) {
     .redaction:not(.sans-3d) { height: clamp(40rem, calc(100svh - 7.6rem), 52rem); }
     .redaction:not(.sans-3d) .rd-tete { margin-bottom: auto; }

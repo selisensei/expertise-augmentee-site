@@ -51,6 +51,12 @@
         row.hidden = !selects.every(function (s) { return !s.value || row.dataset[s.dataset.filtreListe] === s.value; });
         if (!row.hidden) { count += 1; }
       });
+      /* « Dates 2027 pas encore publiées » : le titre s’efface avec ses lignes. */
+      document.querySelectorAll("ul.chronologie").forEach(function (liste) {
+        var vide = Array.from(liste.children).every(function (li) { return li.hidden; });
+        liste.hidden = vide;
+        if (liste.previousElementSibling) { liste.previousElementSibling.hidden = vide; }
+      });
       bar.querySelector("[role=status]").textContent = count ? count+" résultat"+(count>1 ? "s" : "") : "Aucune entrée pour ces critères.";
     }
     selects.forEach(function (s) { s.addEventListener("change", filtrer); });

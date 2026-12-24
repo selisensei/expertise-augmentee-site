@@ -300,7 +300,12 @@
   /* Colonne de saisie collée à l'écran : en haut si elle y tient, sinon par le bas, pour que son dernier champ reste atteignable. */
   function suivreSaisie(colonne) {
     if (!colonne || !("ResizeObserver" in window)) { return; }
-    function mesurer() { colonne.style.setProperty("--suivi", Math.min(20, window.innerHeight - colonne.offsetHeight - 20) + "px"); }
+    /* La ligne des sujets reste en haut de l'écran (reperage.css) : la colonne se pose dessous. */
+    function occupe() {
+      var tete = document.querySelector("header.entete"), style = tete && getComputedStyle(tete);
+      return style && style.position === "sticky" ? tete.offsetHeight + parseFloat(style.top) : 0;
+    }
+    function mesurer() { colonne.style.setProperty("--suivi", Math.min(20 + occupe(), window.innerHeight - colonne.offsetHeight - 20) + "px"); }
     new ResizeObserver(mesurer).observe(colonne);
     window.addEventListener("resize", mesurer);
   }

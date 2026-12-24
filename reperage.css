@@ -1,0 +1,37 @@
+/* Se repérer (24/12/2026) : le sujet actif et la recherche restent à l'écran quand la page défile. Chargée par l'en-tête commun,
+   après style.css. Téléphone : le logo et « Menu ». Grand écran : seulement la ligne des cinq sujets. */
+@media screen and (min-height: 32rem) {
+  html:not(.mode-embed) { scroll-padding-top: 4.6rem; }
+  body:not(.mode-embed, .mode-presentation, .vue-client) header.entete { position: sticky; top: -.5rem; z-index: 40; }
+  /* Sans script, le menu s'ouvre dans l'en-tête : il y défile, sans quitter l'écran. */
+  body:not(.mode-embed, .mode-presentation, .vue-client) header.entete:has(.menu-mobile[open]) { max-height: calc(100dvh + .5rem); overflow-y: auto; overscroll-behavior: contain; }
+  body:not(.mode-embed, .mode-presentation, .vue-client) :is(.article-grille > .rail-article, .atelier-col-resultat, .integrer-config, .travail aside, .b27-schema, .sal-scene .sal-figure) { top: 5rem; }
+  main .chemin-etapes > li { top: 5rem; }
+}
+@media screen and (min-width: 69.01rem) and (min-height: 32rem) {
+  html:not(.mode-embed) { scroll-padding-top: 3.6rem; }
+  body:not(.mode-embed, .mode-presentation, .vue-client) header.entete { top: -4.75rem; }
+  body:not(.mode-embed, .mode-presentation, .vue-client) header.entete:has(.menu-mobile[open]) { max-height: calc(100dvh + 4.75rem); }
+  body:not(.mode-embed, .mode-presentation, .vue-client) :is(.article-grille > .rail-article, .atelier-col-resultat, .integrer-config, .travail aside, .b27-schema, .sal-scene .sal-figure) { top: 4rem; }
+}
+
+/* Menu ou recherche ouverts : la page ne défile pas derrière, et l'en-tête reste à sa place sous le voile. */
+html:has(.volet[open]) { overflow: hidden; }
+body:has(.volet[open]) { overflow: visible; }
+
+/* « Posez votre question » : le titre du champ reste visible sous l'en-tête. */
+#q-accueil { scroll-margin-top: 5rem; }
+
+/* La recherche sur téléphone : les filtres tiennent sur une ligne qui glisse, la première réponse remonte. */
+@media screen and (max-width: 44rem) {
+  #form-recherche .actions { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1.12rem; padding: .3rem 1.12rem; }
+  #form-recherche .actions button { flex: none; }
+}
+
+/* La liste des simulateurs : un accès direct à chaque sujet. */
+.rp-sauts { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: var(--space-m); }
+.rp-sauts a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--signal); border-radius: var(--rayon-pilule); color: var(--nuit); font-weight: 640; text-decoration: none; }
+.rp-sauts a:hover { border-color: var(--trajectoire); text-decoration: underline; }
+
+/* La sorte de page, devant chaque résultat de la recherche rapide. */
+.volet-recherche li span { display: block; font-size: .85rem; font-weight: 560; }

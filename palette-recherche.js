@@ -383,6 +383,8 @@
   function ouvrir() {
     construirePalette();
     if (estOuverte()) { return; }
+    /* navigation.js a déjà sa fenêtre de recherche : une seule s'ouvre, toujours la même. */
+    if (typeof window.EA_RECHERCHE_RAPIDE === "function") { window.EA_RECHERCHE_RAPIDE(); return; }
     dernierFocus = document.activeElement;
     fond.hidden = false;
     assurerIndex();
@@ -423,6 +425,7 @@
   }
 
   document.addEventListener("keydown", function (e) {
+    if (e.defaultPrevented) { return; }
     if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && String(e.key || "").toLowerCase() === "k") {
       e.preventDefault();
       basculer();

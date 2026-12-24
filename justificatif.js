@@ -114,9 +114,9 @@
     if (mainEl && !document.querySelector(".bandeau-embed")) {
       var bandeau = document.createElement("aside");
       bandeau.className = "bandeau-embed";
-      bandeau.setAttribute("aria-label", "Source du calculateur");
+      bandeau.setAttribute("aria-label", "Source du simulateur");
       var span = document.createElement("span");
-      span.textContent = "Calculateur gratuit · Barèmes officiels vérifiés par ";
+      span.textContent = "Simulateur gratuit · Barèmes officiels vérifiés par ";
       var lien = document.createElement("a");
       lien.href = "https://expertise-augmentee.fr" + (window.location.pathname || "/outils/index.html");
       lien.target = "_blank";

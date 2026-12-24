@@ -11,7 +11,7 @@
       src += (src.indexOf("?") === -1 ? "?embed=1" : "&embed=1");
     }
     src += String(ancre || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-    var safeTitre = String(titre || "Calculateur L’Expertise Augmentée").replace(/"/g, "&quot;");
+    var safeTitre = String(titre || "Simulateur L’Expertise Augmentée").replace(/"/g, "&quot;");
     var safeCanon = canon.replace(/"/g, "&quot;");
     return (
       '<iframe src="' + src + '" title="' + safeTitre + '" ' +
@@ -41,7 +41,7 @@
     var opt = sel.options[sel.selectedIndex];
     if (!opt) { return; }
     var slug = opt.value;
-    var titre = opt.textContent || "Calculateur";
+    var titre = opt.textContent || "Simulateur";
     var absUrl = "https://expertise-augmentee.fr/outils/" + slug + ".html";
     var teinte = couleur && couleur.value.toUpperCase() !== DEFAUT ? couleur.value : "";
     var ancre = window.EA_THEME ? window.EA_THEME.ancre(teinte, cabinet ? cabinet.value : "") : "";

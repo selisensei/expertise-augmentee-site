@@ -118,7 +118,7 @@
       if (compteur) {
         compteur.textContent = visibles
           ? visibles + (visibles > 1 ? " analyses affichées" : " analyse affichée")
-          : "Aucune analyse dans cette rubrique.";
+          : "Aucune analyse sur ce sujet.";
       }
     }
 
