@@ -126,6 +126,7 @@
   function fermer() { panneau.hidden = true; lanceur.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("assistant-ouvert"); lanceur.focus(); }
   function ouvrir() {
     if (!panneau) { construire(); }
+    lanceur.parentNode.classList.remove("descend");
     panneau.hidden = false; lanceur.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("assistant-ouvert");
     panneau.querySelector("h2").focus();
     if (donnees) { return; }
@@ -155,7 +156,22 @@
 
   lanceur = el("button", { type: "button", "class": "assistant-lanceur", "aria-expanded": "false", "aria-controls": "assistant-panneau", "aria-label": "Une question\u202f? Ouvrir l’assistant" }, [visage(guide, 48), el("span", { "aria-hidden": "true" }, "Une question\u202f?")]);
   lanceur.addEventListener("click", function () { if (panneau && !panneau.hidden) { fermer(); } else { ouvrir(); } });
-  document.body.appendChild(el("div", { "class": "assistant" }, lanceur));
+  var boite = el("div", { "class": "assistant" }, lanceur);
+  document.body.appendChild(boite);
+  /* Le bouton ne couvre pas la lecture : dès que la page défile, il se réduit au visage ; sur téléphone (style.css), il s'efface
+     en descendant, et revient en remontant, en fin de page et au clavier. Panneau ouvert, rien ne bouge. */
+  var repere = 0;
+  function suivre() {
+    if (panneau && !panneau.hidden) { return; }
+    var y = Math.max(0, window.scrollY), fin = y + window.innerHeight >= document.documentElement.scrollHeight - 24;
+    boite.classList.toggle("a-defile", y > 8);
+    if (fin || y <= 8) { boite.classList.remove("descend"); } else if (Math.abs(y - repere) < 8) { return; } else { boite.classList.toggle("descend", y > repere); }
+    repere = y;
+  }
+  if (window.addEventListener && boite.classList) {
+    window.addEventListener("scroll", suivre, { passive: true });
+    document.addEventListener("keydown", function () { boite.classList.remove("descend"); });
+  }
   /* À l'accueil, le bouton s'efface tant que le grand calcul est à l'écran : il en recouvrait les montants. Sur téléphone, il attend
      aussi que la rédaction soit passée : il mordait sur la carte « À la une ». */
   var scene = typeof document.querySelector === "function" ? document.querySelector("[data-scene-calcul]") || (window.matchMedia && window.matchMedia("(max-width: 40rem)").matches ? document.querySelector("[data-redaction]") : null) : null;

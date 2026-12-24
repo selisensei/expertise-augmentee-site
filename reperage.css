@@ -30,8 +30,8 @@ body:has(.volet[open]) { overflow: visible; }
 
 /* La liste des simulateurs : un accès direct à chaque sujet. */
 .rp-sauts { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: var(--space-m); }
-.rp-sauts a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--signal); border-radius: var(--rayon-pilule); color: var(--nuit); font-weight: 640; text-decoration: none; }
+.rp-sauts a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--signal); border-radius: var(--rayon-pilule); color: var(--nuit); font-weight: 600; text-decoration: none; }
 .rp-sauts a:hover { border-color: var(--trajectoire); text-decoration: underline; }
 
 /* La sorte de page, devant chaque résultat de la recherche rapide. */
-.volet-recherche li span { display: block; font-size: .85rem; font-weight: 560; }
+.volet-recherche li span { display: block; font-size: .875rem; font-weight: 400; }

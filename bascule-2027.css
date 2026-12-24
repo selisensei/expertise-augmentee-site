@@ -15,13 +15,13 @@
 .b27[data-etat="1"] .b27-dates::after { transform: scaleX(.5); }
 .b27[data-etat="2"] .b27-dates::after { transform: scaleX(1); }
 .b27 button.b27-date { position: relative; z-index: 1; min-height: 3.5rem; margin: 0; padding: .6rem .75rem; justify-self: center; width: min(100%, 17rem);
-  background: var(--nuit); color: var(--blanc); border: 2px solid var(--blanc); border-radius: var(--rayon-pilule); font-size: var(--step-0); font-weight: 700; line-height: 1.2; white-space: normal; text-align: center; box-shadow: none; }
+  background: var(--nuit); color: var(--blanc); border: 2px solid var(--blanc); border-radius: var(--rayon-pilule); font-size: var(--step-0); font-weight: 600; line-height: 1.2; white-space: normal; text-align: center; box-shadow: none; }
 .b27 button.b27-date[aria-pressed="true"] { background: var(--blanc); color: var(--nuit); }
 
 .b27-voix { display: flex; align-items: center; gap: var(--space-s); margin-block: var(--space-m); }
-.b27-voix .b27-qui { flex: none; width: 5.5rem; margin: 0; font-size: .86rem; line-height: 1.3; }
+.b27-voix .b27-qui { flex: none; width: 5.5rem; margin: 0; font-size: .875rem; line-height: 1.3; }
 .b27-voix img { flex: none; width: 4.5rem; height: 4.5rem; border-radius: var(--rayon-pilule); background: var(--blanc); object-fit: cover; object-position: top; }
-.b27-phrases { list-style: none; margin: 0; padding: 0; max-width: 62ch; font-size: var(--step-1); line-height: 1.4; font-weight: 600; }
+.b27-phrases { list-style: none; margin: 0; padding: 0; max-width: var(--mesure); font-size: var(--step-1); line-height: 1.4; font-weight: 600; }
 .b27-phrases li { margin: 0; }
 .b27-phrases li + li { margin-top: .4em; }
 .est-reglable .b27-phrases { min-height: 4.2em; display: flex; align-items: center; }
@@ -29,20 +29,20 @@
 .b27-tuiles { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: clamp(1.25rem, 3vw, 2.75rem); }
 .b27-tuile { grid-column: span 2; padding-block: var(--space-s) var(--space-m); border-top: 1px solid var(--blanc); min-width: 0; }
 .b27-regle, .b27-compact .b27-tuile { grid-column: span 3; }
-.b27-tuile h3 { margin: 0; font-size: var(--step-0); font-weight: 600; line-height: 1.35; }
+.b27-tuile h3 { margin: 0; font-size: var(--step-0); letter-spacing: 0; font-weight: 750; line-height: 1.35; }
 .b27-tuile p { margin: 0; max-width: none; }
 .b27-petit { margin-top: var(--space-s) !important; font-size: var(--step-0); font-variant-numeric: tabular-nums; }
-.b27-grand { font-weight: 800; letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.b27-grand { font-weight: 750; letter-spacing: -.04em; line-height: 1.05; font-variant-numeric: tabular-nums; text-wrap: balance; }
 .b27-chiffre .b27-grand { font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.4rem); white-space: nowrap; }
 .b27-regle .b27-grand { font-size: clamp(1.9rem, 1.4rem + 2vw, 3.1rem); }
 .est-reglable .b27-regle .b27-grand { min-height: 2.1em; }
-.b27-ecart { margin-top: .5rem !important; font-weight: 700; }
+.b27-ecart { margin-top: .5rem !important; font-weight: 600; }
 .est-avant .b27-ecart { visibility: hidden; }
 .b27-quand, .b27-exception { font-size: var(--step-m1); }
 .b27-quand { margin-top: .5rem !important; }
 .b27-exception { margin-top: .5rem !important; }
 .b27-attente { margin: 0; padding-top: var(--space-s); border-top: 1px dashed var(--blanc); }
-.b27-attente p { margin: 0; max-width: 85ch; }
+.b27-attente p { margin: 0; max-width: var(--mesure); }
 .b27-suite { margin-top: var(--space-s); }
 
 /* Récit : le calendrier reste à côté des étapes. Sur téléphone, le calendrier puis les étapes. */
@@ -54,10 +54,10 @@
 .b27-fil { stroke: var(--signal); stroke-width: 1.5; fill: none; }
 .b27-schema circle { fill: var(--blanc); stroke: var(--nuit); stroke-width: 3; }
 .b27-schema text { fill: var(--nuit); font-size: 15px; }
-.b27-schema .b27-svg-date { font-weight: 700; }
+.b27-schema .b27-svg-date { font-weight: 600; }
 .b27-schema .est-lu circle { fill: var(--trajectoire); stroke: var(--trajectoire); }
 .b27-schema .est-lu .b27-fil { stroke: var(--trajectoire); stroke-width: 3; }
-.b27-schema .est-lu text { font-weight: 700; }
+.b27-schema .est-lu text { font-weight: 600; }
 .b27-etapes { list-style: none; margin: 0; padding: 0; }
 .b27-pas { margin: 0; padding-block: 0 var(--space-xl); scroll-margin-top: 1.5rem; }
 .b27-pas:last-child { padding-bottom: 0; }
@@ -66,12 +66,12 @@
 .b27-pas .b27-jour { margin: 0; font-weight: 600; }
 .b27-passage { display: flex; flex-wrap: wrap; align-items: end; gap: .4rem 1rem; font-size: var(--step-2); line-height: 1.15; font-variant-numeric: tabular-nums; }
 .b27-passage.est-regle { font-size: var(--step-1); }
-.b27-passage strong { font-weight: 800; }
+.b27-passage strong { font-weight: 600; }
 .b27-passage small { display: block; font-size: var(--step-m1); font-weight: 600; }
 .b27-refaire { display: flex; flex-wrap: wrap; gap: .1rem 1rem; align-items: center; }
 .b27-refaire a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .b27-source { font-size: var(--step-m1); }
-.registre-complet > summary { min-height: 2.75rem; padding-block: .75rem; font-size: var(--titre-3); font-weight: 700; cursor: pointer; }
+.registre-complet > summary { min-height: 2.75rem; padding-block: .75rem; font-size: var(--titre-3); font-weight: 750; cursor: pointer; }
 
 .b27-adresse { max-width: 40rem; }
 .b27-adresse button { margin-top: var(--space-2xs); }

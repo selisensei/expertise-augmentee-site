@@ -15,10 +15,10 @@ html:not(.sal-jeu, .sal-vu) .sal-vide { display: none; }
 }
 .sal-scene > .sal-haut :focus-visible { outline-color: var(--blanc); }
 .sal-haut { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; margin-bottom: 1rem; }
-.sal-haut p { margin: 0; font-weight: 650; }
+.sal-haut p { margin: 0; font-weight: 600; }
 .sal-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 .sal-carte { grid-column: 2; padding: clamp(1.1rem, 2.4vw, 1.9rem); border-radius: var(--rayon-m); background: var(--blanc); color: var(--nuit); }
-.sal-carte h2 { margin: 0 0 .6rem; font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.2; }
+.sal-carte h2 { margin: 0 0 .6rem; font-size: clamp(1.3rem, 2vw, 1.75rem); letter-spacing: -.015em; line-height: 1.2; }
 .sal-carte h2:focus { outline: none; }
 .sal-carte h2:focus-visible { outline: 3px solid var(--trajectoire); outline-offset: 4px; }
 .sal-carte h3 { margin: 1.5rem 0 .6rem; }
@@ -41,17 +41,17 @@ html:not(.sal-jeu, .sal-vu) .sal-vide { display: none; }
 .sal-bout.sal-impot { fill: var(--brume); }
 .sal-marque { fill: var(--blanc); }
 .sal-dessin text { fill: var(--blanc); font-variant-numeric: tabular-nums; }
-.sal-nom { font-size: 1rem; font-weight: 650; }
-.sal-montant { font-size: 1.75rem; font-weight: 820; letter-spacing: -.03em; }
-.sal-precision { font-size: .9rem; font-weight: 550; }
-.sal-total { font-size: 1.05rem; font-weight: 800; }
+.sal-nom { font-size: 1rem; font-weight: 600; }
+.sal-montant { font-size: 1.75rem; font-weight: 750; letter-spacing: -.04em; }
+.sal-precision { font-size: .9rem; font-weight: 400; }
+.sal-total { font-size: 1.05rem; font-weight: 750; }
 /* Un mot choisi éclaire son groupe : les autres s'effacent, leurs montants restent lisibles. */
 .sal-dessin[data-vise] :is(.sal-fil, .sal-bout) { opacity: .16; }
 .sal-dessin[data-vise="net"] .sal-net, .sal-dessin[data-vise="impot"] .sal-impot, .sal-dessin[data-vise="cotisations"] .sal-cotisations { opacity: 1; }
 
 /* Réglages */
-.sal-devinette label, .sal-reglages label[for] { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin: 0; font-weight: 650; }
-.sal-devinette output, .sal-reglages output { font-size: 1.7rem; font-weight: 820; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.sal-devinette label, .sal-reglages label[for] { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin: 0; font-weight: 600; }
+.sal-devinette output, .sal-reglages output { font-size: 1.7rem; font-weight: 750; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 :is(.sal-scene, .sal-reglage) .curseur { appearance: none; -webkit-appearance: none; display: block; width: 100%; max-width: none; height: 2.75rem; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .sal-boutons, .sal-garder, .sal-choix { display: flex; flex-wrap: wrap; gap: .6rem; }
 .sal-boutons { margin-top: .5rem; }
@@ -59,7 +59,7 @@ html:not(.sal-jeu, .sal-vu) .sal-vide { display: none; }
 .sal-garder textarea { flex: 1 1 100%; max-width: 100%; padding: .7rem; }
 .sal-garder p { flex: 1 1 100%; margin: 0; }
 .sal-garder p:empty { display: none; }
-.sal-prevenir { font-weight: 650; }
+.sal-prevenir { font-weight: 600; }
 .sal-mots { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .8rem 1rem; align-items: center; }
 .sal-mots img { width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--brume); }
 .sal-choix button[aria-pressed="true"] { background: var(--nuit); color: var(--blanc); }
@@ -75,16 +75,17 @@ html:not(.sal-jeu, .sal-vu) .sal-vide { display: none; }
 .sal-actions p { margin: 0; }
 .sal-reglage .sal-grille { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; }
 .sal-reglages fieldset { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin: .4rem 0 1rem; padding: 0; border: 0; }
-.sal-reglages legend { margin: 0; padding: 0; font-size: inherit; font-weight: 650; }
+.sal-reglages legend { margin: 0; padding: 0; font-size: inherit; font-weight: 600; }
 .sal-reglages fieldset label { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; margin: 0; cursor: pointer; }
 .sal-reglages input[type="radio"] { width: 1.35rem; height: 1.35rem; min-height: 0; margin: 0; accent-color: var(--trajectoire); }
-.sal-phrase { font-size: var(--step-1); font-weight: 700; line-height: 1.4; margin: 0; text-wrap: balance; }
+.sal-figure figcaption { max-width: var(--mesure); }
+.sal-phrase { font-size: var(--step-1); font-weight: 750; line-height: 1.4; margin: 0; text-wrap: balance; }
 .sal-encadre { grid-column: 2; grid-row: 1 / span 2; padding: clamp(1rem, 2.4vw, 1.8rem); border-radius: var(--rayon-m); background: var(--nuit); color: var(--blanc); }
 .sal-encadre .sal-dessin { height: 25rem; }
 .sal-encadre .sal-fil { stroke-width: 1.9px; }
 .sal-encadre .sal-total { font-size: .92rem; }
 .sal-detail { margin-top: 1.4rem; }
-.sal-detail summary { min-height: 2.75rem; padding: .6rem 0; font-weight: 700; cursor: pointer; }
+.sal-detail summary { min-height: 2.75rem; padding: .6rem 0; font-weight: 600; cursor: pointer; }
 
 /* Sur téléphone : la question, le dessin, puis le texte. Rien ne colle à l'écran. */
 @media (max-width: 60rem) {
@@ -95,7 +96,7 @@ html:not(.sal-jeu, .sal-vu) .sal-vide { display: none; }
   .sal-fil, .sal-encadre .sal-fil { stroke-width: 1.6px; }
   .sal-nom { font-size: .92rem; }
   .sal-montant { font-size: 1.5rem; }
-  .sal-precision { font-size: .85rem; }
+  .sal-precision { font-size: .875rem; }
 }
 @media (max-width: 45rem) {
   .sal-scene { padding-inline: 1.12rem; padding-top: .2rem; }
@@ -105,7 +106,7 @@ html:not(.sal-jeu, .sal-vu) .sal-vide { display: none; }
   .tete-page:has(~ .sal-scene) .tete-guide { display: none; }
   .sal-exemple { margin-bottom: .5rem; font-size: .9rem; }
   .sal-encadre { margin-inline: -.5rem; padding-inline: .6rem; }
-  .sal-encadre .sal-total { font-size: .78rem; letter-spacing: -.02em; }
+  .sal-encadre .sal-total { font-size: .875rem; }
 }
 
 @media print {

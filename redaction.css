@@ -7,11 +7,11 @@
 .rd-scene { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; touch-action: pan-y; cursor: grab; }
 .redaction > :not(.rd-scene) { position: relative; }
 .rd-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); gap: 1.2rem 3rem; align-items: start; }
-.redaction h1 { margin: 0 0 .7rem; max-width: 17em; color: var(--blanc); font-size: clamp(2.05rem, 3.7vw, 3.3rem); font-weight: 820; line-height: 1.04; letter-spacing: -.048em; text-wrap: balance; }
+.redaction h1 { margin: 0 0 .7rem; max-width: 17em; color: var(--blanc); font-size: clamp(2.05rem, 3.7vw, 3.3rem); font-weight: 820; line-height: 1.04; letter-spacing: -.048em; word-spacing: 0; text-wrap: balance; }
 .rd-tete p { margin: 0; max-width: 34em; font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.45; }
 .rd-une { display: block; padding: 1rem 1.2rem 1.1rem; border-radius: var(--rayon-m); background: var(--blanc); color: var(--nuit); text-decoration: none; }
 .rd-une span { display: block; margin-bottom: .3rem; font-size: .92rem; font-weight: 600; }
-.rd-une strong { display: block; font-size: 1.15rem; font-weight: 760; line-height: 1.25; letter-spacing: -.02em; text-wrap: pretty; }
+.rd-une strong { display: block; font-size: 1.15rem; font-weight: 750; line-height: 1.25; letter-spacing: -.02em; text-wrap: pretty; }
 .rd-une:hover strong { text-decoration: underline; text-decoration-color: var(--trajectoire); text-underline-offset: .2em; }
 .rd-reglages { display: flex; flex-wrap: wrap; gap: .5rem; }
 .rd-reglages:not(:has(button:not([hidden]))) { display: none; }
@@ -25,11 +25,11 @@
 .rd-portes li { display: flex; margin: 0; }
 .rd-portes a { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: .7rem; padding: 1.2rem .8rem; border: 3px solid var(--blanc); border-radius: var(--rayon-m); background: var(--blanc); color: var(--nuit); text-align: center; text-decoration: none; }
 .rd-portes img { flex: none; width: 7rem; height: 7rem; border-radius: var(--rayon-pilule); background: var(--brume); }
-.rd-portes strong { display: block; font-size: 1.05rem; font-weight: 740; line-height: 1.2; letter-spacing: -.01em; }
+.rd-portes strong { display: block; font-size: 1.05rem; font-weight: 750; line-height: 1.2; letter-spacing: -.01em; }
 .rd-portes strong + span { display: block; margin-top: .15rem; font-size: .9rem; line-height: 1.3; }
 .rd-portes a:hover strong { text-decoration: underline; text-decoration-color: var(--trajectoire); text-underline-offset: .2em; }
 .rd-portes a[aria-current="true"] { background: var(--brume); border-color: var(--trajectoire); }
-.rd-note { position: absolute; top: -.7rem; right: .6rem; padding: .15rem .65rem; border-radius: var(--rayon-pilule); background: var(--trajectoire); color: var(--blanc); font-size: .82rem; font-weight: 700; }
+.rd-note { position: absolute; top: -.7rem; right: .6rem; padding: .15rem .65rem; border-radius: var(--rayon-pilule); background: var(--trajectoire); color: var(--blanc); font-size: .82rem; font-weight: 600; }
 
 /* Un bureau ouvert : une fiche blanche à côté du personnage. */
 .rd-bureau { padding: 1.4rem 1.6rem 1.5rem; border-radius: var(--rayon-m); background: var(--blanc); color: var(--nuit); overflow-y: auto; }
@@ -37,9 +37,9 @@
 .rd-bureau:focus, .rd-bureau h2:focus, .rd-verdict:focus { outline: 0; }
 .rd-bureau :focus-visible { outline-color: var(--trajectoire); }
 .rd-bureau p { margin: 0 0 .7rem; max-width: none; }
-.rd-bureau .rd-qui { margin-bottom: .9rem; padding-bottom: .7rem; border-bottom: 1px solid var(--signal); font-weight: 700; }
+.rd-bureau .rd-qui { margin-bottom: .9rem; padding-bottom: .7rem; border-bottom: 1px solid var(--signal); font-weight: 600; }
 .rd-bureau .rd-genre { margin-bottom: .3rem; font-size: .95rem; }
-.rd-bureau h2 { margin: 0 0 .8rem; font-size: 1.4rem; font-weight: 780; line-height: 1.2; letter-spacing: -.03em; text-wrap: pretty; }
+.rd-bureau h2 { margin: 0 0 .8rem; font-size: 1.4rem; font-weight: 750; line-height: 1.2; letter-spacing: -.015em; text-wrap: pretty; }
 .rd-bureau h2 a { color: inherit; text-decoration-color: var(--trajectoire); text-decoration-thickness: 2px; text-underline-offset: .18em; }
 .rd-decision strong, .rd-client strong { display: block; font-size: .95rem; }
 .redaction blockquote, .rd-epreuve blockquote { margin: 0 0 1rem; padding: .9rem 1.1rem; border: 0; border-radius: var(--rayon-m); background: var(--brume); color: var(--nuit); font-style: normal; }
@@ -47,14 +47,14 @@
 .redaction blockquote footer, .rd-epreuve blockquote footer { margin: 0; padding: 0; background: none; color: var(--nuit); font-size: .92rem; font-weight: 600; }
 .rd-choix, .rd-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .rd-choix { margin-bottom: 1rem; }
-.rd-tout { display: inline-flex; align-items: center; padding: .4rem 1.1rem; border-radius: var(--rayon-pilule); background: var(--trajectoire); color: var(--blanc); font-weight: 700; text-decoration: none; }
+.rd-tout { display: inline-flex; align-items: center; padding: .4rem 1.1rem; border-radius: var(--rayon-pilule); background: var(--trajectoire); color: var(--blanc); font-weight: 600; text-decoration: none; }
 .rd-tout:hover { background: var(--nuit); }
-.rd-tete p a { color: inherit; font-weight: 700; text-underline-offset: .2em; }
+.rd-tete p a { color: inherit; font-weight: 600; text-underline-offset: .2em; }
 .rd-choix button, .rd-actions > * { flex: 1 1 9rem; justify-content: center; min-height: 3.2rem; margin: 0; font-size: 1rem; text-align: center; }
-.rd-officiel { font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 830; letter-spacing: -.045em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.rd-officiel { font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 750; letter-spacing: -.04em; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .rd-bureau .rd-client { padding: .8rem 1.1rem; border-radius: var(--rayon-m); background: var(--brume); }
 .rd-source { font-size: .92rem; }
-.rd-score { font-size: 1.3rem; font-weight: 780; }
+.rd-score { font-size: 1.3rem; font-weight: 750; }
 
 /* Avec le décor. */
 @media screen {
@@ -78,26 +78,26 @@
   .avec-3d .rd-bureau { width: min(31rem, 43vw); max-height: 100%; }
   .avec-3d .rd-bureau p { font-size: 1.02rem; line-height: 1.5; }
   .avec-3d .rd-bureau .rd-officiel { font-size: 2.3rem; line-height: 1.1; }
-  .avec-3d .rd-bureau h2 { font-size: 1.3rem; }
+  .avec-3d .rd-bureau h2 { font-size: 1.3rem; letter-spacing: -.015em; }
   .sans-3d .rd-bureau { max-width: 46rem; }
 }
 @media (scripting: none) { .rd-reglages { display: none; } }
 
 /* La question du lecteur. */
 .rd-question { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
-.rd-question h2 { margin: 0; font-size: var(--titre-2); letter-spacing: -.035em; }
+.rd-question h2 { margin: 0; font-size: var(--titre-2); }
 .rd-question label { margin: 0; font: inherit; letter-spacing: inherit; }
 .rd-question form { display: flex; gap: .6rem; margin: 0; max-width: 52rem; }
 .rd-question input[type="search"] { flex: 1; min-width: 0; min-height: 3.6rem; margin: 0; padding: .6rem 1.2rem; font-size: 1.15rem; }
 .rd-question form button { flex: none; min-height: 3.6rem; margin: 0; font-size: 1.05rem; }
 .rd-question ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; list-style: none; margin: 0; padding: 0; max-width: none; }
 .rd-question li { margin: 0; }
-.rd-question li a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--nuit); font-weight: 640; text-underline-offset: .25em; }
+.rd-question li a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--nuit); font-weight: 600; text-underline-offset: .25em; }
 
 /* La page simple. */
 .rd-epreuve { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0 1.6rem; margin-block: 0; padding-block: 2rem; border-top: 1px solid var(--signal); }
 .rd-epreuve > img { width: 6rem; height: 6rem; border-radius: var(--rayon-pilule); background: var(--brume); }
-.rd-epreuve h2 { margin: 0 0 .9rem; font-size: var(--titre-3); }
+.rd-epreuve h2 { margin: 0 0 .9rem; font-size: var(--titre-3); letter-spacing: -.015em; }
 .rd-epreuve .rd-officiel { margin: 0 0 .5rem; }
 .rd-officiel > span { display: block; font-size: 1.05rem; letter-spacing: 0; line-height: 1.4; }
 
@@ -124,7 +124,7 @@
   .avec-3d .rd-bureau { flex: 1; width: auto; padding: 1.1rem 1.1rem 1.2rem; }
   .avec-3d .rd-actions { bottom: -1.2rem; margin: 0 -1.1rem -1.2rem; padding: .7rem 1.1rem 1rem; }
   .rd-bureau .rd-qui { margin-bottom: .7rem; padding-bottom: .5rem; }
-  .avec-3d .rd-bureau h2 { font-size: 1.18rem; }
+  .avec-3d .rd-bureau h2 { font-size: 1.18rem; letter-spacing: 0; }
   .avec-3d .rd-bureau p { font-size: 1rem; }
 }
 /* Sur téléphone, les deux réglages tiennent sur deux lignes : la scène gagne cette hauteur, les visages restent dégagés. */
