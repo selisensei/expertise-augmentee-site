@@ -128,6 +128,8 @@
     var finHomologBrute = t;
     var finHomologation = proroger(finHomologBrute, alsace, cache);
     var homologationProrogee = finHomologation !== finHomologBrute;
+    /* Le contrat finit au plus tôt le lendemain de l’homologation, qui peut arriver avant la fin du délai.
+       La date calculée est prudente : elle suppose une administration silencieuse jusqu’au dernier jour. */
     var dateRupture = finHomologation + JOUR;
     var dureeCalendaires = Math.round((dateRupture - tSig) / JOUR);
 
@@ -183,7 +185,7 @@
   function phraseReponse(r) {
     return r.sousPlancher
       ? "Montant trop bas\u202f: au moins " + EA.euros(r.indemniteMin) + " d’indemnité"
-      : majuscule(montantTexte(r, r.coutTotal)) + " à prévoir, rupture au plus tôt le " + EA.dateTexte(r.calendrier.dateRupture);
+      : majuscule(montantTexte(r, r.coutTotal)) + " à prévoir, départ prudent le " + EA.dateTexte(r.calendrier.dateRupture);
   }
 
   /* Un montant trop bas n’a pas de total à comparer : la convention serait refusée. */
@@ -210,7 +212,7 @@
         (cal.retractationProrogee ? ", reportés au premier jour ouvrable" : "") + "\u202f: " + EA.dateTexte(cal.finRetractation), cle: "rupture_delai_retractation_jours" });
     if (p.dateEnvoi) { liste.push({ libelle: "Envoi de la demande", calcul: EA.dateTexte(cal.envoiHomologation), hypothese: "Hypothèse\u202f: date que vous avez saisie" }); }
     liste.push(
-      { libelle: "Fin de l’homologation", calcul: EA.valeurTexte("rupture_delai_homologation_jours") + " après la demande du " + EA.dateTexte(cal.envoiHomologation) +
+      { libelle: "Fin du délai de l’administration", calcul: EA.valeurTexte("rupture_delai_homologation_jours") + " après la demande du " + EA.dateTexte(cal.envoiHomologation) +
         (cal.homologationProrogee ? ", reportés au premier jour ouvrable" : "") + "\u202f: " + EA.dateTexte(cal.finHomologation), cle: "rupture_delai_homologation_jours" });
     return liste;
   }
@@ -228,7 +230,8 @@
         : "Vous versez au salarié une indemnité de " + EA.euros(r.montantRetenu) + ". C’est le " + nomMin(r) + " pour " + duree + " d’ancienneté.");
       phrases.push("Vous payez aussi une contribution de " + taux + " sur la part de l’indemnité exonérée de cotisations\u202f: " + montantTexte(r, r.contributionPatronale) + ".");
     }
-    phrases.push("Après la signature, chacun peut changer d’avis jusqu’au " + EA.dateTexte(cal.finRetractation) + ". L’administration a ensuite jusqu’au " + EA.dateTexte(cal.finHomologation) + " pour se prononcer, si la demande part " + (p.dateEnvoi ? "le " : "dès le ") + EA.dateTexte(cal.envoiHomologation) + ".");
+    phrases.push("Après la signature, chacun peut changer d’avis jusqu’au " + EA.dateTexte(cal.finRetractation) + ". L’administration a ensuite jusqu’au " + EA.dateTexte(cal.finHomologation) + " pour se prononcer, si la demande part " + (p.dateEnvoi ? "le " : "dès le ") + EA.dateTexte(cal.envoiHomologation) + "." +
+      (r.sousPlancher ? "" : " Le contrat prend fin au plus tôt le lendemain de l’homologation. Comme la date s’écrit dans la convention avant la réponse, le calcul laisse à l’administration tout son délai. Sans réponse à son terme, la convention est homologuée."));
     /* Au-delà de deux plafonds annuels, rien de plus n’est exonéré : la phrase serait fausse. */
     if (!r.sousPlancher && r.exoneree + 1000 <= 2 * v("pass_2027_annuel")) {
       var plus = calculer({ salaire: p.salaire, annees: p.annees, mois: p.mois, dateSignature: p.dateSignature, exoneree: centimes(r.exoneree + 1000), negocie: centimes(r.montantRetenu + 1000), alsace: p.alsace, minConvention: p.minConvention, dateEnvoi: p.dateEnvoi });
@@ -236,15 +239,15 @@
     }
     return {
       titre: r.sousPlancher ? "Le montant prévu est trop bas\u202f: il faut au moins " + EA.euros(r.indemniteMin) + "."
-        : "Prévoyez " + montantTexte(r, r.coutTotal) + ", pour une fin de contrat au plus tôt le " + EA.dateTexte(cal.dateRupture) + ".",
+        : "Prévoyez " + montantTexte(r, r.coutTotal) + ", pour une fin de contrat à fixer au " + EA.dateTexte(cal.dateRupture) + " ou après.",
       paragraphes: phrases,
       verifier: [
         r.exonereeSupposee ? "La part exonérée de cotisations\u202f: elle est supposée ici, le service paie doit la confirmer." : "La part exonérée de cotisations, " + EA.euros(r.exoneree) + "\u202f: elle fixe le montant de la contribution.",
         p.minConvention ? "Le minimum de votre convention collective\u202f: il est saisi à la main, l’outil ne le contrôle pas." : "Votre convention collective\u202f: si elle prévoit une indemnité plus élevée, elle devient le minimum.",
         "Les autres sommes de fin de contrat, comme les congés payés, qui ne sont pas comptées ici.",
-        "Le statut du salarié\u202f: pour un salarié protégé, il faut l’autorisation de l’inspection du travail."
+        "Le statut du salarié\u202f: pour un salarié protégé, ces dates ne valent pas. L’inspection du travail doit autoriser la rupture, et le contrat prend fin au plus tôt le lendemain de son autorisation. Sans réponse pendant deux mois, la demande est rejetée."
       ],
-      reserve: "Estimation indicative. Les dates supposent une demande reçue le jour de son envoi."
+      reserve: "Estimation indicative. Les dates supposent une demande reçue le jour de son envoi et aucune réponse avant la fin du délai."
     };
   }
 
@@ -265,8 +268,8 @@
     return [budget, { type: "frise", titre: "De la signature à la fin du contrat", jalons: [
       { date: cal.signature, nom: "Signature de la convention" },
       { date: cal.finRetractation, nom: "Dernier jour pour changer d’avis" },
-      { date: cal.dateRupture, nom: "Fin du contrat au plus tôt", cle: true }],
-      note: (p.dateEnvoi ? "La demande d’homologation part le " : "La demande d’homologation part au plus tôt le ") + EA.dateTexte(cal.envoiHomologation) + "." }];
+      { date: cal.dateRupture, nom: "Fin du contrat à prévoir", cle: true }],
+      note: (p.dateEnvoi ? "La demande d’homologation part le " : "La demande d’homologation part au plus tôt le ") + EA.dateTexte(cal.envoiHomologation) + ". La date de fin laisse à l’administration tout son délai\u202f: le contrat peut finir dès le lendemain de l’homologation." }];
   }
 
   /* La figure a déjà répondu : le détail se déplie, et le reste au recalcul. La vue client a déjà son volet. */
@@ -286,9 +289,9 @@
     } else {
       noeuds.push(EA.el("p", { "class": "grand" }, phraseReponse(r)));
       noeuds.push(EA.el("p", null,
-        r.sousPlancher ? "Corrigez d’abord ce montant. Le contrat pourra ensuite prendre fin " + r.calendrier.dureeCalendaires + " jours après la signature, au plus tôt."
-          : "Ce total réunit l’indemnité et la contribution de l’employeur, pour " + dureeTexte(p.annees, p.mois) + " d’ancienneté. Le contrat peut prendre fin " +
-            r.calendrier.dureeCalendaires + " jours après la signature, au plus tôt."
+        r.sousPlancher ? "Corrigez d’abord ce montant. Prévoyez ensuite " + r.calendrier.dureeCalendaires + " jours entre la signature et la fin du contrat, pour laisser à l’administration tout son délai."
+          : "Ce total réunit l’indemnité et la contribution de l’employeur, pour " + dureeTexte(p.annees, p.mois) + " d’ancienneté. Prévoyez " +
+            r.calendrier.dureeCalendaires + " jours entre la signature et la fin du contrat, pour laisser à l’administration tout son délai."
       ));
       if (r.exonereeSupposee) {
         noeuds.push(EA.el("p", { "class": "alerte" }, EA.el("strong", null, "Hypothèse à confirmer\u202f: "), "la part exonérée n’est pas renseignée. Le calcul suppose que " +
@@ -342,7 +345,7 @@
           EA.el("tr", null, EA.el("th", { scope: "row" }, "Dernier jour pour changer d’avis (" + EA.valeurTexte("rupture_delai_retractation_jours") + (cal.retractationProrogee ? ", reportés au premier jour ouvrable, art. R1231-1" : "") + ")"), EA.el("td", null, date(cal.finRetractation))),
           EA.el("tr", null, EA.el("th", { scope: "row" }, "Envoi de la demande à l’administration" + (p.dateEnvoi ? "" : ", au plus tôt")), EA.el("td", null, date(cal.envoiHomologation))),
           EA.el("tr", null, EA.el("th", { scope: "row" }, "Fin du délai de réponse de l’administration (" + EA.valeurTexte("rupture_delai_homologation_jours") + (cal.homologationProrogee ? ", reportés au premier jour ouvrable, art. R1231-1" : "") + ")"), EA.el("td", null, date(cal.finHomologation))),
-          EA.el("tr", null, EA.el("th", { scope: "row" }, EA.el("strong", null, "Fin du contrat au plus tôt")), EA.el("td", null, EA.el("strong", null, date(cal.dateRupture))))
+          EA.el("tr", null, EA.el("th", { scope: "row" }, EA.el("strong", null, "Fin du contrat à prévoir, si l’administration utilise tout son délai")), EA.el("td", null, EA.el("strong", null, date(cal.dateRupture))))
         ])
       ));
 

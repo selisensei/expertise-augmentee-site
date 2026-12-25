@@ -158,13 +158,12 @@
   lanceur.addEventListener("click", function () { if (panneau && !panneau.hidden) { fermer(); } else { ouvrir(); } });
   var boite = el("div", { "class": "assistant" }, lanceur);
   document.body.appendChild(boite);
-  /* Le bouton ne couvre pas la lecture : dès que la page défile, il se réduit au visage ; sur téléphone (style.css), il s'efface
+  /* Le bouton ne couvre pas la lecture (style.css) : languette dans la marge sur grand écran, visage seul en dessous. Sur téléphone, il s'efface
      en descendant, et revient en remontant, en fin de page et au clavier. Panneau ouvert, rien ne bouge. */
   var repere = 0;
   function suivre() {
     if (panneau && !panneau.hidden) { return; }
     var y = Math.max(0, window.scrollY), fin = y + window.innerHeight >= document.documentElement.scrollHeight - 24;
-    boite.classList.toggle("a-defile", y > 8);
     if (fin || y <= 8) { boite.classList.remove("descend"); } else if (Math.abs(y - repere) < 8) { return; } else { boite.classList.toggle("descend", y > repere); }
     repere = y;
   }
@@ -175,5 +174,14 @@
   /* À l'accueil, le bouton s'efface tant que le grand calcul est à l'écran : il en recouvrait les montants. Sur téléphone, il attend
      aussi que la rédaction soit passée : il mordait sur la carte « À la une ». */
   var scene = typeof document.querySelector === "function" ? document.querySelector("[data-scene-calcul]") || (window.matchMedia && window.matchMedia("(max-width: 40rem)").matches ? document.querySelector("[data-redaction]") : null) : null;
-  if (scene && window.IntersectionObserver) { new IntersectionObserver(function (e) { lanceur.style.visibility = e[e.length - 1].isIntersecting ? "hidden" : ""; }).observe(scene); }
+  /* Sur une colonne, il s'efface aussi tant que « À décider » est à l'écran : il en couvrait la fin des lignes. */
+  var decision = typeof document.querySelector === "function" && window.matchMedia && window.matchMedia("(max-width: 62rem)").matches ? document.querySelector("main aside.decider") : null;
+  var devant = [];
+  if (window.IntersectionObserver && (scene || decision)) {
+    var guet = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { devant = devant.filter(function (x) { return x !== e.target; }).concat(e.isIntersecting ? e.target : []); });
+      lanceur.style.visibility = devant.length ? "hidden" : "";
+    });
+    [scene, decision].forEach(function (x) { if (x) { guet.observe(x); } });
+  }
 })();

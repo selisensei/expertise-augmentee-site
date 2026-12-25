@@ -10,9 +10,10 @@
 <text x="225" y="58" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#92A2B6">22 décembre 2026</text>
 <rect x="56" y="108" width="60" height="4" fill="#035CF0"/>
 <text x="56" y="138" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2" fill="#92A2B6">À DÉCIDER AU CABINET</text>
-<text x="56" y="178.0" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">Faire contrôler le calcul du net social et</text>
-<text x="56" y="220.2" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">le code APE de chaque établissement</text>
-<text x="56" y="262.4" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">avant le premier versement de l’année.</text>
+<text x="56" y="178.0" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">Faites contrôler le calcul du net social</text>
+<text x="56" y="220.2" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">et le code APE de chaque</text>
+<text x="56" y="262.4" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">établissement avant le premier</text>
+<text x="56" y="304.6" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">versement de l’année.</text>
 <line x1="56" y1="462" x2="912" y2="462" stroke="#92A2B6" stroke-width="1.5"/><rect x="56" y="488" width="11" height="11" fill="#035CF0"/><text x="78" y="499" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">L’Expertise Augmentée</text>
 <text x="912" y="499" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" fill="#E3E9F2">Source : Service Public Entreprendre</text>
 </svg>

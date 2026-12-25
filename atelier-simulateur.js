@@ -221,7 +221,16 @@
     var imgMascotte = carteMascotte ? carteMascotte.querySelector(".mascotte-calcul-img") : null;
     var bulleMascotte = document.getElementById("mascotte-calcul-bulle");
     var slugMascotte = carteMascotte ? (carteMascotte.getAttribute("data-mascotte") || "antoine") : "antoine";
+    /* « À décider » est écrit dans la page : le visage réagit, la phrase ne change pas. */
+    var decision = carteMascotte && carteMascotte.classList.contains("decider");
     var dernierEtat = "";
+    /* La réponse, puis la décision : la carte suit la phrase de réponse, avant les courbes et les tableaux. Sans réponse, elle reprend sa place. */
+    if (decision) { carteMascotte.setAttribute("data-hors-impression", ""); }
+    function placerDecision() {
+      if (!decision) { return; }
+      var ancre = details.querySelector(".ir-ecart") || details.querySelector(".grand") || result;
+      if (ancre.nextElementSibling !== carteMascotte) { ancre.insertAdjacentElement("afterend", carteMascotte); }
+    }
     function reagirMascotte(etat) {
       if (!carteMascotte || !imgMascotte || !bulleMascotte) { return; }
       var voix = VOIX_CALC[slugMascotte] || VOIX_CALC.antoine;
@@ -237,7 +246,7 @@
         void imgMascotte.offsetWidth;
         imgMascotte.classList.add("ea-pop-actif");
       }
-      if (dernierEtat !== etat && voix[etat]) {
+      if (!decision && dernierEtat !== etat && voix[etat]) {
         bulleMascotte.textContent = voix[etat];
         bulleMascotte.classList.remove("ea-bulle-actif");
         void bulleMascotte.offsetWidth;
@@ -294,6 +303,7 @@
     }, true);
     form.addEventListener("ea:valeurs", function () { chiffresDuLecteur = true; relacherExemples(form); syncEtat(); }); // lien, favori ou variante rouverte
     function syncEtat() {
+      placerDecision();
       var texteRes = details.textContent.trim();
       var actif = !result.hidden && Boolean(texteRes);
       if (attente) { attente.hidden = chiffresDuLecteur || !actif; }
@@ -452,7 +462,7 @@
       btn.setAttribute("aria-expanded", ouvert ? "true" : "false");
       btn.setAttribute("aria-controls", idRep);
       var txt = document.createElement("span");
-      txt.textContent = h3.textContent;
+      Array.prototype.forEach.call(h3.childNodes, function (n) { txt.appendChild(n.cloneNode(true)); });   /* « puis-je » reste d’un seul tenant */
       var signe = document.createElement("span");
       signe.className = "faq-signe";
       signe.setAttribute("aria-hidden", "true");

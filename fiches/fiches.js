@@ -1,4 +1,4 @@
-/* Fiches pratiques : bouton « Imprimer la check-list », visible seulement si JavaScript est actif. Rien n’est enregistré. */
+/* Fiches pratiques : bouton « Imprimer la liste », visible seulement si JavaScript est actif. Rien n’est enregistré. */
 (function () {
   "use strict";
   document.addEventListener("DOMContentLoaded", function () {

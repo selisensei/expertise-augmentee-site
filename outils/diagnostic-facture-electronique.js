@@ -32,8 +32,10 @@
     var aExport = clients.indexOf("export") !== -1;
     var aEreportingTx = aB2C || aExport;
     var sansPA = p.plateforme !== "oui";
-    /* Les paiements à transmettre sont ceux des prestations de services soumises à la TVA. */
-    var paiements = p.regime_tva !== "franchise" && !p.biensSeuls;
+    /* Les paiements à transmettre sont ceux des prestations de services, franchise en base comprise
+       (BOFiP, BOI-TVA-DECLA-20-30-60, § 180 et 210). */
+    var enFranchise = p.regime_tva === "franchise";
+    var paiements = !p.biensSeuls;
 
     var joursReception = ecart(dateReception, ref);
     var joursEmission = ecart(dateEmission, ref);
@@ -50,7 +52,7 @@
       rythmePaiement = "une fois par mois, hors option TVA sur les débits";
     } else {
       rythmeTx = "une fois par bimestre civil (tous les deux mois), uniquement si des opérations ont eu lieu";
-      rythmePaiement = "non dû pour les prestations relevant de la franchise en base de TVA (vérifiez en cas de sortie de franchise en cours d’année)";
+      rythmePaiement = "tous les deux mois civils";
     }
 
     /* Niveau d'urgence et synthèse principale. */
@@ -106,9 +108,9 @@
       nom: "Transmettre les paiements reçus (e-reporting)",
       applicable: paiements,
       echeance: dateEreporting,
-      statut: p.regime_tva === "franchise" ? "Hors champ en franchise" : (p.biensSeuls ? "Non concerné" : (joursEreporting <= 0 ? "Déjà obligatoire" : "Au " + EA.dateTexte(dateEreporting))),
+      statut: p.biensSeuls ? "Non concerné" : (joursEreporting <= 0 ? "Déjà obligatoire" : "Au " + EA.dateTexte(dateEreporting)),
       detail: p.biensSeuls ? "Vous indiquez ne vendre aucun service. À revoir si vous en facturez un jour."
-        : "Concerne les paiements reçus pour des prestations de services soumises à la TVA" + NBSP + ": " + rythmePaiement + "."
+        : "Concerne les paiements reçus pour des prestations de services" + (enFranchise ? "" : " soumises à la TVA") + NBSP + ": " + rythmePaiement + "."
     });
 
     /* Plan d'action en 4 étapes adapté au profil. */
@@ -122,8 +124,8 @@
       : "Mettre à jour votre fichier clients" + NBSP + ": collectez le numéro SIREN de chaque client professionnel français" + (p.biensSeuls ? " et vérifiez les adresses de livraison." : ", vérifiez les adresses de livraison et distinguez biens et prestations de services dans votre logiciel."));
     if (aEreportingTx) {
       etapes.push("Paramétrer vos flux d’e-reporting (" + (aB2C && aExport ? "particuliers et étranger" : (aB2C ? "ventes aux particuliers" : "opérations avec l’étranger")) + ") selon votre régime de TVA, " + rythmeTx + ". Contrôler aussi le rattachement de votre logiciel de caisse ou de facturation.");
-    } else if (p.regime_tva === "franchise") {
-      etapes.push("Paramétrer les quatre nouvelles mentions sur vos factures et prévoir la bascule TVA dans votre plateforme agréée si votre chiffre d’affaires approche les seuils de la franchise en base.");
+    } else if (enFranchise) {
+      etapes.push("Paramétrer les quatre nouvelles mentions sur vos factures" + (paiements ? ", vérifier que les paiements de vos prestations de services remontent bien (" + rythmePaiement + ")" : "") + " et prévoir la bascule TVA dans votre plateforme agréée si votre chiffre d’affaires approche les seuils de la franchise en base.");
     } else {
       etapes.push("Paramétrer les quatre nouvelles mentions obligatoires sur vos factures aux entreprises françaises" + (paiements ? ", et vérifier que les paiements de vos prestations de services remontent bien (" + rythmePaiement + ")." : "."));
     }
@@ -183,7 +185,7 @@
     if (r.ventesFrance) { lignes.push({ libelle: "Émettre des factures électroniques", calcul: date(r.dateEmission, r.joursEmission), cle: r.clesDates.emission }); }
     if (r.ventesParticuliers || r.ventesEtranger || r.paiements) {
       lignes.push({ libelle: "Transmettre les données (e-reporting)", calcul: date(r.dateEreporting, r.joursEreporting), cle: r.clesDates.ereporting });
-      lignes.push({ libelle: "Rythme de transmission", calcul: "Selon le régime de TVA coché", hypothese: "Rythme à confirmer auprès de votre plateforme agréée ou sur impots.gouv.fr" });
+      lignes.push({ libelle: "Rythme de transmission", calcul: "Selon le régime de TVA coché", hypothese: "BOFiP, " + [r.ventesParticuliers || r.ventesEtranger ? "BOI-TVA-DECLA-20-30-50-30 (transactions)" : "", r.paiements ? "BOI-TVA-DECLA-20-30-60 (paiements)" : ""].filter(Boolean).join(" et ") });
     }
     if (r.biensSeuls) { lignes.push({ libelle: "Paiements reçus", calcul: "Aucun service vendu" + NNBSP + ": rien à transmettre", hypothese: "D’après votre réponse, à revoir si vous facturez un service" }); }
     return lignes;
@@ -207,12 +209,12 @@
       phrases.push(ventes + " suivent une autre règle" + NNBSP + ": " + (donneesFutures ? "à partir du " : "depuis le ") + EA.dateTexte(r.dateEreporting) + ", leurs données sont à transmettre à l’administration, " + rythme + ".");
     }
     if (r.paiements) {
-      phrases.push("Si vous vendez des services, les paiements reçus sont aussi à déclarer par cette voie, une fois par mois, " + (donneesFutures ? "à partir du " : "depuis le ") + EA.dateTexte(r.dateEreporting) + ".");
-      verifier.push("L’option pour payer la TVA dès la facture (TVA sur les débits), qui change la déclaration des paiements.");
-    } else if (r.biensSeuls) {
-      verifier.push("Ce que vous vendez" + NNBSP + ": si vous facturez un jour un service, les paiements reçus seront peut-être aussi à déclarer.");
+      phrases.push("Si vous vendez des services, les paiements reçus sont aussi à déclarer par cette voie, " + (r.regimeTva === "franchise" ? "tous les deux mois" : "une fois par mois") + ", " + (donneesFutures ? "à partir du " : "depuis le ") + EA.dateTexte(r.dateEreporting) + ".");
+      verifier.push(r.regimeTva === "franchise"
+        ? "Votre franchise de TVA" + NNBSP + ": si vous en sortez, le rythme de transmission change."
+        : "L’option pour payer la TVA dès la facture (TVA sur les débits), qui change la déclaration des paiements.");
     } else {
-      verifier.push("Votre franchise de TVA" + NNBSP + ": si vous en sortez, les paiements reçus pour des services seront aussi à déclarer.");
+      verifier.push("Ce que vous vendez" + NNBSP + ": si vous facturez un jour un service, les paiements reçus seront peut-être aussi à déclarer.");
     }
     verifier.unshift("La taille de votre entreprise" + NNBSP + ": c’est elle qui fixe la date d’envoi.");
     if (r.ventesFrance) { verifier.push("Le numéro SIREN et l’adresse de livraison de chacun de vos clients professionnels."); }

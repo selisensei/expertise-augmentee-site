@@ -7,11 +7,11 @@
 .rd-scene { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; touch-action: pan-y; cursor: grab; }
 .redaction > :not(.rd-scene) { position: relative; }
 .rd-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); gap: 1.2rem 3rem; align-items: start; }
-.redaction h1 { margin: 0 0 .7rem; max-width: 17em; color: var(--blanc); font-size: clamp(2.05rem, 3.7vw, 3.3rem); font-weight: 820; line-height: 1.04; letter-spacing: -.048em; word-spacing: 0; text-wrap: balance; }
+.redaction h1 { margin: 0 0 .7rem; max-width: 17em; color: var(--blanc); font-size: clamp(2.12rem, 3.8vw, 3.35rem); font-weight: 820; line-height: 1.04; letter-spacing: -.048em; word-spacing: 0; text-wrap: balance; }
 .rd-tete p { margin: 0; max-width: 34em; font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.45; }
 .rd-une { display: block; padding: 1rem 1.2rem 1.1rem; border-radius: var(--rayon-m); background: var(--blanc); color: var(--nuit); text-decoration: none; }
 .rd-une span { display: block; margin-bottom: .3rem; font-size: .92rem; font-weight: 600; }
-.rd-une strong { display: block; font-size: 1.15rem; font-weight: 750; line-height: 1.25; letter-spacing: -.02em; text-wrap: pretty; }
+.rd-une strong { word-spacing: .06em; display: block; font-size: 1.15rem; font-weight: 750; line-height: 1.25; letter-spacing: -.02em; text-wrap: pretty; }
 .rd-une:hover strong { text-decoration: underline; text-decoration-color: var(--trajectoire); text-underline-offset: .2em; }
 .rd-reglages { display: flex; flex-wrap: wrap; gap: .5rem; }
 .rd-reglages:not(:has(button:not([hidden]))) { display: none; }

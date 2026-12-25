@@ -22,8 +22,10 @@
     var j = d.getDate();
     return (j === 1 ? "1er" : String(j)) + NBSP + MOIS[d.getMonth()] + " " + d.getFullYear();
   }
+  /* « ( » ne reste jamais seul en fin de ligne : les libellés des données sont écrits avec des espaces simples. */
+  function coller(s) { return String(s).replace(/« /g, "«" + NBSP).replace(/ »/g, NBSP + "»"); }
   function echapper(s) {
-    return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[ch]; });
+    return coller(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[ch]; });
   }
   function vider(noeud) {
     if (!noeud) { return noeud; }
@@ -38,7 +40,7 @@
       return;
     }
     if (typeof enfant === "string" || typeof enfant === "number") {
-      parent.appendChild(document.createTextNode(String(enfant)));
+      parent.appendChild(document.createTextNode(coller(enfant)));
     } else {
       parent.appendChild(enfant);
     }
@@ -54,7 +56,7 @@
       });
     }
     if (arguments.length === 3 && (typeof arguments[2] === "string" || typeof arguments[2] === "number")) {
-      noeud.textContent = String(arguments[2]);
+      noeud.textContent = coller(arguments[2]);
     } else {
       for (var i = 2; i < arguments.length; i += 1) {
         ajouterEnfant(noeud, arguments[i]);
@@ -116,7 +118,14 @@
       var titre = document.getElementById("titre-sources");
       if (titre && bilan.verifie_le) { titre.textContent = "Sources vérifiées " + datesVerification(bilan); }
       if (typeof document.createElement === "function" && typeof liste.appendChild === "function") {
-        remplacer(liste, cles.map(function (k) {
+        var parDocument = liste.getAttribute("data-par-document") !== null, groupes = {};
+        cles.forEach(function (k) { var g = c(k).source_url + " " + c(k).verifie_le; (groupes[g] = groupes[g] || []).push(k); });
+        /* « data-par-document » : le document une fois, puis chaque valeur qu’il donne. */
+        remplacer(liste, parDocument ? Object.keys(groupes).map(function (g) {
+          return el("li", null, noeudsCitation(groupes[g][0]).slice(1), el("ul", null, groupes[g].map(function (k) {
+            return el("li", null, c(k).libelle + NBSP + ": ", el("strong", null, valeurTexte(k)));
+          })));
+        }) : cles.map(function (k) {
           var v = c(k);
           return el("li", null, el("strong", null, v.libelle), NBSP + ": " + valeurTexte(k) + ". ", noeudsCitation(k));
         }));
@@ -128,7 +137,6 @@
     var d = new Date();
     return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
   }
-  function dateCourte(iso) { var p = iso.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
   /* Ce que la page dit de ses valeurs : la vérification la plus ancienne et, pour chaque série datée dans donnees.json
      (valable_du, valable_jusqu_au), sa période la plus récente. Au-delà de cette période, la page le dit. */
   function verification(cles, jour) {
@@ -158,10 +166,10 @@
     r.periodes.forEach(function (p) {
       if (p.depassee) {
         h += "<p class=\"alerte\" role=\"alert\"><strong>Valeur peut-être dépassée" + NBSP + ":</strong> " + echapper(p.libelle) +
-          ", valable jusqu’au " + dateCourte(p.fin) + ". La valeur suivante n’est pas encore dans les données de cet outil" + NBSP +
-          ": pour une date postérieure au " + dateCourte(p.fin) + ", ne vous fiez pas au résultat et vérifiez la valeur en vigueur sur la source officielle.</p>";
+          ", valable jusqu’au " + dateTexte(p.fin) + ". La valeur suivante n’est pas encore dans les données de cet outil" + NBSP +
+          ": pour une date postérieure au " + dateTexte(p.fin) + ", ne vous fiez pas au résultat et vérifiez la valeur en vigueur sur la source officielle.</p>";
       } else {
-        h += "<p class=\"aide\">" + echapper(p.libelle) + NBSP + ": valable jusqu’au " + dateCourte(p.fin) + ".</p>";
+        h += "<p class=\"aide\">" + echapper(p.libelle) + NBSP + ": valable jusqu’au " + dateTexte(p.fin) + ".</p>";
       }
     });
     return h;
@@ -175,13 +183,13 @@
       if (p.depassee) {
         noeuds.push(el("p", { "class": "alerte", role: "alert" },
           el("strong", null, "Valeur peut-être dépassée" + NBSP + ":"),
-          " " + p.libelle + ", valable jusqu’au " + dateCourte(p.fin) +
+          " " + p.libelle + ", valable jusqu’au " + dateTexte(p.fin) +
           ". La valeur suivante n’est pas encore dans les données de cet outil" + NBSP +
-          ": pour une date postérieure au " + dateCourte(p.fin) +
+          ": pour une date postérieure au " + dateTexte(p.fin) +
           ", ne vous fiez pas au résultat et vérifiez la valeur en vigueur sur la source officielle."
         ));
       } else {
-        noeuds.push(el("p", { "class": "aide" }, p.libelle + NBSP + ": valable jusqu’au " + dateCourte(p.fin) + "."));
+        noeuds.push(el("p", { "class": "aide" }, p.libelle + NBSP + ": valable jusqu’au " + dateTexte(p.fin) + "."));
       }
     });
     return noeuds;

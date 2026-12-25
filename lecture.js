@@ -36,8 +36,9 @@
   play.textContent = "Écouter l’article";
   controls.append(play, note);
   controls.hidden = true;
-  var header = article.querySelector("header");
-  if (header) { header.after(controls); }
+  play.className = "action-rapide";
+  var actions = article.querySelector(".rail-actions");
+  if (actions) { actions.prepend(controls); }
   var voice, active;
   function detect() {
     voice = synth.getVoices().find(function (v) { return v.localService && /^fr([-_]|$)/i.test(v.lang); });
@@ -55,7 +56,7 @@
     detect();
     if (!voice) { return; }
     var parts = ["L’Expertise Augmentée. Synthèse vocale d’un article rédigé par intelligence artificielle."];
-    article.querySelectorAll("h1,.decider p,.corps p,.corps li,.source-officielle li").forEach(function (el) {
+    article.querySelectorAll("h1,.decider p,.corps p,.corps li,.limites p,.source-officielle li").forEach(function (el) {
       parts.push(el.textContent.trim());
     });
     parts.push("Relisez la source avant de décider.");

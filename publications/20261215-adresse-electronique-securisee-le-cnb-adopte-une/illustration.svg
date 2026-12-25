@@ -10,10 +10,10 @@
 <text x="340" y="58" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#92A2B6">15 décembre 2026</text>
 <rect x="56" y="108" width="60" height="4" fill="#035CF0"/>
 <text x="56" y="138" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2" fill="#92A2B6">À DÉCIDER AU CABINET</text>
-<text x="56" y="178.0" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">Recenser toutes les adresses qui envoient</text>
-<text x="56" y="215.0" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">des messages professionnels et choisir avec</text>
-<text x="56" y="252.0" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">vos associés une messagerie qui réponde à</text>
-<text x="56" y="289.0" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">la règle pour chaque avocat.</text>
+<text x="56" y="178.0" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">Recensez toutes les adresses qui envoient</text>
+<text x="56" y="215.0" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">des messages professionnels et choisissez</text>
+<text x="56" y="252.0" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">avec vos associés une messagerie qui</text>
+<text x="56" y="289.0" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">réponde à la règle pour chaque avocat.</text>
 <line x1="56" y1="462" x2="912" y2="462" stroke="#92A2B6" stroke-width="1.5"/><rect x="56" y="488" width="11" height="11" fill="#035CF0"/><text x="78" y="499" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">L’Expertise Augmentée</text>
 <text x="912" y="499" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" fill="#E3E9F2">Source : Conseil national des barreaux</text>
 </svg>

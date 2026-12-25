@@ -61,8 +61,8 @@
   }
   let kept = [], dirty = false;
 
-  const review = get("[data-revoir]");
-  review.addEventListener("click", () => {
+  const review = get("[data-revoir]");   // absent des simulateurs au nouveau gabarit
+  if (review) review.addEventListener("click", () => {
     const field = document.getElementById(review.dataset.revoir);
     const target = field && form.contains(field) && field.offsetWidth && !field.disabled
       ? field : Array.from(form.elements).find(el => el.offsetWidth && !el.disabled && el.matches("input,select,textarea"));
@@ -200,6 +200,7 @@
   let raccourci = null, voir = null;
   document.addEventListener("ea:adapter", () => {
     raccourci = action("Garder cette variante", garder);
+    raccourci.setAttribute("data-raccourci", "");   // sur téléphone, le même geste est juste dessous
     voir = action("Voir ma variante", () => root.scrollIntoView({block:"start"}));
     window.EA_ADAPTER.barre.append(raccourci, voir);
     render();

@@ -16,15 +16,19 @@
   // Répéter les en-têtes dans les tableaux étroits sans dupliquer les valeurs ni les liens.
   function presenter(table) {
     if (!table.tHead || table.tHead.rows.length !== 1 || !table.tBodies.length) return;
+    if (table.classList.contains("table-courte")) return;   // deux colonnes de valeurs courtes : le tableau tient en largeur
     const colonnes = Array.from(table.tHead.rows[0].cells, c => c.textContent.trim());
-    const lignes = Array.from(table.tBodies[0].rows);
+    const corps = Array.from(table.tBodies);
+    const groupe = l => l.classList.contains("mois-groupe");   // le nom du mois, seul sur sa ligne
+    const lignes = corps.flatMap(c => Array.from(c.rows)).filter(l => !groupe(l));
     if (colonnes.length < 3 || lignes.some(l => l.cells.length !== colonnes.length)) return;
     table.classList.add("lecture-table");
     table.setAttribute("role", "table");
-    for (const section of [table.tHead, table.tBodies[0]]) {
+    for (const section of [table.tHead, ...corps]) {
       section.setAttribute("role", "rowgroup");
       for (const ligne of section.rows) {
         ligne.setAttribute("role", "row");
+        if (groupe(ligne)) { ligne.cells[0].setAttribute("role", "rowheader"); continue; }
         Array.from(ligne.cells).forEach((cellule, i) => {
           if (section === table.tHead) {
             cellule.setAttribute("role", "columnheader");

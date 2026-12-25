@@ -8,16 +8,18 @@
   function afficher() {
     const n = coches().length;
     barres.forEach(barre => {
-      barre.querySelector("div").hidden = false;
+      barre.hidden = barre.querySelector("div").hidden = false;
       const progression = barre.querySelector("progress");
       progression.max = cases.length;
       progression.value = n;
       barre.querySelector("span").textContent = n + " sur " + cases.length;
-      barre.querySelector("a").textContent = n ? "Reprendre dans vos listes d’étapes →" : "Ouvrir la liste d’étapes →";
+      const lien = barre.querySelector("a");
+      if (lien) lien.textContent = n ? "Reprendre dans vos listes d’étapes →" : "Ouvrir la liste d’étapes →";
     });
   }
   barres.forEach(barre => {
     const lien = barre.querySelector("a");
+    if (!lien) return;
     lien.addEventListener("click", e => {
       const ids = coches();
       if (!ids.length || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;

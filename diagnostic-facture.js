@@ -43,6 +43,7 @@
       lignes.push("Rythme d’e-reporting (si concerné, réel normal trimestriel) : données de transaction et de paiement une fois par mois.");
     } else if (tva === "franchise") {
       lignes.push("Franchise en base de TVA : vous restez soumis à la réforme (réception obligatoire depuis le 1er sept. 2026 ; émission au 1er sept. 2027 pour les PME/micro).");
+      lignes.push("Rythme d’e-reporting (si concerné, franchise en base) : données de transaction et de paiement tous les deux mois civils.");
     }
 
     if (clients === "b2c" || clients === "mixte") {

@@ -10,7 +10,7 @@
 <text x="340" y="58" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#92A2B6">15 décembre 2026</text>
 <rect x="56" y="108" width="60" height="4" fill="#035CF0"/>
 <text x="56" y="138" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2" fill="#92A2B6">À DÉCIDER AU CABINET</text>
-<text x="56" y="178.0" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">Mesurer dans votre cabinet qui</text>
+<text x="56" y="178.0" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">Mesurez dans votre cabinet qui</text>
 <text x="56" y="215.0" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">utilise l’IA, qui est formé et combien</text>
 <text x="56" y="252.0" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">de temps prend la relecture.</text>
 <rect x="628" y="132" width="292" height="268" rx="3" fill="#035CF0"/><rect x="620" y="124" width="292" height="268" rx="3" fill="#E3E9F2" stroke="#035CF0" stroke-width="2"/><rect x="620" y="124" width="292" height="10" fill="#035CF0"/><text x="642" y="158" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#022150">REPÈRE CLÉ</text><line x1="642" y1="170" x2="890" y2="170" stroke="#92A2B6" stroke-width="1.5"/>

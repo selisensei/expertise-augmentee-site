@@ -27,6 +27,8 @@
   /* La réponse collée tient sur deux lignes : elle ne couvre plus le champ en cours. */
   .reponse-boite:not(.est-vide, .est-lue) .reponse-directe { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .atelier-simulateur #formulaire :is(input, select, textarea) { scroll-margin-block: 1rem 7rem; }
+  .adapter-barre > [data-raccourci] { display: none; }
+  html .atelier-simulateur { margin-bottom: .6rem; }
 }
 /* Une liste dont un choix ne tient pas prend toute la ligne ; s'il dépasse encore, il s'écrit en entier dessous. */
 .atelier-col-saisie form#formulaire .champ.est-long { grid-column: 1 / -1; }

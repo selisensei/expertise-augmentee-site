@@ -47,6 +47,12 @@
       ...(reste.length > 3 ? ["", "À programmer ensuite", ...reste.slice(3).map(t => "• " + t)] : [])
     ].join("\n");
   }
+  /* Une étape sortie de la liste garde la condition écrite dessous : un délai sans sa condition ne veut plus dire la même chose. */
+  function etapeComplete(intitule, precision) {
+    const net = t => String(t || "").replace(/\s+/g, " ").trim();
+    const a = net(intitule), b = net(precision);
+    return b ? a + (/[.!?…:]$/.test(a) ? " " : ". ") + b : a;
+  }
   function calculerBilanGlobal(etats) {
     let faitTotal = 0;
     let totalGlobal = 0;
@@ -68,7 +74,7 @@
     return {fait: faitTotal, total: totalGlobal, pourcentage, libelle, details};
   }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = {lireCopie, ordreDuJour, lirePassage, calculerBilanGlobal, questions};
+    module.exports = {lireCopie, ordreDuJour, lirePassage, etapeComplete, calculerBilanGlobal, questions};
   }
   if (typeof document === "undefined") return;
   const page = document.querySelector(".dossiers");
@@ -150,7 +156,7 @@
       const items = bilan.details.map(d => {
         const li = document.createElement("li");
         const fort = document.createElement("strong");
-        fort.textContent = d.titre + " : ";
+        fort.textContent = d.titre + "\u00a0: ";
         const val = document.createTextNode(d.fait + " / " + d.total + " (" + d.pourcentage + " %)");
         li.append(fort, val);
         return li;
@@ -169,8 +175,9 @@
     if (modifications.size) window.addEventListener("beforeunload", prevenir);
     else window.removeEventListener("beforeunload", prevenir);
   }
+  const texteEtape = c => etapeComplete(c.parentNode.textContent, (c.closest("li").querySelector(".aide") || {}).textContent);
   function actualiserConsigne() {
-    const reste = cases(actuel).filter(c => !c.checked).map(c => c.parentNode.textContent.trim());
+    const reste = cases(actuel).filter(c => !c.checked).map(texteEtape);
     texte.value = ordreDuJour(actuel.id, actuel.querySelector("h2").textContent, reste);
     texte.setSelectionRange(0, 0);
     texte.scrollTop = 0;
@@ -220,7 +227,7 @@
     barre.value = n;
     actions.querySelector("h3").textContent = reste.length ? "Prochaine étape" : "Liste terminée";
     actions.querySelector(".prochaine").textContent = reste.length ?
-      reste[0].parentNode.textContent.trim() : "Toutes les étapes sont cochées. Pensez à enregistrer votre copie.";
+      texteEtape(reste[0]) : "Toutes les étapes sont cochées. Pensez à enregistrer votre copie.";
     actions.querySelector(".imprimer").disabled = !reste.length;
     page.querySelectorAll("nav a").forEach(a => {
       const p = document.getElementById(a.hash.slice(1));
