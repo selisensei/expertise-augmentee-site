@@ -218,7 +218,14 @@
 - `tva_taux_particulier` — TVA : taux particulier : **2.1 %** ; Notamment les médicaments remboursables et la presse. ; source : [economie.gouv.fr, Entreprises : ce que vous devez savoir sur la TVA](https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/entreprises-ce-que-vous-devez-savoir-sur-la-tva) ; vérifié le 2026-12-08
 - `tva_taux_reduit` — TVA : taux réduit : **5.5 %** ; Notamment la plupart des produits alimentaires, certains travaux de rénovation énergétique. ; source : [economie.gouv.fr, Entreprises : ce que vous devez savoir sur la TVA](https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/entreprises-ce-que-vous-devez-savoir-sur-la-tva) ; vérifié le 2026-12-08
 
-## 4. Analyses publiées (11)
+## 4. Analyses publiées (12)
+
+### Maître-restaurateur : vérifiez la durée inscrite sur votre plaque.
+- URL : https://expertise-augmentee.fr/publications/20261223-quelles-sont-les-principales-evolutions-introdui.html
+- Date : 2026-12-25T08:30:41.911000+01:00 | Rubrique : Conformité et obligations
+- Synthèse : Maître-restaurateur : titre de cinq ans et nouvelle mention de plaque dès le 13 juillet 2026
+- À décider : Comparer la date de la décision du préfet à la mention de la plaque, retirer une plaque échue et ôter le double R si l'entreprise n'adhère pas à l'AFMR.
+- Source officielle : Direction générale des entreprises (DGE) — [Quelles sont les principales évolutions introduites par la réforme du titre de maître-restaurateur ?](https://www.entreprises.gouv.fr/espace-entreprises/faq/restauration/quelles-sont-les-principales-evolutions-introduites-par-la)
 
 ### Arrêt maladie : 31 jours au départ, 62 jours par prolongation, sauf durée plus longue justifiée
 - URL : https://expertise-augmentee.fr/publications/20261220-la-duree-des-arrets-de-travail-plafonnee-depuis.html

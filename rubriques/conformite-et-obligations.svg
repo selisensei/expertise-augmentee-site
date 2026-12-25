@@ -7,19 +7,20 @@
 <rect x="0" y="0" width="12" height="400" fill="#035CF0"/>
 <rect x="12" y="0" width="3" height="400" fill="#FFFFFF"/>
 <rect x="56" y="32" width="104" height="28" rx="2" fill="#035CF0"/><text x="70" y="50.5" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.1" fill="#FFFFFF">RUBRIQUE</text>
+<rect x="174" y="32" width="226" height="28" rx="2" fill="#E3E9F2"/><text x="187" y="50.5" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="0.6" fill="#022150">ÉCHÉANCE · 1er janvier 2027</text>
 <text x="912" y="50" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#92A2B6">L’Expertise Augmentée</text>
 <text x="56" y="114.0" font-family="Inter, system-ui, sans-serif" font-size="42" font-weight="800" fill="#FFFFFF">Conformité et obligations</text>
 <text x="56" y="148.0" font-family="Inter, system-ui, sans-serif" font-size="17.5" font-weight="400" fill="#E3E9F2">Qu&#x27;est-ce qui devient obligatoire, pour qui, et quand ?</text>
-<rect x="56.0" y="258" width="202.0" height="108" rx="3" fill="#022150" stroke="#92A2B6" stroke-width="1.4"/><rect x="56.0" y="258" width="202.0" height="5" fill="#035CF0"/>
-<text x="74.0" y="312" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">5</text>
-<text x="74.0" y="336" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#E3E9F2">simulateurs</text>
+<rect x="56.0" y="258" width="202.0" height="108" rx="3" fill="#E3E9F2" stroke="#035CF0" stroke-width="1.4"/><rect x="56.0" y="258" width="202.0" height="5" fill="#035CF0"/>
+<text x="74.0" y="312" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#022150">5</text>
+<text x="74.0" y="336" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#022150">simulateurs</text>
 <rect x="274.0" y="258" width="202.0" height="108" rx="3" fill="#022150" stroke="#92A2B6" stroke-width="1.4"/><rect x="274.0" y="258" width="202.0" height="5" fill="#035CF0"/>
 <text x="292.0" y="312" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">3</text>
 <text x="292.0" y="336" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#E3E9F2">fiches</text>
 <rect x="492.0" y="258" width="202.0" height="108" rx="3" fill="#022150" stroke="#92A2B6" stroke-width="1.4"/><rect x="492.0" y="258" width="202.0" height="5" fill="#035CF0"/>
 <text x="510.0" y="312" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">5</text>
 <text x="510.0" y="336" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#E3E9F2">constantes vérifiées</text>
-<rect x="710.0" y="258" width="202.0" height="108" rx="3" fill="#E3E9F2" stroke="#035CF0" stroke-width="1.4"/><rect x="710.0" y="258" width="202.0" height="5" fill="#035CF0"/>
-<text x="728.0" y="312" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="800" fill="#022150">1er janvier 2027</text>
-<text x="728.0" y="336" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#022150">prochaine échéance</text>
+<rect x="710.0" y="258" width="202.0" height="108" rx="3" fill="#022150" stroke="#92A2B6" stroke-width="1.4"/><rect x="710.0" y="258" width="202.0" height="5" fill="#035CF0"/>
+<text x="728.0" y="312" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">1</text>
+<text x="728.0" y="336" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#E3E9F2">analyse</text>
 </svg>

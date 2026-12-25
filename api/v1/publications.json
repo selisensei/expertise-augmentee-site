@@ -3,8 +3,27 @@
   "editeur": "L’Expertise Augmentée",
   "domaine": "expertise-augmentee.fr",
   "mention_ia": "[IA] L'IA rédige, les sources officielles font foi. Relisez la source avant de décider.",
-  "nombre": 11,
+  "nombre": 12,
   "publications": [
+    {
+      "id": "20261223-quelles-sont-les-principales-evolutions-introdui",
+      "url": "https://expertise-augmentee.fr/publications/20261223-quelles-sont-les-principales-evolutions-introdui.html",
+      "date": "2026-12-25T08:30:41.911000+01:00",
+      "rubrique": "Conformité et obligations",
+      "titre": "Maître-restaurateur : vérifiez la durée inscrite sur votre plaque.",
+      "accroche": "Maître-restaurateur : titre de cinq ans et nouvelle mention de plaque dès le 13 juillet 2026",
+      "decision": "Comparer la date de la décision du préfet à la mention de la plaque, retirer une plaque échue et ôter le double R si l'entreprise n'adhère pas à l'AFMR.",
+      "chiffres_sources": 2,
+      "sources": [
+        {
+          "editeur": "Direction générale des entreprises (DGE)",
+          "titre": "Quelles sont les principales évolutions introduites par la réforme du titre de maître-restaurateur ?",
+          "date": "2026-12-23",
+          "url": "https://www.entreprises.gouv.fr/espace-entreprises/faq/restauration/quelles-sont-les-principales-evolutions-introduites-par-la",
+          "sha256": "3f9b3b31d63628ce"
+        }
+      ]
+    },
     {
       "id": "20261220-la-duree-des-arrets-de-travail-plafonnee-depuis",
       "url": "https://expertise-augmentee.fr/publications/20261220-la-duree-des-arrets-de-travail-plafonnee-depuis.html",

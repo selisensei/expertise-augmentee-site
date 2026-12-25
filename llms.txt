@@ -220,6 +220,7 @@
 - `tva_taux_reduit` : 5.5 % (vérifié le 2026-12-08)
 
 ## Dernières analyses publiées
+- [Maître-restaurateur : vérifiez la durée inscrite sur votre plaque.](https://expertise-augmentee.fr/publications/20261223-quelles-sont-les-principales-evolutions-introdui.html) (2026-12-25T08:30:41.911000+01:00 · Conformité et obligations)
 - [Arrêt maladie : 31 jours au départ, 62 jours par prolongation, sauf durée plus longue justifiée](https://expertise-augmentee.fr/publications/20261220-la-duree-des-arrets-de-travail-plafonnee-depuis.html) (2026-12-24T08:30:50.859000+01:00 · Social et paie)
 - [Marché public : une entreprise neuve peut obtenir son attestation fiscale](https://expertise-augmentee.fr/publications/20261219-entreprises-nouvelles-la-delivrance-de-lattestat.html) (2026-12-23T08:30:52.167000+01:00 · Fiscalité)
 - [Deux réglages à contrôler sur les salaires versés dès le 1er janvier 2027](https://expertise-augmentee.fr/publications/20261219-bulletins-de-paie-changements-a-anticiper-au-1er.html) (2026-12-22T08:30:48.857000+01:00 · Social et paie)
