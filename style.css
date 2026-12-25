@@ -197,10 +197,10 @@ ul.chiffres li { background: var(--brume); border-radius: var(--rayon-s); paddin
 ul.chiffres li strong { display: block; font-size: var(--step-3); letter-spacing: -.04em; line-height: 1.1; font-weight: 750; font-feature-settings: "tnum" 1; margin-bottom: var(--space-3xs); }
 ul.chiffres li a { color: var(--nuit); }
 
-.avertissement { display: flex; gap: var(--space-xs); align-items: flex-start; border-left: 4px solid var(--nuit); background: var(--brume); padding: var(--space-xs) var(--space-s); margin: var(--space-l) 0; font-weight: 400; max-width: var(--mesure); }
+.avertissement { display: flex; gap: var(--space-xs); align-items: flex-start; background: var(--brume); padding: var(--space-xs) var(--space-s); margin: var(--space-l) 0; font-weight: 400; max-width: var(--mesure); }
 .avertissement a { color: var(--nuit); }
 span.provisoire { display:inline-block; vertical-align:middle; padding:.15rem .5rem; margin:.2rem 0; }
-.provisoire { background: var(--brume); border-left: 4px solid var(--nuit); padding: var(--space-xs) var(--space-s); margin: var(--space-s) 0 var(--space-m); font-weight: 400; }
+.provisoire { background: var(--brume); padding: var(--space-xs) var(--space-s); margin: var(--space-s) 0 var(--space-m); font-weight: 400; }
 .sources { font-size: var(--step-m1); border-top: 1px solid var(--brume); margin-top: var(--space-xl); padding-top: var(--space-s); }
 .sources li { margin-bottom: var(--space-2xs); }
 
@@ -222,7 +222,7 @@ input[type="number"], input[type="date"], input[type="text"], input[type="email"
 [hidden] { display: none !important; }
 #suite-recherche { margin-block: var(--space-m); }
 .resultat .grand { font-size: var(--step-4); letter-spacing: -.04em; font-weight: 750; line-height: 1.15; margin: var(--space-3xs) 0 var(--space-xs); font-feature-settings: "tnum" 1; }
-.alerte { border-left: 4px solid var(--nuit); background: var(--brume); padding: var(--space-xs) var(--space-s); margin: var(--space-xs) 0; }
+.alerte { background: var(--brume); padding: var(--space-xs) var(--space-s); margin: var(--space-xs) 0; }
 .compteur { font-size: var(--step-5); font-weight: 750; line-height: 1.1; color: var(--trajectoire); font-feature-settings: "tnum" 1; }
 table { border-collapse: collapse; width: 100%; margin: var(--space-s) 0; font-size: var(--step-m1); }
 caption { text-align: left; font-weight: 600; padding-bottom: var(--space-2xs); }
@@ -919,7 +919,7 @@ main:has(.accueil) ul.outils a strong { font-weight: 600; }
 .actions-calcul { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-block: 1rem; }
 .quiz-carte { border-top: 2px solid var(--nuit); padding-block: 1.2rem; margin-block: 1rem; }
 .quiz-carte .quiz-boutons { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: .8rem; }
-.quiz-carte .quiz-reponse { background: var(--brume); border-left: 4px solid var(--trajectoire); padding: .9rem 1.1rem; margin-top: .8rem; }
+.quiz-carte .quiz-reponse { background: var(--brume); border: 1px solid var(--brume); border-radius: var(--rayon-m); padding: .9rem 1.1rem; margin-top: .8rem; }
 .quiz-bilan { background: var(--nuit); color: var(--blanc); padding: 1.4rem 1.6rem; margin-block: 1.6rem; }
 .quiz-bilan h2, .quiz-bilan p { color: var(--blanc); }
 .quiz-bilan button { background: var(--blanc); color: var(--nuit); border: 2px solid var(--blanc); }
@@ -928,7 +928,7 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 
 /* ==========================================================================
    Analyse : une seule structure, avec ou sans article long (24/12/2026, ea_media/uniformite.py).
-   Un seul bloc teinté dans l'article : « À décider ». La mention, les limites, le simulateur et la source sont au trait.
+   « À décider », les limites et les encadrés ont un aplat brume (25/12/2026). La mention, le simulateur et la source sont au trait.
    ========================================================================== */
 .publication h1 { max-width: 26ch; margin: .6rem 0 .9rem; line-height: 1.12; text-wrap: balance; }
 .publication .chapo { margin: 0 0 1rem; max-width: var(--mesure); font-size: var(--t-corps); line-height: 1.55; }
@@ -956,7 +956,7 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 .pentes .cle circle { fill: var(--trajectoire); }
 .pentes .val { font-size: 16px; font-weight: 750; }
 .pentes .tete { font-weight: 600; }
-.limites { margin: 2.2rem 0; padding: .2rem 0 .2rem 1.1rem; border-left: 4px solid var(--nuit); }
+.limites { margin: 2.2rem 0; padding: .9rem 1.1rem; background: var(--brume); border: 1px solid var(--brume); border-radius: var(--rayon-m); }
 .limites h2 { margin-top: 0; }
 .limites p:last-child { margin: 0; }
 .action-cabinet h3 { margin: 0 0 .6rem; font-size: var(--titre-3); }
@@ -1018,7 +1018,7 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 .renvois { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; margin: 0; max-width: none; font-size: var(--t-petit); }
 .renvois a { min-height: 2.75rem; display: inline-flex; align-items: center; }
 .insecable { white-space: nowrap; }
-.corps aside { margin: 1.5rem 0; padding: .1rem 0 .1rem 1.1rem; border-left: 4px solid var(--signal); }
+.corps aside { margin: 1.5rem 0; padding: .9rem 1.1rem; background: var(--brume); border: 1px solid var(--brume); border-radius: var(--rayon-m); }
 .corps aside > :last-child { margin-bottom: 0; }
 .encart-titre { font-size: var(--t-note); font-weight: 600; }
 @media (min-width: 48rem) {
@@ -1232,7 +1232,7 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 .encart-lettre {
   margin: 2rem 0; padding: clamp(1.2rem, 3vw, 1.8rem);
   background: var(--brume); color: var(--nuit);
-  border-left: 5px solid var(--trajectoire); border-radius: 0 var(--rayon-s) var(--rayon-s) 0;
+  border: 1px solid var(--brume); border-radius: var(--rayon-m);
 }
 .lettre-lire { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
 .lettre-lire-texte { flex: 1 1 18rem; min-width: 0; }
@@ -1330,8 +1330,7 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 .glossaire-filtre {
   margin: 1.3rem 0 1.5rem; padding: 1.1rem 1.25rem;
   background: var(--brume); color: var(--nuit);
-  border: 1px solid var(--signal); border-left: 4px solid var(--trajectoire);
-  border-radius: 0 var(--rayon-s) var(--rayon-s) 0;
+  border: 1px solid var(--signal); border-radius: var(--rayon-m);
 }
 .glossaire-filtre-champ {
   display: flex; flex-wrap: wrap; align-items: center; gap: .6rem;
@@ -1368,8 +1367,7 @@ dl.glossaire dt[hidden], dl.glossaire dd[hidden], h2[data-lettre][hidden], dl.gl
 section[aria-labelledby^="api-"] {
   margin: 1.8rem 0; padding: 1.25rem 1.45rem;
   background: var(--blanc); color: var(--nuit);
-  border: 1px solid var(--signal); border-left: 4px solid var(--trajectoire);
-  border-radius: 0 var(--rayon-s) var(--rayon-s) 0;
+  border: 1px solid var(--signal); border-radius: var(--rayon-m);
 }
 section[aria-labelledby^="api-"] h2 { margin-top: 0; }
 section[aria-labelledby^="api-"] pre {
@@ -1397,7 +1395,7 @@ section[aria-labelledby^="api-"] button[data-copier-cible]:hover {
 .bilan-conformite {
   margin-top: 1.8rem; padding: 1.35rem 1.55rem;
   background: var(--brume); color: var(--nuit);
-  border-left: 5px solid var(--trajectoire); border-radius: 0 var(--rayon-s) var(--rayon-s) 0;
+  border: 1px solid var(--brume); border-radius: var(--rayon-m);
 }
 .bilan-conformite h2 { margin: .25rem 0 .6rem; color: var(--nuit); }
 .bilan-conformite .bilan-synthese {
@@ -1448,8 +1446,8 @@ section[aria-labelledby^="api-"] button[data-copier-cible]:hover {
 .onglets-metier { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 1rem; }
 .onglets-metier[hidden] { display: none; }
 .panneau-metier {
-  padding: 1.15rem 1.35rem; background: var(--brume); border-left: 4px solid var(--trajectoire);
-  border-radius: 0 var(--rayon-s) var(--rayon-s) 0; margin-bottom: .75rem;
+  padding: 1.15rem 1.35rem; background: var(--brume); border: 1px solid var(--brume); border-radius: var(--rayon-m);
+  margin-bottom: .75rem;
 }
 .panneau-metier[hidden] { display: none; }
 .panneau-metier h3 { margin: 0 0 .45rem; font-size: var(--t-petit); letter-spacing: 0; color: var(--nuit); }
@@ -1461,7 +1459,7 @@ section[aria-labelledby^="api-"] button[data-copier-cible]:hover {
   margin: 2.2rem 0;
 }
 .rubrique-veille {
-  padding: 1.25rem 1.45rem; background: var(--brume); border-left: 4px solid var(--trajectoire);
+  padding: 1.25rem 1.45rem; background: var(--brume); border: 1px solid var(--brume); border-radius: var(--rayon-m);
 }
 
 /* Plan V5 : en-tête cabinet PDF, mode embed, barèmes, comparateur & intégration */
@@ -1525,7 +1523,7 @@ body.mode-embed main { max-width: 58rem; padding-top: 1.2rem; padding-bottom: 1.
 }
 .comp-synthese {
   margin-top: 1.5rem; padding: 1.2rem 1.4rem; background: var(--brume);
-  border-left: 5px solid var(--trajectoire); border-radius: 0 var(--rayon-s) var(--rayon-s) 0;
+  border: 1px solid var(--brume); border-radius: var(--rayon-m);
 }
 .comp-scores {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .8rem; margin: .8rem 0 1rem;
@@ -3201,19 +3199,15 @@ button:disabled, button[aria-disabled="true"] { cursor: not-allowed; opacity: .5
 .choix-metier { gap: .5rem; border-bottom: 0; }
 .glossaire-initiales button { min-width: 2.75rem; padding-inline: .65rem; }
 
-/* Encadrés : forme commune (rayon m, filet gauche de 4 px ; côté filet en rayon s pour qu'il reste droit),
-   teinte selon le rôle.
-   Attention (avertissement, alerte) : brume, filet nuit. Question : brume, filet trajectoire.
-   Décision : aplat brume, sans filet. Source officielle : blanc, filet nuit. À confirmer : blanc, filet trajectoire. */
+/* Encadrés : un aplat brume, rayon m, sans filet de côté (décision de l'éditeur du 25/12/2026). */
 .avertissement, .alerte, p.provisoire {
-  border: 1px solid var(--brume); border-left: 4px solid var(--nuit);
-  border-radius: var(--rayon-s) var(--rayon-m) var(--rayon-m) var(--rayon-s);
+  border: 1px solid var(--brume); border-radius: var(--rayon-m); background: var(--brume);
   padding: var(--space-xs) var(--space-s); color: var(--nuit); box-shadow: none;
 }
-.avertissement, .alerte { background: var(--brume); border-left-color: var(--nuit); }
-
-
-p.provisoire { background: var(--blanc); border-left-color: var(--trajectoire); }
+/* À l'impression, les aplats disparaissent souvent : un trait nuit garde le contour. */
+@media print {
+  .avertissement, .alerte, p.provisoire, .limites, .corps aside, .quiz-carte .quiz-reponse, .bilan-conformite { border: 1px solid var(--nuit); }
+}
 /* « À confirmer » dans le texte : une pastille, pas un encadré. */
 span.provisoire {
   display: inline-block; vertical-align: middle; margin: .15rem .2rem; padding: .1rem .6rem;
