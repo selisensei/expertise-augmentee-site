@@ -1168,7 +1168,7 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 }
 @media print {
   .entete, .pied, .kit-client, .bloc, .retour-lecture, .progression-lecture, .filtres-rubriques,
-  .parcours-facture, .encart-lettre, .bande-fin, .form-lettre, .ea-palette-fond, .ea-palette-bouton,
+  .parcours-facture, .encart-lettre, .bande-fin, .ea-palette-fond, .ea-palette-bouton,
   .glossaire-filtre, .bilan-conformite button, .imprimer-bilan, section[aria-labelledby^="api-"] button { display: none !important; }
 
   .bilan-conformite { break-inside: avoid; }
@@ -1228,38 +1228,17 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
   .parcours-facture ol { grid-template-columns: 1fr; }
 }
 
-/* Mini-formulaire newsletter Buttondown natif (accueil, articles, outils) */
+/* La lettre à lire sur le site (accueil, articles, outils) */
 .encart-lettre {
   margin: 2rem 0; padding: clamp(1.2rem, 3vw, 1.8rem);
   background: var(--brume); color: var(--nuit);
   border-left: 5px solid var(--trajectoire); border-radius: 0 var(--rayon-s) var(--rayon-s) 0;
 }
-.form-lettre {
-  margin: 0; display: grid; gap: 1rem 2rem; align-items: center;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-}
-.form-lettre-entete h2 { margin: 0 0 .35rem; font-size: var(--titre-3); line-height: 1.15; letter-spacing: -.015em; }
-.form-lettre-entete p { margin: 0; max-width: 46ch; }
-.form-lettre-corps { display: grid; gap: .45rem; }
-.form-lettre label { margin: 0; font-size: var(--t-note); font-weight: 600; }
-.form-lettre-ligne { display: flex; flex-wrap: wrap; gap: .55rem; align-items: stretch; }
-.form-lettre-ligne input[type="email"] {
-  flex: 1 1 14rem; min-width: 0; min-height: 2.75rem; padding: .55rem .85rem;
-  background: var(--blanc); color: var(--nuit); border: 2px solid var(--nuit); border-radius: var(--rayon-s);
-  font: inherit;
-}
-.form-lettre-ligne button.bouton {
-  flex: 0 0 auto; min-height: 2.75rem; padding: .55rem 1.2rem;
-  background: var(--trajectoire); color: var(--blanc); border: 2px solid var(--trajectoire);
-  border-radius: var(--rayon-pilule); font-weight: 600; cursor: pointer;
-}
-.form-lettre-ligne button.bouton:hover { background: var(--nuit); color: var(--blanc); border-color: var(--nuit); }
-.form-lettre .note { margin: 0; font-size: var(--t-note); color: var(--nuit); }
-.form-lettre-lien { margin: .15rem 0 0; font-size: var(--t-note); font-weight: 600; }
-.form-lettre-lien a { color: var(--nuit); }
-@media (max-width: 52rem) {
-  .form-lettre { grid-template-columns: 1fr; }
-}
+.lettre-lire { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.lettre-lire-texte { flex: 1 1 18rem; min-width: 0; }
+.lettre-lire h2 { margin: 0 0 .35rem; font-size: var(--titre-3); line-height: 1.15; letter-spacing: -.015em; }
+.lettre-lire p { margin: 0; max-width: 56ch; }
+.lettre-lire .bouton { flex: none; }
 
 /* Palette de recherche rapide (Ctrl+K / /) */
 .ea-palette-bouton {
@@ -2271,7 +2250,6 @@ main:has(.accueil-v2) { max-width: 78rem; padding-top: 0; padding-bottom: 3rem; 
   border: 3px solid var(--trajectoire); background-color: var(--blanc);
 }
 .alerte-auguste-corps { flex: 1 1 auto; min-width: 0; }
-.alerte-auguste-corps .form-lettre { margin: 0; padding: 0; border: 0; background: transparent; }
 .preuve-v2 {
   margin: -1.2rem 0 0; max-width: none; text-align: center; font-size: var(--t-note); color: var(--nuit);
 }
@@ -3074,7 +3052,6 @@ main .presentation-etapes > li::before { content: counter(etape); position: abso
 section[aria-labelledby="titre-faq"] { margin-top: 2.6rem; }
 .bande-fin { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 3rem; padding: clamp(1.2rem, 3vw, 2.2rem); border-radius: var(--rayon-m); background: var(--brume); }
 .bande-fin .encart-lettre { margin: 0; padding: 0; border: 0; background: none; }
-.bande-fin .form-lettre { grid-template-columns: minmax(0, 1fr); }
 .bande-linkedin { display: flex; gap: 1rem; align-items: flex-start; }
 .bande-linkedin img { flex: none; width: 4rem; height: 4rem; border-radius: 50%; background: var(--blanc); }
 .bande-linkedin p { margin: 0 0 .8rem; }

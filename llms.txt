@@ -1,6 +1,6 @@
 # L’Expertise Augmentée
 
-> Média B2B français pour les experts-comptables, avocats et directions financières (PME/ETI). Chaque chiffre publié est rattaché à une citation exacte d’une source officielle vérifiée (Légifrance, BOFiP, impots.gouv.fr, Service-Public, Urssaf, Banque de France, INSEE, CNIL, EUR-Lex).
+> Média français pour les experts-comptables, avocats et directions financières (PME/ETI). Chaque chiffre publié est rattaché à une citation exacte d’une source officielle vérifiée (Légifrance, BOFiP, impots.gouv.fr, Service-Public, Urssaf, Banque de France, INSEE, CNIL, EUR-Lex).
 
 ## Accès structurés et données ouvertes
 - [Portail Open Data et documentation API](https://expertise-augmentee.fr/api/index.html) : endpoints JSON, flux Atom, calendrier .ics et intégration iframe gratuite.

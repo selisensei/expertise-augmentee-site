@@ -1,6 +1,6 @@
 # L’Expertise Augmentée — Compendium complet (llms-full.txt)
 
-> Média B2B français indépendant pour les experts-comptables, avocats et directions financières (PME/ETI). Chaque chiffre publié est vérifié sur une source officielle française ou européenne (Légifrance, BOFiP, impots.gouv.fr, Service-Public, Urssaf, Banque de France, INSEE, CNIL, EUR-Lex). Édition assistée par IA, sans publicité, sans cookie et sans inscription.
+> Média français indépendant pour les experts-comptables, avocats et directions financières (PME/ETI). Chaque chiffre publié est vérifié sur une source officielle française ou européenne (Légifrance, BOFiP, impots.gouv.fr, Service-Public, Urssaf, Banque de France, INSEE, CNIL, EUR-Lex). Édition assistée par IA, sans publicité, sans cookie et sans inscription.
 
 - Site principal : https://expertise-augmentee.fr/
 - Index court : https://expertise-augmentee.fr/llms.txt
