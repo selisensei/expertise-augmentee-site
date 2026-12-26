@@ -90,7 +90,7 @@
       },
       {
         seuil: s50,
-        nom: "FNAL à 0,50" + NBSP + "% sur la totalité des rémunérations (au lieu de 0,10" + NBSP + "% plafonné)",
+        nom: "Cotisation logement (FNAL) à 0,50" + NBSP + "% sur la totalité des rémunérations (au lieu de 0,10" + NBSP + "% plafonné)",
         categorie: "Cotisations sociales",
         regle: "pacte_5ans",
         regleTexte: "Due après " + gel + " années civiles de suite au seuil ou au-dessus",
@@ -98,7 +98,7 @@
       },
       {
         seuil: s50,
-        nom: "PEEC / Action Logement (0,45" + NBSP + "% de la masse salariale)",
+        nom: "Effort de construction (PEEC, versé à Action Logement)\u202f: 0,45" + NBSP + "% de la masse salariale",
         categorie: "Cotisations sociales",
         regle: "pacte_5ans",
         regleTexte: "Due après " + gel + " années civiles de suite au seuil ou au-dessus",
@@ -147,7 +147,7 @@
         nom: "Seuil d’effectif « grande entreprise » (CSRD : seuils actuels, relevés par la directive (UE) 2026/470 une fois transposée)",
         categorie: "Extra-financier & conformité",
         regle: "a_verifier",
-        regleTexte: estEI ? "Conditionné aux autres critères de taille" : "Apprécié avec le bilan et le CA (art. D.230-1 C. com.)",
+        regleTexte: estEI ? "Conditionné aux autres critères de taille" : "Apprécié avec le bilan et le chiffre d’affaires",
         reference: "Art. D.230-1 C. com."
       });
     }

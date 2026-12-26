@@ -339,7 +339,7 @@
       var err = document.createElement("p");
       err.className = "alerte";
       err.setAttribute("role", "alert");
-      err.textContent = (r && r.erreur) || "Vérifiez les montants. Le chiffre d’affaires doit être positif et les charges positives ou nulles.";
+      err.textContent = (r && r.erreur) || "Vérifiez les montants. Le chiffre d’affaires doit être supérieur à zéro. Les charges sont à zéro ou plus.";
       contenu.appendChild(err);
       zone.hidden = false;
       return;

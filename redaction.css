@@ -101,6 +101,8 @@
 .rd-epreuve .rd-officiel { margin: 0 0 .5rem; }
 .rd-officiel > span { display: block; font-size: 1.05rem; letter-spacing: 0; line-height: 1.4; }
 
+/* Cinq cartes sur un petit écran d'ordinateur : « nouveautés » garde ses lettres sur la même ligne. */
+@media screen and (min-width: 60.01rem) and (max-width: 72rem) { .rd-portes strong { font-size: .9rem; } }
 @media (max-width: 60rem) {
   .rd-tete { grid-template-columns: minmax(0, 1fr); }
   .rd-une { max-width: 34rem; }

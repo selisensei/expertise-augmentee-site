@@ -221,7 +221,7 @@
       lignes.push(EA.el("tr", null, EA.el("th", { scope: "row" }, "Indemnité légale"), EA.el("td", { "class": "nombre" }, EA.el("strong", null, EA.euros(r.montant)))));
       if (r.saisie.convention) { lignes.push(EA.el("tr", null, EA.el("th", { scope: "row" }, "Montant de la convention collective, saisi"), EA.el("td", { "class": "nombre" }, EA.euros(r.saisie.convention)))); }
       noeuds.push(EA.el("p", { "class": "aide" }, "Montant brut. " + (r.saisie.convention ? "" : "Vérifiez votre convention collective" + NNBSP + ": elle peut prévoir une indemnité plus élevée, qui s’applique alors. ") +
-        (r.moisRetires ? "Les périodes à temps partiel ne sont pas calculées ici." : "Les absences longues et les périodes à temps partiel ne sont pas comptées.")));
+        (r.moisRetires ? "Les périodes à temps partiel ne sont pas calculées ici." : "Les absences longues et les périodes à temps partiel ne sont pas comptées.") + " L’indemnité de préavis et celle de congés payés, si elles sont dues, s’ajoutent à cette somme."));
       noeuds.push(plier(EA.el("table", null, EA.el("caption", null, "Du salaire retenu à l’indemnité"), EA.el("tbody", null, lignes))));
     }
     EA.remplacer(zone, noeuds);

@@ -80,29 +80,29 @@
     if (p.caN1 <= seuilFranchise && p.caN <= seuilFranchiseMaj) {
       regime = "franchise";
       titre = "Franchise en base de TVA (pas de CA3 sauf option)";
-      resume = "Votre chiffre d’affaires reste sous les seuils de franchise (" + EA.eurosEntiers(seuilFranchise) + " en 2026 et " + EA.eurosEntiers(seuilFranchiseMaj) + " en 2027). La suppression du régime simplifié ne vous oblige pas à déclarer la TVA tant que vous restez en franchise.";
+      resume = "Votre chiffre d’affaires reste sous les seuils de franchise, " + EA.eurosEntiers(seuilFranchise) + " en 2026 et " + EA.eurosEntiers(seuilFranchiseMaj) + " en 2027. La suppression du régime simplifié ne vous oblige pas à déclarer la TVA tant que vous restez en franchise.";
       actions = [
         "À partir du 1er janvier 2027, portez sur vos factures la mention «\u202fTVA non applicable, art. L. 233-3 du code des impositions sur les biens et services (CIBS)\u202f». L’ancienne référence à l’article 293 B du CGI reste possible jusqu’au 30 juin 2028.",
-        "Surveillez le franchissement du seuil majoré (" + EA.eurosEntiers(seuilFranchiseMaj) + ") en cours d’année\u202f: au-delà, vous basculez en CA3 trimestrielle dès le jour du dépassement.",
-        "Vérifiez votre plateforme agréée pour la réception de factures électroniques (obligatoire depuis septembre 2026) et l’émission PME (1er septembre 2027)."
+        "Suivez votre total en cours d’année. Au-delà du seuil majoré de " + EA.eurosEntiers(seuilFranchiseMaj) + ", vous basculez en CA3 trimestrielle dès le jour du dépassement.",
+        "Vérifiez votre plateforme agréée pour la réception de factures électroniques, obligatoire depuis septembre 2026, puis pour leur envoi, obligatoire pour les PME le 1er septembre 2027."
       ];
     } else if (p.caN1 <= seuilTrimN1 && p.caN <= seuilTrimN) {
       regime = "ca3_trimestriel";
       titre = "Régime réel normal, déclaration CA3 trimestrielle";
-      resume = "Votre chiffre d’affaires hors taxes ne dépasse ni " + EA.eurosEntiers(seuilTrimN1) + " en 2026, ni " + EA.eurosEntiers(seuilTrimN) + " en 2027\u202f: une déclaration CA3 par trimestre suffit (l’ancien critère des 4\u202f000\u00a0€ de TVA due est abrogé).";
+      resume = "Votre chiffre d’affaires hors taxes ne dépasse ni " + EA.eurosEntiers(seuilTrimN1) + " en 2026, ni " + EA.eurosEntiers(seuilTrimN) + " en 2027\u202f: une déclaration CA3 par trimestre suffit.";
       actions = [
         annuelle === "non"
           ? "Si vous déclarez aujourd’hui la TVA chaque mois, vous pouvez demander le rythme trimestriel à votre service des impôts."
           : "Aucune démarche si vous étiez au régime simplifié\u202f: l’administration vous fait passer elle-même au nouveau rythme, " + (annuelle === "inconnu" ? "à une date qui dépend de votre clôture." : passage(p.cloture).civil ? "le 1er janvier 2027." : "après votre clôture."),
         "Adaptez votre tenue comptable\u202f: quatre déclarations CA3 par an.",
         p.creditTva
-          ? "Conseil trésorerie\u202f: puisque vous êtes régulièrement en crédit de TVA, demandez l’option pour la CA3 mensuelle via votre messagerie sécurisée impots.gouv.fr afin d’accélérer vos remboursements."
-          : "Si vous préférez lisser votre trésorerie chaque mois, l’option pour la CA3 mensuelle reste ouverte sur simple demande dans l’espace professionnel impots.gouv.fr."
+          ? "Vous êtes régulièrement en crédit de TVA. À votre place, je demanderais la CA3 mensuelle par la messagerie sécurisée d’impots.gouv.fr, pour accélérer vos remboursements."
+          : "Vous pouvez aussi choisir la CA3 mensuelle, sur demande dans votre espace professionnel impots.gouv.fr. Vos paiements sont alors répartis mois par mois."
       ];
     } else {
       regime = "ca3_mensuel";
       titre = "Régime réel normal, déclaration CA3 mensuelle obligatoire";
-      resume = "Votre chiffre d’affaires dépasse le plafond du régime trimestriel (" + EA.eurosEntiers(seuilTrimN1) + " en 2026 ou " + EA.eurosEntiers(seuilTrimN) + " en 2027)\u202f: la déclaration CA3 mensuelle est obligatoire.";
+      resume = "Votre chiffre d’affaires dépasse le plafond du régime trimestriel, " + EA.eurosEntiers(seuilTrimN1) + " en 2026 ou " + EA.eurosEntiers(seuilTrimN) + " en 2027. La déclaration CA3 mensuelle est obligatoire.";
       actions = [
         "Prévoyez une déclaration chaque mois. Votre date exacte de dépôt figure dans votre espace professionnel sur impots.gouv.fr.",
         "Contrôlez la piste d’audit fiable et la conformité de votre plateforme agréée pour la facturation électronique et l’e-reporting."
@@ -291,12 +291,12 @@
     } else {
       EA.remplacer(zone, [
         EA.el("p", { "class": "grand" }, reponse(r)),
-        EA.el("p", null, EA.el("strong", null, r.titre + "."), " " + r.resume),
-        EA.el("h3", null, r.passage ? "Votre passage au nouveau rythme" : r.annuelle === "inconnu" ? "Où vérifier votre régime actuel" : "Vos dates ne changent pas"),
+        EA.el("p", null, r.resume),
+        EA.el("h3", null, r.passage ? "Les dates à retenir" : r.annuelle === "inconnu" ? "Où vérifier votre régime actuel" : "Vos dates ne changent pas"),
         r.passage && (r.regime === "franchise" || r.bascule === "franchise") ? EA.el("p", null, "Vous déclarez la TVA alors que votre chiffre d’affaires permet de ne pas la facturer\u202f: vous avez sans doute choisi de la facturer. Si vous gardez ce choix, voici vos dates.") : null,
         r.passage ? plierDates(EA.el("ul", null, etapes(r.passage).map(function (e) { return EA.el("li", null, EA.el("strong", null, e[0] + "\u202f: "), e[1]); })))
           : EA.el("p", null, phrasesPassage(r)[0]),
-        EA.el("h3", null, "Actions à engager"),
+        EA.el("h3", null, "Ce qu’il vous reste à faire"),
         EA.el("ul", null, r.actions.map(function (a) { return EA.el("li", null, a); }))
       ]);
       if (window.EA_LECTURE && window.EA_LECTURE.presenter) {

@@ -146,7 +146,7 @@
         : "Il y a " + entier(r.jours) + " " + unite(p.type, r.jours) + " sur cette période.",
       paragraphes: phrases,
       verifier: verifier,
-      reserve: "Décompte indicatif avec les jours fériés légaux. Le texte qui fixe votre délai fait foi."
+      reserve: "Décompte indicatif avec les jours fériés légaux. Seul compte le texte qui fixe votre délai."
     };
   }
 

@@ -145,6 +145,9 @@
     [/\bai act\b|\bia act\b|\bhypertrucages?\b/,["outils/diagnostic-ai-act.html","fiches/ia-au-cabinet.html"]],
     [/\b(csrd|vsme|durabilite)\b/,["outils/diagnostic-csrd.html","dossiers/reformes-2027.html"]],
     [/\bfactures? impayees?\b/,["outils/facture-impayee.html","fiches/recouvrement-impayes.html","outils/penalites-retard.html","outils/delai-paiement.html"]],
+    [/\bdepass\w*\b.*\b(tva|franchise)\b|\b(tva|franchise)\b.*\bdepass\w*\b/,["fiches/depassement-seuil-tva.html","outils/franchise-tva.html"]],
+    [/\bconges?\b.*\b(maladies?|arrets?|accidents?)\b|\b(maladies?|arrets?|accidents?)\b.*\bconges?\b/,["fiches/conges-payes-arret-maladie-report.html","outils/jours-ouvres.html"]],
+    [/\bheures? sup\w*\b.*\bconges?\b|\bconges?\b.*\bheures? sup\w*\b/,["fiches/heures-supplementaires-conges-payes.html","outils/jours-ouvres.html"]],
     [/\bseuils?\b.*\btva\b|\btva\b.*\bseuils?\b|\bfranchise\b/,["outils/franchise-tva.html","outils/regime-tva-2027.html"]],
     [/\bcalcul\w*\b.*\btva\b|\btva\b.*\bcalcul\w*\b/,["outils/tva-ht-ttc.html","outils/franchise-tva.html"]],
     [/\blettres? de relance\b|\brelances?\b|\bmises? en demeure\b/,["outils/facture-impayee.html","fiches/recouvrement-impayes.html","outils/penalites-retard.html"]],
@@ -359,11 +362,11 @@
       embauche: ["Embaucher", /embauch|recrut|salaire|salari[eé]|brut|paie\b|budget employeur/,
         "Quel montant voulez-vous expliquer ?",
         ["Le salaire ou le coût du poste", "Inès", "salaire-brut-net-employeur", "Choisissez votre point de départ, puis comparez le net et le coût complet sur la même période."],
-        ["La trésorerie disponible", "Hugo", "seuil-rentabilite-bfr", "Ajoutez le coût du poste aux charges fixes et observez le nouveau point mort."],
+        ["La trésorerie disponible", "Hugo", "seuil-rentabilite-bfr", "Ajoutez le coût du poste aux charges fixes et regardez à partir de quand vous êtes rentable."],
         ["Le changement d’effectif", "Inès", "seuils-sociaux", "Comparez l’effectif actuel et le nouvel effectif."] ],
       statut: ["Choisir un statut", /micro|societe|sasu|statut|eurl|regime reel|independant/,
         "Quelles options souhaitez-vous comparer ?",
-        ["Micro ou réel", "Antoine", "micro-vs-reel", "Gardez le chiffre d’affaires fixe et faites varier vos charges."],
+        ["Micro ou réel", "Antoine", "micro-vs-reel", "Gardez le même chiffre d’affaires et changez vos charges."],
         ["Micro, EURL ou SASU", "Antoine", "comparateur-statut-dirigeant", "Indiquez les charges, l’activité et la situation fiscale avant de comparer."],
         ["Salaire ou dividendes", "Hugo", "remuneration-dividendes", "Examinez séparément le coût pour la société et le revenu du dirigeant."] ],
       factures: ["Facturer", /factur|reglement|impaye|retard|creance|client ne paie/,
@@ -371,16 +374,16 @@
         ["Avant l’envoi", "Claire", "controleur-mentions-facture", "Vérifiez les mentions présentes puis les exceptions propres au dossier."],
         ["À l’échéance", "Hugo", "delai-paiement", "Vérifiez la date de départ du délai dans le contrat."],
         ["Après un retard", "Hugo", "penalites-retard", "Relevez l’échéance et la date du règlement pour vérifier la durée du retard."],
-        ["Passage à la facture électronique", "Auguste", "diagnostic-facture-electronique", "Distinguez le profil de votre entreprise et les opérations concernées."] ],
+        ["Passage à la facture électronique", "Auguste", "diagnostic-facture-electronique", "Indiquez votre entreprise et vos clients, puis lisez vos dates."] ],
       tresorerie: ["Financer l’activité", /tresorerie|bfr|marge|rentab|financ|investi/,
-        "Quelle hypothèse souhaitez-vous tester ?",
-        ["Un client paie plus tard", "Hugo", "seuil-rentabilite-bfr", "Changez le délai client sans déplacer les échéances fournisseurs."],
-        ["Un achat de matériel", "Antoine", "amortissement", "Précisez le prix et la date de mise en service. Distinguez amortissement et décaissement."] ],
+        "Que voulez-vous tester ?",
+        ["Un client paie plus tard", "Hugo", "seuil-rentabilite-bfr", "Changez le délai de vos clients, pas celui de vos fournisseurs."],
+        ["Un achat de matériel", "Antoine", "amortissement", "Précisez le prix et la date de mise en service. L’amortissement est une charge étalée, pas une sortie d’argent."] ],
       calendrier: ["Préparer les échéances", /echeance|2027|calendrier|agenda|date limite/,
         "Quelle échéance recherchez-vous ?",
-        ["Le programme de l’entreprise", "Auguste", "feuille-de-route-2027", "Sélectionnez le profil de l’entreprise et vérifiez la première démarche."],
-        ["La facturation électronique", "Auguste", "facture-electronique", "Choisissez la taille d’entreprise et distinguez réception et émission."],
-        ["Le régime de TVA", "Antoine", "regime-tva-2027", "Vérifiez l’activité et le chiffre d’affaires des périodes demandées."] ]
+        ["Le programme de l’entreprise", "Auguste", "feuille-de-route-2027", "Répondez aux questions, puis préparez la première date de la liste."],
+        ["La facturation électronique", "Auguste", "facture-electronique", "Choisissez la taille de l’entreprise : recevoir et envoyer ont chacun leur date."],
+        ["Le régime de TVA", "Antoine", "regime-tva-2027", "Indiquez l’activité et le chiffre d’affaires de chaque période demandée."] ]
     };
     const names = Object.keys(topics);
     let generation = 0, available = false, session = null;
@@ -402,7 +405,7 @@
     function select(key, viaAI) {
       stop();
       const [label,,question,...choices] = topics[key];
-      step.textContent = (viaAI ? "Suggestion de l’IA locale · " : "") + label + " · " + question;
+      step.textContent = (viaAI ? "Suggestion de l’IA de cet appareil · " : "") + label + " · " + question;
       next.replaceChildren();
       choices.forEach(([title,guide,slug,instruction]) => {
         next.append(button(title, () => {
@@ -464,9 +467,9 @@
         const key = (await current.prompt(prompt)).trim().toLowerCase();
         if (token !== generation) return;
         if (names.includes(key)) select(key,true);
-        else step.textContent = "Aucun thème certain. Choisissez un sujet ci-dessus.";
+        else step.textContent = "Aucun thème trouvé. Choisissez un sujet ci-dessus.";
       } catch (_) {
-        if (token === generation) step.textContent = "IA locale indisponible. Les choix ci-dessus restent accessibles.";
+        if (token === generation) step.textContent = "L’IA de cet appareil ne répond pas. Choisissez un sujet ci-dessus.";
       } finally {
         clearTimeout(timeout);
         if (token === generation) stop();

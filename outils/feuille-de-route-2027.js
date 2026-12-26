@@ -341,15 +341,15 @@
     } else if (effectif >= s20) {
       socStatutCode = procheProchain ? "prioritaire" : "a_preparer";
       socStatut = procheProchain ? "Seuil de " + s50 + " tout proche" : "Seuil de " + s20 + " franchi";
-      socAction = "Suivez la déclaration des travailleurs handicapés (6" + NBSP + "%) et le délai de " + gelAns + " ans avant l’effet du seuil. Le prochain seuil est à " + s50 + NBSP + "salariés\u202f: il vous reste " + effectifTexte(margeSeuil) + ". Il ajoute surtout la contribution au Fonds national d’aide au logement à 0,50" + NBSP + "%, l’effort de construction, la base de données sociales et le règlement intérieur.";
+      socAction = "Suivez la déclaration des travailleurs handicapés (6" + NBSP + "%) et le délai de " + gelAns + " ans avant l’effet du seuil. Le prochain seuil est à " + s50 + NBSP + "salariés\u202f: il vous reste " + effectifTexte(margeSeuil) + " de marge. Il ajoute surtout la contribution au Fonds national d’aide au logement à 0,50" + NBSP + "%, l’effort de construction, la base de données sociales et le règlement intérieur.";
     } else if (effectif >= s11) {
       socStatutCode = procheProchain ? "prioritaire" : "a_preparer";
       socStatut = procheProchain ? "Seuil de " + s20 + " tout proche" : "Seuil de " + s11 + " franchi";
-      socAction = "Vérifiez l’élection du comité social et économique (CSE), due après 12 mois de suite. Le forfait social à 8" + NBSP + "% et la contribution formation à 1" + NBSP + "% ne démarrent qu’après " + gelAns + " ans au-dessus du seuil. Le prochain seuil est à " + s20 + NBSP + "salariés (emploi de travailleurs handicapés)\u202f: il vous reste " + effectifTexte(margeSeuil) + ".";
+      socAction = "Vérifiez l’élection du comité social et économique (CSE), due après 12 mois de suite. Le forfait social à 8" + NBSP + "% et la contribution formation à 1" + NBSP + "% ne démarrent qu’après " + gelAns + " ans au-dessus du seuil. Le prochain seuil est à " + s20 + NBSP + "salariés (emploi de travailleurs handicapés)\u202f: il vous reste " + effectifTexte(margeSeuil) + " de marge.";
     } else {
       socStatutCode = procheProchain ? "prioritaire" : "veille";
       socStatut = procheProchain ? "Seuil de " + s11 + " tout proche" : "Sous " + s11 + " salariés";
-      socAction = "Calculez votre effectif moyen de l’année en janvier 2027. Le premier seuil est à " + s11 + NBSP + "salariés\u202f: il vous reste " + effectifTexte(margeSeuil) + ". Il ajoute l’élection du comité social et économique après 12 mois, et le forfait social à 8" + NBSP + "% après " + gelAns + " ans.";
+      socAction = "Calculez votre effectif moyen de l’année en janvier 2027. Le premier seuil est à " + s11 + NBSP + "salariés\u202f: il vous reste " + effectifTexte(margeSeuil) + " de marge. Il ajoute l’élection du comité social et économique après 12 mois, et le forfait social à 8" + NBSP + "% après " + gelAns + " ans.";
     }
 
     jalons.push({
@@ -706,20 +706,9 @@
     if (r.regimeTva === "rsi" && !r.cloture && r.prochainJalon && r.prochainJalon.chantierCode === "tva_2027") {
       zone.appendChild(el("p", null, ["Si votre exercice ne finit pas le 31" + NBSP + "décembre, le changement a lieu après votre clôture. ", el("a", { href: "regime-tva-2027.html", textContent: "Trouver votre date" }), "."]));
     }
-    zone.appendChild(el("p", null, [el("strong", { textContent: r.prioriteLibelle + "." })]));
-
     var resumeTexte = r.profilLibelle + " · CA HT" + NNBSP + ": " + EA.eurosEntiers(r.caHt) +
       " · Effectif" + NNBSP + ": " + pluriel(r.effectif, "salarié") +
       " · TVA" + NNBSP + ": " + r.regimeTvaLibelle + ".";
-    zone.appendChild(el("p", { textContent: resumeTexte }));
-
-    if (r.prochainJalon) {
-      zone.appendChild(el("p", {
-        className: "alerte",
-        textContent: "À faire en premier (" + r.prochainJalon.echeance.toLowerCase() + ")" + NNBSP + ": " + r.prochainJalon.chantier + ". " + r.prochainJalon.statut + "."
-      }));
-    }
-
     var MOTS_ENTIERS = "overflow-wrap:break-word";
     var thead = el("thead", null, [
       el("tr", null, ["Échéance", "Chantier", "Ce qu’il faut faire"].map(function (nom) { return el("th", { scope: "col", style: MOTS_ENTIERS, textContent: nom }); }))
@@ -748,6 +737,7 @@
       tbody
     ]));
 
+    zone.appendChild(el("p", { className: "aide", textContent: "Vos réponses" + NNBSP + ": " + resumeTexte }));
     zone.appendChild(el("h3", { textContent: "Pour aller plus loin" }));
     var listeLiens = el("ul");
     /* Les liens du tableau ne sont pas répétés. */

@@ -318,24 +318,22 @@
     if (r.margeSecurite < 0) {
       zone.appendChild(el("p", {
         className: "alerte",
-        textContent: "Alerte rentabilité" + NNBSP + ": le chiffre d’affaires prévisionnel (" + EA.euros(r.ca) +
-          ") est inférieur au seuil de rentabilité (" + EA.euros(r.seuilRentabilite) + "). Il manque " +
-          EA.euros(Math.abs(r.margeSecurite)) + " HT de chiffre d’affaires pour couvrir les charges fixes (résultat d’exploitation estimé" +
-          NNBSP + ": " + EA.euros(r.resultatExploitation) + ")."
+        textContent: "Vous prévoyez " + EA.euros(r.ca) + " de ventes hors taxes, et il en faut " + EA.euros(r.seuilRentabilite) + " pour couvrir vos charges fixes. Il manque " +
+          EA.euros(Math.abs(r.margeSecurite)) + ". Le résultat d’exploitation serait d’environ " + EA.euros(r.resultatExploitation) + "."
       }));
     }
 
     if (r.alerteDelaiLegal) {
       zone.appendChild(el("p", {
         className: "alerte",
-        textContent: "Alerte délai légal de paiement (art. L.441-10 C. com.)" + NNBSP + ": un délai supérieur à " +
-          r.delaiMaxLegal + " jours à partir de la facture (ou " + val("delai_fdm_jours", 45) + " jours fin de mois si le contrat le prévoit) expose l’entreprise aux sanctions administratives de la DGCCRF (jusqu’à 2 millions d’euros pour une personne morale)."
+        textContent: "Un de vos délais de paiement dépasse le maximum fixé par l’article L.441-10 du Code de commerce : " +
+          r.delaiMaxLegal + " jours à partir de la facture, ou " + val("delai_fdm_jours", 45) + " jours fin de mois si le contrat le prévoit. La DGCCRF peut prononcer une amende, jusqu’à 2 millions d’euros pour une personne morale."
       }));
     }
 
     var stress = el("p", {
       className: "carte",
-      textContent: "Si vos clients paient " + jours(r.stress.retardJours) + " plus tard (" + jours(r.stress.delaiClientsStress) + " en tout)" + NNBSP + ": les créances clients passent de " + EA.euros(r.creancesClients) + " à " +
+      textContent: "Si vos clients paient " + jours(r.stress.retardJours) + " plus tard, soit " + jours(r.stress.delaiClientsStress) + " en tout, les créances clients passent de " + EA.euros(r.creancesClients) + " à " +
         EA.euros(r.stress.creancesStress) + ", ce qui mobilise " + EA.euros(r.stress.impactCash) +
         " de trésorerie en plus et porte le besoin en fonds de roulement à " + EA.euros(r.stress.bfrStress) + " (" +
         EA.nombre(r.stress.bfrStressJoursCa, 1) + " jours de chiffre d’affaires)."

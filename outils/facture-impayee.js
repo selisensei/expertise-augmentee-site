@@ -11,6 +11,7 @@
     injonction: [FICHE + "F38156", "Injonction de payer"],
     petites: [FICHE + "F38307", "Petites créances, 5 000 € au plus"],
     assignation: [FICHE + "F38432", "Assignation en paiement"],
+    contribution: ["https://bofip.impots.gouv.fr/bofip/6037-PGP.html/identifiant=BOI-ENR-TIM-20-90-20260812", "Contribution pour l’aide juridique, BOFiP"],
     quadriennale: ["https://www.senat.fr/questions/base/2021/qSEQ210824242.html", "Prescription des dettes publiques, réponse du ministère au Sénat"],
     particulier: ["https://www.service-public.gouv.fr/particuliers/vosdroits/F1746", "Recouvrement de dettes"],
     administration: [FICHE + "F23386", "Demander le paiement d’un marché public"],
@@ -138,7 +139,7 @@
     if (e.code === "trancher") {
       var accord = p.montant <= PETITE_CREANCE ? ["Jusqu’à 5 000 €, devant le tribunal judiciaire, vous devez d’abord tenter un accord : conciliation, médiation ou procédure participative avec avocats."] : [];
       return [{ nom: "L’assignation en paiement", source: "assignation", points: ["Le juge entend les deux parties, examine les preuves, puis tranche.",
-        "Il faut prouver la dette et montrer que la demande amiable a échoué.", "Un avocat est obligatoire au-delà de 10 000 €.", "Elle n’est pas possible contre une entreprise en redressement ou en liquidation judiciaire."].concat(accord) }];
+        "Il faut prouver la dette et montrer que la demande amiable a échoué.", "Un avocat est obligatoire au-delà de 10 000 €.", "Devant le tribunal judiciaire, une contribution de 50\u00a0€ pour l’aide juridique est due en principe, sauf cas d’exonération.", "Elle n’est pas possible contre une entreprise en redressement ou en liquidation judiciaire."].concat(accord) }];
     }
     if (e.code !== "voies") { return liste; }
     var commerciale = dette(p);
@@ -305,7 +306,7 @@
   ];
   window.EA_IMPAYE = { etape: etape, sommes: sommes, manquants: manquants, voies: voies, lettre: lettre, figures: figures, reserves: reserves, origines: origines, lectureClient: lectureClient, SOURCES: SOURCES };
 
-  function lien(cle) { return EA.el("a", { href: SOURCES[cle][0] }, SOURCES[cle][1] + (cle === "quadriennale" ? "" : ", fiche officielle")); }
+  function lien(cle) { return EA.el("a", { href: SOURCES[cle][0] }, SOURCES[cle][1] + (cle === "quadriennale" || cle === "contribution" ? "" : ", fiche officielle")); }
 
   /* Le lecteur a pu compléter la lettre : un nouveau calcul ne l’efface pas. Rien n’est gardé après la fermeture de la page. */
   var brouillon = null;
@@ -366,7 +367,7 @@
           noeuds.push(EA.el("p", null, p.nature === "liberale" ? "La nouvelle procédure sans juge du 19 décembre 2026 ne vaut pas pour les honoraires d’une profession libérale. " : "La nouvelle procédure sans juge du 19 décembre 2026 vise les dettes commerciales : " + (p.statut === "artisan" ? "pour un artisan, faites vérifier si elle s’applique. " : "votre client n’est pas commerçant. "), lien("sansJuge"), "."));
         }
         suite.forEach(function (v) {
-          noeuds.push(EA.el("h4", null, v.nom), EA.el("ul", null, v.points.map(function (t) { return EA.el("li", null, t); })), EA.el("p", { "class": "aide" }, lien(v.source), ", lue le 23 décembre 2026."));
+          noeuds.push(EA.el("h4", null, v.nom), EA.el("ul", null, v.points.map(function (t) { return EA.el("li", null, t); })), EA.el("p", { "class": "aide" }, lien(v.source), ", lue le 23 décembre 2026.", v.source === "assignation" ? [" ", lien("contribution"), ", lue le 25 décembre 2026."] : null));
         });
       }
     }

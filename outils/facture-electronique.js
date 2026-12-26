@@ -3,8 +3,8 @@
   var EA = window.EA, NBSP = " ", NNBSP = " ";
   var JOUR = 86400000;
   var OBLIGATIONS = {
-    ge: [["Recevoir des factures électroniques", "fe_reception_toutes"], ["Émettre des factures électroniques", "fe_emission_ge_eti"], ["Transmettre les données (e-reporting)", "fe_ereporting_ge_eti"]],
-    pme: [["Recevoir des factures électroniques", "fe_reception_toutes"], ["Émettre des factures électroniques", "fe_emission_pme_micro"], ["Transmettre les données (e-reporting)", "fe_ereporting_pme_micro"]]
+    ge: [["Recevoir des factures électroniques", "fe_reception_toutes"], ["Envoyer des factures électroniques", "fe_emission_ge_eti"], ["Transmettre les données (e-reporting)", "fe_ereporting_ge_eti"]],
+    pme: [["Recevoir des factures électroniques", "fe_reception_toutes"], ["Envoyer des factures électroniques", "fe_emission_pme_micro"], ["Transmettre les données (e-reporting)", "fe_ereporting_pme_micro"]]
   };
 
   function jourUTC(d) { return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); }
@@ -23,11 +23,11 @@
   /* La réponse en une phrase : ce qui s’applique déjà, puis la prochaine date. */
   function reponse(liste) {
     var reception = liste[0], emission = liste[1];
-    if (reception.jours > 0) { return "Réception obligatoire à partir du " + EA.dateTexte(reception.date); }
-    if (emission.jours > 0) { return "Réception déjà obligatoire, émission à partir du " + EA.dateTexte(emission.date); }
+    if (reception.jours > 0) { return "Recevoir sera obligatoire à partir du " + EA.dateTexte(reception.date); }
+    if (emission.jours > 0) { return "Recevoir est déjà obligatoire, envoyer le sera le " + EA.dateTexte(emission.date); }
     return emission.date === reception.date
-      ? "Réception et émission obligatoires depuis le " + EA.dateTexte(emission.date)
-      : "Réception et émission de factures électroniques obligatoires";
+      ? "Recevoir et envoyer\u202f: obligatoire depuis le " + EA.dateTexte(emission.date)
+      : "Vous devez recevoir et envoyer des factures électroniques";
   }
 
   /* Marge choisie par le lecteur, en semaines entières (52 au plus, comme le champ) avant l’envoi obligatoire. Null sans marge, ou si l’échéance est passée. */
@@ -79,7 +79,7 @@
   function isoJour(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   /* Les obligations dans le temps, avec le jour de la visite. Les dates égales font un seul jalon. */
   function figures(categorie, liste, aujourdhui, marge) {
-    var courts = ["Recevoir", "émettre", "transmettre les données de vente"], dates = {};
+    var courts = ["Recevoir", "envoyer", "transmettre les données de vente"], dates = {};
     liste.forEach(function (e, i) { (dates[e.date] = dates[e.date] || []).push(courts[i]); });
     var jalons = Object.keys(dates).map(function (iso) {
       var noms = dates[iso], texte = noms.slice(0, -1).join(", ") + (noms.length > 1 ? " et " : "") + noms[noms.length - 1];
@@ -100,8 +100,7 @@
     var champMarge = document.getElementById("marge"), marge = preparation(liste, champMarge ? champMarge.value : 0, aujourdhui);
     var noeuds = [EA.el("p", { "class": "grand" }, reponse(liste))];
     if (aVenir.length) {
-      noeuds.push(EA.el("p", { "class": "compteur" }, "J-" + aVenir[0].jours));
-      noeuds.push(EA.el("p", null, "avant l’obligation" + NNBSP + ": " + aVenir[0].libelle.toLowerCase() + "."));
+      noeuds.push(EA.el("p", null, EA.el("strong", null, "Il vous reste " + pluriel(aVenir[0].jours) + " pour " + (aVenir[0].cle === "fe_reception_toutes" ? "pouvoir recevoir des factures électroniques." : "envoyer vos factures par voie électronique."))));
       if (marge) {
         noeuds.push(EA.el("p", null, marge.jours > 0
           ? "Avec votre marge de " + marge.texte + ", soyez prêt le " + EA.dateTexte(marge.date) + ", dans " + pluriel(marge.jours) + "."
@@ -112,7 +111,7 @@
       noeuds.push(EA.el("p", null, "Toutes vos obligations s’appliquent déjà."));
       if (champMarge && Number(champMarge.value) > 0) { noeuds.push(EA.el("p", { "class": "aide" }, "Votre marge de préparation ne change rien ici" + NNBSP + ": la date est passée.")); }
     }
-    noeuds.push(EA.el("p", null, EA.el("strong", null, "À faire maintenant" + NNBSP + ":"), " choisissez votre plateforme agréée, l’intermédiaire reconnu par l’administration pour recevoir et envoyer vos factures. ",
+    noeuds.push(EA.el("p", null, EA.el("strong", null, "À faire maintenant" + NNBSP + ":"), " si ce n’est pas fait, choisissez votre plateforme agréée, l’intermédiaire reconnu par l’administration pour recevoir et envoyer vos factures. ",
       EA.el("a", { href: "diagnostic-facture-electronique.html" }, "Voir votre plan d’action"), "."));
     noeuds.push(EA.el("p", { "class": "aide" }, "Calculé à la date de votre appareil (" + EA.dateTexte(new Date()) + ")."));
     var zone = document.getElementById("resultat-contenu");

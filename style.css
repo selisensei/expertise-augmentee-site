@@ -191,6 +191,7 @@ aside.decider p { margin: 0; font-size: var(--t-corps); font-weight: 600; line-h
 .mascotte-calcul.decider { margin: 1rem 0 0; max-width: none; border-color: transparent; }
 .atelier-col-resultat .resultat .decider h2 { font-size: var(--t-note); }
 .resultat .mascotte-calcul.decider { margin-block: .2rem 1.2rem; }
+ul.mascotte-calcul-bulle { padding-left: 1.1rem; }
 .decider .mascotte-calcul-id { margin: .35rem 0 0; font-size: var(--t-note); font-weight: 400; }
 ul.chiffres { list-style: none; padding: 0; display: grid; gap: var(--space-s); grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); max-width: none; }
 ul.chiffres li { background: var(--brume); border-radius: var(--rayon-s); padding: var(--space-s); font-size: var(--step-m1); max-width: none; }
@@ -753,6 +754,9 @@ tr.mois-groupe a { margin-inline-start: .6rem; font-size: var(--t-petit); font-w
 .lecture-table td.nombre { white-space:normal; }
 /* Laisser les valeurs et leurs références se répartir dans la largeur disponible. */
 main .lecture-table :is(td, th, caption, a, .val) { white-space:normal; overflow-wrap:anywhere; }
+main .table-mois :is(td, th, a, .val) { overflow-wrap:break-word; }
+/* Au-delà du téléphone, l'intitulé de ligne garde ses mots entiers. */
+@media screen and (min-width:45.01rem) { main .lecture-table tbody th[scope="row"] { overflow-wrap:break-word; } }
 main .lecture-table [hidden] { display:none; }
 @media screen and (max-width:45rem) {
   main .lecture-table :is(a, button, code, span) { max-width:100%; overflow-wrap:anywhere; white-space:normal; }
@@ -934,6 +938,8 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 .publication .chapo { margin: 0 0 1rem; max-width: var(--mesure); font-size: var(--t-corps); line-height: 1.55; }
 .publication .meta { margin: 0; font-size: var(--t-note); line-height: 1.5; }
 .mention-ia { margin: .8rem 0 0; padding-top: .8rem; border-top: 1px solid var(--signal); max-width: none; font-size: var(--t-petit); line-height: 1.5; }
+.univers-hero .mention-ia a { color: inherit; }
+.tete-page + .mention-ia { margin-top: .5rem; padding-top: 0; border-top: 0; }
 .article-flux { min-width: 0; }
 .article-flux > * { max-width: 40rem; }
 .article-flux h2 { margin: 2.2rem 0 .7rem; line-height: 1.18; text-wrap: balance; }
@@ -996,7 +1002,6 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 .annexe-article > :last-child { margin-bottom: 1.6rem; }
 .annexe-article h3 { margin: 1.6rem 0 .6rem; font-size: var(--titre-3); }
 .annexe-article .figures { max-width: 40rem; }
-.comptes { padding-left: 1.2rem; font-size: var(--t-petit); overflow-wrap: anywhere; }
 .paires { display: grid; }
 .paire { display: grid; gap: .5rem 2rem; padding: 1.1rem 0; border-top: 1px solid var(--signal); }
 .paire blockquote { margin: 0; }
@@ -1051,6 +1056,10 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
   .lecture-table.table-chiffres tbody tr > :first-child { grid-column: 1 / -1; }
   .lecture-table.table-chiffres tbody tr > :not(:first-child) { display: flex; flex-direction: column; justify-content: space-between; border: 0; }
   .lecture-table.table-chiffres .colonne { line-height: 1.3; }
+  /* Salaire brut en net : quatre montants, deux par deux, le total de l'année écrit dessous en un seul morceau. */
+  main .lecture-table.table-chiffres tbody tr[id^="salaire-"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main .lecture-table.table-chiffres tbody tr[id^="salaire-"] > td { justify-content: flex-start; }
+  main .lecture-table.table-chiffres tbody tr[id^="salaire-"] > td .aide { white-space: nowrap; }
 }
 
 /* Trois colonnes de valeurs courtes : sur téléphone, le tableau reste un tableau et se compare ligne à ligne. */
@@ -1440,6 +1449,8 @@ section[aria-labelledby^="api-"] button[data-copier-cible]:hover {
   border: 1px solid var(--nuit); border-radius: var(--rayon-s); color: var(--nuit); background: var(--brume);
   box-sizing: border-box; resize: vertical;
 }
+.kit-emails .studio-formats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+.kit-emails textarea { field-sizing: content; }
 
 /* Lecture par métier & comparatif Avant / Après (Lot 3) */
 .lecture-metier, .comparatif-avant-apres { margin: 2rem 0; }
@@ -1455,11 +1466,8 @@ section[aria-labelledby^="api-"] button[data-copier-cible]:hover {
 .intertitre-analyse { margin: 1.8rem 0 .65rem; font-size: var(--titre-3); color: var(--nuit); }
 
 /* Rubriques vivantes & 4 dossiers transverses 2027 */
-.rubrique-outils, .rubrique-constantes, .rubrique-fiches, .rubrique-echeances, .rubrique-veille {
+.rubrique-outils, .rubrique-constantes, .rubrique-fiches, .rubrique-echeances {
   margin: 2.2rem 0;
-}
-.rubrique-veille {
-  padding: 1.25rem 1.45rem; background: var(--brume); border: 1px solid var(--brume); border-radius: var(--rayon-m);
 }
 
 /* Plan V5 : en-tête cabinet PDF, mode embed, barèmes, comparateur & intégration */
@@ -1517,6 +1525,7 @@ body.mode-embed main { max-width: 58rem; padding-top: 1.2rem; padding-bottom: 1.
   padding: .45rem .65rem; border: 1px solid var(--nuit); border-radius: var(--rayon-s);
   background: var(--blanc); color: var(--nuit); font: inherit;
 }
+.comp-table th:nth-child(2) { white-space: nowrap; }
 .comp-table select {
   width: 100%; min-height: 2.25rem; padding: .25rem .4rem;
   border: 1px solid var(--nuit); border-radius: var(--rayon-s); background: var(--blanc); color: var(--nuit); font: inherit;
@@ -2494,7 +2503,8 @@ nav.menu ul.menu-entrees { gap: var(--space-3xs) clamp(1.1rem, 2.4vw, 3.2rem); }
 .plan-serie { padding-block: .5rem; }
 .plan-serie > span { display: block; font-weight: 600; margin-bottom: .35rem; }
 .pastilles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
-.pastilles a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .75rem; border: 1px solid var(--signal); border-radius: var(--rayon-pilule); font-size: var(--t-note); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.pastilles li { max-width: 100%; }
+.pastilles a { display: inline-flex; align-items: center; box-sizing: border-box; max-width: 100%; min-height: 2.75rem; padding: .25rem .75rem; border: 1px solid var(--signal); border-radius: var(--rayon-pilule); font-size: var(--t-note); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
 .pastilles a:hover { border-color: var(--trajectoire); text-decoration: underline; }
 .univers-autres { margin-block: var(--space-xl) var(--space-m); padding-top: var(--space-s); border-top: 1px solid var(--signal); }
 .univers-autres > p { margin-top: 1.5rem; }
@@ -2596,25 +2606,16 @@ main .tete-page h1 { margin: 0 0 .55rem; color: var(--blanc); font-size: var(--t
 .univers-pilule { display: inline-flex; margin: 0 0 1rem; padding: .3rem .85rem; border-radius: var(--rayon-pilule); border: 1px solid color-mix(in srgb, var(--blanc) 35%, transparent); color: var(--blanc); font-size: var(--t-note); font-weight: 600; }
 main .univers-hero h1 { margin: 0 0 .6rem; color: var(--blanc); font-weight: 750; }
 .univers-hero .chapo { color: var(--blanc); }
-.univers-sommaire ul { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .55rem; max-width: none; }
-.univers-sommaire li { max-width: none; }
-.univers-sommaire a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .35rem .45rem .35rem .85rem; border: 1px solid color-mix(in srgb, var(--blanc) 30%, transparent); border-radius: var(--rayon-pilule); background: color-mix(in srgb, var(--blanc) 9%, transparent); color: var(--blanc); font-size: var(--t-petit); font-weight: 600; text-decoration: none; transition: background-color var(--dur-rapide) var(--ease-editorial); }
-.univers-sommaire a:hover { background: color-mix(in srgb, var(--blanc) 22%, transparent); border-color: var(--blanc); }
-.univers-sommaire .compte { display: inline-flex; align-items: center; justify-content: center; min-width: 1.9rem; padding: .1rem .45rem; border-radius: var(--rayon-pilule); background: var(--blanc); color: var(--nuit); font-size: var(--t-note); font-weight: 600; }
 .univers-scene { position: relative; margin: 0; display: grid; justify-items: center; }
 .univers-scene::before { content: ""; position: absolute; inset: 4% 8% 22%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--blanc) 30%, transparent), transparent 70%); }
 main .univers-scene .univers-portrait { position: relative; width: min(100%, 19rem); height: auto; border-radius: 50%; background: var(--brume); box-shadow: var(--ombre-3); }
 .univers-bulle { position: relative; margin-top: 1rem; max-width: 22rem; padding: .85rem 1.05rem; border-radius: var(--rayon-m); background: var(--blanc); color: var(--nuit); font-size: var(--t-petit); font-weight: 400; line-height: 1.45; box-shadow: var(--ombre-2); transform-origin: top center; }
 .univers-bulle::before { content: ""; position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; background: var(--blanc); transform: translateX(-50%) rotate(45deg); }
 
-/* Par où commencer : trois questions, chacune reliée à sa réponse. */
-.univers-depart { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; margin-block: 0 var(--space-xl); padding: clamp(1.2rem, 3vw, 2rem); border: 0; border-radius: var(--rayon-m); background: var(--brume); }
-.univers-depart h2 { margin: .2rem 0 .3rem; }
-.univers-depart p { margin: 0; }
-.univers-expression { width: clamp(5rem, 10vw, 8rem); height: auto; border-radius: 50%; background: var(--blanc); }
-main .univers-questions { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; max-width: none; }
+/* Trois questions sous le titre du sujet, chacune reliée à sa réponse. */
+main .univers-questions { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; max-width: none; }
 main .univers-questions li { max-width: none; margin: 0; }
-a.univers-question { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .85rem; align-items: center; height: 100%; padding: 1rem 1.1rem; border: 1px solid transparent; border-radius: var(--rayon-m); background: var(--blanc); color: var(--nuit); text-decoration: none; box-shadow: var(--ombre-2); transition: box-shadow var(--dur-rapide) var(--ease-editorial), border-color var(--dur-rapide); }
+a.univers-question { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .85rem; align-items: center; height: 100%; padding: .8rem 1.1rem; border: 1px solid transparent; border-radius: var(--rayon-m); background: var(--blanc); color: var(--nuit); text-decoration: none; box-shadow: var(--ombre-2); transition: box-shadow var(--dur-rapide) var(--ease-editorial), border-color var(--dur-rapide); }
 a.univers-question:hover { border-color: var(--trajectoire); box-shadow: var(--ombre-3); }
 .univers-question-num { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--nuit); color: var(--blanc); font-weight: 600; }
 .univers-question-texte strong { display: block; font-size: var(--t-corps); font-weight: 600; line-height: 1.3; }
@@ -2677,8 +2678,6 @@ a.univers-carte-ouvrir:hover .icone { transform: translateX(4px); }
   .univers-bulle { margin-top: 0; font-size: var(--t-note); }
   .univers-bulle::before { top: 50%; left: -7px; transform: translateY(-50%) rotate(45deg); }
   .univers-scene::before { display: none; }
-  .univers-depart { grid-template-columns: 1fr; }
-  .univers-expression { width: 4.5rem; }
 }
 @media (max-width: 34rem) {
   main .univers-cartes { grid-template-columns: 1fr; }
@@ -2686,7 +2685,6 @@ a.univers-carte-ouvrir:hover .icone { transform: translateX(4px); }
   .univers-carte > :is(h3, .univers-carte-role) { grid-column: 2; }
   .univers-carte-image { grid-row: 1 / span 2; width: 4.2rem; height: 4.2rem; }
   .univers-carte > ul, a.univers-carte-ouvrir { grid-column: 1 / -1; }
-  .univers-sommaire a { font-size: var(--t-note); }
   main .cartes-liens { grid-template-columns: 1fr; }
 }
 
@@ -2781,7 +2779,7 @@ details.menu-mobile[open] > summary:hover { background: var(--nuit); color: var(
 @media print {
   .univers-hero { margin-inline: 0; padding: 0; background: none; color: var(--nuit); }
   .univers-hero :is(h1, p, .chapo, .univers-pilule) { color: var(--nuit); }
-  .univers-sommaire, .univers-scene, .univers-expression, .accueil-univers { display: none; }
+  .univers-scene, .accueil-univers { display: none; }
 }
 /* Le contour de focus du titre d'univers reste visible dans la carte (qui coupe ce qui dépasse). */
 .menu-panneau details.menu-bloc > summary:focus-visible { outline-offset: -3px; }

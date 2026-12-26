@@ -4,13 +4,13 @@
 
   var CONTROLES = [
     { id: "m_identite", label: "Identité du vendeur et du client, SIREN, RCS et numéro de TVA du vendeur", base: "CGI art. 242 nonies A" },
-    { id: "m_numero", label: "Date et numérotation chronologique continue", base: "CGI art. 242 nonies A" },
+    { id: "m_numero", label: "Date et numéro qui suit le précédent", base: "CGI art. 242 nonies A" },
     { id: "m_detail", label: "Détail HT, taux de TVA et total TTC", base: "CGI art. 242 nonies A" },
     { id: "m_penalites", label: "Échéance, pénalités de retard et indemnité 40 €", base: "C. com. art. L.441-9" },
     { id: "m_siren_client", label: "Numéro SIREN du client (réforme 2026–2027)", base: "Décret n° 2022-1299" },
     { id: "m_livraison", label: "Adresse de livraison des biens (réforme 2026–2027)", base: "Décret n° 2022-1299" },
-    { id: "m_categorie", label: "Catégorie des opérations (biens/services/mixte)", base: "Décret n° 2022-1299" },
-    { id: "m_debits", label: "Option paiement TVA d’après les débits vérifiée", base: "Décret n° 2022-1299" }
+    { id: "m_categorie", label: "Catégorie des opérations (biens, services ou les deux)", base: "Décret n° 2022-1299" },
+    { id: "m_debits", label: "Option pour payer la TVA d’après les débits", base: "Décret n° 2022-1299" }
   ];
 
   /* reformeExigee = false : les quatre nouvelles mentions ne s’imposent pas encore, elles sortent du calcul de l’amende. */
@@ -202,7 +202,7 @@
 
     var table = document.createElement("table");
     var cap = document.createElement("caption");
-    cap.textContent = "Audit des mentions obligatoires";
+    cap.textContent = "Vos mentions, une par une";
     var thead = document.createElement("thead");
     var trh = document.createElement("tr");
     ["Point", "Statut"].forEach(function (h) {
@@ -220,7 +220,7 @@
       CONTROLES.filter(function (c) { return rang(c) === n; }).forEach(function (c) {
         tbody.appendChild(window.EA.el("tr", null,
           window.EA.el("th", { scope: "row" }, c.label, " ", window.EA.el("span", { "class": "aide" }, c.base)),
-          window.EA.el("td", null, window.EA.el(n === 2 ? "span" : "strong", null, ["À" + NBSP + "compléter", "À" + NBSP + "prévoir", "Présent"][n]))));
+          window.EA.el("td", { style: "white-space:nowrap" }, window.EA.el(n === 2 ? "span" : "strong", null, ["À" + NBSP + "compléter", "À" + NBSP + "prévoir", "Présent"][n]))));
       });
     });
     table.append(cap, thead, tbody);
@@ -229,7 +229,7 @@
     var synthese = document.createElement("p");
     synthese.className = "carte";
     if (r.manquantes.length === 0) {
-      synthese.textContent = "Modèle complet" + NNBSP + ": l’ensemble des mentions classiques et des 4 nouvelles mentions du décret 2022-1299 sont cochées.";
+      synthese.textContent = "Modèle complet" + NNBSP + ": vous avez coché les mentions habituelles et les 4 nouvelles mentions du décret n° 2022-1299.";
     } else if (!r.exigibles.length) {
       synthese.textContent = "Les nouvelles mentions " + (r.passee ? "sont obligatoires depuis le " : "deviennent obligatoires le ") + dateReforme(r) + " pour " + (r.grande ? "une entreprise de taille intermédiaire ou une grande entreprise" : "une PME ou une micro-entreprise") + ". Elles ne sont pas comptées dans l’amende avant cette date.";
     } else if (!r.fiscales.length) {

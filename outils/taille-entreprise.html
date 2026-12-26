@@ -7,11 +7,11 @@
 <meta name="description" content="Commissaire aux comptes obligatoire ? Seuils de 5 M€ de bilan, 10 M€ de chiffre d’affaires et 50 salariés, et catégorie de votre société.">
 <link rel="canonical" href="https://expertise-augmentee.fr/outils/taille-entreprise.html">
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=3f5489caa6">
+<link rel="stylesheet" href="../style.css?v=481bf28fc8">
 <link rel="stylesheet" href="../reperage.css?v=f70f31f98c">
 <link rel="stylesheet" href="../image-reponse.css?v=75290eedf5">
 <link rel="stylesheet" href="../atelier-large.css?v=f3bfef3bb1">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quand un commissaire aux comptes est-il obligatoire ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans une SA, une SAS, une SARL ou une SNC qui dépasse deux des trois seuils suivants : 5 000 000 € de total du bilan, 10 000 000 € de chiffre d’affaires HT, 50 salariés."}}, {"@type": "Question", "name": "Quels sont les seuils d’une micro-entreprise ?", "acceptedAnswer": {"@type": "Answer", "text": "Une société est une micro-entreprise tant qu’elle ne dépasse pas deux des trois seuils suivants : 450 000 € de total du bilan, 900 000 € de chiffre d’affaires, 10 salariés."}}, {"@type": "Question", "name": "Quels sont les seuils d’une petite ou d’une moyenne entreprise ?", "acceptedAnswer": {"@type": "Answer", "text": "Petite entreprise : 7 500 000 € de total du bilan, 15 000 000 € de chiffre d’affaires, 50 salariés. Moyenne entreprise : 25 000 000 €, 50 000 000 € et 250 salariés. Il suffit de ne pas dépasser deux des trois seuils."}}, {"@type": "Question", "name": "Quand la catégorie change-t-elle ?", "acceptedAnswer": {"@type": "Answer", "text": "Les seuils s’apprécient à la clôture ; une catégorie ne change qu’après deux exercices consécutifs au-dessus ou au-dessous des seuils."}}, {"@type": "Question", "name": "Que change la catégorie de la société ?", "acceptedAnswer": {"@type": "Answer", "text": "La présentation des comptes annuels, leur publicité (une micro-entreprise peut demander que ses comptes annuels ne soient pas rendus publics), le rapport de gestion et certaines obligations de durabilité."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Faut-il dépasser les trois seuils pour changer de catégorie ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, deux suffisent. Une micro-entreprise qui dépasse 450 000 € de bilan et 900 000 € de chiffre d’affaires change donc de catégorie, même avec moins de 10 salariés. Il faut que cela dure deux exercices de suite."}}, {"@type": "Question", "name": "Faut-il 50 salariés pour devoir nommer un commissaire aux comptes ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, si les deux autres seuils sont dépassés, avec plus de 5 000 000 € de bilan et plus de 10 000 000 € de chiffre d’affaires hors taxes. Une SA, une SAS, une SARL ou une SNC doit alors en nommer un, même sans salarié."}}, {"@type": "Question", "name": "Un commissaire aux comptes peut-il être imposé sous les seuils ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Les statuts, l’appartenance à un groupe ou une demande d’associés peuvent l’imposer."}}]}</script>
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Commissaire aux comptes, vérifier les seuils">
@@ -53,22 +53,24 @@
     <nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../univers/factures-et-regles.html">Factures et règles</a></li><li aria-current="page">Taille de la société et commissaire aux comptes</li></ol></nav>
     <h1>Taille de la société&#8239;: <span class="insecable">faut-il</span> un commissaire aux comptes&#8239;?</h1>
     <noscript><p class="alerte">Cette page calcule dans votre navigateur et a besoin de JavaScript. La règle et les sources restent lisibles ici.</p></noscript>
-<p class="chapo">Vous indiquez le total du bilan, le chiffre d’affaires et le nombre de salariés. Vous obtenez la catégorie de la société et vous savez si un commissaire aux comptes est obligatoire.</p>
+<p class="chapo">Avec 6&#8239;000&#8239;000&nbsp;€ de bilan et 12&#8239;000&#8239;000&nbsp;€ de chiffre d’affaires, votre SAS reste une petite entreprise. Elle doit pourtant avoir un commissaire aux comptes.</p>
     </div>
     <a class="tete-guide" data-univers="claire" href="../univers/factures-et-regles.html"><img src="../mascottes/claire.webp" width="112" height="112" alt="Claire, juriste" fetchpriority="high"><span><strong>Factures et règles</strong><span>avec Claire, juriste</span></span></a>
 </div></div>
+  <p class="mention-ia" data-bloc="mention">Avec Claire, personnage dessiné. Texte écrit par une IA, sans relecture humaine. <a href="../methode.html">Notre méthode</a></p>
   <div class="atelier-simulateur" data-outil="taille-entreprise">
   <div class="atelier-col-saisie">
+<p class="avertissement">Cette réponse est indicative.</p>
 <form id="formulaire" novalidate>
     <fieldset>
       <legend>Les chiffres du dernier exercice clos</legend>
       <div class="champ">
         <label for="bilan">Total du bilan (€)</label>
-        <input id="bilan" name="bilan" type="number" inputmode="decimal" min="0" step="any" required value="3000000">
+        <input id="bilan" name="bilan" type="number" inputmode="decimal" min="0" step="any" required value="6000000">
       </div>
       <div class="champ">
         <label for="ca">Chiffre d’affaires net hors taxes (€)</label>
-        <input id="ca" name="ca" type="number" inputmode="decimal" min="0" step="any" required value="6000000">
+        <input id="ca" name="ca" type="number" inputmode="decimal" min="0" step="any" required value="12000000">
       </div>
       <div class="champ">
         <label for="salaries">Nombre moyen de salariés</label>
@@ -103,82 +105,89 @@
     </details>
     <button type="submit">Vérifier</button>
   </form>
-<p class="avertissement">Outil indicatif, la source officielle fait foi.</p>
   </div>
   <div class="atelier-col-resultat">
-<div class="mascotte-calcul" id="mascotte-calcul" data-mascotte="claire" data-nom="Claire" data-role="Juriste"><img class="mascotte-calcul-img" src="../mascottes/expr/claire-explique.webp" width="64" height="64" alt="Claire, juriste"><div class="mascotte-calcul-corps"><p class="mascotte-calcul-id"><strong>Claire</strong> · <span>Juriste</span></p><p class="mascotte-calcul-bulle" id="mascotte-calcul-bulle" aria-live="polite">Rigoureuse et précise : l’obligatoire d’un côté, le simple conseil de l’autre.</p></div></div>
-<div class="atelier-attente"><p>Les chiffres affichés sont un exemple&nbsp;: remplacez-les par les vôtres.</p></div>
+<div class="atelier-attente"><p>Exemple prérempli, à modifier.</p></div>
 <section id="resultat" class="resultat" hidden aria-live="polite" tabindex="-1">
     <h2>Résultat</h2>
     <div id="resultat-contenu"></div>
     <div id="verification"></div>
   </section>
+<aside class="mascotte-calcul decider" data-bloc="decider" id="mascotte-calcul" aria-label="À décider" data-mascotte="claire" data-nom="Claire" data-role="Juriste"><img class="mascotte-calcul-img" src="../mascottes/expr/claire-explique.webp" width="64" height="64" alt="Claire, juriste"><div class="mascotte-calcul-corps"><h2>À décider</h2><ul class="mascotte-calcul-bulle" id="mascotte-calcul-bulle"><li>SA, SAS, SARL ou SNC : comparez vos derniers comptes aux trois seuils. Si au moins deux sont dépassés, préparez la nomination d’un commissaire aux comptes.</li><li>Autre forme de société ou groupe : vérifiez les règles qui lui sont propres.</li><li>Dans tous les cas, relisez vos statuts : ils peuvent l’imposer.</li></ul><p class="mascotte-calcul-id"><strong>Claire</strong> · <span>Juriste</span></p></div></aside>
   </div>
 </div>
   <section class="outils-lies" aria-labelledby="titre-outils-lies">
   <h2 id="titre-outils-lies">Et ensuite&#8239;?</h2>
   <div class="suite-choix"><a class="suite-question" href="../outils/seuils-sociaux.html"><img src="../mascottes/ines.webp" width="72" height="72" loading="lazy" alt="Avec Inès"><span>11, 20, 50 ou 250 salariés&#8239;: <i>qu’est-ce</i> qui change pour l’employeur&#8239;?</span></a><ul class="suite-liens"><li><a href="../outils/diagnostic-csrd.html">Rapport de durabilité : êtes-vous concerné ?</a></li><li><a href="../fiches/cloture-annuelle.html">Fiche pratique : Clôturer les comptes, étape par étape</a></li></ul></div>
-  <div class="ea-croise" data-version="e5752699b8ea5e35" hidden role="group" aria-labelledby="titre-croise"><h3 id="titre-croise">Comparer des variantes</h3><p data-lecture></p><div class="ea-actions"><button type="button" class="secondaire" data-garder>Garder cette variante</button><button type="button" class="secondaire" data-effacer hidden>Effacer les variantes</button></div><p role="status" data-info></p><div data-comparaison></div><p class="ea-verifier"><strong>Avant de comparer.</strong> Quels exercices et quel périmètre de groupe avez-vous retenus ? <button type="button" class="secondaire" data-revoir="bilan">Revoir la saisie</button></p><p class="note">Jusqu’à trois variantes, gardées dans cette page. Elles s’effacent quand vous la fermez. Aucun montant n’est envoyé.</p></div>
+  <div class="ea-croise" data-version="a3107a3596f0c3d4" hidden role="group" aria-labelledby="titre-croise"><h3 id="titre-croise">Comparer des variantes</h3><p data-lecture></p><div class="ea-actions"><button type="button" class="secondaire" data-garder>Garder cette variante</button><button type="button" class="secondaire" data-effacer hidden>Effacer les variantes</button></div><p role="status" data-info></p><div data-comparaison></div><p class="note">Jusqu’à trois variantes, gardées dans cette page. Elles s’effacent quand vous la fermez. Aucun montant n’est envoyé.</p></div>
   </section>
   <p class="source-principale"><strong>Source principale&#8239;:</strong> <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F31440">Entreprendre.Service-Public, La désignation d’un commissaire aux comptes est-elle obligatoire ?</a>, vérifiée le <time datetime="2026-12-08">8&nbsp;décembre 2026</time>.</p>
   <details class="comprendre-calcul" id="comprendre">
-  <summary><h2>Comprendre cette réponse</h2><span>La règle, la méthode, puis chaque valeur avec sa source et sa date</span></summary>
+  <summary><h2>Comprendre cette réponse</h2><span>La méthode, et la source de chaque valeur</span></summary>
   <section class="regle-breve" aria-labelledby="titre-regle">
-    <h3 id="titre-regle">Catégorie d’entreprise&#8239;: la règle en bref</h3>
-    <p>Les catégories (micro, petite, moyenne ou grande entreprise) sont celles du Code de commerce, avec les seuils relevés en 2024.</p>
+    <h3 id="titre-regle">La règle</h3>
+    <p>Un commissaire aux comptes est obligatoire dans une SA, une SAS, une SARL ou une SNC qui dépasse au moins deux de ces trois seuils&#8239;:</p>
+    <ul>
+      <li><span data-valeur="cac_seuil_bilan">5&#8239;000&#8239;000&nbsp;€</span> de total du bilan&#8239;;</li>
+      <li><span data-valeur="cac_seuil_ca">10&#8239;000&#8239;000&nbsp;€</span> de chiffre d’affaires hors taxes&#8239;;</li>
+      <li><span data-valeur="cac_seuil_salaries">50&nbsp;salariés</span>.</li>
+    </ul>
+    <p>La catégorie de la société se lit dans un autre tableau. Une société passe dans la catégorie supérieure quand elle dépasse au moins deux des trois plafonds de la sienne. Ces plafonds ont été relevés en 2024.</p>
+    <div class="table-defilante" tabindex="0" role="region" aria-label="Tableau à défilement horizontal"><table class="table-chiffres">
+      <caption>Catégories de sociétés (article D230-1 du Code de commerce)</caption>
+      <thead><tr><th scope="col">Catégorie</th><th scope="col" class="nombre">Total du bilan</th><th scope="col" class="nombre">Chiffre d’affaires net</th><th scope="col" class="nombre">Salariés</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Micro-entreprise</th><td class="nombre" data-valeur="taille_micro_bilan">450 000 €</td><td class="nombre" data-valeur="taille_micro_ca">900 000 €</td><td class="nombre" data-valeur="taille_micro_salaries">10</td></tr>
+        <tr><th scope="row">Petite entreprise</th><td class="nombre" data-valeur="taille_petite_bilan">7 500 000 €</td><td class="nombre" data-valeur="taille_petite_ca">15 000 000 €</td><td class="nombre" data-valeur="taille_petite_salaries">50</td></tr>
+        <tr><th scope="row">Moyenne entreprise</th><td class="nombre" data-valeur="taille_moyenne_bilan">25 000 000 €</td><td class="nombre" data-valeur="taille_moyenne_ca">50 000 000 €</td><td class="nombre" data-valeur="taille_moyenne_salaries">250</td></tr>
+      </tbody>
+    </table></div>
+    <p>Les seuils se vérifient à la clôture. La catégorie ne change qu’après deux exercices de suite au-dessus ou au-dessous.</p>
+    <p>À lire aussi&#8239;: <a href="../fiches/comptes-annuels-non-deposes.html">rattraper des comptes annuels non déposés</a>.</p>
   </section>
 
-  <h3>Les seuils</h3>
-  <p>Une société relève d’une catégorie tant qu’elle ne dépasse pas deux des trois seuils.</p>
-  <div class="table-defilante" tabindex="0" role="region" aria-label="Tableau à défilement horizontal"><table class="table-chiffres">
-    <caption>Catégories de sociétés (article D230-1 du Code de commerce)</caption>
-    <thead><tr><th scope="col">Catégorie</th><th scope="col" class="nombre">Total du bilan</th><th scope="col" class="nombre">Chiffre d’affaires net</th><th scope="col" class="nombre">Salariés</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Micro-entreprise</th><td class="nombre" data-valeur="taille_micro_bilan">450 000 €</td><td class="nombre" data-valeur="taille_micro_ca">900 000 €</td><td class="nombre" data-valeur="taille_micro_salaries">10</td></tr>
-      <tr><th scope="row">Petite entreprise</th><td class="nombre" data-valeur="taille_petite_bilan">7 500 000 €</td><td class="nombre" data-valeur="taille_petite_ca">15 000 000 €</td><td class="nombre" data-valeur="taille_petite_salaries">50</td></tr>
-      <tr><th scope="row">Moyenne entreprise</th><td class="nombre" data-valeur="taille_moyenne_bilan">25 000 000 €</td><td class="nombre" data-valeur="taille_moyenne_ca">50 000 000 €</td><td class="nombre" data-valeur="taille_moyenne_salaries">250</td></tr>
-    </tbody>
-  </table></div>
-  <p>Commissaire aux comptes obligatoire dans une SA, une SAS, une SARL ou une SNC qui dépasse deux de ces trois seuils&#8239;: <span data-valeur="cac_seuil_bilan">5 000 000 €</span> de total du bilan, <span data-valeur="cac_seuil_ca">10 000 000 €</span> de chiffre d’affaires HT, <span data-valeur="cac_seuil_salaries">50 salariés</span>.</p>
+  <h3>Un exemple</h3>
+  <p>Une société plus petite, avec 3&#8239;000&#8239;000&nbsp;€ de bilan, 6&#8239;000&#8239;000&nbsp;€ de chiffre d’affaires et 25&nbsp;salariés, ne dépasse aucun des trois seuils. Le commissaire aux comptes n’est pas obligatoire à ce titre.</p>
 
   <h3>Ce que la catégorie change</h3>
   <ul>
-    <li>La présentation des comptes annuels (bilan et compte de résultat simplifiés ou abrégés, annexe allégée).</li>
-    <li>La publicité des comptes&#8239;: une micro-entreprise peut demander que ses comptes annuels ne soient pas rendus publics, une petite entreprise que son compte de résultat ne le soit pas. Voir la fiche officielle sur le dépôt des comptes et la <a href="../fiches/cloture-annuelle.html">check-list de clôture</a>.</li>
-    <li>Le rapport de gestion et certaines obligations de durabilité, qui dépendent aussi de la taille.</li>
-    <li>Elle ne fixe pas votre date d’envoi des factures électroniques, qui suit d’autres seuils&#8239;: voir <a href="diagnostic-facture-electronique.html">vos obligations de facture électronique</a>.</li>
+    <li><strong>Les comptes annuels</strong>&#8239;: bilan et compte de résultat simplifiés ou abrégés, annexe allégée.</li>
+    <li><strong>La publication des comptes</strong>&#8239;: une micro-entreprise peut demander que ses comptes annuels ne soient pas rendus publics. Une petite entreprise peut le demander pour son compte de résultat.</li>
+    <li><strong>Le rapport de gestion</strong> et certaines obligations de durabilité, qui dépendent aussi de la taille.</li>
   </ul>
-  <p>Seuils appréciés à la clôture&#8239;; une catégorie ne change qu’après deux exercices consécutifs au-dessus ou au-dessous des seuils. Les sociétés civiles et les groupes suivent d’autres seuils.</p>
+  <p>Pour le dépôt des comptes, voir la fiche officielle et la <a href="../fiches/cloture-annuelle.html">liste des étapes de la clôture</a>.</p>
+
+  <h3>Ce qui n’est pas compté</h3>
+  <ul>
+    <li>Les sociétés civiles et les groupes, qui suivent d’autres seuils.</li>
+    <li>Les dates d’envoi des factures électroniques, fixées par d’autres seuils&#8239;: voir <a href="diagnostic-facture-electronique.html">vos obligations de facture électronique</a>.</li>
+  </ul>
   <section class="sources" aria-labelledby="titre-sources">
-    <h3 id="titre-sources">Sources, vérifiées le 8&nbsp;décembre 2026</h3>
-    <ul id="liste-sources" data-cles="taille_micro_bilan taille_micro_ca taille_micro_salaries taille_petite_bilan taille_petite_ca taille_petite_salaries taille_moyenne_bilan taille_moyenne_ca taille_moyenne_salaries cac_seuil_bilan cac_seuil_ca cac_seuil_salaries"><li><strong>Taille de société : total du bilan maximal d’une micro-entreprise</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049216666">Légifrance, Code de commerce, article D230-1 (décret n° 2024-152 du 28 février 2024)</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Taille de société : chiffre d’affaires net maximal d’une micro-entreprise</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049216666">Légifrance, Code de commerce, article D230-1 (décret n° 2024-152 du 28 février 2024)</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Taille de société : nombre moyen de salariés maximal d’une micro-entreprise</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049216666">Légifrance, Code de commerce, article D230-1 (décret n° 2024-152 du 28 février 2024)</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Taille de société : total du bilan maximal d’une petite entreprise</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049216666">Légifrance, Code de commerce, article D230-1 (décret n° 2024-152 du 28 février 2024)</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Taille de société : chiffre d’affaires net maximal d’une petite entreprise</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049216666">Légifrance, Code de commerce, article D230-1 (décret n° 2024-152 du 28 février 2024)</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Taille de société : nombre moyen de salariés maximal d’une petite entreprise</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049216666">Légifrance, Code de commerce, article D230-1 (décret n° 2024-152 du 28 février 2024)</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Taille de société : total du bilan maximal d’une moyenne entreprise</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049216666">Légifrance, Code de commerce, article D230-1 (décret n° 2024-152 du 28 février 2024)</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Taille de société : chiffre d’affaires net maximal d’une moyenne entreprise</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049216666">Légifrance, Code de commerce, article D230-1 (décret n° 2024-152 du 28 février 2024)</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Taille de société : nombre moyen de salariés maximal d’une moyenne entreprise</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049216666">Légifrance, Code de commerce, article D230-1 (décret n° 2024-152 du 28 février 2024)</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Commissaire aux comptes obligatoire (SA, SAS, SARL, SNC…) : seuil de total du bilan</strong>. Source&nbsp;: <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F31440">Entreprendre.Service-Public, La désignation d’un commissaire aux comptes est-elle obligatoire ?</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Commissaire aux comptes obligatoire : seuil de chiffre d’affaires HT</strong>. Source&nbsp;: <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F31440">Entreprendre.Service-Public, La désignation d’un commissaire aux comptes est-elle obligatoire ?</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Commissaire aux comptes obligatoire : seuil de nombre de salariés</strong>. Source&nbsp;: <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F31440">Entreprendre.Service-Public, La désignation d’un commissaire aux comptes est-elle obligatoire ?</a>, vérifié le 8&nbsp;décembre 2026.</li></ul>
+    <h3 id="titre-sources">Sources officielles</h3>
+    <ul id="liste-sources" data-par-document data-cles="taille_micro_bilan taille_micro_ca taille_micro_salaries taille_petite_bilan taille_petite_ca taille_petite_salaries taille_moyenne_bilan taille_moyenne_ca taille_moyenne_salaries cac_seuil_bilan cac_seuil_ca cac_seuil_salaries"><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049216666">Légifrance, Code de commerce, article D230-1 (décret n° 2024-152 du 28 février 2024)</a>, vérifié le 8&nbsp;décembre 2026.<ul><li>Taille de société : total du bilan maximal d’une micro-entreprise</li><li>Taille de société : chiffre d’affaires net maximal d’une micro-entreprise</li><li>Taille de société : nombre moyen de salariés maximal d’une micro-entreprise</li><li>Taille de société : total du bilan maximal d’une petite entreprise</li><li>Taille de société : chiffre d’affaires net maximal d’une petite entreprise</li><li>Taille de société : nombre moyen de salariés maximal d’une petite entreprise</li><li>Taille de société : total du bilan maximal d’une moyenne entreprise</li><li>Taille de société : chiffre d’affaires net maximal d’une moyenne entreprise</li><li>Taille de société : nombre moyen de salariés maximal d’une moyenne entreprise</li></ul></li><li><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F31440">Entreprendre.Service-Public, La désignation d’un commissaire aux comptes est-elle obligatoire ?</a>, vérifié le 8&nbsp;décembre 2026.<ul><li>Commissaire aux comptes obligatoire (SA, SAS, SARL, SNC…) : seuil de total du bilan</li><li>Commissaire aux comptes obligatoire : seuil de chiffre d’affaires HT</li><li>Commissaire aux comptes obligatoire : seuil de nombre de salariés</li></ul></li></ul>
   </section>
   </details>
   <section aria-labelledby="titre-faq">
     <h2 id="titre-faq">Questions fréquentes</h2>
-    <h3>Quand un commissaire aux comptes <span class="insecable">est-il</span> obligatoire&#8239;?</h3>
-    <p>Dans une SA, une SAS, une SARL ou une SNC qui dépasse deux des trois seuils suivants&#8239;: 5&#8239;000&#8239;000&nbsp;€ de total du bilan, 10&#8239;000&#8239;000&nbsp;€ de chiffre d’affaires HT, 50&nbsp;salariés.</p>
-    <h3>Quels sont les seuils d’une micro-entreprise&#8239;?</h3>
-    <p>Une société est une micro-entreprise tant qu’elle ne dépasse pas deux des trois seuils suivants&#8239;: 450&#8239;000&nbsp;€ de total du bilan, 900&#8239;000&nbsp;€ de chiffre d’affaires, 10&nbsp;salariés.</p>
-    <h3>Quels sont les seuils d’une petite ou d’une moyenne entreprise&#8239;?</h3>
-    <p>Petite entreprise&#8239;: 7&#8239;500&#8239;000&nbsp;€ de total du bilan, 15&#8239;000&#8239;000&nbsp;€ de chiffre d’affaires, 50&nbsp;salariés. Moyenne entreprise&#8239;: 25&#8239;000&#8239;000&nbsp;€, 50&#8239;000&#8239;000&nbsp;€ et 250&nbsp;salariés. Il suffit de ne pas dépasser deux des trois seuils.</p>
-    <h3>Quand la catégorie <span class="insecable">change-t-elle</span>&#8239;?</h3>
-    <p>Les seuils s’apprécient à la clôture&#8239;; une catégorie ne change qu’après deux exercices consécutifs au-dessus ou au-dessous des seuils.</p>
-    <h3>Que change la catégorie de la société&#8239;?</h3>
-    <p>La présentation des comptes annuels, leur publicité (une micro-entreprise peut demander que ses comptes annuels ne soient pas rendus publics), le rapport de gestion et certaines obligations de durabilité.</p>
+    <h3><span class="insecable">Faut-il</span> dépasser les trois seuils pour changer de catégorie&#8239;?</h3>
+    <p>Non, deux suffisent. Une micro-entreprise qui dépasse 450&#8239;000&nbsp;€ de bilan et 900&#8239;000&nbsp;€ de chiffre d’affaires change donc de catégorie, même avec moins de 10&nbsp;salariés. Il faut que cela dure deux exercices de suite.</p>
+    <h3><span class="insecable">Faut-il</span> 50&nbsp;salariés pour devoir nommer un commissaire aux comptes&#8239;?</h3>
+    <p>Non, si les deux autres seuils sont dépassés, avec plus de 5&#8239;000&#8239;000&nbsp;€ de bilan et plus de 10&#8239;000&#8239;000&nbsp;€ de chiffre d’affaires hors taxes. Une SA, une SAS, une SARL ou une SNC doit alors en nommer un, même sans salarié.</p>
+    <h3>Un commissaire aux comptes <span class="insecable">peut-il</span> être imposé sous les seuils&#8239;?</h3>
+    <p>Oui. Les statuts, l’appartenance à un groupe ou une demande d’associés peuvent l’imposer.</p>
   </section>
   <section class="bande-fin" aria-label="Garder ce simulateur et suivre les changements">
-  <div class="encart-lettre"><div class="lettre-lire"><div class="lettre-lire-texte"><h2>La lettre de la semaine</h2><p>Jusqu’à trois décisions de la semaine, avec leurs sources officielles. À lire sur le site, sans inscription.</p></div><a class="bouton" href="../lettre/index.html">Lire la lettre</a></div></div>
-  <div class="bande-linkedin"><img src="../mascottes/expr/claire-sourire.webp" width="64" height="64" loading="lazy" alt="Claire, juriste"><div><p>Suivez Claire et l’équipe sur LinkedIn pour séparer vite ce que la loi impose vraiment.</p><a class="bouton secondaire" href="https://www.linkedin.com/company/136095639/" rel="noreferrer">S’abonner sur LinkedIn</a></div></div>
-  <details class="integrer-cabinet" id="integrer-cabinet"><summary>Intégrer ce simulateur sur le site de votre cabinet (gratuit, sans cookie)</summary><p class="note">Valeurs officielles mises à jour automatiquement · <a href="../integrer/index.html">Mettre votre nom et vos couleurs, et voir l’aperçu →</a></p><textarea id="code-embed-outil" rows="3" readonly aria-label="Code iframe à copier">&lt;iframe src=&quot;https://expertise-augmentee.fr/outils/taille-entreprise.html?embed=1&quot; title=&quot;taille-entreprise — L’Expertise Augmentée&quot; width=&quot;100%&quot; height=&quot;680&quot; style=&quot;border:1px solid #E3E9F2;border-radius:4px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
-&lt;p&gt;&lt;small&gt;Valeurs officielles vérifiées par &lt;a href=&quot;https://expertise-augmentee.fr/outils/taille-entreprise.html&quot;&gt;L’Expertise Augmentée&lt;/a&gt;.&lt;/small&gt;&lt;/p&gt;</textarea><button type="button" class="secondaire" data-copier-cible="code-embed-outil">Copier le code HTML</button></details>
+  <div class="encart-lettre"><div class="lettre-lire"><div class="lettre-lire-texte"><h2>La lettre de la semaine</h2><p>Trois changements de la semaine au plus, avec leurs sources officielles. À lire sur le site, sans inscription.</p></div><a class="bouton" href="../lettre/index.html">Lire la lettre</a></div></div>
+  <div class="bande-linkedin"><img src="../mascottes/expr/claire-sourire.webp" width="64" height="64" loading="lazy" alt="Claire, juriste"><div><p>L’Expertise Augmentée parle aussi de factures et de contrats sur LinkedIn.</p><a class="bouton secondaire" href="https://www.linkedin.com/company/136095639/" rel="noreferrer">S’abonner sur LinkedIn</a></div></div>
+  <details class="integrer-cabinet" id="integrer-cabinet"><summary>Intégrer ce simulateur sur le site de votre cabinet (gratuit, sans cookie)</summary><p class="note">Valeurs officielles mises à jour automatiquement · <a href="../integrer/index.html">Mettre votre nom et vos couleurs, et voir l’aperçu →</a></p><textarea id="code-embed-outil" rows="3" readonly aria-label="Code iframe à copier">&lt;iframe src=&quot;https://expertise-augmentee.fr/outils/taille-entreprise.html?embed=1&quot; title=&quot;Taille de la société et commissaire aux comptes, L’Expertise Augmentée&quot; width=&quot;100%&quot; height=&quot;680&quot; style=&quot;border:1px solid #E3E9F2;border-radius:4px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;small&gt;Calcul fait avec le simulateur gratuit de &lt;a href=&quot;https://expertise-augmentee.fr/outils/taille-entreprise.html&quot;&gt;L’Expertise Augmentée&lt;/a&gt;, site écrit par une IA, sans relecture humaine.&lt;/small&gt;&lt;/p&gt;</textarea><button type="button" class="secondaire" data-copier-cible="code-embed-outil">Copier le code HTML</button></details>
   </section>
 </main>
 <footer class="pied">
 <div class="pied-interne">
 <div class="pied-tete">
   <a class="pied-logo" href="../"><img src="../logo-entete.webp" alt="L’Expertise Augmentée, accueil" width="74" height="71" loading="lazy"></a>
-  <div><p class="marque-pied">L’Expertise Augmentée</p><p>Les décisions des cabinets et des directions financières, à partir des sources officielles.</p></div>
+  <div><p class="marque-pied">L’Expertise Augmentée</p><p>Des simulateurs gratuits et des explications sur l’impôt, la paie, les factures et la trésorerie.</p></div>
   <ul class="pied-canaux" aria-label="Suivre le média"><li><a href="https://www.linkedin.com/company/136095639/">LinkedIn</a></li><li><a href="https://www.tiktok.com/@expertise.augmentee">TikTok</a></li><li><a href="../lettre/index.html">La lettre</a></li></ul>
 </div>
 <nav class="pied-colonnes" aria-label="Pied de page">
@@ -191,13 +200,13 @@
 <div><h2>Le média</h2><ul><li><a href="../a-propos.html">Présentation</a></li><li><a href="../methode.html">Méthode et sources</a></li><li><a href="../corrections.html">Corrections</a></li><li><a href="../contact.html#erreur">Signaler une erreur</a></li><li><a href="../integrer/index.html">Mettre un simulateur sur votre site</a></li><li><a href="../api/index.html">Données à télécharger</a></li><li><a href="../flux.xml">Flux RSS (Atom)</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
 </nav>
 <nav class="pied-bas" aria-label="Informations légales"><div class="liens-legaux"><ul><li><a href="../mentions-legales.html">Mentions légales</a></li><li><a href="../confidentialite.html">Confidentialité</a></li><li><a href="../accessibilite.html">Accessibilité</a></li><li><a href="../recherche.html">Rechercher</a></li><li><a href="../plan-du-site.html">Plan du site</a></li></ul></div><a class="pied-haut" href="#haut">Haut de page <span aria-hidden="true">↑</span></a></nav>
-<p class="discret">L’IA rédige, les sources officielles font foi. Aucun cookie, aucune mesure d’audience, aucune ressource extérieure.</p>
+<p class="discret">Aucun cookie, aucune mesure d’audience, aucune ressource extérieure.</p>
 </div>
 </footer>
 </div>
-<script src="../donnees.js?v=a20f281eb8"></script>
+<script src="../donnees.js?v=cbea70f279"></script>
 <script src="../commun.js?v=504cd70e3d"></script>
 <script src="taille-entreprise.js?v=14d2b06841"></script>
-<script defer src="../dossier-croise.js?v=bfe2bc5f19"></script><script defer src="../theme-cabinet.js?v=040e91dd17"></script><script defer src="../justificatif.js?v=b2e0682ad4"></script><script defer src="../atelier-simulateur.js?v=fc96045fd3"></script><script defer src="../figures-simulateur.js?v=292b415db0"></script><script defer src="../lecture-simulateur.js?v=fdd8b8171b"></script><script defer src="../lien-client.js?v=467aba970d"></script><script defer src="../adapter-simulateur.js?v=a2e75ba8ad"></script><script defer src="../partage-cabinet.js?v=29a8d7705a"></script><script defer src="../image-reponse.js?v=01ab26fbc3"></script><script defer src="../assistant.js?v=90a6700a6c" data-racine="../" data-page="outils/taille-entreprise.html" data-guide="claire"></script>
+<script defer src="../dossier-croise.js?v=bfe2bc5f19"></script><script defer src="../theme-cabinet.js?v=040e91dd17"></script><script defer src="../justificatif.js?v=b2e0682ad4"></script><script defer src="../atelier-simulateur.js?v=f2b2b05e11"></script><script defer src="../figures-simulateur.js?v=292b415db0"></script><script defer src="../lecture-simulateur.js?v=fdd8b8171b"></script><script defer src="../lien-client.js?v=467aba970d"></script><script defer src="../adapter-simulateur.js?v=a2e75ba8ad"></script><script defer src="../partage-cabinet.js?v=29a8d7705a"></script><script defer src="../image-reponse.js?v=01ab26fbc3"></script><script defer src="../assistant.js?v=90a6700a6c" data-racine="../" data-page="outils/taille-entreprise.html" data-guide="claire"></script>
 </body>
 </html>

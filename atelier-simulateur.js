@@ -154,10 +154,10 @@
       var barre = document.createElement("div");
       barre.className = "atelier-scenarios";
       barre.setAttribute("role", "group");
-      barre.setAttribute("aria-label", "Scénarios types cabinet");
+      barre.setAttribute("aria-label", "Cas à essayer");
       var leg = document.createElement("span");
       leg.className = "atelier-scenarios-titre";
-      leg.textContent = "Scénarios types";
+      leg.textContent = "Cas à essayer";
       barre.appendChild(leg);
       listeScenarios.forEach(function (sc) {
         var b = document.createElement("button");

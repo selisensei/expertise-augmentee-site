@@ -20,18 +20,18 @@
   const questions = {
     factures: ["Qui vérifie la réception et qui peut le remplacer ?", "Comment retrouver une facture rejetée ?", "Quel test confirme le passage en comptabilité ?"],
     impayes: ["Quelles pièces établissent la créance et son échéance ?", "Quels échanges ont déjà eu lieu ?", "Qui décide de la prochaine relance ?"],
-    "tva-2027": ["Quels clients déclarent encore la TVA une fois par an (régime simplifié, CA12) avant le 1er janvier 2027 ?", "Quels dossiers dépassent 1 000 000 € de CA HT l’année précédente ou 1 100 000 € l’année en cours, ou ont intérêt à opter pour la CA3 mensuelle ?", "Le nouveau régime TVA est-il mis à jour dans l’outil comptable et sur la plateforme agréée ?"],
+    "tva-2027": ["Quels clients déclarent encore la TVA une fois par an (régime simplifié, CA12) avant le 1er janvier 2027 ?", "Quels clients dépassent 1 000 000 € de chiffre d’affaires hors taxes l’année précédente ou 1 100 000 € l’année en cours ? Parmi les autres, lesquels ont intérêt à choisir la CA3 mensuelle ?", "Le nouveau régime de TVA est-il enregistré dans le logiciel comptable et sur la plateforme agréée ?"],
     "ai-act": ["Quels outils d’IA sont utilisés au cabinet et à quel niveau de risque ?", "Quelles mesures avez-vous prises pour développer la maîtrise de l’IA dans l’équipe (article 4) ?", "La charte interne et les lettres de mission encadrent-elles le secret professionnel et le RGPD ?"],
-    cloture: ["Quelles pièces manquent encore ?", "Quels comptes demandent une justification ?", "Qui valide les derniers arbitrages ?"],
-    ia: ["Quels usages sont réellement pratiqués ?", "Quelles données doivent rester au cabinet ?", "Qui vérifie les résultats avant leur utilisation ?"],
-    "controle-fiscal": ["Le FEC conforme aux 18 champs obligatoires est-il prêt à être remis dès la première intervention, ou sous 15 jours en examen de comptabilité ?", "Les rapprochements CA, TVA et liasse fiscale sont-ils documentés ?", "Quels justificatifs sensibles restent à réunir avant la première intervention ?"],
+    cloture: ["Quelles pièces manquent encore ?", "Quels comptes demandent une justification ?", "Qui prend les dernières décisions ?"],
+    ia: ["À quoi l’équipe utilise-t-elle déjà l’IA ?", "Quelles données doivent rester au cabinet ?", "Qui vérifie les résultats avant leur utilisation ?"],
+    "controle-fiscal": ["Le fichier comptable (FEC) contient-il les 18 champs obligatoires ? Est-il prêt pour la première intervention, ou sous 15 jours en examen de comptabilité ?", "Le chiffre d’affaires, la TVA et la liasse fiscale ont-ils été comparés, avec une trace écrite ?", "Quels justificatifs sensibles restent à réunir avant la première intervention ?"],
     "controle-urssaf": ["Les justificatifs des trois années civiles précédentes sont-ils réunis ?", "Les frais professionnels, indemnités kilométriques et avantages en nature sont-ils justifiés ?", "L’effectif a-t-il été recalculé avec le délai propre à chaque obligation, 12 mois pour le CSE et cinq années civiles pour certaines cotisations ?"]
   };
   function ordreDuJour(id, titre, reste) {
     const listeQuestions = questions[id] || [
-      "Quel est l’état d’avancement de cette mission ?",
+      "Où en est cette liste ?",
       "Quelles pièces ou validations manquent encore ?",
-      "Quelle priorité lancer dès cette semaine ?"
+      "Que faire en premier cette semaine ?"
     ];
     return [
       "L’Expertise Augmentée · " + titre,
@@ -39,7 +39,7 @@
       "01   Faire le point · 5 min", ...listeQuestions.map(q => "• " + q), "",
       "02   Choisir les priorités · 10 min",
       ...(reste.length ? reste.slice(0, 3).map((t, i) => (i + 1) + ". " + t) :
-        ["Toutes les étapes sont cochées. Vérifier les justificatifs et confirmer la clôture de la mission."]),
+        ["Toutes les étapes sont cochées. Vérifiez les justificatifs et confirmez que la liste est terminée."]),
       "", "03   Convenir des suites · 5 min",
       "Décision retenue  ___________________________",
       "Responsable  ______________________________",
@@ -70,7 +70,7 @@
       };
     });
     const pourcentage = totalGlobal ? Math.round((faitTotal / totalGlobal) * 100) : 0;
-    const libelle = faitTotal + (faitTotal > 1 ? " étapes validées sur " : " étape validée sur ") + totalGlobal + " (" + pourcentage + " %)";
+    const libelle = faitTotal + (faitTotal > 1 ? " étapes cochées sur " : " étape cochée sur ") + totalGlobal + " (" + pourcentage + " %)";
     return {fait: faitTotal, total: totalGlobal, pourcentage, libelle, details};
   }
   if (typeof module !== "undefined" && module.exports) {
@@ -102,16 +102,16 @@
       bloc.setAttribute("data-bilan-conformite", "");
       const surtitre = document.createElement("p");
       surtitre.className = "kicker";
-      surtitre.textContent = "Synthèse multi-parcours";
+      surtitre.textContent = "Toutes vos listes";
       const titre = document.createElement("h2");
-      titre.textContent = "Bilan de conformité cabinet";
+      titre.textContent = "Où en êtes-vous ?";
       const synthese = document.createElement("p");
       synthese.className = "bilan-synthese";
       synthese.setAttribute("data-bilan-synthese", "");
       synthese.setAttribute("role", "status");
       const barre = document.createElement("progress");
       barre.setAttribute("data-bilan-progress", "");
-      barre.setAttribute("aria-label", "Avancement global des parcours");
+      barre.setAttribute("aria-label", "Avancement de toutes les listes");
       const liste = document.createElement("ul");
       liste.className = "bilan-details";
       liste.setAttribute("data-bilan-details", "");
@@ -119,7 +119,7 @@
       bouton.type = "button";
       bouton.className = "imprimer-bilan";
       bouton.setAttribute("data-imprimer-bilan", "");
-      bouton.textContent = "Imprimer le bilan de conformité cabinet";
+      bouton.textContent = "Imprimer ce bilan";
       bloc.append(surtitre, titre, synthese, barre, liste, bouton);
       if (preparation && preparation.parentNode) {
         preparation.parentNode.appendChild(bloc);
@@ -307,7 +307,7 @@
     modifier(actuel.id, false);
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    message.textContent = "Copie demandée pour cette mission. Vérifiez vos téléchargements.";
+    message.textContent = "Copie demandée pour cette liste. Vérifiez vos téléchargements.";
   };
   actions.querySelector(".ouvrir").onclick = () => fichier.click();
   fichier.onchange = async () => {
@@ -318,7 +318,7 @@
       if (f.size > 16384) throw new Error();
       const d = lireCopie(await f.text(), missions);
       const p = document.getElementById(d.mission);
-      if (fait(p).length && !window.confirm("Remplacer les coches de la mission « " +
+      if (fait(p).length && !window.confirm("Remplacer les coches de la liste « " +
           p.querySelector("h2").textContent + " » par celles du fichier ?")) return;
       cases(p).forEach(c => { c.checked = d.fait.includes(c.value); });
       p.querySelector(".suivi input").checked = false;
@@ -327,7 +327,7 @@
       history.replaceState(null, "", "#" + d.mission);
       message.textContent = "Liste reprise · " + p.querySelector("h2").textContent;
     } catch {
-      message.textContent = "Copie illisible ou version incompatible. Choisissez un fichier enregistré depuis cette page.";
+      message.textContent = "Fichier illisible. Choisissez une copie enregistrée depuis cette page.";
     }
   };
 })();

@@ -202,7 +202,7 @@
       noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, r.erreur));
     } else {
       noeuds.push(EA.el("p", { "class": "grand" }, reponse(r)));
-      noeuds.push(EA.el("p", null, "Montant exact\u202f: " + EA.euros(r.is) + ", soit un taux moyen de " + EA.pct(r.tauxMoyen) + (r.deficit > 0 ? " du bénéfice imposable, " + EA.euros(r.imposable) + " après " + EA.euros(r.deficit) + " de déficits antérieurs" : "") + "."));
+      noeuds.push(EA.el("p", null, (r.is % 1 ? "Montant exact\u202f: " + EA.euros(r.is) + ", soit un taux moyen de " : "Taux moyen\u202f: ") + EA.pct(r.tauxMoyen) + (r.deficit > 0 ? " du bénéfice imposable, " + EA.euros(r.imposable) + " après " + EA.euros(r.deficit) + " de déficits antérieurs" : "") + "."));
       if (r.deficitReporte > 0) { noeuds.push(EA.el("p", null, phraseReport(r))); }
       if (r.acomptes > 0) { noeuds.push(EA.el("p", null, phraseSolde(r))); }
       var lignes = [];
@@ -218,7 +218,7 @@
       ));
       var tableau = EA.el("table", null, EA.el("caption", null, "Détail"), EA.el("tbody", null, lignes));
       if (!r.reduit) {
-        noeuds.push(EA.el("p", { "class": "alerte" }, "Taux réduit non appliqué" + NBSP + ": il suppose un chiffre d’affaires d’au plus " + EA.eurosEntiers(v("is_ca_max_reduit")) + " et un capital entièrement libéré, détenu à 75" + NBSP + "% au moins par des personnes physiques, directement ou par une société éligible. " +
+        noeuds.push(EA.el("p", { "class": "alerte" }, "Taux réduit non appliqué" + NBSP + ": il suppose un chiffre d’affaires d’au plus " + EA.eurosEntiers(v("is_ca_max_reduit")) + " et un capital entièrement versé, détenu à 75" + NBSP + "% au moins par des personnes physiques, directement ou par une société éligible. " +
           [r.saisie.ca > v("is_ca_max_reduit") ? "Votre chiffre d’affaires dépasse ce plafond." : "", r.saisie.capital ? "" : "Vous avez indiqué que le capital ne remplit pas cette condition."].filter(Boolean).join(" ")));
       }
       if (r.csbMotif === "exoneree") {

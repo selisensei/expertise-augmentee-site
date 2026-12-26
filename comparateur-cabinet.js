@@ -3,39 +3,39 @@
   "use strict";
   var GRILLES = {
     pdp: {
-      titre: "Grille d’évaluation — Plateformes Agréées (PA / PDP)",
+      titre: "Plateformes agréées (PA, ex-PDP) de facturation électronique",
       fichier: "comparateur-pdp-expertise-augmentee.csv",
       criteres: [
-        { id: "immat", libelle: "Immatriculation active à l’annuaire officiel DGFiP (PA / ex-PDP)", ref: "Art. 290 B CGI · DGFiP", poids: 15 },
-        { id: "iso", libelle: "Certification ISO 27001 couvrant le périmètre de facturation", ref: "Critère de choix de la rédaction", poids: 12 },
-        { id: "normes", libelle: "Prise en charge native Factur-X, UBL, CII et norme AFNOR XP Z12-012", ref: "Norme AFNOR XP Z12-012", poids: 12 },
-        { id: "secnum", libelle: "Hébergement Union européenne et qualification SecNumCloud / équivalent", ref: "Exigence sécurité DGFiP / ANSSI", poids: 10 },
-        { id: "erep", libelle: "Gestion complète du e-reporting (B2C, international, encaissements)", ref: "Réforme 2026–2027 · DGFiP", poids: 10 },
-        { id: "erp", libelle: "Connecteurs natifs avec l’outil de production comptable et l’ERP client", ref: "Intégration flux cabinet", poids: 12 },
-        { id: "archivage", libelle: "Archivage à valeur probante (10 ans) et réversibilité contractuelle", ref: "Art. L.123-22 C. com.", poids: 10 },
-        { id: "paf", libelle: "Traçabilité des statuts de cycle de vie et piste d’audit fiable (PAF)", ref: "Art. 289 VII CGI", poids: 8 },
-        { id: "sla", libelle: "Engagements de disponibilité (SLA) et support dédié aux cabinets", ref: "Continuité de service", poids: 6 },
-        { id: "tarif", libelle: "Lisibilité tarifaire (volume factures, multi-dossiers, sans surcoût caché)", ref: "Transparence contractuelle", poids: 5 }
+        { id: "immat", libelle: "La plateforme est-elle immatriculée sur la liste officielle de la DGFiP (plateforme agréée, ex-PDP) ?", ref: "Art. 290 B CGI · DGFiP", poids: 15 },
+        { id: "iso", libelle: "Sa certification de sécurité ISO 27001 couvre-t-elle la facturation ?", ref: "Critère de choix de la rédaction", poids: 12 },
+        { id: "normes", libelle: "Reçoit-elle et émet-elle directement les formats Factur-X, UBL et CII, selon la norme AFNOR XP Z12-012 ?", ref: "Norme AFNOR XP Z12-012", poids: 12 },
+        { id: "secnum", libelle: "Les données restent-elles dans l’Union européenne, chez un hébergeur qualifié SecNumCloud ou équivalent ?", ref: "Exigence de sécurité DGFiP / ANSSI", poids: 10 },
+        { id: "erep", libelle: "Transmet-elle toutes les données de vente à l’administration (e-reporting : particuliers, international, encaissements) ?", ref: "Réforme 2026–2027 · DGFiP", poids: 10 },
+        { id: "erp", libelle: "Se connecte-t-elle directement à votre logiciel comptable et au logiciel de gestion du client ?", ref: "Intégration des flux du cabinet", poids: 12 },
+        { id: "archivage", libelle: "Garde-t-elle les factures 10 ans avec valeur de preuve, et pouvez-vous les récupérer en partant ?", ref: "Art. L.123-22 C. com.", poids: 10 },
+        { id: "paf", libelle: "Suit-elle chaque étape de la facture, pour la piste d’audit fiable ?", ref: "Art. 289 VII CGI", poids: 8 },
+        { id: "sla", libelle: "S’engage-t-elle sur sa disponibilité, avec une assistance dédiée aux cabinets ?", ref: "Continuité de service", poids: 6 },
+        { id: "tarif", libelle: "Le prix est-il clair : nombre de factures, plusieurs dossiers, aucun surcoût caché ?", ref: "Transparence contractuelle", poids: 5 }
       ]
     },
     ia: {
-      titre: "Grille d’évaluation : outils d’IA pour un cabinet",
+      titre: "Outils d’IA pour un cabinet",
       fichier: "comparateur-outils-ia-expertise-augmentee.csv",
       criteres: [
-        { id: "no_train", libelle: "Engagement contractuel de zéro réentraînement sur les données clients", ref: "Secret professionnel · RGPD", poids: 16 },
-        { id: "ue_dpa", libelle: "Hébergement dans l’UE et accord de sous-traitance RGPD (DPA) signé", ref: "Art. 28 RGPD · CNIL", poids: 14 },
-        { id: "ai_act", libelle: "Documentation compatible AI Act (transparence art. 50, maîtrise art. 4)", ref: "Règlement (UE) 2024/1689, modifié par (UE) 2026/1744", poids: 12 },
-        { id: "deonto", libelle: "Compatibilité avec le secret professionnel (OEC / CNB) et cloisonnement dossiers", ref: "Ordonnance 1945 · RIN avocats", poids: 14 },
-        { id: "sources", libelle: "Traçabilité systématique des sources et vérification exacte des citations", ref: "Maîtrise du risque d’erreur", poids: 12 },
-        { id: "secu", libelle: "Chiffrement en transit/au repos et certification ISO 27001 / SecNumCloud", ref: "Recommandations ANSSI / CNIL", poids: 10 },
-        { id: "sso", libelle: "Gestion fine des droits, authentification forte (SSO/MFA) et journaux d’audit", ref: "Gouvernance cabinet", poids: 7 },
-        { id: "retention", libelle: "Durée de conservation nulle ou paramétrable avec purge immédiate", ref: "Principe de minimisation RGPD", poids: 6 },
-        { id: "humain", libelle: "Revue humaine facilitée (export modifiable, suivi des validations)", ref: "Responsabilité professionnelle", poids: 5 },
-        { id: "sortie", libelle: "Réversibilité, export standard et absence de verrouillage propriétaire", ref: "Indépendance du cabinet", poids: 4 }
+        { id: "no_train", libelle: "Le contrat interdit-il d’entraîner l’outil avec les données de vos clients ?", ref: "Secret professionnel · RGPD", poids: 16 },
+        { id: "ue_dpa", libelle: "Les données restent-elles dans l’Union européenne, avec un accord de sous-traitance RGPD signé ?", ref: "Art. 28 RGPD · CNIL", poids: 14 },
+        { id: "ai_act", libelle: "Sa documentation répond-elle au règlement européen sur l’IA (transparence, article 50 ; maîtrise, article 4) ?", ref: "Règlement (UE) 2024/1689, modifié par (UE) 2026/1744", poids: 12 },
+        { id: "deonto", libelle: "Respecte-t-il le secret professionnel des experts-comptables et des avocats, avec des dossiers séparés ?", ref: "Ordonnance 1945 · RIN avocats", poids: 14 },
+        { id: "sources", libelle: "Montre-t-il ses sources à chaque fois, avec des citations que vous pouvez vérifier ?", ref: "Maîtrise du risque d’erreur", poids: 12 },
+        { id: "secu", libelle: "Chiffre-t-il les données envoyées et stockées, avec une certification ISO 27001 ou SecNumCloud ?", ref: "Recommandations ANSSI / CNIL", poids: 10 },
+        { id: "sso", libelle: "Gère-t-il les droits de chacun, la connexion renforcée et le journal des accès ?", ref: "Gouvernance cabinet", poids: 7 },
+        { id: "retention", libelle: "Pouvez-vous réduire à zéro ou régler la durée de conservation, et tout effacer aussitôt ?", ref: "Principe de minimisation RGPD", poids: 6 },
+        { id: "humain", libelle: "Est-il facile de relire, de modifier et de valider ce qu’il produit ?", ref: "Responsabilité professionnelle", poids: 5 },
+        { id: "sortie", libelle: "Pouvez-vous partir avec vos données, dans un format courant et sans blocage ?", ref: "Indépendance du cabinet", poids: 4 }
       ]
     }
   };
-  var LIBELLES_NOTE = { "0": "Non conforme (0)", "1": "Partiel / À confirmer (1)", "2": "Conforme et justifié (2)" };
+  var LIBELLES_NOTE = { "0": "Non, ou à vérifier (0)", "1": "En partie (1)", "2": "Prouvé (2)" };
 
   function calculerScores(criteres, matriceNotes) {
     var totalMax = criteres.reduce(function (acc, c) { return acc + c.poids * 2; }, 0);
@@ -61,7 +61,7 @@
       return mode === "ia" ? "Point à confirmer avant d’y mettre des dossiers clients"
         : "Immatriculation à confirmer sur la liste officielle. Sans elle, cette solution doit passer par une plateforme agréée.";
     }
-    return score >= 80 ? "Score élevé\u202f: relisez les points encore à confirmer" : (score >= 50 ? "Plusieurs points à éclaircir" : "Grille incomplète ou score faible");
+    return score >= 80 ? "Score élevé\u202f: relisez les points encore à vérifier" : (score >= 50 ? "Plusieurs points à éclaircir" : "Score faible, ou grille à compléter");
   }
 
   function echapperCsv(val) {
@@ -163,7 +163,7 @@
       [0, 1, 2].forEach(function (colIdx) {
         var td = document.createElement("td");
         var sel = document.createElement("select");
-        sel.setAttribute("aria-label", c.libelle + " — colonne " + (colIdx + 1));
+        sel.setAttribute("aria-label", c.libelle + " Solution " + String.fromCharCode(65 + colIdx));
         ["0", "1", "2"].forEach(function (val) {
           var opt = document.createElement("option");
           opt.value = val;

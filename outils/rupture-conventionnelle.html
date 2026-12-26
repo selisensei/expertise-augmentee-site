@@ -7,11 +7,11 @@
 <meta name="description" content="Calculez l’indemnité minimale de rupture conventionnelle, la contribution patronale de 40 %, le coût employeur et les délais de rétractation et DREETS.">
 <link rel="canonical" href="https://expertise-augmentee.fr/outils/rupture-conventionnelle.html">
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=3f5489caa6">
+<link rel="stylesheet" href="../style.css?v=481bf28fc8">
 <link rel="stylesheet" href="../reperage.css?v=f70f31f98c">
 <link rel="stylesheet" href="../image-reponse.css?v=75290eedf5">
 <link rel="stylesheet" href="../atelier-large.css?v=f3bfef3bb1">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le montant minimal de l’indemnité de rupture conventionnelle\u202f?", "acceptedAnswer": {"@type": "Answer", "text": "L’indemnité spécifique de rupture conventionnelle ne peut pas être inférieure à l’indemnité légale de licenciement\u202f: 1/4 de mois de salaire brut par année d’ancienneté jusqu’à 10\u00a0ans, puis 1/3 de mois au-delà, au prorata des mois complets. Si votre convention collective prévoit une indemnité de licenciement plus favorable, c’est ce montant qui s’impose comme plancher."}}, {"@type": "Question", "name": "Un salarié avec moins de 8\u00a0mois d’ancienneté a-t-il droit à une indemnité\u202f?", "acceptedAnswer": {"@type": "Answer", "text": "Oui\u202f: contrairement au licenciement, la rupture conventionnelle ne comporte pas de condition d’ancienneté minimale de 8\u00a0mois. L’indemnité minimale est calculée au prorata du nombre de mois complets de présence dans l’entreprise."}}, {"@type": "Question", "name": "Quelle contribution patronale l’employeur paie-t-il sur l’indemnité\u202f?", "acceptedAnswer": {"@type": "Answer", "text": "L’employeur acquitte la contribution patronale unique prévue par l’article L137-12 du Code de la sécurité sociale, au taux de 40\u00a0% sur la fraction exonérée de cotisations sociales (dans la limite de deux plafonds annuels de la Sécurité sociale). Au 25 décembre 2026, une loi adoptée, mais pas encore publiée, ramènerait cette limite à un seul plafond à partir du 1er janvier 2027."}}, {"@type": "Question", "name": "Comment se calculent les délais de rétractation et d’homologation\u202f?", "acceptedAnswer": {"@type": "Answer", "text": "À compter du lendemain de la signature, chaque partie dispose de 15\u00a0jours calendaires pour se rétracter. La demande d’homologation est ensuite adressée à la DREETS (via TéléRC), qui dispose de 15\u00a0jours ouvrables pour instruire le dossier. Les deux délais sont prorogés au premier jour ouvrable suivant s’ils expirent un samedi, un dimanche ou un jour férié."}}, {"@type": "Question", "name": "À quelle date le contrat peut-il prendre fin au plus tôt\u202f?", "acceptedAnswer": {"@type": "Answer", "text": "Au plus tôt le lendemain de l’homologation. Comme la date s’écrit dans la convention avant la réponse, prévoyez tout le délai de 15\u00a0jours ouvrables de la DREETS. Sans réponse à son terme, la convention est homologuée. Pour un salarié protégé, c’est au plus tôt le lendemain de l’autorisation de l’inspection du travail."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Un salarié avec moins de 8 mois d’ancienneté a-t-il droit à une indemnité ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Contrairement au licenciement, la rupture conventionnelle n’exige pas 8 mois d’ancienneté. L’indemnité minimale se calcule selon le nombre de mois complets dans l’entreprise."}}, {"@type": "Question", "name": "À quelle date le contrat peut-il prendre fin au plus tôt ?", "acceptedAnswer": {"@type": "Answer", "text": "Au plus tôt le lendemain de l’homologation. Comme la date s’écrit dans la convention avant la réponse, prévoyez tout le délai de 15 jours ouvrables de la DREETS. Sans réponse à son terme, la convention est homologuée. Pour un salarié protégé, c’est au plus tôt le lendemain de l’autorisation de l’inspection du travail."}}, {"@type": "Question", "name": "Qui peut changer d’avis après la signature ?", "acceptedAnswer": {"@type": "Answer", "text": "L’employeur comme le salarié, pendant 15 jours calendaires. La demande d’accord à l’administration part après ce délai."}}, {"@type": "Question", "name": "La part sans cotisations va-t-elle baisser en 2027 ?", "acceptedAnswer": {"@type": "Answer", "text": "C’est prévu, mais pas encore certain. Au 25 décembre 2026, une loi adoptée, mais pas encore publiée, ramènerait la limite de deux plafonds annuels de la Sécurité sociale à un seul. Elle viserait les contrats qui prennent fin à partir du 1er janvier 2027."}}]}</script>
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Simulateur de rupture conventionnelle : indemnité et coût">
@@ -53,12 +53,14 @@
     <nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../univers/salaries-et-paie.html">Salariés et paie</a></li><li aria-current="page">Rupture conventionnelle</li></ol></nav>
     <h1>Rupture conventionnelle&#8239;: quelle indemnité et quelles dates&#8239;?</h1>
     <noscript><p class="alerte">Cette page calcule dans votre navigateur et a besoin de JavaScript. La règle et les sources restent lisibles ici.</p></noscript>
-<p class="chapo">Vous indiquez le salaire, l’ancienneté et la date de signature. Vous obtenez l’indemnité minimale, le coût pour l’employeur et les dates de la procédure.</p>
+<p class="chapo">Un salarié à 3&#8239;200&nbsp;€ brut par mois, avec 5&nbsp;ans et 6&nbsp;mois d’ancienneté, part avec 4&#8239;400&nbsp;€ au moins. Pour vous, employeur, le coût est d’environ 6&#8239;160&nbsp;€, contribution de 40&nbsp;% comprise.</p>
     </div>
     <a class="tete-guide" data-univers="ines" href="../univers/salaries-et-paie.html"><img src="../mascottes/ines.webp" width="112" height="112" alt="Inès, gestionnaire de paie" fetchpriority="high"><span><strong>Salariés et paie</strong><span>avec Inès, gestionnaire de paie</span></span></a>
 </div></div>
+  <p class="mention-ia" data-bloc="mention">Avec Inès, personnage dessiné. Texte écrit par une IA, sans relecture humaine. <a href="../methode.html">Notre méthode</a></p>
   <div class="atelier-simulateur" data-outil="rupture-conventionnelle">
   <div class="atelier-col-saisie">
+<p class="avertissement">Ce calcul est une estimation. Aucune donnée saisie ne quitte votre navigateur. <strong>À savoir&#8239;:</strong> des règles d’impôt et de cotisations pourraient changer, y compris pour des sommes versées en 2026. <a href="#lois-2027">Voir le point au 25&nbsp;décembre 2026</a>.</p>
 <form id="formulaire" novalidate>
     <fieldset>
       <legend>Le salarié</legend>
@@ -78,12 +80,7 @@
       <div class="champ">
         <label for="negocie">Indemnité négociée (€, facultatif)</label>
         <input id="negocie" name="negocie" type="number" inputmode="decimal" min="0" step="any" placeholder="Vide&#8239;: minimum légal">
-        <span class="aide">Ne peut jamais être inférieur à l’indemnité légale (ou conventionnelle, si elle est plus élevée).</span>
-      </div>
-      <div class="champ">
-        <label for="exoneree">Part de l’indemnité sans cotisations sociales (€, facultatif)</label>
-        <input id="exoneree" name="exoneree" type="number" inputmode="decimal" min="0" step="any" placeholder="Vide si vous ne savez pas">
-        <span class="aide">Reprenez la part exonérée établie en paie. Champ vide&#8239;: le calcul suppose toute l’indemnité exonérée, dans la limite de deux plafonds annuels de la Sécurité sociale. Les autres cotisations éventuelles restent hors simulation.</span>
+        <span class="aide">Au moins l’indemnité légale, ou celle de la convention si elle est plus élevée.</span>
       </div>
     </fieldset>
     <fieldset>
@@ -99,13 +96,18 @@
     </fieldset>
     <details class="precisions">
       <summary>Préciser ma situation</summary>
-      <p class="aide">Convention collective et date d’envoi de la demande. Champs vides&#8239;: le minimum de la loi, et un envoi dès le lendemain du délai pour changer d’avis.</p>
+      <p class="aide">Convention collective, part exonérée et date d’envoi de la demande. Champs vides&#8239;: le minimum de la loi, toute l’indemnité exonérée et un envoi dès le lendemain du délai pour changer d’avis.</p>
     <fieldset>
       <legend>Le dossier</legend>
       <div class="champ">
         <label for="minConvention">Minimum de votre convention collective (€)</label>
         <input id="minConvention" name="minConvention" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Vide&#8239;: la loi seule">
         <span class="aide">L’indemnité de licenciement que prévoit la convention. L’outil retient le minimum le plus élevé.</span>
+      </div>
+      <div class="champ">
+        <label for="exoneree">Part de l’indemnité sans cotisations sociales (€, facultatif)</label>
+        <input id="exoneree" name="exoneree" type="number" inputmode="decimal" min="0" step="any" placeholder="Vide si vous ne savez pas">
+        <span class="aide">Reprenez la part établie en paie. Laissez vide si vous ne savez pas&#8239;: le calcul suppose toute l’indemnité exonérée, dans la limite de deux plafonds annuels de la Sécurité sociale. Les autres cotisations éventuelles ne sont pas comptées.</span>
       </div>
       <div class="champ">
         <label for="dateEnvoi">Date d’envoi de la demande</label>
@@ -116,26 +118,25 @@
     </details>
     <button type="submit">Calculer</button>
   </form>
-<p class="avertissement">Outil indicatif, la source officielle fait foi. Aucune donnée saisie ne quitte votre navigateur. <strong>À savoir&#8239;:</strong> des règles d’impôt et de cotisations pourraient changer, y compris pour des sommes versées en 2026. <a href="#lois-2027">Voir le point au 25&nbsp;décembre 2026</a>.</p>
   </div>
   <div class="atelier-col-resultat">
-<div class="mascotte-calcul" id="mascotte-calcul" data-mascotte="ines" data-nom="Inès" data-role="Gestionnaire de paie"><img class="mascotte-calcul-img" src="../mascottes/expr/ines-explique.webp" width="64" height="64" alt="Inès, gestionnaire de paie"><div class="mascotte-calcul-corps"><p class="mascotte-calcul-id"><strong>Inès</strong> · <span>Gestionnaire de paie</span></p><p class="mascotte-calcul-bulle" id="mascotte-calcul-bulle" aria-live="polite">Directe et concrète : derrière chaque règle sociale, le bulletin et le salarié.</p></div></div>
-<div class="atelier-attente"><p>Les chiffres affichés sont un exemple&nbsp;: remplacez-les par les vôtres.</p></div>
+<div class="atelier-attente"><p>Exemple prérempli, à modifier.</p></div>
 <section id="resultat" class="resultat" hidden aria-live="polite" tabindex="-1">
     <h2>Résultat</h2>
     <div id="resultat-contenu"></div>
     <div id="verification"></div>
   </section>
+<aside class="mascotte-calcul decider" data-bloc="decider" id="mascotte-calcul" aria-label="À décider" data-mascotte="ines" data-nom="Inès" data-role="Gestionnaire de paie"><img class="mascotte-calcul-img" src="../mascottes/expr/ines-explique.webp" width="64" height="64" alt="Inès, gestionnaire de paie"><div class="mascotte-calcul-corps"><h2>À décider</h2><p class="mascotte-calcul-bulle" id="mascotte-calcul-bulle">Avant de négocier, vérifiez si votre convention collective prévoit un minimum plus élevé. Faites confirmer par la paie la part exonérée de cotisations, puis fixez la date de fin du contrat.</p><p class="mascotte-calcul-id"><strong>Inès</strong> · <span>Gestionnaire de paie</span></p></div></aside>
   </div>
 </div>
   <section class="outils-lies" aria-labelledby="titre-outils-lies">
   <h2 id="titre-outils-lies">Et ensuite&#8239;?</h2>
-  <div class="suite-choix"><a class="suite-question" href="../outils/indemnite-licenciement.html"><img src="../mascottes/ines.webp" width="72" height="72" loading="lazy" alt="Avec Inès"><span>Licenciement&#8239;: quelle indemnité légale pour le salarié&#8239;?</span></a><ul class="suite-liens"><li><a href="../comparatifs/rupture-conventionnelle-ou-licenciement-2027.html">Comparatif : rupture conventionnelle ou licenciement</a></li><li><a href="../fiches/controle-urssaf-paie.html">Fiche pratique : Contrôle Urssaf : se préparer</a></li></ul></div>
-  <div class="ea-croise" data-version="54d83008153b3248" hidden role="group" aria-labelledby="titre-croise"><h3 id="titre-croise">Comparer des variantes</h3><p data-lecture></p><div class="ea-actions"><button type="button" class="secondaire" data-garder>Garder cette variante</button><button type="button" class="secondaire" data-effacer hidden>Effacer les variantes</button></div><p role="status" data-info></p><div data-comparaison></div><p class="ea-verifier"><strong>Avant de comparer.</strong> Vérifiez le montant négocié et la fraction exonérée séparément. <button type="button" class="secondaire" data-revoir="exoneree">Revoir la saisie</button></p><p class="note">Jusqu’à trois variantes, gardées dans cette page. Elles s’effacent quand vous la fermez. Aucun montant n’est envoyé.</p></div>
+  <div class="suite-choix"><a class="suite-question" href="../outils/indemnite-licenciement.html"><img src="../mascottes/ines.webp" width="72" height="72" loading="lazy" alt="Avec Inès"><span>Licenciement&#8239;: quelle indemnité légale pour le salarié&#8239;?</span></a><ul class="suite-liens"><li><a href="../comparatifs/rupture-conventionnelle-ou-licenciement-2027.html">Comparatif : rupture conventionnelle ou licenciement</a></li><li><a href="../fiches/controle-urssaf-paie.html">Fiche pratique : Contrôle Urssaf, par quoi commencer</a></li></ul></div>
+  <div class="ea-croise" data-version="1b590a6136fd0bab" hidden role="group" aria-labelledby="titre-croise"><h3 id="titre-croise">Comparer des variantes</h3><p data-lecture></p><div class="ea-actions"><button type="button" class="secondaire" data-garder>Garder cette variante</button><button type="button" class="secondaire" data-effacer hidden>Effacer les variantes</button></div><p role="status" data-info></p><div data-comparaison></div><p class="note">Jusqu’à trois variantes, gardées dans cette page. Elles s’effacent quand vous la fermez. Aucun montant n’est envoyé.</p></div>
   </section>
   <p class="source-principale"><strong>Source principale&#8239;:</strong> <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F19030">Service Public, rupture conventionnelle</a>, vérifiée le <time datetime="2026-12-12">12&nbsp;décembre 2026</time>.</p>
   <details class="comprendre-calcul" id="comprendre">
-  <summary><h2>Comprendre ce calcul</h2><span>La règle, la méthode, puis chaque valeur avec sa source et sa date</span></summary>
+  <summary><h2>Comprendre ce calcul</h2><span>La méthode, et la source de chaque valeur</span></summary>
   <section class="carte" id="lois-2027" aria-labelledby="titre-lois-2027">
     <h3 id="titre-lois-2027">Ce qui pourrait changer en 2027</h3>
     <p>Au 25&nbsp;décembre 2026, deux lois sont adoptées, mais pas encore publiées&#8239;: elles sont soumises au Conseil constitutionnel. Cette page suit les règles actuelles.</p>
@@ -148,52 +149,70 @@
   </section>
 
   <section class="regle-breve" aria-labelledby="titre-regle">
-    <h3 id="titre-regle">Simulateur de rupture conventionnelle&#8239;: la règle en bref</h3>
-    <p>L’employeur verse une contribution de <span data-valeur="rupture_contribution_patronale">40 %</span> sur la part de l’indemnité exonérée de cotisations. Après la signature viennent <span data-valeur="rupture_delai_retractation_jours">15 jours calendaires</span> pour changer d’avis, puis <span data-valeur="rupture_delai_homologation_jours">15 jours ouvrables</span> pour l’accord de l’administration du travail (la DREETS, qui homologue la convention).</p>
+    <h3 id="titre-regle">La règle</h3>
+    <p>L’indemnité ne peut pas être inférieure au minimum légal, qui dépend de l’ancienneté&#8239;:</p>
+    <ul>
+      <li><span data-valeur="licenciement_diviseur_10_ans">1/4 de mois de salaire</span> brut par année jusqu’à <span data-valeur="licenciement_seuil_annees">10&nbsp;ans</span>&#8239;;</li>
+      <li><span data-valeur="licenciement_diviseur_au_dela">1/3 de mois de salaire</span> par année au-delà&#8239;;</li>
+      <li>une année incomplète compte selon le <span data-valeur="licenciement_mois_incomplets">prorata des mois complets (mois ÷ 12)</span>.</li>
+    </ul>
+    <p>Si votre convention collective prévoit une indemnité de licenciement plus élevée, c’est elle qui devient le minimum.</p>
+    <p>L’employeur paie aussi une contribution de <span data-valeur="rupture_contribution_patronale">40&nbsp;%</span> sur la part de l’indemnité exonérée de cotisations sociales, d’après l’article L137-12 du Code de la sécurité sociale.</p>
+    <p>Deux délais suivent la signature&#8239;:</p>
+    <ul>
+      <li><span data-valeur="rupture_delai_retractation_jours">15&nbsp;jours calendaires</span> pour changer d’avis, à compter du lendemain de la signature&#8239;;</li>
+      <li><span data-valeur="rupture_delai_homologation_jours">15&nbsp;jours ouvrables</span> pour l’accord de l’administration du travail, la DREETS, à compter du lendemain de la réception de la demande. Sans réponse dans ce délai, la convention est homologuée.</li>
+    </ul>
+    <p>Un délai qui finit un samedi, un dimanche ou un jour férié est prolongé jusqu’au premier jour ouvrable suivant.</p>
+    <p>Le contrat prend fin au plus tôt le lendemain de l’homologation.</p>
   </section>
 
-  <h3>Les règles de calcul et de délais</h3>
-  <ul>
-    <li><strong>Indemnité minimale légale</strong>&#8239;: <span data-valeur="licenciement_diviseur_10_ans">1/4 de mois de salaire</span> par année d’ancienneté jusqu’à <span data-valeur="licenciement_seuil_annees">10 ans</span>, puis <span data-valeur="licenciement_diviseur_au_dela">1/3 de mois de salaire</span> au-delà, avec <span data-valeur="licenciement_mois_incomplets">prorata des mois complets (mois ÷ 12)</span>.</li>
-    <li><strong>Contribution patronale unique</strong> (article L137-12 du Code de la sécurité sociale)&#8239;: <span data-valeur="rupture_contribution_patronale">40 %</span> à la charge de l’employeur sur la part exonérée de cotisations sociales.</li>
-    <li><strong>Délai de rétractation</strong>&#8239;: <span data-valeur="rupture_delai_retractation_jours">15 jours calendaires</span> à compter du lendemain de la signature, prorogé au premier jour ouvrable suivant s’il expire un samedi, un dimanche ou un jour férié.</li>
-    <li><strong>Homologation DREETS (TéléRC)</strong>&#8239;: <span data-valeur="rupture_delai_homologation_jours">15 jours ouvrables</span> (lundi au samedi, hors dimanches et <span data-valeur="ferie_liste">11 jours fériés</span> légaux) à compter du lendemain de la réception de la demande, prorogé au premier jour ouvrable suivant s’il expire un samedi. Sans réponse dans ce délai, la convention est homologuée.</li>
-    <li><strong>Fin du contrat</strong>&#8239;: au plus tôt le lendemain de l’homologation. L’outil affiche une date prudente, qui laisse à l’administration tout son délai.</li>
-  </ul>
+  <h3>Un exemple</h3>
+  <p>Un salarié gagne 3&#8239;200&nbsp;€ brut par mois et compte 5&nbsp;ans et 6&nbsp;mois d’ancienneté. Son indemnité minimale est de 4&#8239;400&nbsp;€. L’employeur paie en plus une contribution de 1&#8239;760&nbsp;€, si toute l’indemnité est exonérée. Il prévoit donc <strong>6&#8239;160&nbsp;€</strong>.</p>
+  <p>Pour une signature le 15&nbsp;janvier 2027, l’outil propose une date de départ prudente&#8239;: le 20&nbsp;février 2027. Elle laisse à l’administration tout son délai pour répondre.</p>
 
-  <h3>Limites et points de vigilance</h3>
-  <p>L’estimation porte sur l’indemnité spécifique de rupture conventionnelle et la contribution patronale unique de 40&nbsp;%. Elle ne comprend pas l’indemnité compensatrice de congés payés, le prorata de 13e mois, la CSG/CRDS due par le salarié sur la part excédant le minimum légal ou conventionnel, ni les règles spécifiques au-delà de deux plafonds annuels de la Sécurité sociale (2&nbsp;PASS) ou pour les salariés protégés (autorisation de l’inspection du travail).</p>
+  <h3>Comment le calcul est fait</h3>
+  <p>Les jours ouvrables vont du lundi au samedi, sans les dimanches ni les <span data-valeur="ferie_liste">11&nbsp;jours fériés</span> légaux. La demande d’accord s’envoie à la DREETS avec le service en ligne TéléRC.</p>
+  <p>La part exonérée de cotisations est limitée à deux plafonds annuels de la Sécurité sociale, les PASS, selon les règles actuelles.</p>
+  <p>Vérifiez que le taux de 40&nbsp;% n’a pas été modifié par la loi de financement de la sécurité sociale applicable à votre date de rupture.</p>
+
+  <h3>Ce qui n’est pas compté</h3>
+  <ul>
+    <li>L’indemnité compensatrice de congés payés.</li>
+    <li>Le prorata de 13e mois.</li>
+    <li>La CSG et la CRDS dues par le salarié sur la part au-delà du minimum légal ou conventionnel.</li>
+    <li>Les règles propres aux indemnités de plus de deux plafonds annuels de la Sécurité sociale.</li>
+    <li>Le cas des salariés protégés.</li>
+  </ul>
   <p>Les dates affichées ne valent pas pour un salarié protégé. L’inspection du travail doit autoriser la rupture. Le contrat prend fin au plus tôt le lendemain de son autorisation. Sans réponse de sa part pendant 2&nbsp;mois, la demande est rejetée.</p>
   <section class="sources" aria-labelledby="titre-sources">
-    <h3 id="titre-sources">Sources, vérifiées le 11&nbsp;décembre 2026</h3>
-    <ul id="liste-sources" data-cles="licenciement_diviseur_10_ans licenciement_diviseur_au_dela licenciement_seuil_annees licenciement_mois_incomplets pass_2027_annuel rupture_contribution_patronale rupture_delai_retractation_jours rupture_delai_homologation_jours ferie_liste ferie_alsace_moselle"><li><strong>Indemnité légale de licenciement : par année d’ancienneté jusqu’à 10 ans</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644692">Légifrance, Code du travail, article R1234-2</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Indemnité légale de licenciement : par année d’ancienneté à partir de 10 ans</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644692">Légifrance, Code du travail, article R1234-2</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Indemnité légale de licenciement : ancienneté à partir de laquelle la fraction passe de 1/4 à 1/3</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644692">Légifrance, Code du travail, article R1234-2</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Indemnité légale de licenciement : année incomplète</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644687">Légifrance, Code du travail, article R1234-1</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Plafond annuel de la Sécurité sociale 2027 (PASS)</strong>. Source&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/actualites/A15386">Service-Public, Plafond de la Sécurité sociale 2027 (arrêté du 18 novembre 2026)</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Contribution sur la part exonérée de cotisations depuis 2026</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053282399/2026-04-27">Légifrance, Code de la sécurité sociale, article L137-12</a>, vérifié le 12&nbsp;décembre 2026.</li><li><strong>Rétractation</strong>. Source&nbsp;: <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F19030">Service Public, rupture conventionnelle</a>, vérifié le 12&nbsp;décembre 2026.</li><li><strong>Instruction de la demande d’homologation</strong>. Source&nbsp;: <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F19030">Service Public, rupture conventionnelle</a>, vérifié le 12&nbsp;décembre 2026.</li><li><strong>Jours fériés légaux en France (cas général)</strong>. Source&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2405">Service-Public, Jours fériés et ponts dans le secteur privé</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Jours fériés supplémentaires en Alsace-Moselle</strong>. Source&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2405">Service-Public, Jours fériés et ponts dans le secteur privé</a>, vérifié le 8&nbsp;décembre 2026.</li></ul>
+    <h3 id="titre-sources">Sources officielles</h3>
+    <ul id="liste-sources" data-par-document data-cles="licenciement_diviseur_10_ans licenciement_diviseur_au_dela licenciement_seuil_annees licenciement_mois_incomplets pass_2027_annuel rupture_contribution_patronale rupture_delai_retractation_jours rupture_delai_homologation_jours ferie_liste ferie_alsace_moselle"><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644692">Légifrance, Code du travail, article R1234-2</a>, vérifié le 8&nbsp;décembre 2026.<ul><li>Indemnité légale de licenciement : par année d’ancienneté jusqu’à 10 ans</li><li>Indemnité légale de licenciement : par année d’ancienneté à partir de 10 ans</li><li>Indemnité légale de licenciement : ancienneté à partir de laquelle la fraction passe de 1/4 à 1/3</li></ul></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644687">Légifrance, Code du travail, article R1234-1</a>, vérifié le 8&nbsp;décembre 2026.<ul><li>Indemnité légale de licenciement : année incomplète</li></ul></li><li><a href="https://www.service-public.gouv.fr/particuliers/actualites/A15386">Service-Public, Plafond de la Sécurité sociale 2027 (arrêté du 18 novembre 2026)</a>, vérifié le 8&nbsp;décembre 2026.<ul><li>Plafond annuel de la Sécurité sociale 2027 (PASS)</li></ul></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053282399/2026-04-27">Légifrance, Code de la sécurité sociale, article L137-12</a>, vérifié le 12&nbsp;décembre 2026.<ul><li>Rupture conventionnelle : contribution de l’employeur sur la part de l’indemnité exonérée de cotisations, depuis 2026</li></ul></li><li><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F19030">Service Public, rupture conventionnelle</a>, vérifié le 12&nbsp;décembre 2026.<ul><li>Rupture conventionnelle : délai pour se rétracter</li><li>Rupture conventionnelle : délai de l’administration pour examiner la demande d’homologation</li></ul></li><li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2405">Service-Public, Jours fériés et ponts dans le secteur privé</a>, vérifié le 8&nbsp;décembre 2026.<ul><li>Jours fériés légaux en France (cas général)</li><li>Jours fériés supplémentaires en Alsace-Moselle</li></ul></li></ul>
   </section>
   </details>
   <section aria-labelledby="titre-faq">
     <h2 id="titre-faq">Questions fréquentes</h2>
-    <h3>Quel est le montant minimal de l’indemnité de rupture conventionnelle&#8239;?</h3>
-    <p>L’indemnité spécifique de rupture conventionnelle ne peut pas être inférieure à l’indemnité légale de licenciement&#8239;: 1/4 de mois de salaire brut par année d’ancienneté jusqu’à 10&nbsp;ans, puis 1/3 de mois au-delà, au prorata des mois complets. Si votre convention collective prévoit une indemnité de licenciement plus favorable, c’est ce montant qui s’impose comme plancher.</p>
     <h3>Un salarié avec moins de 8&nbsp;mois d’ancienneté <span class="insecable">a-t-il</span> droit à une indemnité&#8239;?</h3>
-    <p>Oui&#8239;: contrairement au licenciement, la rupture conventionnelle ne comporte pas de condition d’ancienneté minimale de 8&nbsp;mois. L’indemnité minimale est calculée au prorata du nombre de mois complets de présence dans l’entreprise.</p>
-    <h3>Quelle contribution patronale l’employeur <span class="insecable">paie-t-il</span> sur l’indemnité&#8239;?</h3>
-    <p>L’employeur acquitte la contribution patronale unique prévue par l’article L137-12 du Code de la sécurité sociale, au taux de 40&nbsp;% sur la fraction exonérée de cotisations sociales (dans la limite de deux plafonds annuels de la Sécurité sociale). Au 25 décembre 2026, une loi adoptée, mais pas encore publiée, ramènerait cette limite à un seul plafond à partir du 1er janvier 2027.</p>
-    <h3>Comment se calculent les délais de rétractation et d’homologation&#8239;?</h3>
-    <p>À compter du lendemain de la signature, chaque partie dispose de 15&nbsp;jours calendaires pour se rétracter. La demande d’homologation est ensuite adressée à la DREETS (via TéléRC), qui dispose de 15&nbsp;jours ouvrables pour instruire le dossier. Les deux délais sont prorogés au premier jour ouvrable suivant s’ils expirent un samedi, un dimanche ou un jour férié.</p>
+    <p>Oui. Contrairement au licenciement, la rupture conventionnelle n’exige pas 8&nbsp;mois d’ancienneté. L’indemnité minimale se calcule selon le nombre de mois complets dans l’entreprise.</p>
     <h3>À quelle date le contrat <span class="insecable">peut-il</span> prendre fin au plus tôt&#8239;?</h3>
     <p>Au plus tôt le lendemain de l’homologation. Comme la date s’écrit dans la convention avant la réponse, prévoyez tout le délai de 15&nbsp;jours ouvrables de la DREETS. Sans réponse à son terme, la convention est homologuée. Pour un salarié protégé, c’est au plus tôt le lendemain de l’autorisation de l’inspection du travail.</p>
+    <h3>Qui peut changer d’avis après la signature&#8239;?</h3>
+    <p>L’employeur comme le salarié, pendant 15&nbsp;jours calendaires. La demande d’accord à l’administration part après ce délai.</p>
+    <h3>La part sans cotisations <span class="insecable">va-t-elle</span> baisser en 2027&#8239;?</h3>
+    <p>C’est prévu, mais pas encore certain. Au 25 décembre 2026, une loi adoptée, mais pas encore publiée, ramènerait la limite de deux plafonds annuels de la Sécurité sociale à un seul. Elle viserait les contrats qui prennent fin à partir du 1er janvier 2027.</p>
   </section>
   <section class="bande-fin" aria-label="Garder ce simulateur et suivre les changements">
-  <div class="encart-lettre"><div class="lettre-lire"><div class="lettre-lire-texte"><h2>La lettre de la semaine</h2><p>Jusqu’à trois décisions de la semaine, avec leurs sources officielles. À lire sur le site, sans inscription.</p></div><a class="bouton" href="../lettre/index.html">Lire la lettre</a></div></div>
-  <div class="bande-linkedin"><img src="../mascottes/expr/ines-sourire.webp" width="64" height="64" loading="lazy" alt="Inès, gestionnaire de paie"><div><p>Suivez Inès et l’équipe sur LinkedIn pour les alertes paie, DSN et seuils sociaux vérifiés.</p><a class="bouton secondaire" href="https://www.linkedin.com/company/136095639/" rel="noreferrer">S’abonner sur LinkedIn</a></div></div>
-  <details class="integrer-cabinet" id="integrer-cabinet"><summary>Intégrer ce simulateur sur le site de votre cabinet (gratuit, sans cookie)</summary><p class="note">Valeurs officielles mises à jour automatiquement · <a href="../integrer/index.html">Mettre votre nom et vos couleurs, et voir l’aperçu →</a></p><textarea id="code-embed-outil" rows="3" readonly aria-label="Code iframe à copier">&lt;iframe src=&quot;https://expertise-augmentee.fr/outils/rupture-conventionnelle.html?embed=1&quot; title=&quot;rupture-conventionnelle — L’Expertise Augmentée&quot; width=&quot;100%&quot; height=&quot;680&quot; style=&quot;border:1px solid #E3E9F2;border-radius:4px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
-&lt;p&gt;&lt;small&gt;Valeurs officielles vérifiées par &lt;a href=&quot;https://expertise-augmentee.fr/outils/rupture-conventionnelle.html&quot;&gt;L’Expertise Augmentée&lt;/a&gt;.&lt;/small&gt;&lt;/p&gt;</textarea><button type="button" class="secondaire" data-copier-cible="code-embed-outil">Copier le code HTML</button></details>
+  <div class="encart-lettre"><div class="lettre-lire"><div class="lettre-lire-texte"><h2>La lettre de la semaine</h2><p>Trois changements de la semaine au plus, avec leurs sources officielles. À lire sur le site, sans inscription.</p></div><a class="bouton" href="../lettre/index.html">Lire la lettre</a></div></div>
+  <div class="bande-linkedin"><img src="../mascottes/expr/ines-sourire.webp" width="64" height="64" loading="lazy" alt="Inès, gestionnaire de paie"><div><p>Sur LinkedIn aussi, ce qui change pour la paie et les salariés.</p><a class="bouton secondaire" href="https://www.linkedin.com/company/136095639/" rel="noreferrer">S’abonner sur LinkedIn</a></div></div>
+  <details class="integrer-cabinet" id="integrer-cabinet"><summary>Intégrer ce simulateur sur le site de votre cabinet (gratuit, sans cookie)</summary><p class="note">Valeurs officielles mises à jour automatiquement · <a href="../integrer/index.html">Mettre votre nom et vos couleurs, et voir l’aperçu →</a></p><textarea id="code-embed-outil" rows="3" readonly aria-label="Code iframe à copier">&lt;iframe src=&quot;https://expertise-augmentee.fr/outils/rupture-conventionnelle.html?embed=1&quot; title=&quot;Rupture conventionnelle, L’Expertise Augmentée&quot; width=&quot;100%&quot; height=&quot;680&quot; style=&quot;border:1px solid #E3E9F2;border-radius:4px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;small&gt;Calcul fait avec le simulateur gratuit de &lt;a href=&quot;https://expertise-augmentee.fr/outils/rupture-conventionnelle.html&quot;&gt;L’Expertise Augmentée&lt;/a&gt;, site écrit par une IA, sans relecture humaine.&lt;/small&gt;&lt;/p&gt;</textarea><button type="button" class="secondaire" data-copier-cible="code-embed-outil">Copier le code HTML</button></details>
   </section>
 </main>
 <footer class="pied">
 <div class="pied-interne">
 <div class="pied-tete">
   <a class="pied-logo" href="../"><img src="../logo-entete.webp" alt="L’Expertise Augmentée, accueil" width="74" height="71" loading="lazy"></a>
-  <div><p class="marque-pied">L’Expertise Augmentée</p><p>Les décisions des cabinets et des directions financières, à partir des sources officielles.</p></div>
+  <div><p class="marque-pied">L’Expertise Augmentée</p><p>Des simulateurs gratuits et des explications sur l’impôt, la paie, les factures et la trésorerie.</p></div>
   <ul class="pied-canaux" aria-label="Suivre le média"><li><a href="https://www.linkedin.com/company/136095639/">LinkedIn</a></li><li><a href="https://www.tiktok.com/@expertise.augmentee">TikTok</a></li><li><a href="../lettre/index.html">La lettre</a></li></ul>
 </div>
 <nav class="pied-colonnes" aria-label="Pied de page">
@@ -206,13 +225,13 @@
 <div><h2>Le média</h2><ul><li><a href="../a-propos.html">Présentation</a></li><li><a href="../methode.html">Méthode et sources</a></li><li><a href="../corrections.html">Corrections</a></li><li><a href="../contact.html#erreur">Signaler une erreur</a></li><li><a href="../integrer/index.html">Mettre un simulateur sur votre site</a></li><li><a href="../api/index.html">Données à télécharger</a></li><li><a href="../flux.xml">Flux RSS (Atom)</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
 </nav>
 <nav class="pied-bas" aria-label="Informations légales"><div class="liens-legaux"><ul><li><a href="../mentions-legales.html">Mentions légales</a></li><li><a href="../confidentialite.html">Confidentialité</a></li><li><a href="../accessibilite.html">Accessibilité</a></li><li><a href="../recherche.html">Rechercher</a></li><li><a href="../plan-du-site.html">Plan du site</a></li></ul></div><a class="pied-haut" href="#haut">Haut de page <span aria-hidden="true">↑</span></a></nav>
-<p class="discret">L’IA rédige, les sources officielles font foi. Aucun cookie, aucune mesure d’audience, aucune ressource extérieure.</p>
+<p class="discret">Aucun cookie, aucune mesure d’audience, aucune ressource extérieure.</p>
 </div>
 </footer>
 </div>
-<script src="../donnees.js?v=a20f281eb8"></script>
+<script src="../donnees.js?v=cbea70f279"></script>
 <script src="../commun.js?v=504cd70e3d"></script>
 <script src="rupture-conventionnelle.js?v=c1a0dd10c6"></script>
-<script defer src="../dossier-croise.js?v=bfe2bc5f19"></script><script defer src="../theme-cabinet.js?v=040e91dd17"></script><script defer src="../justificatif.js?v=b2e0682ad4"></script><script defer src="../atelier-simulateur.js?v=fc96045fd3"></script><script defer src="../figures-simulateur.js?v=292b415db0"></script><script defer src="../lecture-simulateur.js?v=fdd8b8171b"></script><script defer src="../lien-client.js?v=467aba970d"></script><script defer src="../adapter-simulateur.js?v=a2e75ba8ad"></script><script defer src="../partage-cabinet.js?v=29a8d7705a"></script><script defer src="../image-reponse.js?v=01ab26fbc3"></script><script defer src="../assistant.js?v=90a6700a6c" data-racine="../" data-page="outils/rupture-conventionnelle.html" data-guide="ines"></script>
+<script defer src="../dossier-croise.js?v=bfe2bc5f19"></script><script defer src="../theme-cabinet.js?v=040e91dd17"></script><script defer src="../justificatif.js?v=b2e0682ad4"></script><script defer src="../atelier-simulateur.js?v=f2b2b05e11"></script><script defer src="../figures-simulateur.js?v=292b415db0"></script><script defer src="../lecture-simulateur.js?v=fdd8b8171b"></script><script defer src="../lien-client.js?v=467aba970d"></script><script defer src="../adapter-simulateur.js?v=a2e75ba8ad"></script><script defer src="../partage-cabinet.js?v=29a8d7705a"></script><script defer src="../image-reponse.js?v=01ab26fbc3"></script><script defer src="../assistant.js?v=90a6700a6c" data-racine="../" data-page="outils/rupture-conventionnelle.html" data-guide="ines"></script>
 </body>
 </html>

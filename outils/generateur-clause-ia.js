@@ -13,14 +13,14 @@
 
   var CADRES = {
     ec: {
-      titreClause: "Clause « Recours encadré à l’intelligence artificielle » (Lettre de mission — Expertise comptable)",
+      titreClause: "Clause « Recours encadré à l’intelligence artificielle » (lettre de mission, expertise comptable)",
       execution: "de la présente lettre de mission",
       sujet: "le cabinet",
       secret: "le secret professionnel régi par l’ordonnance n° 45-2138 du 19 septembre 1945 et le code de déontologie des professionnels de l’expertise comptable",
       responsabilite: "L’expert-comptable demeure seul responsable des travaux, déclarations et conseils délivrés au client."
     },
     avocat: {
-      titreClause: "Clause « Assistance par outils d’intelligence artificielle » (Convention d’honoraires — Avocat)",
+      titreClause: "Clause « Assistance par outils d’intelligence artificielle » (convention d’honoraires, avocat)",
       execution: "de la présente convention d’honoraires",
       sujet: "le cabinet",
       secret: "le secret professionnel absolu prévu par l’article 66-5 de la loi n° 71-1130 du 31 décembre 1971 et le Règlement intérieur national (RIN)",
@@ -70,15 +70,15 @@
     var clause = [
       cadre.titreClause,
       "",
-      "1. Périmètre d’usage — Dans le cadre de l’exécution " + cadre.execution + ", " + cadre.sujet + " peut recourir à des outils d’assistance fondés sur l’intelligence artificielle (" + liste + "), à l’exclusion de toute décision automatisée sans contrôle humain.",
+      "1. Périmètre d’usage. Dans le cadre de l’exécution " + cadre.execution + ", " + cadre.sujet + " peut recourir à des outils d’assistance fondés sur l’intelligence artificielle (" + liste + "), à l’exclusion de toute décision automatisée sans contrôle humain.",
       "",
-      "2. Secret professionnel et protection des données — L’utilisation de ces outils respecte " + cadre.secret + ". " + blocDonnees + " " + blocHeb,
+      "2. Secret professionnel et protection des données. L’utilisation de ces outils respecte " + cadre.secret + ". " + blocDonnees + " " + blocHeb,
       "",
-      "3. Supervision humaine et transparence — " + cadre.responsabilite + " " + blocTransp,
+      "3. Supervision humaine et transparence. " + cadre.responsabilite + " " + blocTransp,
       "",
-      "4. Maîtrise de l’IA — Conformément à l’article 4 du règlement (UE) 2024/1689 (applicable depuis le " + dForm + ", modifié en juillet 2026 par le règlement (UE) 2026/1744), des mesures sont prises pour développer la maîtrise de l’IA. Les collaborateurs habilités sont formés aux limites, risques d’erreur factuelle et règles de vérification propres aux systèmes d’IA.",
+      "4. Maîtrise de l’IA. Conformément à l’article 4 du règlement (UE) 2024/1689 (applicable depuis le " + dForm + ", modifié en juillet 2026 par le règlement (UE) 2026/1744), des mesures sont prises pour développer la maîtrise de l’IA. Les collaborateurs habilités sont formés aux limites, risques d’erreur factuelle et règles de vérification propres aux systèmes d’IA.",
       "",
-      "Texte indicatif généré localement sur expertise-augmentee.fr — à relire et adapter avant signature."
+      "Texte indicatif généré localement sur expertise-augmentee.fr, à relire et à adapter avant signature."
     ].join("\n");
 
     var charte = [
@@ -90,7 +90,7 @@
       "4. Contrôle humain obligatoire : aucune citation légale, référence jurisprudentielle, montant ou date généré par une IA ne peut être repris sans vérification directe dans la source officielle (Légifrance, BOFiP, Urssaf, pièce comptable).",
       "5. Formation et traçabilité (AI Act art. 4, en vigueur depuis le " + dForm + ") : chaque utilisateur suit la session annuelle de sensibilisation (limites, biais, confidentialité) et signale immédiatement tout incident de saisie au référent IA / DPO.",
       "",
-      "Trame indicative générée localement sur expertise-augmentee.fr — à adapter à votre organisation."
+      "Trame indicative générée localement sur expertise-augmentee.fr, à adapter à votre organisation."
     ].join("\n");
 
     return {

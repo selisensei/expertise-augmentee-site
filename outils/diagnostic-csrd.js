@@ -49,56 +49,56 @@
       libelle = "Grande entreprise";
       vsmeRecommandee = !auDessusOmnibus;
       if (cotee && p.salaries > seuilEip) {
-        statutCsrd = "Dans le champ direct de la CSRD (vague 1, grande entreprise cotée de plus de " + seuilEip + " salariés).";
+        statutCsrd = "La CSRD vous vise directement\u202f: vous êtes une grande entreprise cotée de plus de " + seuilEip + " salariés, dans la première vague.";
       } else {
-        statutCsrd = "Au-dessus des seuils de grande entreprise du Code de commerce (au moins 2 seuils sur 3 dépassés). Sauf si vous êtes une entité d’intérêt public de plus de 500 salariés (certaines banques ou certains assureurs, par exemple), aucun rapport n’est à publier avant 2028. L’obligation dépendra ensuite de la transposition française des nouveaux seuils.";
+        statutCsrd = "Vous dépassez au moins 2 des 3 seuils du Code de commerce. Aucun rapport n’est à publier avant 2028, sauf pour une entité d’intérêt public de plus de 500 salariés, comme certaines banques ou certains assureurs. Ensuite, tout dépendra des nouveaux seuils, une fois écrits dans la loi française.";
       }
       if (auDessusOmnibus) {
         noteOmnibus = "Vous dépassez les deux seuils de la directive (UE) 2026/470 (" + deuxSeuils() + ")" + NNBSP + ": votre société reste dans le périmètre.";
         actions = [
-          "Confirmez votre calendrier de publication et désignez votre commissaire aux comptes ou organisme tiers indépendant (OTI) chargé de la certification des informations de durabilité.",
-          "Réalisez votre analyse de double matérialité (impacts de l’activité et risques financiers liés au climat, au social et à la gouvernance) sur vos données d’exercice.",
-          "Structurez la collecte fiable de vos indicateurs prioritaires (énergie, émissions de gaz à effet de serre, effectifs, sécurité) et plafonnez vos questionnaires fournisseurs PME au format volontaire VSME."
+          "Confirmez votre calendrier de publication. Désignez qui certifiera le rapport\u202f: votre commissaire aux comptes ou un organisme tiers indépendant (OTI).",
+          "Analysez les effets de votre activité, et les risques financiers liés au climat, au social et à la gouvernance. C’est l’analyse de «\u202fdouble matérialité\u202f», à faire sur les données de l’exercice.",
+          "Organisez la collecte des chiffres prioritaires\u202f: énergie, émissions de gaz à effet de serre, effectifs, sécurité. Limitez vos questionnaires aux fournisseurs PME au format volontaire VSME."
         ];
       } else {
-        noteOmnibus = "Vous ne dépassez pas à la fois les deux seuils de la directive (UE) 2026/470 (" + deuxSeuils() + ")" + NNBSP + ": votre société doit sortir du périmètre après la transposition française, attendue au plus tard le " + EA.dateTexte(v("csrd_omnibus_transposition_date")) + ". Si vous publiez déjà un rapport, vérifiez votre obligation pour l’exercice 2026.";
+        noteOmnibus = "Vous ne dépassez pas à la fois les deux seuils de la directive (UE) 2026/470 (" + deuxSeuils() + ")" + NNBSP + ": votre société doit sortir de l’obligation quand la France aura adapté sa loi, au plus tard le " + EA.dateTexte(v("csrd_omnibus_transposition_date")) + ". Si vous publiez déjà un rapport, vérifiez votre obligation pour l’exercice 2026.";
         actions = [
-          "Vérifiez avec votre commissaire aux comptes ou votre conseil juridique si votre date de clôture vous place sous le report ou la sortie de champ prévus par la directive (UE) 2026/470.",
-          "Constituez un socle léger d’indicateurs aligné sur la norme volontaire VSME (consommations d’énergie, bilan carbone simplifié, effectifs et rotation) pour sécuriser vos échanges bancaires et commerciaux.",
-          "Documentez vos données sur deux exercices consécutifs, le changement de catégorie au sens du Code de commerce ne produisant effet qu’après deux clôtures successives."
+          "Demandez à votre commissaire aux comptes ou à votre conseil juridique si, à votre date de clôture, vous relevez du report ou de la sortie prévus par la directive (UE) 2026/470.",
+          "Réunissez quelques chiffres au format volontaire VSME\u202f: énergie consommée, bilan carbone simplifié, effectifs et rotation. Ils serviront à vos banques et à vos clients.",
+          "Gardez vos chiffres sur deux exercices de suite\u202f: la catégorie du Code de commerce ne change qu’après deux clôtures successives."
         ];
       }
     } else if (cotee && tailleCode !== "micro") {
       categorie = "pme_cotee";
       libelle = "PME cotée";
       vsmeRecommandee = true;
-      statutCsrd = "Petite ou moyenne entreprise cotée sur un marché réglementé européen (visée par le régime allégé initial de la CSRD, supprimé par la directive (UE) 2026/470).";
+      statutCsrd = "La CSRD visait au départ les PME cotées sur un marché réglementé européen, avec un rapport allégé.";
       noteOmnibus = "La directive (UE) 2026/470 supprime l’obligation prévue pour les PME cotées. La France doit la transposer au plus tard le " + EA.dateTexte(v("csrd_omnibus_transposition_date")) + ". La norme volontaire reste utile pour informer les investisseurs.";
       actions = [
-        "Suivez la transposition française de la directive (UE) 2026/470 pour confirmer la levée de votre obligation.",
-        "Préparez un jeu d’indicateurs au format volontaire VSME (module de base, et module complémentaire pour les investisseurs) pour répondre aux analystes et aux banques.",
-        "Cartographiez les données déjà disponibles dans votre comptabilité et votre paie (achats d’énergie, flotte, formation, égalité professionnelle) avant d’engager des frais de conseil externes."
+        "Attendez le texte français qui appliquera la directive (UE) 2026/470 pour confirmer la fin de votre obligation.",
+        "Préparez vos chiffres au format volontaire VSME\u202f: le module de base, et le module complémentaire pour les investisseurs, les analystes et les banques.",
+        "Listez ce que votre comptabilité et votre paie contiennent déjà\u202f: achats d’énergie, véhicules, formation, égalité professionnelle. Faites-le avant de payer un conseil externe."
       ];
     } else {
       categorie = "pme_non_cotee";
       libelle = (cotee && tailleCode === "micro") ? "PME non cotée (micro-entreprise cotée exclue du champ CSRD)" : "PME non cotée";
       vsmeRecommandee = chaineValeur;
       statutCsrd = (cotee && tailleCode === "micro")
-        ? "Micro-entreprise exclue du champ direct de la CSRD malgré la cotation."
-        : "Hors du champ d’application direct de la CSRD (" + tailleLibelle + " non cotée).";
+        ? "La CSRD ne vise pas une micro-entreprise, même cotée."
+        : "La CSRD ne vise pas directement une " + tailleLibelle + " non cotée.";
       if (chaineValeur) {
-        noteOmnibus = "Vous n’avez pas d’obligation légale directe, mais vos grands clients soumis à la CSRD peuvent vous demander des données sociales et environnementales. La norme volontaire européenne, issue de la VSME, plafonne ce qu’ils peuvent exiger pour leur rapport de durabilité, pour les exercices ouverts à partir du " + EA.dateTexte(v("csrd_plafond_chaine_valeur_date")) + ".";
+        noteOmnibus = "Vos grands clients soumis à la CSRD peuvent quand même vous demander des données sociales et environnementales. La norme volontaire européenne, issue de la VSME, plafonne ce qu’ils peuvent exiger pour leur rapport de durabilité. Ce plafond vaut pour les exercices ouverts à partir du " + EA.dateTexte(v("csrd_plafond_chaine_valeur_date")) + ".";
         actions = [
-          "Préparez une fiche synthétique au format volontaire VSME (module de base" + NNBSP + ": énergie, émissions directes, effectifs, santé-sécurité) pour répondre une seule fois à tous vos grands clients.",
-          "Identifiez dans vos factures comptables et votre paie les cinq données les plus demandées par les grands clients (kWh consommés, carburant, déchets, accidents du travail, parité).",
+          "Préparez une seule fiche pour tous vos grands clients, au format volontaire VSME. Le module de base couvre l’énergie, les émissions directes, les effectifs, la santé et la sécurité.",
+          "Cherchez dans vos factures et votre paie les cinq données les plus demandées\u202f: kWh consommés, carburant, déchets, accidents du travail, parité.",
           "Si un client soumis à la CSRD demande plus que la norme volontaire, demandez-lui à quoi servent ces données. Le plafond ne vaut que pour son rapport de durabilité, pas pour ses autres obligations légales."
         ];
       } else {
-        noteOmnibus = "Aucune obligation directe CSRD et exposition limitée aujourd’hui. La norme volontaire VSME reste une référence simple si une banque, un assureur ou un appel d’offres public vous interroge.";
+        noteOmnibus = "Si une banque, un assureur ou un appel d’offres public vous interroge, la norme volontaire VSME donne un modèle simple.";
         actions = [
-          "Suivez chaque année à la clôture vos trois indicateurs de taille (bilan, chiffre d’affaires, effectif) pour anticiper tout changement de catégorie comptable.",
-          "Archivez dès maintenant vos factures d’énergie et de carburant par exercice afin de pouvoir produire un bilan simplifié sans ressaisie en cas d’appel d’offres.",
-          "Gardez le module de base de la norme volontaire VSME comme trame de référence si un partenaire bancaire ou commercial vous demande des données extra-financières."
+          "À chaque clôture, suivez votre bilan, votre chiffre d’affaires et votre effectif\u202f: vous verrez venir un changement de catégorie.",
+          "Classez dès maintenant vos factures d’énergie et de carburant par exercice. Vous pourrez répondre vite à un appel d’offres.",
+          "Gardez le module de base de la norme volontaire VSME\u202f: il servira de modèle si une banque ou un client vous pose des questions."
         ];
       }
     }
@@ -206,7 +206,7 @@
       titre: titre,
       paragraphes: phrases,
       verifier: verifier,
-      reserve: "Diagnostic indicatif pour une société prise seule. Les règles européennes et françaises évoluent\u202f: la source officielle fait foi."
+      reserve: "Diagnostic indicatif pour une société prise seule. Les règles européennes et françaises évoluent encore."
     };
   }
 
@@ -259,10 +259,10 @@
         noeuds.push(EA.el("p", { "class": "aide" },
           "Norme volontaire VSME, un rapport simplifié ouvert aux entreprises sans obligation" + NNBSP + ": ",
           EA.el("strong", null, "recommandée"),
-          " pour structurer vos réponses sans charge excessive."
+          " pour répondre simplement aux demandes."
         ));
       } else {
-        noeuds.push(EA.el("p", { "class": "aide" }, "Norme volontaire VSME, un rapport simplifié ouvert aux entreprises sans obligation" + NNBSP + ": facultative dans votre cas, utile comme référence légère."));
+        noeuds.push(EA.el("p", { "class": "aide" }, "Norme volontaire VSME, un rapport simplifié ouvert aux entreprises sans obligation" + NNBSP + ": facultative dans votre cas, utile comme modèle."));
       }
     }
     EA.remplacer(zone, noeuds);

@@ -7,11 +7,11 @@
 <meta name="description" content="Calculez les pénalités de retard d’une facture impayée entre professionnels : taux BCE + 10 points, jours de retard et indemnité forfaitaire de 40 €.">
 <link rel="canonical" href="https://expertise-augmentee.fr/outils/penalites-retard.html">
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=3f5489caa6">
+<link rel="stylesheet" href="../style.css?v=481bf28fc8">
 <link rel="stylesheet" href="../reperage.css?v=f70f31f98c">
 <link rel="stylesheet" href="../image-reponse.css?v=75290eedf5">
 <link rel="stylesheet" href="../atelier-large.css?v=f3bfef3bb1">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Sur quel montant calculer les pénalités ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur le montant restant dû, en pratique le montant TTC impayé. Vérifiez vos conditions générales de vente."}}, {"@type": "Question", "name": "Qu’est-ce que l’indemnité forfaitaire de 40 € ?", "acceptedAnswer": {"@type": "Answer", "text": "Une somme fixe, due une fois par facture payée en retard, en plus des pénalités. Elle n’est pas soumise à la TVA et n’entre pas dans la base des pénalités."}}, {"@type": "Question", "name": "Mes frais de recouvrement dépassent 40 € : puis-je les réclamer ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, sur justificatifs. Saisissez leur total dans « Préciser ma situation » : seule la part au-delà de 40 € s’ajoute à l’indemnité."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Sur quel montant calculer les pénalités ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur le montant TTC qui reste dû, pas sur le hors taxes. Si votre client a déjà payé une partie de la facture, retirez-la."}}, {"@type": "Question", "name": "Qu’est-ce que l’indemnité forfaitaire de 40 € ?", "acceptedAnswer": {"@type": "Answer", "text": "Une somme fixe, due une fois par facture payée en retard, en plus des pénalités. Elle n’est pas soumise à la TVA et n’entre pas dans la base des pénalités."}}, {"@type": "Question", "name": "Mes frais de recouvrement dépassent 40 € : puis-je les réclamer ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, sur justificatifs. Saisissez leur total dans « Préciser ma situation » : seule la part au-delà de 40 € s’ajoute à l’indemnité."}}]}</script>
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pénalités de retard sur facture (taux 2026, plancher 2027)">
@@ -53,13 +53,14 @@
     <nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../univers/tresorerie-et-dirigeant.html">Trésorerie et dirigeant</a></li><li aria-current="page">Pénalités pour une facture payée en retard</li></ol></nav>
     <h1>Facture payée en retard&#8239;: quelles pénalités réclamer&#8239;?</h1>
     <noscript><p class="alerte">Cette page calcule dans votre navigateur et a besoin de JavaScript. La règle et les sources restent lisibles ici.</p></noscript>
-<p class="chapo">Vous indiquez le montant impayé, la date d’échéance et la date du paiement. Vous obtenez les pénalités de retard et l’indemnité forfaitaire dues par votre client professionnel.</p>
+<p class="chapo">Une facture de 1&#8239;000&nbsp;€ due le 30&nbsp;juin 2026 et payée 30&nbsp;jours plus tard vous donne droit à 50,19&nbsp;€, dont 40&nbsp;€ d’indemnité forfaitaire. Votre client professionnel vous les doit même sans rappel.</p>
     </div>
     <a class="tete-guide" data-univers="hugo" href="../univers/tresorerie-et-dirigeant.html"><img src="../mascottes/hugo.webp" width="112" height="112" alt="Hugo, directeur financier" fetchpriority="high"><span><strong>Trésorerie et dirigeant</strong><span>avec Hugo, directeur financier</span></span></a>
 </div></div>
+  <p class="mention-ia" data-bloc="mention">Avec Hugo, personnage dessiné. Texte écrit par une IA, sans relecture humaine. <a href="../methode.html">Notre méthode</a></p>
   <div class="atelier-simulateur" data-outil="penalites-retard">
   <div class="atelier-col-saisie">
-<p class="avertissement">Outil indicatif, la source officielle fait foi.</p>
+<p class="avertissement">Ce calcul est une estimation.</p>
 <form id="formulaire" novalidate>
     <fieldset>
       <legend>La facture</legend>
@@ -117,23 +118,23 @@
   </form>
   </div>
   <div class="atelier-col-resultat">
-<div class="atelier-attente"><p>Les chiffres affichés sont un exemple&nbsp;: remplacez-les par les vôtres.</p></div>
+<div class="atelier-attente"><p>Exemple prérempli, à modifier.</p></div>
 <section id="resultat" class="resultat" hidden aria-live="polite" tabindex="-1">
     <h2 style="margin-top:0">Résultat</h2>
     <div id="resultat-contenu"></div>
     <div id="verification"></div>
   </section>
-<aside class="mascotte-calcul decider" data-bloc="decider" id="mascotte-calcul" aria-label="À décider" data-mascotte="hugo" data-nom="Hugo" data-role="Directeur financier"><img class="mascotte-calcul-img" src="../mascottes/expr/hugo-explique.webp" width="64" height="64" alt="Hugo, directeur financier"><div class="mascotte-calcul-corps"><h2>À décider</h2><p class="mascotte-calcul-bulle" id="mascotte-calcul-bulle">Vérifiez d’abord le taux écrit dans vos conditions générales de vente. Réclamez ensuite les pénalités, et 40 € une seule fois par facture.</p><p class="mascotte-calcul-id"><strong>Hugo</strong> · <span>Directeur financier</span></p></div></aside>
+<aside class="mascotte-calcul decider" data-bloc="decider" id="mascotte-calcul" aria-label="À décider" data-mascotte="hugo" data-nom="Hugo" data-role="Directeur financier"><img class="mascotte-calcul-img" src="../mascottes/expr/hugo-explique.webp" width="64" height="64" alt="Hugo, directeur financier"><div class="mascotte-calcul-corps"><h2>À décider</h2><p class="mascotte-calcul-bulle" id="mascotte-calcul-bulle">Vérifiez d’abord le taux écrit dans vos conditions générales de vente. S’il y a un retard, réclamez ensuite les pénalités, et 40 € une seule fois par facture.</p><p class="mascotte-calcul-id"><strong>Hugo</strong> · <span>Directeur financier</span></p></div></aside>
   </div>
 </div>
   <section class="outils-lies" aria-labelledby="titre-outils-lies">
   <h2 id="titre-outils-lies">Et ensuite&#8239;?</h2>
   <div class="suite-choix"><a class="suite-question" href="../outils/delai-paiement.html"><img src="../mascottes/hugo.webp" width="72" height="72" loading="lazy" alt="Avec Hugo"><span>Délai de paiement&#8239;: quelle est la date limite pour payer une facture&#8239;?</span></a><ul class="suite-liens"><li><a href="../outils/interets-taux-legal.html">Intérêts au taux légal</a></li><li><a href="../fiches/recouvrement-impayes.html">Fiche pratique : Récupérer une facture impayée</a></li></ul></div>
-  <div class="ea-croise" data-version="20443fce5e8e06f3" hidden role="group" aria-labelledby="titre-croise"><h3 id="titre-croise">Comparer des variantes</h3><p data-lecture></p><div class="ea-actions"><button type="button" class="secondaire" data-garder>Garder cette variante</button><button type="button" class="secondaire" data-effacer hidden>Effacer les variantes</button></div><p role="status" data-info></p><div data-comparaison></div><p class="note">Jusqu’à trois variantes, gardées dans cette page. Elles s’effacent quand vous la fermez. Aucun montant n’est envoyé.</p></div>
+  <div class="ea-croise" data-version="b067b98979836662" hidden role="group" aria-labelledby="titre-croise"><h3 id="titre-croise">Comparer des variantes</h3><p data-lecture></p><div class="ea-actions"><button type="button" class="secondaire" data-garder>Garder cette variante</button><button type="button" class="secondaire" data-effacer hidden>Effacer les variantes</button></div><p role="status" data-info></p><div data-comparaison></div><p class="note">Jusqu’à trois variantes, gardées dans cette page. Elles s’effacent quand vous la fermez. Aucun montant n’est envoyé.</p></div>
   </section>
   <p class="source-principale"><strong>Source principale&#8239;:</strong> <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038414392">Légifrance, Code de commerce, article L441-10</a>, vérifiée le <time datetime="2026-12-06">6&nbsp;décembre 2026</time>.</p>
   <details class="comprendre-calcul" id="comprendre">
-  <summary><h2>Comprendre ce calcul</h2><span>La règle, un exemple, la méthode, puis chaque valeur avec sa source et sa date</span></summary>
+  <summary><h2>Comprendre ce calcul</h2><span>La méthode, et la source de chaque valeur</span></summary>
   <section class="regle-breve" aria-labelledby="titre-regle">
     <h3 id="titre-regle">La règle</h3>
     <p>Entre professionnels, une facture payée en retard ouvre droit à deux sommes&#8239;:</p>
@@ -154,12 +155,12 @@
   </section>
 
   <h3>Un exemple</h3>
-  <p>Une facture de 1&#8239;000&nbsp;€ devait être payée le 30 juin 2026. Elle l’est le 30 juillet 2026, soit 30&nbsp;jours de retard. Le taux est de 12,40&nbsp;% (taux BCE de 2,40&nbsp;% + 10&nbsp;points).</p>
+  <p>Une facture de 1&#8239;000&nbsp;€ devait être payée le 30 juin 2026. Elle l’est le 30 juillet 2026, soit 30&nbsp;jours de retard. Le taux est de 12,40&nbsp;%, soit le taux BCE de 2,40&nbsp;% plus 10&nbsp;points.</p>
   <p>Les pénalités s’élèvent à 1&#8239;000 × 12,40&nbsp;% × 30 ÷ 365 = 10,19&nbsp;€. Avec l’indemnité de 40&nbsp;€, vous réclamez 50,19&nbsp;€.</p>
 
   <h3>Comment le calcul est fait</h3>
   <p>Les pénalités courent du lendemain de l’échéance jusqu’au jour du paiement. Chaque jour de retard est compté au taux annuel de son semestre&#8239;: montant × taux × jours ÷ 365.</p>
-  <p>Ce prorata est la méthode usuelle. La page officielle consultée ne détaille pas de formule&#8239;: vérifiez vos conditions générales de vente.</p>
+  <p>Ce prorata est la méthode usuelle, faute de formule détaillée dans la fiche officielle. Vérifiez vos conditions générales de vente.</p>
 
   <h3>Ce qui n’est pas compté</h3>
   <ul>
@@ -168,31 +169,31 @@
     <li>Les marchés publics, qui ont leurs propres intérêts moratoires.</li>
   </ul>
   <section class="sources" aria-labelledby="titre-sources">
-    <h3 id="titre-sources">Sources, vérifiées le 19&nbsp;décembre 2026</h3>
+    <h3 id="titre-sources">Sources officielles</h3>
     <ul id="liste-sources" data-par-document data-semestres="refi pro" data-cles="majoration_points plancher_multiple_taux_legal bce_refi_2025_s1 bce_refi_2025_s2 bce_refi_2026_s1 bce_refi_2026_s2 bce_refi_dernier taux_legal_pro_2026_s1 taux_legal_pro_2026_s2 indemnite_forfaitaire"><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038414392">Légifrance, Code de commerce, article L441-10</a>, vérifié le 6&nbsp;décembre 2026.<ul><li>Majoration du taux BCE pour les pénalités de retard (à défaut de clause contraire)</li><li>Plancher d’un taux contractuel : multiple du taux de l’intérêt légal</li></ul></li><li><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html">BCE, Key ECB interest rates</a>, vérifié le 6&nbsp;décembre 2026.<ul><li>Taux de refinancement BCE en vigueur au 1er janvier 2025 (référence du 1er semestre 2025)</li><li>Taux de refinancement BCE en vigueur au 1er juillet 2025 (référence du 2e semestre 2025)</li></ul></li><li><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F23211">Entreprendre.Service-Public, Délais de paiement entre professionnels et pénalités de retard</a>, vérifié le 6&nbsp;décembre 2026.<ul><li>Taux de refinancement BCE en vigueur au 1er janvier 2026 (référence du 1er semestre 2026)</li><li>Taux de refinancement BCE en vigueur au 1er juillet 2026 (référence du 2e semestre 2026)</li><li>Indemnité forfaitaire pour frais de recouvrement, par facture payée en retard</li></ul></li><li><a href="https://www.banque-france.fr/en/policy-rates">Banque de France, taux directeurs de la BCE</a>, vérifié le 19&nbsp;décembre 2026.<ul><li>Dernier taux de refinancement BCE publié</li></ul></li><li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F783">Service-Public, Taux de l’intérêt légal</a>, vérifié le 6&nbsp;décembre 2026.<ul><li>Taux de l’intérêt légal, 1er semestre 2026, créancier professionnel (« autres cas »)</li><li>Taux de l’intérêt légal, 2e semestre 2026, créancier professionnel (« autres cas »)</li></ul></li></ul>
   </section>
   </details>
   <section aria-labelledby="titre-faq">
     <h2 id="titre-faq">Questions fréquentes</h2>
-    <h3>Sur quel montant calculer les pénalités ?</h3>
-    <p>Sur le montant restant dû, en pratique le montant TTC impayé. Vérifiez vos conditions générales de vente.</p>
+    <h3>Sur quel montant calculer les pénalités&#8239;?</h3>
+    <p>Sur le montant TTC qui reste dû, pas sur le hors taxes. Si votre client a déjà payé une partie de la facture, retirez-la.</p>
     <h3>Qu’<span class="insecable">est-ce</span> que l’indemnité forfaitaire de 40&nbsp;€ ?</h3>
     <p>Une somme fixe, due une fois par facture payée en retard, en plus des pénalités. Elle n’est pas soumise à la TVA et n’entre pas dans la base des pénalités.</p>
     <h3>Mes frais de recouvrement dépassent 40&nbsp;€&#8239;: <span class="insecable">puis-je</span> les réclamer ?</h3>
     <p>Oui, sur justificatifs. Saisissez leur total dans «&#8239;Préciser ma situation&#8239;»&#8239;: seule la part au-delà de 40&nbsp;€ s’ajoute à l’indemnité.</p>
   </section>
   <section class="bande-fin" aria-label="Garder ce simulateur et suivre les changements">
-  <div class="encart-lettre"><div class="lettre-lire"><div class="lettre-lire-texte"><h2>La lettre de la semaine</h2><p>Jusqu’à trois décisions de la semaine, avec leurs sources officielles. À lire sur le site, sans inscription.</p></div><a class="bouton" href="../lettre/index.html">Lire la lettre</a></div></div>
-  <div class="bande-linkedin"><img src="../mascottes/expr/hugo-sourire.webp" width="64" height="64" loading="lazy" alt="Hugo, directeur financier"><div><p>Suivez Hugo et l’équipe sur LinkedIn pour les arbitrages dirigeants et repères de trésorerie.</p><a class="bouton secondaire" href="https://www.linkedin.com/company/136095639/" rel="noreferrer">S’abonner sur LinkedIn</a></div></div>
-  <details class="integrer-cabinet" id="integrer-cabinet"><summary>Intégrer ce simulateur sur le site de votre cabinet (gratuit, sans cookie)</summary><p class="note">Valeurs officielles mises à jour automatiquement · <a href="../integrer/index.html">Mettre votre nom et vos couleurs, et voir l’aperçu →</a></p><textarea id="code-embed-outil" rows="3" readonly aria-label="Code iframe à copier">&lt;iframe src=&quot;https://expertise-augmentee.fr/outils/penalites-retard.html?embed=1&quot; title=&quot;penalites-retard — L’Expertise Augmentée&quot; width=&quot;100%&quot; height=&quot;680&quot; style=&quot;border:1px solid #E3E9F2;border-radius:4px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
-&lt;p&gt;&lt;small&gt;Valeurs officielles vérifiées par &lt;a href=&quot;https://expertise-augmentee.fr/outils/penalites-retard.html&quot;&gt;L’Expertise Augmentée&lt;/a&gt;.&lt;/small&gt;&lt;/p&gt;</textarea><button type="button" class="secondaire" data-copier-cible="code-embed-outil">Copier le code HTML</button></details>
+  <div class="encart-lettre"><div class="lettre-lire"><div class="lettre-lire-texte"><h2>La lettre de la semaine</h2><p>Trois changements de la semaine au plus, avec leurs sources officielles. À lire sur le site, sans inscription.</p></div><a class="bouton" href="../lettre/index.html">Lire la lettre</a></div></div>
+  <div class="bande-linkedin"><img src="../mascottes/expr/hugo-sourire.webp" width="64" height="64" loading="lazy" alt="Hugo, directeur financier"><div><p>La trésorerie et les choix du dirigeant reviennent aussi sur LinkedIn.</p><a class="bouton secondaire" href="https://www.linkedin.com/company/136095639/" rel="noreferrer">S’abonner sur LinkedIn</a></div></div>
+  <details class="integrer-cabinet" id="integrer-cabinet"><summary>Intégrer ce simulateur sur le site de votre cabinet (gratuit, sans cookie)</summary><p class="note">Valeurs officielles mises à jour automatiquement · <a href="../integrer/index.html">Mettre votre nom et vos couleurs, et voir l’aperçu →</a></p><textarea id="code-embed-outil" rows="3" readonly aria-label="Code iframe à copier">&lt;iframe src=&quot;https://expertise-augmentee.fr/outils/penalites-retard.html?embed=1&quot; title=&quot;Pénalités pour une facture payée en retard, L’Expertise Augmentée&quot; width=&quot;100%&quot; height=&quot;680&quot; style=&quot;border:1px solid #E3E9F2;border-radius:4px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;small&gt;Calcul fait avec le simulateur gratuit de &lt;a href=&quot;https://expertise-augmentee.fr/outils/penalites-retard.html&quot;&gt;L’Expertise Augmentée&lt;/a&gt;, site écrit par une IA, sans relecture humaine.&lt;/small&gt;&lt;/p&gt;</textarea><button type="button" class="secondaire" data-copier-cible="code-embed-outil">Copier le code HTML</button></details>
   </section>
 </main>
 <footer class="pied">
 <div class="pied-interne">
 <div class="pied-tete">
   <a class="pied-logo" href="../"><img src="../logo-entete.webp" alt="L’Expertise Augmentée, accueil" width="74" height="71" loading="lazy"></a>
-  <div><p class="marque-pied">L’Expertise Augmentée</p><p>Les décisions des cabinets et des directions financières, à partir des sources officielles.</p></div>
+  <div><p class="marque-pied">L’Expertise Augmentée</p><p>Des simulateurs gratuits et des explications sur l’impôt, la paie, les factures et la trésorerie.</p></div>
   <ul class="pied-canaux" aria-label="Suivre le média"><li><a href="https://www.linkedin.com/company/136095639/">LinkedIn</a></li><li><a href="https://www.tiktok.com/@expertise.augmentee">TikTok</a></li><li><a href="../lettre/index.html">La lettre</a></li></ul>
 </div>
 <nav class="pied-colonnes" aria-label="Pied de page">
@@ -205,13 +206,13 @@
 <div><h2>Le média</h2><ul><li><a href="../a-propos.html">Présentation</a></li><li><a href="../methode.html">Méthode et sources</a></li><li><a href="../corrections.html">Corrections</a></li><li><a href="../contact.html#erreur">Signaler une erreur</a></li><li><a href="../integrer/index.html">Mettre un simulateur sur votre site</a></li><li><a href="../api/index.html">Données à télécharger</a></li><li><a href="../flux.xml">Flux RSS (Atom)</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
 </nav>
 <nav class="pied-bas" aria-label="Informations légales"><div class="liens-legaux"><ul><li><a href="../mentions-legales.html">Mentions légales</a></li><li><a href="../confidentialite.html">Confidentialité</a></li><li><a href="../accessibilite.html">Accessibilité</a></li><li><a href="../recherche.html">Rechercher</a></li><li><a href="../plan-du-site.html">Plan du site</a></li></ul></div><a class="pied-haut" href="#haut">Haut de page <span aria-hidden="true">↑</span></a></nav>
-<p class="discret">L’IA rédige, les sources officielles font foi. Aucun cookie, aucune mesure d’audience, aucune ressource extérieure.</p>
+<p class="discret">Aucun cookie, aucune mesure d’audience, aucune ressource extérieure.</p>
 </div>
 </footer>
 </div>
-<script src="../donnees.js?v=a20f281eb8"></script>
+<script src="../donnees.js?v=cbea70f279"></script>
 <script src="../commun.js?v=504cd70e3d"></script>
 <script src="penalites-retard.js?v=acf140797d"></script>
-<script defer src="../dossier-croise.js?v=bfe2bc5f19"></script><script defer src="../theme-cabinet.js?v=040e91dd17"></script><script defer src="../justificatif.js?v=b2e0682ad4"></script><script defer src="../atelier-simulateur.js?v=fc96045fd3"></script><script defer src="../figures-simulateur.js?v=292b415db0"></script><script defer src="../lecture-simulateur.js?v=fdd8b8171b"></script><script defer src="../lien-client.js?v=467aba970d"></script><script defer src="../adapter-simulateur.js?v=a2e75ba8ad"></script><script defer src="../partage-cabinet.js?v=29a8d7705a"></script><script defer src="../image-reponse.js?v=01ab26fbc3"></script><script defer src="../assistant.js?v=90a6700a6c" data-racine="../" data-page="outils/penalites-retard.html" data-guide="hugo"></script>
+<script defer src="../dossier-croise.js?v=bfe2bc5f19"></script><script defer src="../theme-cabinet.js?v=040e91dd17"></script><script defer src="../justificatif.js?v=b2e0682ad4"></script><script defer src="../atelier-simulateur.js?v=f2b2b05e11"></script><script defer src="../figures-simulateur.js?v=292b415db0"></script><script defer src="../lecture-simulateur.js?v=fdd8b8171b"></script><script defer src="../lien-client.js?v=467aba970d"></script><script defer src="../adapter-simulateur.js?v=a2e75ba8ad"></script><script defer src="../partage-cabinet.js?v=29a8d7705a"></script><script defer src="../image-reponse.js?v=01ab26fbc3"></script><script defer src="../assistant.js?v=90a6700a6c" data-racine="../" data-page="outils/penalites-retard.html" data-guide="hugo"></script>
 </body>
 </html>

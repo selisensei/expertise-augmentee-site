@@ -277,7 +277,7 @@
           EA.el("strong", null, r.tmi + NBSP + "%"),
           " · Taux moyen" + NNBSP + ": ",
           EA.el("strong", null, EA.pct(r.tauxMoyen)),
-          "."
+          " du revenu net imposable."
         )
       ];
       var detail = [];
@@ -289,7 +289,7 @@
       if (!r.supplement) {
         /* Le coût réel d’un revenu en plus n’est pas toujours la dernière tranche : la décote et l’abattement jouent aussi. */
         var hausse = avec(r, r.revenu + 1000).impotNet - r.impotNet;
-        noeuds.push(EA.el("p", null, hausse > 0 ? "Pour 1\u202f000" + NBSP + "€ de revenu en plus" + NNBSP + ": " + entiers(hausse) + " d’impôt en plus, soit " + EA.pct(hausse / 10) + "."
+        noeuds.push(EA.el("p", null, hausse > 0 ? "Pour 1\u202f000" + NBSP + "€ de revenu en plus" + NNBSP + ": " + entiers(hausse) + " d’impôt en plus, soit " + EA.nombre(hausse / 10, hausse % 10 ? 1 : 0) + NBSP + "%."
           : "Pour 1\u202f000" + NBSP + "€ de revenu en plus, l’impôt ne changerait pas."));
       }
       if (r.abattement > 0) {
@@ -323,7 +323,7 @@
       ));
       if (r.supplement) {
         noeuds.push(EA.el("p", null,
-          EA.el("strong", null, "Impact d’un revenu supplémentaire de " + EA.euros(r.supplement.montant)),
+          EA.el("strong", null, "Avec un revenu en plus de " + EA.euros(r.supplement.montant)),
           NNBSP + ": " + EA.euros(r.supplement.impotEnPlus) + " d’impôt en plus (" + EA.pct(r.supplement.tauxEffectifSupp) + "), soit ",
           EA.el("strong", null, EA.euros(r.supplement.resteEnPoche)),
           " conservés après IR."

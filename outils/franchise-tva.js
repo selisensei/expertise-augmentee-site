@@ -34,7 +34,7 @@
       verdict = "Pas de franchise en " + N + NNBSP + ": " + depassePrec[0].quoi + " de " + (N - 1) + " dépasse le seuil de " + EA.eurosEntiers(depassePrec[0].s.base) + ". La TVA est due depuis le 1er" + NBSP + "janvier " + N + ".";
     } else if (depasseMajore.length) {
       code = "perte-en-cours";
-      verdict = "Franchise perdue en cours d’année" + NNBSP + ": " + depasseMajore[0].quoi + " de " + N + " dépasse le seuil majoré de " + EA.eurosEntiers(depasseMajore[0].s.majore) + ". La TVA est due à compter de la date du dépassement.";
+      verdict = "Franchise perdue en cours d’année" + NNBSP + ": " + depasseMajore[0].quoi + " de " + N + " dépasse le seuil majoré de " + EA.eurosEntiers(depasseMajore[0].s.majore) + ". La TVA est due dès le jour du dépassement.";
     } else if (depasseBase.length) {
       code = "perte-annee-suivante";
       verdict = "Franchise conservée pour " + N + ", perdue au 1er" + NBSP + "janvier " + (N + 1) + NNBSP + ": " + depasseBase[0].quoi + " de " + N + " dépasse le seuil de " + EA.eurosEntiers(depasseBase[0].s.base) + " sans dépasser le seuil majoré.";

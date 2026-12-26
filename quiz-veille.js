@@ -17,8 +17,8 @@
     h2.textContent = "Score : " + score + " / " + total;
     var p = document.createElement("p");
     p.textContent = score === total
-      ? "Sans faute sur les repères vérifiés du moment."
-      : "Relisez les sources officielles ci-dessus pour chaque point manqué.";
+      ? "Sans faute. Vous connaissez ces cinq règles."
+      : "La source de chaque réponse est sous la question.";
     var ta = document.createElement("textarea");
     ta.id = "quiz-partage-texte";
     ta.rows = 3;
@@ -49,7 +49,7 @@
         repondues += 1;
         boutons.forEach(function (b) { b.disabled = true; });
         if (verdictEl) {
-          verdictEl.textContent = juste ? "Bonne réponse — " : "À retenir — ";
+          verdictEl.textContent = juste ? "Bonne réponse. " : "Raté. ";
         }
         if (zoneRep) { zoneRep.hidden = false; }
         majBilan();

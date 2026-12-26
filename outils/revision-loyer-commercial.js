@@ -63,7 +63,7 @@
     ];
     if (r.tauxTva) { lignes.push({ libelle: "Nouveau loyer annuel TTC", calcul: EA.euros(r.nouveauAnnuel) + " + " + EA.nombre(r.tauxTva, 0) + NBSP + "% de TVA = " + EA.euros(r.nouveauAnnuelTtc), cle: "tva_taux_normal" }); }
     if (r.sansDeplafonnement) { lignes.push({ libelle: "Limite de " + EA.nombre(r.plafondPinelPct, 0) + NBSP + "% par an", calcul: "Non affichée", hypothese: "Vous avez indiqué que le loyer n’est pas déplafonné" }); }
-    else { lignes.push({ libelle: "Repère si le loyer est déplafonné", calcul: EA.euros(r.loyerActuel) + " + " + EA.nombre(r.plafondPinelPct, 0) + NBSP + "% = " + EA.euros(r.plafondAnnuelPinel) + " au plus la première année", cle: "loyer_commercial_plafond_pinel_pct" }); }
+    else { lignes.push({ libelle: "Repère pour certains loyers déplafonnés", calcul: EA.euros(r.loyerActuel) + " + " + EA.nombre(r.plafondPinelPct, 0) + NBSP + "% = " + EA.euros(r.plafondAnnuelPinel) + " au plus la première année", cle: "loyer_commercial_plafond_pinel_pct" }); }
     if (r.loyerFixe) { lignes.push({ libelle: "Écart avec le dernier loyer fixé", calcul: EA.euros(r.nouveauAnnuel) + " ÷ " + EA.euros(r.loyerFixe) + " − 1 = " + signe(r.variationSeuilPct), hypothese: "Dernier loyer fixé par accord ou par le juge, saisi" }); }
     lignes.push({ libelle: "Seuil de révision judiciaire", calcul: "Variation de " + signe(r.variationSeuilPct) + ", pour un seuil de " + EA.nombre(r.seuilL14539Pct, 0) + NBSP + "% en plus ou en moins", cle: "loyer_commercial_seuil_variation_l145_39" });
     return lignes;
@@ -82,7 +82,7 @@
       ? (r.loyerFixe ? "L’écart avec le dernier loyer fixé dépasse " : "La variation dépasse ") + seuil + ". Si le bail prévoit cette indexation automatique, le locataire comme le propriétaire peut demander au juge de revoir le loyer."
       : "Au-delà de " + seuil + " de variation, le locataire comme le propriétaire pourrait demander au juge de revoir le loyer, si le bail prévoit cette indexation automatique.");
     if (r.depassePinel) {
-      phrases.push("Une autre limite existe en cas de déplafonnement du loyer" + NNBSP + ": la hausse ne peut pas dépasser " + EA.nombre(r.plafondPinelPct, 0) + NBSP + "% par an, soit " + EA.euros(r.plafondAnnuelPinel) + " au plus la première année.");
+      phrases.push("Une autre limite existe dans certains cas de déplafonnement du loyer" + NNBSP + ": la hausse ne peut pas dépasser " + EA.nombre(r.plafondPinelPct, 0) + NBSP + "% par an, soit " + EA.euros(r.plafondAnnuelPinel) + " au plus la première année.");
     }
     return {
       titre: r.ecartAnnuel === 0 ? "Le loyer ne change pas." : "Le loyer passerait de " + EA.euros(r.loyerActuel) + " à " + EA.euros(r.nouveauAnnuel) + " par an, hors taxes.",
@@ -100,10 +100,10 @@
   function figures(r) {
     if (!r || r.ecartAnnuel === 0) { return null; }
     var EA = window.EA, hausse = r.ecartAnnuel > 0, lignes = [{ nom: "Loyer actuel", valeur: r.loyerActuel }, { nom: "Loyer révisé", valeur: r.nouveauAnnuel, cle: true }];
-    if (r.depassePinel) { lignes.push({ nom: "Limite la première année, si déplafonné", valeur: r.plafondAnnuelPinel }); }
+    if (r.depassePinel) { lignes.push({ nom: "Limite la première année, pour certains loyers déplafonnés", valeur: r.plafondAnnuelPinel }); }
     var seuils = [{ x: r.seuilL14539Pct, nom: "Le juge peut être saisi, si le bail indexe le loyer" }];
     /* Avec un autre loyer de base, la limite annuelle ne se lit plus sur la même échelle. */
-    if (hausse && !r.loyerFixe && !r.sansDeplafonnement) { seuils.unshift({ x: r.plafondPinelPct, nom: "Hausse annuelle maximale, si déplafonné" }); }
+    if (hausse && !r.loyerFixe && !r.sansDeplafonnement) { seuils.unshift({ x: r.plafondPinelPct, nom: "Maximum par an pour certains loyers déplafonnés" }); }
     return [
       { type: "barres", titre: "Le loyer annuel, avant et après", format: EA.euros, lignes: lignes,
         note: "Soit " + EA.euros(Math.abs(r.ecartMensuel)) + " de " + (hausse ? "plus" : "moins") + " par mois, hors taxes." },
@@ -211,7 +211,7 @@
       ligne("Nouveau loyer mensuel TTC", eur(r.nouveauMensuelTtc))
     );
     if (r.loyerFixe) { tbody.append(ligne("Écart avec le dernier loyer fixé", pct(r.variationSeuilPct))); }
-    if (!r.sansDeplafonnement) { tbody.append(ligne("Loyer maximal la première année, si le loyer est déplafonné (+" + pinel + NBSP + "%)", eur(r.plafondAnnuelPinel))); }
+    if (!r.sansDeplafonnement) { tbody.append(ligne("Loyer maximal la première année, dans certains cas de déplafonnement (+" + pinel + NBSP + "%)", eur(r.plafondAnnuelPinel))); }
     table.append(cap, tbody);
     contenu.append(resume, table);
 
@@ -220,7 +220,7 @@
       alerte.className = "carte";
       var msgs = [];
       if (r.depassePinel) {
-        msgs.push("La hausse dépasse " + pinel + NBSP + "%. Si le loyer est déplafonné, c’est-à-dire fixé sans suivre l’indice, elle se limite à " + pinel + NBSP + "% par an (lissage Pinel, art. L.145-34 du Code de commerce).");
+        msgs.push("La hausse dépasse " + pinel + NBSP + "%. Dans certains cas de déplafonnement, quand le loyer est fixé sans suivre l’indice, elle se limite à " + pinel + NBSP + "% par an (lissage Pinel, art. L.145-34 du Code de commerce).");
       }
       if (r.depasseL14539) {
         msgs.push((r.loyerFixe ? "L’écart avec le dernier loyer fixé dépasse " : "La variation dépasse ") + seuil25 + NBSP + "%. Si le bail contient une clause d’échelle mobile, c’est-à-dire une indexation automatique, le juge peut être saisi pour revoir le loyer (art. L.145-39 du Code de commerce).");

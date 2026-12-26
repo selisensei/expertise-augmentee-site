@@ -18,7 +18,7 @@
       'width="100%" height="' + h + '" loading="lazy" ' +
       'style="border:1px solid #E3E9F2;border-radius:6px;background:#FFFFFF"></iframe>\n' +
       '<p style="font-size:13px;margin:6px 0 0">' +
-      '<a href="' + safeCanon + '" target="_blank" rel="noopener">' + safeTitre + ' — L’Expertise Augmentée (sources officielles)</a>.</p>'
+      '<a href="' + safeCanon + '" target="_blank" rel="noopener">' + safeTitre + ', L’Expertise Augmentée (sources officielles)</a>.</p>'
     );
   }
   var api = { construireCodeIframe: construireCodeIframe };

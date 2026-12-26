@@ -143,7 +143,7 @@
           btnCop.setAttribute("aria-label", "Copier " + val + " et sa source");
           (function (vTxt, sTxt, dTxt, bEl) {
             bEl.addEventListener("click", function () {
-              var citation = vTxt + " — " + sTxt + (dTxt ? " (vérifié le " + formaterDateIso(dTxt) + ")" : "");
+              var citation = vTxt + ", " + sTxt + (dTxt ? " (vérifié le " + formaterDateIso(dTxt) + ")" : "");
               copierTexte(citation, bEl);
             });
           })(val, srcTitre, verif, btnCop);
@@ -176,7 +176,7 @@
           aOut.textContent = infoOut[1];
           tdOut.appendChild(aOut);
         } else {
-          tdOut.textContent = "—";
+          tdOut.textContent = "Aucun";
         }
 
         tr.append(tdLib, tdVal, tdSrc, tdOut);
@@ -204,7 +204,7 @@
       sec.hidden = vSec === 0;
     });
     if (compteur) {
-      compteur.textContent = visibles + " constante" + (visibles > 1 ? "s" : "") + " affichée" + (visibles > 1 ? "s" : "") + ".";
+      compteur.textContent = visibles + " valeur" + (visibles > 1 ? "s" : "") + " affichée" + (visibles > 1 ? "s" : "") + ".";
     }
   }
   boutons.forEach(function (btn) {

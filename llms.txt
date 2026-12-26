@@ -8,7 +8,7 @@
 - [Grille pour choisir une plateforme de facturation ou un outil d’IA](https://expertise-augmentee.fr/comparateur/index.html) : grille à remplir, avec des critères tirés de textes officiels et des critères choisis par la rédaction.
 - [Modèles d’e-mails pour vos clients](https://expertise-augmentee.fr/kits/index.html) : Facture électronique 2026–2027 et Fin du régime simplifié de TVA.
 - [Exemples déjà calculés (brut/net, micro, dividendes, IS PME, IK)](https://expertise-augmentee.fr/simulations/index.html) : 11 pages calculées sur barèmes officiels.
-- [Comparatifs fiscaux et juridiques 2027](https://expertise-augmentee.fr/comparatifs/index.html) : SASU vs EURL, PFU vs barème progressif, Micro vs Réel.
+- [Comparatifs fiscaux et juridiques 2027](https://expertise-augmentee.fr/comparatifs/index.html) : SASU ou EURL, prélèvement forfaitaire ou barème progressif, micro-entreprise ou régime réel.
 - [Intégrer gratuitement les simulateurs (iframe)](https://expertise-augmentee.fr/integrer/index.html) : code HTML prêt à coller pour les sites de cabinets.
 - [Registre JSON des constantes officielles](https://expertise-augmentee.fr/api/v1/constantes.json) : seuils TVA, taux légaux, indemnités et barèmes sourcés et datés.
 - [Index JSON des analyses publiées](https://expertise-augmentee.fr/api/v1/publications.json) : résumés sourcés et empreintes SHA-256.
@@ -17,7 +17,7 @@
 - [Plan du site XML (sitemap.xml)](https://expertise-augmentee.fr/sitemap.xml)
 - [Flux Atom des analyses](https://expertise-augmentee.fr/flux.xml) et [flux Atom des changements de barèmes](https://expertise-augmentee.fr/reperes/constantes.xml)
 - [Quiz : cinq questions sur les règles 2026-2027](https://expertise-augmentee.fr/reperes/quiz-veille.html)
-- [Méthode de vérification et transparence IA](https://expertise-augmentee.fr/methode.html)
+- [Méthode et sources](https://expertise-augmentee.fr/methode.html)
 
 ## Simulateurs gratuits (sans inscription, intégrables par les cabinets)
 - [Facture électronique : vos dates](https://expertise-augmentee.fr/outils/facture-electronique.html)
@@ -222,15 +222,15 @@
 - `tva_taux_reduit` : 5.5 % (vérifié le 2026-12-08)
 
 ## Dernières analyses publiées
-- [Maître-restaurateur : vérifiez la durée inscrite sur votre plaque](https://expertise-augmentee.fr/publications/20261223-quelles-sont-les-principales-evolutions-introdui.html) (2026-12-25T08:30:41.911000+01:00 · Conformité et obligations)
-- [Arrêt maladie : 31 jours au départ, 62 jours par prolongation, sauf durée plus longue justifiée](https://expertise-augmentee.fr/publications/20261220-la-duree-des-arrets-de-travail-plafonnee-depuis.html) (2026-12-24T08:30:50.859000+01:00 · Social et paie)
-- [Marché public : une entreprise neuve peut obtenir son attestation fiscale](https://expertise-augmentee.fr/publications/20261219-entreprises-nouvelles-la-delivrance-de-lattestat.html) (2026-12-23T08:30:52.167000+01:00 · Fiscalité)
-- [Deux réglages à contrôler sur les salaires versés dès le 1er janvier 2027](https://expertise-augmentee.fr/publications/20261219-bulletins-de-paie-changements-a-anticiper-au-1er.html) (2026-12-22T08:30:48.857000+01:00 · Social et paie)
-- [Accise sur les carburants : contrôler l’état mensuel avant de valider la TVA](https://expertise-augmentee.fr/publications/20261217-transfert-a-la-dgfip-de-l-accise-sur-les-produit.html) (2026-12-21T08:31:27.624000+01:00 · Fiscalité)
-- [Crédit : en un an, les PME ont perdu leur avantage de taux sur les ETI](https://expertise-augmentee.fr/publications/20261217-financement-des-entreprises-2026-10.html) (2026-12-18T08:31:01.004000+01:00 · Financement)
-- [Urssaf : dès environ 1 580 € par mois, un artisan qui paie au trimestre ne peut plus utiliser sa carte](https://expertise-augmentee.fr/publications/20261217-les-micro-entrepreneurs-ne-peuvent-pas-payer-lur.html) (2026-12-17T08:30:29.252000+01:00 · Social et paie)
-- [Messagerie des avocats : la nouvelle règle vise les habitudes autant que l’adresse](https://expertise-augmentee.fr/publications/20261215-adresse-electronique-securisee-le-cnb-adopte-une.html) (2026-12-15T13:31:50.353000+01:00 · Profession et déontologie)
-- [IA chez les avocats : trois pourcentages à lire avant de les citer](https://expertise-augmentee.fr/publications/20261214-barometre-des-usages-de-lia-dans-la-profession-d.html) (2026-12-15T11:30:51.799000+01:00 · Profession et déontologie)
-- [Commerces endommagés en octobre : ce qui est acquis, ce qu’il faudra rendre ou payer](https://expertise-augmentee.fr/publications/20261214-quelles-sont-les-mesures-pour-preserver-l-emploi.html) (2026-12-15T08:30:41.185000+01:00 · Social et paie)
-- [150 000 chômeurs de plus en un an, mais un « halo » qui recule](https://expertise-augmentee.fr/publications/20261211-au-troisi-me-trimestre-2026-le-taux-de-ch-mage-s.html) (2026-12-11T08:30:36.662000+01:00 · Conjoncture)
-- [IA dans les TPE et PME : 40 % s’en servent, 18 % l’inscrivent dans leurs projets](https://expertise-augmentee.fr/publications/20261206-les-r-sultats-du-barom-tre-2026-de-france-num-so.html) (2026-12-07T08:01:02.374000+01:00 · IA et transformation finance)
+- [Maître-restaurateur, vérifiez la durée inscrite sur votre plaque](https://expertise-augmentee.fr/publications/20261223-quelles-sont-les-principales-evolutions-introdui.html) (2026-12-25T08:30:41.911000+01:00 · Conformité et obligations)
+- [Arrêt maladie, 31 jours au départ et 62 jours par prolongation, sauf exception justifiée](https://expertise-augmentee.fr/publications/20261220-la-duree-des-arrets-de-travail-plafonnee-depuis.html) (2026-12-24T08:30:50.859000+01:00 · Social et paie)
+- [Une entreprise neuve peut obtenir son attestation fiscale pour un marché public](https://expertise-augmentee.fr/publications/20261219-entreprises-nouvelles-la-delivrance-de-lattestat.html) (2026-12-23T08:30:52.167000+01:00 · Fiscalité)
+- [Net social et code APE, deux lignes du bulletin de paie changent au 1er janvier 2027](https://expertise-augmentee.fr/publications/20261219-bulletins-de-paie-changements-a-anticiper-au-1er.html) (2026-12-22T08:30:48.857000+01:00 · Social et paie)
+- [Contrôlez l’accise sur les carburants avant de valider votre TVA](https://expertise-augmentee.fr/publications/20261217-transfert-a-la-dgfip-de-l-accise-sur-les-produit.html) (2026-12-21T08:31:27.624000+01:00 · Fiscalité)
+- [En un an, les PME ont perdu leur petit avantage sur les taux de crédit](https://expertise-augmentee.fr/publications/20261217-financement-des-entreprises-2026-10.html) (2026-12-18T08:31:01.004000+01:00 · Financement)
+- [À partir de 1 000 €, l’Urssaf refuse la carte bancaire des micro-entrepreneurs](https://expertise-augmentee.fr/publications/20261217-les-micro-entrepreneurs-ne-peuvent-pas-payer-lur.html) (2026-12-17T08:30:29.252000+01:00 · Social et paie)
+- [Un avocat devra écrire à ses clients depuis une adresse sécurisée, même le dimanche soir](https://expertise-augmentee.fr/publications/20261215-adresse-electronique-securisee-le-cnb-adopte-une.html) (2026-12-15T13:31:50.353000+01:00 · Profession et déontologie)
+- [86 % des avocats ont un outil d’IA au cabinet, la relecture reste la règle](https://expertise-augmentee.fr/publications/20261214-barometre-des-usages-de-lia-dans-la-profession-d.html) (2026-12-15T11:30:51.799000+01:00 · Profession et déontologie)
+- [Commerce endommagé en octobre, une partie de l’aide peut être à rembourser](https://expertise-augmentee.fr/publications/20261214-quelles-sont-les-mesures-pour-preserver-l-emploi.html) (2026-12-15T08:30:41.185000+01:00 · Social et paie)
+- [Le chômage atteint 8,2 % et la hausse touche surtout les jeunes et les seniors](https://expertise-augmentee.fr/publications/20261211-au-troisi-me-trimestre-2026-le-taux-de-ch-mage-s.html) (2026-12-11T08:30:36.662000+01:00 · Conjoncture)
+- [40 % des TPE et PME utilisent l’IA, 18 % en font un projet](https://expertise-augmentee.fr/publications/20261206-les-r-sultats-du-barom-tre-2026-de-france-num-so.html) (2026-12-07T08:01:02.374000+01:00 · IA et transformation finance)

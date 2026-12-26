@@ -333,8 +333,9 @@
     } else {
       phrases.push("Avec " + gagnant + ", il vous resterait environ " + entiers(ecart) + " de plus par an, soit " + entiers(ecart / 12) + " par mois.");
     }
-    phrases.push("En micro, l’administration ne regarde pas vos dépenses" + NNBSP + ": elle retire " + EA.nombre(r.abattementTaux, 0) + NBSP +
-      "% de vos recettes, quoi que vous ayez dépensé. Au réel, ce sont vos vraies dépenses qui comptent.");
+    phrases.push("En micro, l’impôt ne dépend pas de vos dépenses" + NNBSP + ": " + (r.versementLiberatoire
+      ? "avec le versement libératoire, vous payez " + taux(r.vlTaux) + " de vos recettes"
+      : "une part fixe de vos recettes, " + EA.nombre(r.abattementTaux, 0) + NBSP + "%, est retirée avant le calcul") + ". Au réel, ce sont vos vraies dépenses qui comptent.");
     if (r.pointBasculeNetEuros) {
       phrases.push("La réponse change autour de " + entiers(r.pointBasculeNetEuros) + " de dépenses par an" + NNBSP + ": en dessous, la micro vous laisse davantage" + NNBSP + "; au-dessus, c’est le réel.");
     }
@@ -407,14 +408,13 @@
     if (r.statutTva === "depasse_majore") {
       zone.appendChild(el("p", {
         className: "alerte",
-        textContent: "Franchise en base de TVA dépassée (seuil majoré de " + EA.eurosEntiers(r.seuilTvaMajore) + ")" + NNBSP +
-          ": la TVA doit être facturée dès le jour du dépassement. Le régime réel permet en contrepartie de récupérer la TVA sur vos charges."
+        textContent: "Vous dépassez " + EA.eurosEntiers(r.seuilTvaMajore) + ", le seuil majoré de la franchise de TVA. Vous facturez donc la TVA dès le jour du dépassement. Au régime réel, vous pouvez en contrepartie récupérer celle de vos charges."
       }));
     } else if (r.statutTva === "depasse_normal") {
       zone.appendChild(el("p", {
         className: "alerte",
-        textContent: "Attention au seuil de franchise en base de TVA (" + EA.eurosEntiers(r.seuilTva) + ", seuil majoré" + NNBSP + ": " +
-          EA.eurosEntiers(r.seuilTvaMajore) + ")" + NNBSP + ": en cas de dépassement sur l’exercice, la sortie de franchise intervient au 1er janvier suivant."
+        textContent: "Vous dépassez " + EA.eurosEntiers(r.seuilTva) + ", le seuil de la franchise de TVA, sans dépasser le seuil majoré de " +
+          EA.eurosEntiers(r.seuilTvaMajore) + ". Vous facturerez la TVA à partir du 1er janvier suivant."
       }));
     }
 
@@ -451,11 +451,16 @@
 
     var hypotheses = el("p", {
       className: "aide",
-      textContent: "Hypothèses indicatives" + NNBSP + ": cotisations micro de " + EA.pct(r.cotisMicroTaux) +
-        " du chiffre d’affaires et cotisations au réel d’environ " + taux(r.reglages.taux * 100) + " du revenu net (soit " + EA.pct(r.reglages.taux / (1 + r.reglages.taux) * 100) + " du bénéfice avant cotisations), hors " +
-        (r.reglages.compta > 0 ? "" : "frais de comptabilité, ") + "cotisation foncière des entreprises (CFE) et autres revenus du foyer. Impôt en micro" + NNBSP + ": " + (r.versementLiberatoire ? "versement libératoire de " + EA.pct(r.vlTaux) + "." : "barème 2026.")
+      textContent: "Calcul indicatif. Cotisations en micro" + NNBSP + ": " + EA.pct(r.cotisMicroTaux) +
+        " du chiffre d’affaires. Au réel" + NNBSP + ": environ " + taux(r.reglages.taux * 100) + " du revenu net, soit " + EA.pct(r.reglages.taux / (1 + r.reglages.taux) * 100) + " du bénéfice avant cotisations. Impôt en micro" + NNBSP + ": " +
+        (r.versementLiberatoire ? "versement libératoire de " + EA.pct(r.vlTaux) + "." : "barème 2026.")
     });
-    [hypotheses].concat(plier([table])).forEach(function (n) { zone.appendChild(n); });
+    var exclus = el("p", {
+      className: "aide",
+      textContent: "Non comptés" + NNBSP + ": " + (r.reglages.compta > 0 ? "" : "les frais de comptabilité, ") + "la cotisation foncière des entreprises (CFE) et les autres revenus du foyer." +
+        (r.versementLiberatoire ? " Le versement libératoire est réservé aux foyers sous une limite de revenu" + NNBSP + ": vérifiez-la, le simulateur ne la contrôle pas." : "")
+    });
+    [hypotheses, exclus].concat(plier([table])).forEach(function (n) { zone.appendChild(n); });
 
     if (window.EA_LECTURE && window.EA_LECTURE.presenter) {
       window.EA_LECTURE.presenter(zone, { figure: figure(r), montant: { nom: "Revenu net du meilleur régime", valeur: Math.round(r.depassePlafondMicro ? r.reel.netAnnuel : Math.max(r.micro.netAnnuel, r.reel.netAnnuel)) }, courbe: courbe(r), origines: origines(r), client: lectureClient(r) });

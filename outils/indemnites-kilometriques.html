@@ -7,11 +7,11 @@
 <meta name="description" content="Calculez vos indemnités kilométriques avec le barème fiscal 2026 (revenus 2025) : voiture, moto, cyclomoteur, majoration de 20 % pour l’électrique.">
 <link rel="canonical" href="https://expertise-augmentee.fr/outils/indemnites-kilometriques.html">
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=3f5489caa6">
+<link rel="stylesheet" href="../style.css?v=481bf28fc8">
 <link rel="stylesheet" href="../reperage.css?v=f70f31f98c">
 <link rel="stylesheet" href="../image-reponse.css?v=75290eedf5">
 <link rel="stylesheet" href="../atelier-large.css?v=f3bfef3bb1">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel barème kilométrique utiliser ?", "acceptedAnswer": {"@type": "Answer", "text": "L’outil applique le barème publié pour les revenus de 2025 (déclaration de 2026), inchangé par rapport à l’année précédente. Le barème des revenus de 2026 n’était pas publié à la date de vérification."}}, {"@type": "Question", "name": "Combien pour 4 000 km avec une voiture de 5 CV ?", "acceptedAnswer": {"@type": "Answer", "text": "4 000 × 0,636 = 2 544 €. Avec une voiture 100 % électrique de même puissance, le montant est majoré de 20 % : 3 052,80 €."}}, {"@type": "Question", "name": "Que couvre le barème kilométrique ?", "acceptedAnswer": {"@type": "Answer", "text": "Notamment la dépréciation du véhicule, les frais de réparation et d’entretien, le carburant et les primes d’assurance. Les frais de péage, de stationnement et les intérêts d’un emprunt pour l’achat du véhicule peuvent s’y ajouter, sur justificatifs."}}, {"@type": "Question", "name": "Comment faire avec plusieurs véhicules ?", "acceptedAnswer": {"@type": "Answer", "text": "Appliquez le barème séparément à chaque véhicule, avec sa propre distance, sans additionner les kilomètres."}}, {"@type": "Question", "name": "Où trouver la puissance fiscale du véhicule ?", "acceptedAnswer": {"@type": "Answer", "text": "Case P.6 de la carte grise. Au-delà de 7 CV, la ligne « 7 CV et plus » s’applique."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Que couvre le barème kilométrique ?", "acceptedAnswer": {"@type": "Answer", "text": "Il couvre notamment la perte de valeur du véhicule, l’entretien, les réparations, le carburant et l’assurance. Vous pouvez y ajouter, sur justificatifs, les péages, le stationnement et les intérêts de l’emprunt qui a financé l’achat."}}, {"@type": "Question", "name": "Comment faire avec plusieurs véhicules ?", "acceptedAnswer": {"@type": "Answer", "text": "Appliquez le barème à chaque véhicule, avec sa propre distance. N’additionnez pas les kilomètres."}}, {"@type": "Question", "name": "Où trouver la puissance fiscale du véhicule ?", "acceptedAnswer": {"@type": "Answer", "text": "Elle figure à la case P.6 de la carte grise."}}]}</script>
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Indemnités kilométriques, calcul selon le barème fiscal">
@@ -53,12 +53,14 @@
     <nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../univers/impots-et-tva.html">Impôts et TVA</a></li><li aria-current="page">Indemnités kilométriques</li></ol></nav>
     <h1>Indemnités kilométriques&#8239;: combien pour vos trajets professionnels&#8239;?</h1>
     <noscript><p class="alerte">Cette page calcule dans votre navigateur et a besoin de JavaScript. La règle et les sources restent lisibles ici.</p></noscript>
-<p class="chapo">Vous indiquez le véhicule, sa puissance fiscale et les kilomètres de l’année. Vous obtenez le montant du barème kilométrique, pour déclarer vos frais réels ou rembourser un salarié.</p>
+<p class="chapo">Pour 4&#8239;000&nbsp;km professionnels avec une voiture de 5&nbsp;CV, le barème des revenus de 2025 donne 2&#8239;544&nbsp;€. Il sert à déclarer vos frais réels comme à rembourser un salarié.</p>
     </div>
     <a class="tete-guide" data-univers="antoine" href="../univers/impots-et-tva.html"><img src="../mascottes/antoine.webp" width="112" height="112" alt="Antoine, comptabilité et fiscalité" fetchpriority="high"><span><strong>Impôts et TVA</strong><span>avec Antoine, comptabilité et fiscalité</span></span></a>
 </div></div>
+  <p class="mention-ia" data-bloc="mention">Avec Antoine, personnage dessiné. Texte écrit par une IA, sans relecture humaine. <a href="../methode.html">Notre méthode</a></p>
   <div class="atelier-simulateur" data-outil="indemnites-kilometriques">
   <div class="atelier-col-saisie">
+<p class="avertissement">Ce calcul est une estimation. Les règles sociales de l’Urssaf sur les remboursements aux salariés ne sont pas calculées.</p>
 <form id="formulaire" novalidate>
     <fieldset>
       <legend>Le véhicule et les trajets</legend>
@@ -95,71 +97,81 @@
     </details>
     <button type="submit">Calculer</button>
   </form>
-<p class="avertissement">Outil indicatif, la source officielle fait foi. Les règles sociales de l’Urssaf sur les remboursements aux salariés ne sont pas calculées.</p>
   </div>
   <div class="atelier-col-resultat">
-<div class="mascotte-calcul" id="mascotte-calcul" data-mascotte="antoine" data-nom="Antoine" data-role="Comptabilité et fiscalité"><img class="mascotte-calcul-img" src="../mascottes/expr/antoine-explique.webp" width="64" height="64" alt="Antoine, comptabilité et fiscalité"><div class="mascotte-calcul-corps"><p class="mascotte-calcul-id"><strong>Antoine</strong> · <span>Comptabilité et fiscalité</span></p><p class="mascotte-calcul-bulle" id="mascotte-calcul-bulle" aria-live="polite">Posé et méthodique : aucun chiffre sans sa source ni son exemple concret.</p></div></div>
-<div class="atelier-attente"><p>Les chiffres affichés sont un exemple&nbsp;: remplacez-les par les vôtres.</p></div>
+<div class="atelier-attente"><p>Exemple prérempli, à modifier.</p></div>
 <section id="resultat" class="resultat" hidden aria-live="polite" tabindex="-1">
     <h2 style="margin-top:0">Résultat</h2>
     <div id="resultat-contenu"></div>
     <div id="verification"></div>
   </section>
+<aside class="mascotte-calcul decider" data-bloc="decider" id="mascotte-calcul" aria-label="À décider" data-mascotte="antoine" data-nom="Antoine" data-role="Comptabilité et fiscalité"><img class="mascotte-calcul-img" src="../mascottes/expr/antoine-explique.webp" width="64" height="64" alt="Antoine, comptabilité et fiscalité"><div class="mascotte-calcul-corps"><h2>À décider</h2><p class="mascotte-calcul-bulle" id="mascotte-calcul-bulle">Relevez les kilomètres professionnels de l’année et, pour une voiture ou une moto, la puissance fiscale de chaque véhicule. Si vous avez payé des péages ou un stationnement, gardez les justificatifs pour les ajouter.</p><p class="mascotte-calcul-id"><strong>Antoine</strong> · <span>Comptabilité et fiscalité</span></p></div></aside>
   </div>
 </div>
   <section class="outils-lies" aria-labelledby="titre-outils-lies">
   <h2 id="titre-outils-lies">Et ensuite&#8239;?</h2>
-  <div class="suite-choix"><a class="suite-question" href="../outils/micro-vs-reel.html"><img src="../mascottes/antoine.webp" width="72" height="72" loading="lazy" alt="Avec Antoine"><span><i>Micro-entreprise</i> ou régime réel&#8239;: lequel vous laisse le plus&#8239;?</span></a><ul class="suite-liens"><li><a href="../comparatifs/ik-ou-vehicule-societe-2026.html">Comparatif : frais kilométriques ou véhicule de société</a></li><li><a href="../fiches/controle-urssaf-paie.html">Fiche pratique : Contrôle Urssaf : se préparer</a></li></ul></div>
-  <div class="ea-croise" data-version="fbe166ece7b797f8" hidden role="group" aria-labelledby="titre-croise"><h3 id="titre-croise">Comparer des variantes</h3><p data-lecture></p><div class="ea-actions"><button type="button" class="secondaire" data-garder>Garder cette variante</button><button type="button" class="secondaire" data-effacer hidden>Effacer les variantes</button></div><p role="status" data-info></p><div data-comparaison></div><p class="ea-verifier"><strong>Avant de comparer.</strong> Avez-vous isolé les trajets professionnels et vérifié la puissance du véhicule ? <button type="button" class="secondaire" data-revoir="distance">Revoir la saisie</button></p><p class="note">Jusqu’à trois variantes, gardées dans cette page. Elles s’effacent quand vous la fermez. Aucun montant n’est envoyé.</p></div>
+  <div class="suite-choix"><a class="suite-question" href="../outils/micro-vs-reel.html"><img src="../mascottes/antoine.webp" width="72" height="72" loading="lazy" alt="Avec Antoine"><span><i>Micro-entreprise</i> ou régime réel&#8239;: lequel vous laisse le plus&#8239;?</span></a><ul class="suite-liens"><li><a href="../comparatifs/ik-ou-vehicule-societe-2026.html">Comparatif : frais kilométriques ou véhicule de société</a></li><li><a href="../fiches/controle-urssaf-paie.html">Fiche pratique : Contrôle Urssaf, par quoi commencer</a></li></ul></div>
+  <div class="ea-croise" data-version="43000da8e4f3c679" hidden role="group" aria-labelledby="titre-croise"><h3 id="titre-croise">Comparer des variantes</h3><p data-lecture></p><div class="ea-actions"><button type="button" class="secondaire" data-garder>Garder cette variante</button><button type="button" class="secondaire" data-effacer hidden>Effacer les variantes</button></div><p role="status" data-info></p><div data-comparaison></div><p class="note">Jusqu’à trois variantes, gardées dans cette page. Elles s’effacent quand vous la fermez. Aucun montant n’est envoyé.</p></div>
   </section>
   <p class="source-principale"><strong>Source principale&#8239;:</strong> <a href="https://www.service-public.gouv.fr/particuliers/actualites/A14686">Service-Public, actualité du 9 avril 2026 : les barèmes kilométriques 2026 sont disponibles</a>, vérifiée le <time datetime="2026-12-08">8&nbsp;décembre 2026</time>.</p>
   <details class="comprendre-calcul" id="comprendre">
-  <summary><h2>Comprendre ce calcul</h2><span>La règle, la méthode, puis chaque valeur avec sa source et sa date</span></summary>
+  <summary><h2>Comprendre ce calcul</h2><span>La méthode, et la source de chaque valeur</span></summary>
   <section class="regle-breve" aria-labelledby="titre-regle">
-    <h3 id="titre-regle">Calculer des indemnités kilométriques&#8239;: la règle en bref</h3>
-    <p>Le barème fiscal donne un montant forfaitaire selon le type de véhicule, sa puissance et la distance professionnelle parcourue dans l’année avec un véhicule personnel.</p>
-    <p>L’outil applique le barème publié pour les <strong>revenus de 2025</strong> (déclaration de 2026), inchangé par rapport à l’année précédente. Le barème des revenus de 2026 n’était pas publié à la date de vérification&#8239;: vérifiez sa publication avant de l’utiliser pour 2026. Pour un véhicule 100&nbsp;% électrique, le montant est majoré de <span data-valeur="ik_majoration_electrique">20&nbsp;%</span>. <span data-source="ik_majoration_electrique"></span></p>
-  <p class="aide" data-source="ik_bareme_voitures"></p>
-  <div id="tables-baremes"></div>
+    <h3 id="titre-regle">La règle</h3>
+    <p>Le barème fiscal donne un montant forfaitaire pour les trajets professionnels faits avec un véhicule personnel. Il dépend du type de véhicule, de sa puissance fiscale (sauf pour un cyclomoteur) et des kilomètres professionnels de l’année.</p>
+    <p>Le barème appliqué est celui des <strong>revenus de 2025</strong>, pour la déclaration de 2026. Il n’a pas changé par rapport à l’année précédente. Pour un véhicule 100&nbsp;% électrique, le montant augmente de <span data-valeur="ik_majoration_electrique">20&nbsp;%</span>. <span data-source="ik_majoration_electrique"></span></p>
+    <p>Le barème des revenus de 2026 n’était pas publié à la date de vérification. Vérifiez s’il est paru avant de calculer vos trajets de 2026.</p>
+    <p class="aide" data-source="ik_bareme_voitures"></p>
+    <div id="tables-baremes"></div>
   </section>
 
-  <h3>Exemple</h3>
-  <p>Vous avez parcouru 4&#8239;000&nbsp;km à titre professionnel en 2025 avec une voiture de 5&nbsp;CV. La distance est dans la première tranche (jusqu’à 5&#8239;000&nbsp;km)&#8239;: 4&#8239;000 × 0,636 = <strong>2&#8239;544&nbsp;€</strong>. Avec une voiture 100&nbsp;% électrique de même puissance&#8239;: 2&#8239;544 × 1,20 = 3&#8239;052,80&nbsp;€.</p>
+  <h3>Un exemple</h3>
+  <p>En 2025, vous avez parcouru 4&#8239;000&nbsp;km à titre professionnel avec une voiture de 5&nbsp;CV. Cette distance est dans la première tranche, jusqu’à 5&#8239;000&nbsp;km. Le montant est de 4&#8239;000 × 0,636 = <strong>2&#8239;544&nbsp;€</strong>.</p>
+  <p>Avec une voiture 100&nbsp;% électrique de même puissance, il passe à 2&#8239;544 × 1,20 = 3&#8239;052,80&nbsp;€.</p>
 
-  <h3>Méthode</h3>
-  <p>Le montant dépend de la tranche de distance annuelle (d)&#8239;: pour les voitures, jusqu’à 5&#8239;000&nbsp;km, de 5&#8239;001 à 20&#8239;000&nbsp;km et au-delà de 20&#8239;000&nbsp;km&#8239;; pour les deux-roues, jusqu’à 3&#8239;000&nbsp;km, de 3&#8239;001 à 6&#8239;000&nbsp;km et au-delà de 6&#8239;000&nbsp;km. Au-delà de 7&nbsp;CV, la ligne «&#8239;7&nbsp;CV et plus&#8239;» s’applique&#8239;; pour les motos, la dernière ligne vaut pour plus de 5&nbsp;CV. Si vous utilisez plusieurs véhicules, appliquez le barème séparément à chacun, sans additionner les kilomètres (<a href="https://www.impots.gouv.fr/particulier/questions/jutilise-plusieurs-vehicules-comment-dois-je-appliquer-le-bareme-kilometrique">impots.gouv.fr</a>).</p>
-  <p>Le barème tient compte notamment de la dépréciation du véhicule, des frais de réparation et d’entretien, du carburant et des primes d’assurance. Les frais de péage, de stationnement et les intérêts d’un emprunt pour l’achat du véhicule peuvent s’y ajouter, sur justificatifs.</p>
-  <p>Non traités&#8239;: le choix entre frais réels et déduction forfaitaire de 10&nbsp;%, les véhicules loués ou de société, le barème carburant (frais de carburant seuls), les règles sociales propres à l’Urssaf.</p>
+  <h3>Comment le calcul est fait</h3>
+  <p>Le montant suit des tranches de distance. Pour une voiture ou une moto, il dépend aussi de la puissance&#8239;:</p>
+  <ul>
+    <li>voitures&#8239;: jusqu’à 5&#8239;000&nbsp;km, de 5&#8239;001 à 20&#8239;000&nbsp;km, puis au-delà de 20&#8239;000&nbsp;km&#8239;;</li>
+    <li>deux-roues&#8239;: jusqu’à 3&#8239;000&nbsp;km, de 3&#8239;001 à 6&#8239;000&nbsp;km, puis au-delà de 6&#8239;000&nbsp;km&#8239;;</li>
+    <li>voitures de plus de 7&nbsp;CV&#8239;: la ligne «&#8239;7&nbsp;CV et plus&#8239;» s’applique&#8239;;</li>
+    <li>motos de plus de 5&nbsp;CV&#8239;: la dernière ligne du barème s’applique&#8239;;</li>
+    <li>plusieurs véhicules&#8239;: un calcul séparé pour chacun, comme l’explique <a href="https://www.impots.gouv.fr/particulier/questions/jutilise-plusieurs-vehicules-comment-dois-je-appliquer-le-bareme-kilometrique">impots.gouv.fr</a>.</li>
+  </ul>
+
+  <h3>Ce qui n’est pas compté</h3>
+  <ul>
+    <li>Le choix entre les frais réels et la déduction forfaitaire de 10&nbsp;%.</li>
+    <li>Les véhicules loués et les véhicules de société.</li>
+    <li>Le barème carburant, qui couvre les frais de carburant seuls.</li>
+    <li>Les règles sociales propres à l’Urssaf, par exemple pour un salarié remboursé.</li>
+  </ul>
   <section class="sources" aria-labelledby="titre-sources">
-    <h3 id="titre-sources">Sources, vérifiées le 8&nbsp;décembre 2026</h3>
-    <ul id="liste-sources" data-cles="ik_bareme_voitures ik_bareme_motos ik_bareme_cyclomoteurs ik_majoration_electrique"><li><strong>Barème kilométrique des voitures (revenus 2025, déclaration 2026)</strong>. Source&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/actualites/A14686">Service-Public, actualité du 9 avril 2026 : les barèmes kilométriques 2026 sont disponibles</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Barème kilométrique des motocyclettes, cylindrée supérieure à 50 cm³ (revenus 2025, déclaration 2026)</strong>. Source&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/actualites/A14686">Service-Public, actualité du 9 avril 2026 : les barèmes kilométriques 2026 sont disponibles</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Barème kilométrique des cyclomoteurs, cylindrée jusqu’à 50 cm³ (revenus 2025, déclaration 2026)</strong>. Source&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/actualites/A14686">Service-Public, actualité du 9 avril 2026 : les barèmes kilométriques 2026 sont disponibles</a>, vérifié le 8&nbsp;décembre 2026.</li><li><strong>Majoration du barème kilométrique pour les véhicules électriques</strong>. Source&nbsp;: <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043158349/">Légifrance, Code général des impôts, annexe IV, article 6 B (version en vigueur depuis le 8 avril 2023)</a>, vérifié le 8&nbsp;décembre 2026.</li></ul>
+    <h3 id="titre-sources">Sources officielles</h3>
+    <ul id="liste-sources" data-par-document data-cles="ik_bareme_voitures ik_bareme_motos ik_bareme_cyclomoteurs ik_majoration_electrique"><li><a href="https://www.service-public.gouv.fr/particuliers/actualites/A14686">Service-Public, actualité du 9 avril 2026 : les barèmes kilométriques 2026 sont disponibles</a>, vérifié le 8&nbsp;décembre 2026.<ul><li>Barème kilométrique des voitures (revenus 2025, déclaration 2026)</li><li>Barème kilométrique des motocyclettes, cylindrée supérieure à 50 cm³ (revenus 2025, déclaration 2026)</li><li>Barème kilométrique des cyclomoteurs, cylindrée jusqu’à 50 cm³ (revenus 2025, déclaration 2026)</li></ul></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043158349/">Légifrance, Code général des impôts, annexe IV, article 6 B (version en vigueur depuis le 8 avril 2023)</a>, vérifié le 8&nbsp;décembre 2026.<ul><li>Majoration du barème kilométrique pour les véhicules électriques</li></ul></li></ul>
   </section>
   </details>
   <section aria-labelledby="titre-faq">
     <h2 id="titre-faq">Questions fréquentes</h2>
-    <h3>Quel barème kilométrique utiliser&#8239;?</h3>
-    <p>L’outil applique le barème publié pour les revenus de 2025 (déclaration de 2026), inchangé par rapport à l’année précédente. Le barème des revenus de 2026 n’était pas publié à la date de vérification.</p>
-    <h3>Combien pour 4&#8239;000&nbsp;km avec une voiture de 5&nbsp;CV&#8239;?</h3>
-    <p>4&#8239;000 × 0,636 = 2&#8239;544&nbsp;€. Avec une voiture 100&nbsp;% électrique de même puissance, le montant est majoré de 20&nbsp;%&#8239;: 3&#8239;052,80&nbsp;€.</p>
     <h3>Que couvre le barème kilométrique&#8239;?</h3>
-    <p>Notamment la dépréciation du véhicule, les frais de réparation et d’entretien, le carburant et les primes d’assurance. Les frais de péage, de stationnement et les intérêts d’un emprunt pour l’achat du véhicule peuvent s’y ajouter, sur justificatifs.</p>
+    <p>Il couvre notamment la perte de valeur du véhicule, l’entretien, les réparations, le carburant et l’assurance. Vous pouvez y ajouter, sur justificatifs, les péages, le stationnement et les intérêts de l’emprunt qui a financé l’achat.</p>
     <h3>Comment faire avec plusieurs véhicules&#8239;?</h3>
-    <p>Appliquez le barème séparément à chaque véhicule, avec sa propre distance, sans additionner les kilomètres.</p>
+    <p>Appliquez le barème à chaque véhicule, avec sa propre distance. N’additionnez pas les kilomètres.</p>
     <h3>Où trouver la puissance fiscale du véhicule&#8239;?</h3>
-    <p>Case P.6 de la carte grise. Au-delà de 7&nbsp;CV, la ligne «&#8239;7&nbsp;CV et plus&#8239;» s’applique.</p>
+    <p>Elle figure à la case P.6 de la carte grise.</p>
   </section>
   <section class="bande-fin" aria-label="Garder ce simulateur et suivre les changements">
-  <div class="encart-lettre"><div class="lettre-lire"><div class="lettre-lire-texte"><h2>La lettre de la semaine</h2><p>Jusqu’à trois décisions de la semaine, avec leurs sources officielles. À lire sur le site, sans inscription.</p></div><a class="bouton" href="../lettre/index.html">Lire la lettre</a></div></div>
-  <div class="bande-linkedin"><img src="../mascottes/expr/antoine-sourire.webp" width="64" height="64" loading="lazy" alt="Antoine, comptabilité et fiscalité"><div><p>Suivez Antoine et l’équipe sur LinkedIn pour recevoir des outils et des repères fiscaux plusieurs fois par semaine.</p><a class="bouton secondaire" href="https://www.linkedin.com/company/136095639/" rel="noreferrer">S’abonner sur LinkedIn</a></div></div>
-  <details class="integrer-cabinet" id="integrer-cabinet"><summary>Intégrer ce simulateur sur le site de votre cabinet (gratuit, sans cookie)</summary><p class="note">Valeurs officielles mises à jour automatiquement · <a href="../integrer/index.html">Mettre votre nom et vos couleurs, et voir l’aperçu →</a></p><textarea id="code-embed-outil" rows="3" readonly aria-label="Code iframe à copier">&lt;iframe src=&quot;https://expertise-augmentee.fr/outils/indemnites-kilometriques.html?embed=1&quot; title=&quot;indemnites-kilometriques — L’Expertise Augmentée&quot; width=&quot;100%&quot; height=&quot;680&quot; style=&quot;border:1px solid #E3E9F2;border-radius:4px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
-&lt;p&gt;&lt;small&gt;Valeurs officielles vérifiées par &lt;a href=&quot;https://expertise-augmentee.fr/outils/indemnites-kilometriques.html&quot;&gt;L’Expertise Augmentée&lt;/a&gt;.&lt;/small&gt;&lt;/p&gt;</textarea><button type="button" class="secondaire" data-copier-cible="code-embed-outil">Copier le code HTML</button></details>
+  <div class="encart-lettre"><div class="lettre-lire"><div class="lettre-lire-texte"><h2>La lettre de la semaine</h2><p>Trois changements de la semaine au plus, avec leurs sources officielles. À lire sur le site, sans inscription.</p></div><a class="bouton" href="../lettre/index.html">Lire la lettre</a></div></div>
+  <div class="bande-linkedin"><img src="../mascottes/expr/antoine-sourire.webp" width="64" height="64" loading="lazy" alt="Antoine, comptabilité et fiscalité"><div><p>Sur LinkedIn aussi, l’impôt, la TVA et les comptes expliqués simplement.</p><a class="bouton secondaire" href="https://www.linkedin.com/company/136095639/" rel="noreferrer">S’abonner sur LinkedIn</a></div></div>
+  <details class="integrer-cabinet" id="integrer-cabinet"><summary>Intégrer ce simulateur sur le site de votre cabinet (gratuit, sans cookie)</summary><p class="note">Valeurs officielles mises à jour automatiquement · <a href="../integrer/index.html">Mettre votre nom et vos couleurs, et voir l’aperçu →</a></p><textarea id="code-embed-outil" rows="3" readonly aria-label="Code iframe à copier">&lt;iframe src=&quot;https://expertise-augmentee.fr/outils/indemnites-kilometriques.html?embed=1&quot; title=&quot;Indemnités kilométriques, L’Expertise Augmentée&quot; width=&quot;100%&quot; height=&quot;680&quot; style=&quot;border:1px solid #E3E9F2;border-radius:4px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;small&gt;Calcul fait avec le simulateur gratuit de &lt;a href=&quot;https://expertise-augmentee.fr/outils/indemnites-kilometriques.html&quot;&gt;L’Expertise Augmentée&lt;/a&gt;, site écrit par une IA, sans relecture humaine.&lt;/small&gt;&lt;/p&gt;</textarea><button type="button" class="secondaire" data-copier-cible="code-embed-outil">Copier le code HTML</button></details>
   </section>
 </main>
 <footer class="pied">
 <div class="pied-interne">
 <div class="pied-tete">
   <a class="pied-logo" href="../"><img src="../logo-entete.webp" alt="L’Expertise Augmentée, accueil" width="74" height="71" loading="lazy"></a>
-  <div><p class="marque-pied">L’Expertise Augmentée</p><p>Les décisions des cabinets et des directions financières, à partir des sources officielles.</p></div>
+  <div><p class="marque-pied">L’Expertise Augmentée</p><p>Des simulateurs gratuits et des explications sur l’impôt, la paie, les factures et la trésorerie.</p></div>
   <ul class="pied-canaux" aria-label="Suivre le média"><li><a href="https://www.linkedin.com/company/136095639/">LinkedIn</a></li><li><a href="https://www.tiktok.com/@expertise.augmentee">TikTok</a></li><li><a href="../lettre/index.html">La lettre</a></li></ul>
 </div>
 <nav class="pied-colonnes" aria-label="Pied de page">
@@ -172,13 +184,13 @@
 <div><h2>Le média</h2><ul><li><a href="../a-propos.html">Présentation</a></li><li><a href="../methode.html">Méthode et sources</a></li><li><a href="../corrections.html">Corrections</a></li><li><a href="../contact.html#erreur">Signaler une erreur</a></li><li><a href="../integrer/index.html">Mettre un simulateur sur votre site</a></li><li><a href="../api/index.html">Données à télécharger</a></li><li><a href="../flux.xml">Flux RSS (Atom)</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
 </nav>
 <nav class="pied-bas" aria-label="Informations légales"><div class="liens-legaux"><ul><li><a href="../mentions-legales.html">Mentions légales</a></li><li><a href="../confidentialite.html">Confidentialité</a></li><li><a href="../accessibilite.html">Accessibilité</a></li><li><a href="../recherche.html">Rechercher</a></li><li><a href="../plan-du-site.html">Plan du site</a></li></ul></div><a class="pied-haut" href="#haut">Haut de page <span aria-hidden="true">↑</span></a></nav>
-<p class="discret">L’IA rédige, les sources officielles font foi. Aucun cookie, aucune mesure d’audience, aucune ressource extérieure.</p>
+<p class="discret">Aucun cookie, aucune mesure d’audience, aucune ressource extérieure.</p>
 </div>
 </footer>
 </div>
-<script src="../donnees.js?v=a20f281eb8"></script>
+<script src="../donnees.js?v=cbea70f279"></script>
 <script src="../commun.js?v=504cd70e3d"></script>
 <script src="indemnites-kilometriques.js?v=18438f6ab2"></script>
-<script defer src="../dossier-croise.js?v=bfe2bc5f19"></script><script defer src="../theme-cabinet.js?v=040e91dd17"></script><script defer src="../justificatif.js?v=b2e0682ad4"></script><script defer src="../atelier-simulateur.js?v=fc96045fd3"></script><script defer src="../figures-simulateur.js?v=292b415db0"></script><script defer src="../lecture-simulateur.js?v=fdd8b8171b"></script><script defer src="../lien-client.js?v=467aba970d"></script><script defer src="../adapter-simulateur.js?v=a2e75ba8ad"></script><script defer src="../partage-cabinet.js?v=29a8d7705a"></script><script defer src="../image-reponse.js?v=01ab26fbc3"></script><script defer src="../assistant.js?v=90a6700a6c" data-racine="../" data-page="outils/indemnites-kilometriques.html" data-guide="antoine"></script>
+<script defer src="../dossier-croise.js?v=bfe2bc5f19"></script><script defer src="../theme-cabinet.js?v=040e91dd17"></script><script defer src="../justificatif.js?v=b2e0682ad4"></script><script defer src="../atelier-simulateur.js?v=f2b2b05e11"></script><script defer src="../figures-simulateur.js?v=292b415db0"></script><script defer src="../lecture-simulateur.js?v=fdd8b8171b"></script><script defer src="../lien-client.js?v=467aba970d"></script><script defer src="../adapter-simulateur.js?v=a2e75ba8ad"></script><script defer src="../partage-cabinet.js?v=29a8d7705a"></script><script defer src="../image-reponse.js?v=01ab26fbc3"></script><script defer src="../assistant.js?v=90a6700a6c" data-racine="../" data-page="outils/indemnites-kilometriques.html" data-guide="antoine"></script>
 </body>
 </html>

@@ -31,7 +31,7 @@
           tauxReduitIS: true, capital: 10000 }).choix;
         return cote(option, phrase, r.netDisponible, [r.psDiv, r.irDiv, r.is]);
       }
-      var cotes = [un("pfu", "le prélèvement unique"), un("bareme", "le barème")];
+      var cotes = [un("pfu", "le prélèvement forfaitaire"), un("bareme", "le barème")];
       return { total: valeur, champs: { benefice: valeur, tmi: choix }, cotes: cotes, depasse: suivante(cotes[1].parts[1] / (choix / 100), choix) };
     },
     micro: function (valeur) {
@@ -45,7 +45,7 @@
 
   /* Le verdict suit le calcul : égalité à moins d'un euro, sinon l'écart des deux montants affichés.
      depasse : au barème, une partie des dividendes serait taxée plus haut que dans le calcul. Le barème ne peut alors pas être donné
-     gagnant ; si le prélèvement unique gagne déjà, son avance réelle est au moins celle du calcul. */
+     gagnant ; si le prélèvement forfaitaire gagne déjà, son avance réelle est au moins celle du calcul. */
   function juger(cotes, depasse) {
     var a = cotes[0], b = cotes[1];
     if (Math.abs(a.net - b.net) < 1) { return { gagnant: null, texte: "Les deux donnent le même résultat." }; }

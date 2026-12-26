@@ -304,7 +304,7 @@
           ])
         );
       };
-      noeuds.push(EA.el("p", { "class": "grand" }, "Environ " + entiers(c.netDisponible) + " nets d’impôt sur " + entiers(p.benefice)));
+      noeuds.push(EA.el("p", { "class": "grand" }, "Il vous reste environ " + entiers(c.netDisponible) + " sur " + entiers(p.benefice)));
       noeuds.push(EA.el("p", null,
         [[sDiv, 0, "tout en dividendes"], [sRem, 100, "tout en rémunération"]].filter(function (x) { return c.partRemuneration !== x[1]; }).map(function (x) {
           var d = Math.round(c.netDisponible - x[0].netDisponible);

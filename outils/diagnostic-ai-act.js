@@ -13,18 +13,18 @@
   var METIERS = {
     ec: {
       libelle: "Cabinet d’expertise comptable",
-      secret: "Secret professionnel (ordonnance du 19 septembre 1945 et code de déontologie OEC) : aucune pièce comptable, fiscale ou sociale identifiable ne doit transiter par un outil grand public qui réutilise les saisies pour l’entraînement.",
-      clause: "Insérer une clause dédiée dans la lettre de mission précisant le recours encadré à l’IA, la supervision systématique par un professionnel, le lieu d’hébergement et l’absence d’entraînement sur les données clients."
+      secret: "Secret professionnel (ordonnance du 19 septembre 1945 et code de déontologie de l’Ordre, l’OEC)\u202f: aucune pièce comptable, fiscale ou sociale qui identifie un client ne doit entrer dans un outil grand public qui réutilise les saisies pour entraîner son IA.",
+      clause: "Ajoutez une clause à la lettre de mission. Elle précise l’usage encadré de l’IA, le contrôle systématique par un professionnel et le lieu d’hébergement. Elle dit aussi que les données des clients n’entraînent pas l’IA."
     },
     avocat: {
       libelle: "Cabinet d’avocats",
-      secret: "Secret professionnel absolu (article 66-5 de la loi du 31 décembre 1971, règles du CNB et RIN) : interdisez toute saisie de dossiers, conclusions ou consultations dans un service sans engagement contractuel de zéro réutilisation et hébergement sécurisé, ou anonymisez intégralement avant saisie.",
-      clause: "Ajouter une clause d’information dans la convention d’honoraires précisant la nature de l’assistance IA, le maintien du contrôle juridique humain et les garanties de confidentialité du fournisseur."
+      secret: "Secret professionnel absolu (article 66-5 de la loi du 31 décembre 1971, règles du CNB et RIN). Ne saisissez aucun dossier, conclusion ou consultation dans un service dont le contrat ne garantit pas la non-réutilisation des données et un hébergement sécurisé. Sinon, rendez les textes entièrement anonymes avant.",
+      clause: "Ajoutez une clause d’information à la convention d’honoraires. Elle précise l’aide apportée par l’IA, le contrôle juridique humain et les garanties de confidentialité du fournisseur."
     },
     daf: {
       libelle: "Direction financière d’entreprise",
-      secret: "Confidentialité financière et RGPD : protégez les données comptables, de paie, de trésorerie et les informations sensibles. Exigez un contrat de sous-traitance RGPD (article 28) validé avec la DSI et le délégué à la protection des données (DPO).",
-      clause: "Formaliser une note de gouvernance interne et une annexe sécurité dans les contrats fournisseurs (hébergement UE, non-réutilisation des données, journalisation des accès)."
+      secret: "Confidentialité financière et RGPD\u202f: protégez les données comptables, de paie, de trésorerie et les informations sensibles. Exigez un contrat de sous-traitance (article 28 du RGPD), validé avec la direction informatique et le délégué à la protection des données (DPO).",
+      clause: "Écrivez une note interne sur l’usage de l’IA. Ajoutez une annexe de sécurité aux contrats des fournisseurs\u202f: hébergement dans l’Union européenne, non-réutilisation des données, historique des accès."
     }
   };
 
@@ -45,40 +45,40 @@
 
     if (p.usage === "biometrie_emotions") {
       niveau = "interdit";
-      titreNiveau = "Risque inacceptable : pratique en principe interdite (article 5)";
-      resume = "Cet usage entre dans les pratiques interdites par l’article 5 du règlement (UE) 2024/1689, en vigueur depuis le " + EA.dateTexte(dInterdit) + ". Sauf exception prévue par ce texte, il ne peut pas être déployé dans votre organisation.";
-      alerte = "Arrêt ou refus immédiat recommandé. La reconnaissance des émotions au travail est interdite, sauf pour des raisons médicales ou de sécurité. La notation sociale l’est quand elle entraîne un traitement défavorable injustifié, disproportionné ou sans rapport avec le contexte d’origine.";
-      marquageArt50 = "Sans objet : sauf exception, le système ne doit pas être mis en service.";
+      titreNiveau = "Risque inacceptable\u202f: pratique en principe interdite (article 5)";
+      resume = "L’article 5 du règlement (UE) 2024/1689 interdit cet usage depuis le " + EA.dateTexte(dInterdit) + ". Sauf exception prévue par ce texte, vous ne pouvez pas le mettre en place.";
+      alerte = "Arrêtez ou refusez cet usage dès maintenant. La reconnaissance des émotions au travail est interdite, sauf pour des raisons médicales ou de sécurité. La notation sociale l’est quand elle entraîne un traitement défavorable injustifié, disproportionné ou sans rapport avec le contexte d’origine.";
+      marquageArt50 = "Sans objet\u202f: sauf exception, le système ne doit pas être mis en service.";
     } else if (p.usage === "scoring_rh") {
       niveau = "haut_risque";
       titreNiveau = "Système d’IA à haut risque (annexe III)";
-      resume = "Le recrutement, la gestion ou l’évaluation des salariés et l’évaluation de la solvabilité de personnes physiques relèvent de la catégorie haut risque (annexe III). Les obligations spécifiques s’appliquent à partir du " + EA.dateTexte(EA.c("ai_act_haut_risque_annexe3_date").valeur) + ", mais la préparation et le RGPD s’imposent dès maintenant.";
-      alerte = "Exigences renforcées : vérifiez la conformité du fournisseur, assignez un contrôle humain compétent, informez les personnes concernées (salariés, candidats ou clients), réalisez une analyse d’impact RGPD (AIPD) et conservez les journaux d’activité.";
+      resume = "Le recrutement, la gestion ou l’évaluation des salariés et l’évaluation de la solvabilité de personnes physiques relèvent de la catégorie haut risque (annexe III). Les obligations propres à ces usages s’appliquent à partir du " + EA.dateTexte(EA.c("ai_act_haut_risque_annexe3_date").valeur) + ". Préparez-les dès maintenant. Le RGPD, lui, s’applique déjà.";
+      alerte = "Vérifiez la conformité du fournisseur et confiez le contrôle à une personne compétente. Informez les personnes concernées\u202f: salariés, candidats ou clients. Réalisez une analyse d’impact sur les données personnelles (AIPD) et conservez les journaux d’activité.";
       marquageArt50 = "Si les personnes concernées échangent directement avec une IA, elles doivent le savoir, sauf si c’est évident (article 50, en vigueur depuis le " + EA.dateTexte(dArt50) + ").";
     } else if (p.usage === "contenu_public") {
       niveau = "transparence";
-      titreNiveau = "Risque limité : obligation de transparence (article 50)";
-      resume = "Les obligations de transparence de l’article 50 s’appliquent depuis le " + EA.dateTexte(dArt50) + " (délai jusqu’au 2" + NBSP + "décembre 2026 pour le marquage par les fournisseurs d’outils déjà sur le marché avant cette date).";
+      titreNiveau = "Risque limité\u202f: obligation de transparence (article 50)";
+      resume = "Les obligations de transparence de l’article 50 s’appliquent depuis le " + EA.dateTexte(dArt50) + ". Les fournisseurs d’outils déjà sur le marché avant cette date avaient jusqu’au 2\u00a0décembre 2026 pour le marquage.";
       alerte = "Une personne qui échange avec une IA doit le savoir, sauf si c’est évident. Signalez les hypertrucages. Signalez aussi les textes produits par IA qui informent le public sur un sujet d’intérêt général, sauf s’ils ont été relus par une personne et si quelqu’un assume la responsabilité éditoriale.";
-      marquageArt50 = "Mention obligatoire pour les hypertrucages : images, sons ou vidéos qui imitent le réel. Obligatoire aussi pour un texte produit par IA et publié pour informer le public sur un sujet d’intérêt général, sauf s’il a été relu par une personne et si quelqu’un assume la responsabilité éditoriale. Le marquage technique des contenus revient au fournisseur. Pour une note client relue et assumée par un professionnel, la mention reste une bonne pratique de transparence.";
+      marquageArt50 = "Mention obligatoire pour les hypertrucages\u202f: images, sons ou vidéos qui imitent le réel. Obligatoire aussi pour un texte produit par IA et publié pour informer le public sur un sujet d’intérêt général, sauf s’il a été relu par une personne et si quelqu’un assume la responsabilité éditoriale. Le marquage technique des contenus revient au fournisseur. Pour une note client relue et assumée par un professionnel, la mention reste une bonne pratique de transparence.";
     } else if (p.usage === "tri_pieces") {
       niveau = "minimal";
       titreNiveau = "Risque minimal AI Act (vigilance forte sur les données)";
-      resume = "L’extraction, l’OCR et le pré-classement de pièces comptables, factures ou contrats sans décision autonome sur une personne physique relèvent du risque minimal au sens de l’AI Act. Les obligations transversales (maîtrise de l’IA, RGPD, déontologie) restent pleinement applicables.";
-      alerte = sensible ? "Données clients détectées : le risque principal est ici le secret professionnel et le RGPD, pas la classification produit de l’AI Act." : "";
-      marquageArt50 = "Pas de marquage public exigé pour un tri strictement interne ; documentez toutefois l’outil dans votre registre interne des usages IA.";
+      resume = "Lire, extraire et classer des pièces comptables, des factures ou des contrats relève du risque minimal, si l’outil ne décide pas seul du sort d’une personne physique. La maîtrise de l’IA, le RGPD et la déontologie s’appliquent quand même.";
+      alerte = sensible ? "Des données de clients ou de salariés entrent dans l’outil\u202f: le vrai risque est ici le secret professionnel et le RGPD, pas le classement de l’AI Act." : "";
+      marquageArt50 = "Rien à signaler au public pour un tri strictement interne. Inscrivez quand même l’outil dans votre registre interne des usages IA.";
     } else {
       niveau = "minimal";
       titreNiveau = "Risque minimal AI Act (maîtrise de l’IA à organiser)";
-      resume = "La synthèse, la recherche documentaire et l’aide à la rédaction interne avec relecture humaine systématique relèvent du risque minimal. L’obligation de maîtrise de l’IA (article 4) s’applique déjà depuis le " + EA.dateTexte(dFormation) + ".";
-      alerte = sensible ? "Données clients détectées : sécurisez le contrat fournisseur (zéro réutilisation, RGPD article 28) ou anonymisez systématiquement les dossiers avant saisie." : "";
-      marquageArt50 = "Pas de marquage public requis tant que la production reste interne ou fait l’objet d’une révision et d’une responsabilité éditoriale humaine complète.";
+      resume = "Résumer, chercher et rédiger en interne, avec une relecture humaine systématique, relève du risque minimal. L’obligation de maîtrise de l’IA (article 4) s’applique déjà depuis le " + EA.dateTexte(dFormation) + ".";
+      alerte = sensible ? "Des données de clients ou de salariés entrent dans l’outil\u202f: signez un contrat qui interdit de les réutiliser (article 28 du RGPD), ou rendez toujours les dossiers anonymes avant la saisie." : "";
+      marquageArt50 = "Rien à signaler au public tant que le texte reste interne, ou s’il est relu par une personne et que quelqu’un en assume la responsabilité éditoriale.";
     }
 
     var obligations = [
       {
         titre: "Maîtrise de l’IA du personnel (article 4, AI Act)",
-        detail: "En vigueur depuis le " + EA.dateTexte(dFormation) + ". Prenez des mesures pour développer la maîtrise de l’IA de vos équipes : former les personnes qui utilisent l’outil (limites, erreurs factuelles, biais, vérification des références) et garder une trace datée des sessions reste une bonne pratique."
+        detail: "En vigueur depuis le " + EA.dateTexte(dFormation) + ". Prenez des mesures pour développer la maîtrise de l’IA de vos équipes. Formez d’abord ceux qui utilisent l’outil à ses limites, à ses erreurs, à ses biais et à la vérification des références. Gardez une trace datée des sessions."
       },
       {
         titre: "Transparence et marquage IA (article 50, AI Act)",
@@ -86,15 +86,15 @@
       },
       {
         titre: "Confidentialité et secret professionnel (" + metier.libelle + ")",
-        detail: metier.secret + (sensible ? " Priorité haute : vous avez indiqué saisir des données clients ou personnelles sensibles." : " Vous indiquez travailler sans données identifiantes : inscrivez cette règle dans votre charte pour éviter toute dérive.")
+        detail: metier.secret + (sensible ? " C’est votre priorité\u202f: vous saisissez des données de clients ou des données personnelles." : " Vous travaillez sans données qui identifient une personne\u202f: inscrivez cette règle dans votre charte.")
       },
       {
-        titre: "Encadrement contractuel et lettre de mission (conseillé)",
+        titre: "Contrats et lettre de mission (conseillé)",
         detail: metier.clause
       },
       {
         titre: "Registre interne des usages IA",
-        detail: "Tenez un registre simple recensant chaque outil utilisé (y compris les usages spontanés), son fournisseur, son niveau de risque AI Act, les données autorisées, le référent interne et la date de contrôle."
+        detail: "Tenez une liste simple de chaque outil utilisé, y compris ceux adoptés sans demander. Notez le fournisseur, le niveau de risque, les données autorisées, le référent interne et la date de contrôle."
       }
     ];
 
@@ -109,31 +109,31 @@
 
     var checklist = [];
     if (niveau === "interdit") {
-      checklist.push("Suspendre ou refuser tout déploiement de cet usage interdit par l’article 5 de l’AI Act.");
+      checklist.push("Arrêter ou refuser cet usage, interdit par l’article 5 de l’AI Act.");
       checklist.push("Informer les équipes par écrit que cette pratique est en principe interdite et l’inscrire dans la charte IA interne.");
       checklist.push("Vérifier si l’usage est médical ou de sécurité, seule exception prévue pour les émotions au travail.");
-      checklist.push("Vérifier qu’aucun outil déjà souscrit n’active ce type de module par défaut.");
-      checklist.push("Documenter la décision de refus dans votre registre interne de gouvernance IA.");
+      checklist.push("Vérifier qu’aucun outil déjà souscrit n’active cette fonction par défaut.");
+      checklist.push("Noter la décision de refus dans votre registre interne des usages IA.");
     } else {
       checklist.push("Inscrire l’outil dans le registre interne des usages IA avec son niveau de risque (" + niveau.replace("_", " ") + ") et le nom du référent.");
       if (sensible) {
-        checklist.push("Vérifier et signer le contrat de sous-traitance RGPD (article 28), l’absence de réentraînement sur vos données et la durée de conservation.");
-        checklist.push("Définir une règle d’anonymisation préalable pour les pièces et dossiers couverts par le secret professionnel.");
+        checklist.push("Vérifier et signer le contrat avec le fournisseur (article 28 du RGPD)\u202f: pas d’entraînement de l’IA sur vos données, durée de conservation fixée.");
+        checklist.push("Fixer une règle pour rendre anonymes les pièces et dossiers couverts par le secret professionnel.");
       } else {
-        checklist.push("Interdire dans la charte interne toute saisie de noms de clients, numéros SIREN, NIR ou pièces non anonymisées dans cet outil.");
+        checklist.push("Interdire dans la charte interne de saisir des noms de clients, des numéros SIREN ou de sécurité sociale (NIR), ou des pièces non anonymes.");
       }
       if (niveau === "haut_risque") {
-        checklist.push("Réaliser une analyse d’impact (AIPD RGPD et impact droits fondamentaux), désigner un superviseur humain et informer les personnes évaluées.");
-        checklist.push("Exiger du fournisseur sa documentation de conformité AI Act et activer la conservation des journaux (logs).");
+        checklist.push("Réaliser l’analyse d’impact sur les données personnelles (AIPD) et sur les droits fondamentaux, désigner la personne qui contrôle et informer les personnes évaluées.");
+        checklist.push("Demander au fournisseur ses documents de conformité à l’AI Act et activer la conservation des journaux d’activité.");
       } else if (niveau === "transparence") {
         checklist.push("Signaler les hypertrucages et les textes d’intérêt général, sauf s’ils sont relus et si quelqu’un assume leur publication (article 50). Noter qui relit et qui assume la publication.");
       } else {
-        checklist.push("Imposer une relecture humaine systématique des chiffres, articles de loi, références fiscales et jurisprudences avant toute utilisation.");
+        checklist.push("Faire toujours relire par une personne les chiffres, articles de loi, références fiscales et jurisprudences avant de les utiliser.");
       }
       checklist.push("Prendre des mesures pour développer la maîtrise de l’IA dans l’équipe (article 4), par exemple une formation, et en garder une trace.");
       checklist.push(p.metier === "daf"
-        ? "Faire valider la fiche outil par la direction financière, la DSI et le DPO."
-        : "Mettre à jour votre modèle de lettre de mission ou de convention d’honoraires avec une clause de transparence IA.");
+        ? "Faire valider l’outil par la direction financière, la direction informatique et le délégué à la protection des données (DPO)."
+        : "Ajouter une clause sur l’IA à votre modèle de lettre de mission ou de convention d’honoraires.");
     }
 
     return {
@@ -257,7 +257,6 @@
     var colonne = function (nom) { return EA.el("span", { "class": "colonne", "aria-hidden": "true" }, nom); };
     var noeuds = [
       EA.el("p", { "class": "grand" }, reponse(r)),
-      EA.el("p", null, EA.el("strong", null, r.titreNiveau + ".")),
       EA.el("p", null, r.resume)
     ];
     if (r.alerte) {
@@ -272,7 +271,7 @@
         EA.el("span", null, item)
       ));
     })));
-    noeuds.push(EA.el("p", { "class": "aide" }, "Diagnostic établi dans votre navigateur le " + EA.dateTexte(new Date()) + ". Cochez les points vérifiés, puis imprimez (aucune donnée n’est transmise)."));
+    noeuds.push(EA.el("p", { "class": "aide" }, "Réponse établie le " + EA.dateTexte(new Date()) + ". Cochez les points vérifiés, puis imprimez. Aucune donnée n’est transmise."));
 
     /* Sur téléphone, chaque obligation devient une fiche : le nom de la colonne précède la valeur. */
     noeuds.push(EA.el("details", { "class": "origines detail-calcul" }, EA.el("summary", null, "Le détail de chaque obligation"), EA.el("table", { "class": "lecture-table" },

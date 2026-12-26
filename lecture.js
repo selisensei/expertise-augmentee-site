@@ -55,11 +55,10 @@
     if (active) { stop("Lecture arrêtée."); synth.cancel(); return; }
     detect();
     if (!voice) { return; }
-    var parts = ["L’Expertise Augmentée. Synthèse vocale d’un article rédigé par intelligence artificielle."];
+    var parts = ["L’Expertise Augmentée. Texte écrit par une IA, sans relecture humaine, et lu par une voix de synthèse."];
     article.querySelectorAll("h1,.decider p,.corps p,.corps li,.limites p,.source-officielle li").forEach(function (el) {
       parts.push(el.textContent.trim());
     });
-    parts.push("Relisez la source avant de décider.");
     var u = new SpeechSynthesisUtterance(parts.join("\n"));
     u.voice = voice;
     u.lang = voice.lang;

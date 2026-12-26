@@ -46,7 +46,7 @@
       reponse: "La réponse est " + euro(c.cent.net) + ".",
       phrase: "Sur 100" + NB + "€ payés par l’employeur, " + euro(c.cent.net) + " arrivent au salarié, " + centImpot(c) + (c.cent.impot > 1 ? " partent" : " part") +
         " en impôt sur le revenu et " + euro(c.cent.cotisations) + " partent en cotisations.",
-      exemple: "Exemple" + NN + ": " + STATUTS[c.statut] + ", " + euro(c.brut) + " brut par an, une part fiscale, sans avantages.",
+      exemple: "Prenez un " + STATUTS[c.statut] + ", " + euro(c.brut) + " brut par an, une part fiscale, sans avantages.",
       mots: {
         cotisations: ["Les cotisations sociales sont calculées sur le salaire brut. Ici, elles prennent " + euro(c.cent.cotisations) + " sur 100" + NB + "€.",
           "Il y en a deux sortes" + NN + ": " + euro(c.cent.salarie) + " sont retirés du salaire brut du salarié, et " + euro(c.cent.employeur) + " sont payés en plus par l’employeur."],

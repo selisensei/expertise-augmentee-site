@@ -22,44 +22,50 @@
     var lignes = [];
 
     var estPme = taille === "pme";
-    var echeanceEmission = estPme ? "1er septembre 2027" : "déjà en vigueur depuis le 1er septembre 2026";
-    lignes.push("Réception obligatoire : déjà en vigueur depuis le 1er septembre 2026 pour toutes les entreprises assujetties à la TVA.");
-    lignes.push("Émission électronique & 4 nouvelles mentions : " + echeanceEmission + ".");
+    lignes.push("Recevoir des factures électroniques : obligatoire depuis le 1er septembre 2026 pour toutes les entreprises assujetties à la TVA.");
+    lignes.push(estPme
+      ? "Envoyer des factures électroniques aux entreprises françaises, avec les 4 nouvelles mentions : obligatoire à partir du 1er septembre 2027."
+      : "Envoyer des factures électroniques aux entreprises françaises, avec les 4 nouvelles mentions : déjà obligatoire depuis le 1er septembre 2026.");
 
     if (pa === "non") {
-      actions.push("Choisir et raccorder rapidement une Plateforme Agréée (PA, ex-PDP) pour sécuriser votre canal de réception (obligatoire depuis le 1er septembre 2026) et " + (estPme ? "préparer l’émission." : "émettre vos factures : l’émission est déjà obligatoire pour vous."));
+      actions.push("Choisissez vite une plateforme agréée : il vous en faut une pour recevoir vos factures, ce qui est obligatoire depuis le 1er septembre 2026. " +
+        (estPme ? "Elle servira aussi à envoyer les vôtres et à transmettre vos données (e-reporting) à partir du 1er septembre 2027." :
+          "Il vous en faut une aussi pour envoyer les vôtres et transmettre vos données (e-reporting) : c’est déjà obligatoire pour vous."));
     } else if (pa === "encours") {
-      actions.push("Finaliser le raccordement à votre Plateforme Agréée et vérifier votre inscription dans l’annuaire central des entreprises.");
+      actions.push("Terminez le raccordement à votre plateforme agréée. Vérifiez ensuite que votre entreprise figure dans l’annuaire central.");
     } else {
-      actions.push("Tester la réception et la validation d’une facture Factur-X sur votre Plateforme Agréée" + (estPme ? " et préparer le basculement en émission." : ", puis vérifier que vos factures partent bien par ce canal."));
+      actions.push("Sur votre plateforme agréée, testez la réception et la validation d’une facture au format Factur-X. " +
+        (estPme ? "Préparez aussi l’envoi de vos factures." : "Vérifiez aussi que vos factures partent bien par ce canal."));
     }
 
     if (tva === "rsi") {
-      lignes.push("Régime TVA : le régime simplifié de TVA est supprimé au 1er janvier 2027 (LF 2025, art. 38), ou après la clôture si votre exercice ne finit pas le 31 décembre. Vous passez alors à une déclaration par mois ou par trimestre.");
-      actions.push("Vérifier votre nouvelle périodicité de déclaration CA3 dans votre espace impots.gouv.fr, dès janvier 2027 ou après votre clôture, et la déclarer à votre Plateforme Agréée.");
+      lignes.push("TVA : le régime simplifié est supprimé au 1er janvier 2027 (loi de finances pour 2025, article 38), ou après la clôture si votre exercice ne finit pas le 31 décembre. Vous passez alors à une déclaration par mois ou par trimestre.");
+      actions.push("Vérifiez votre nouveau rythme de déclaration de TVA (CA3) dans votre espace sur impots.gouv.fr, dès janvier 2027 ou après votre clôture. Donnez-le ensuite à votre plateforme agréée.");
     } else if (tva === "mensuel") {
-      lignes.push("Rythme d’e-reporting (si concerné, réel normal mensuel) : données de transaction tous les 10 jours, données de paiement une fois par mois.");
+      lignes.push("Données à transmettre (e-reporting), si vous êtes concerné : les données de transaction tous les 10 jours, les données de paiement une fois par mois.");
     } else if (tva === "trimestriel") {
-      lignes.push("Rythme d’e-reporting (si concerné, réel normal trimestriel) : données de transaction et de paiement une fois par mois.");
+      lignes.push("Données à transmettre (e-reporting), si vous êtes concerné : les données de transaction et de paiement une fois par mois.");
     } else if (tva === "franchise") {
-      lignes.push("Franchise en base de TVA : vous restez soumis à la réforme (réception obligatoire depuis le 1er sept. 2026 ; émission au 1er sept. 2027 pour les PME/micro).");
-      lignes.push("Rythme d’e-reporting (si concerné, franchise en base) : données de transaction et de paiement tous les deux mois civils.");
+      lignes.push("Franchise en base de TVA : la réforme s’applique aussi à vous. La réception est obligatoire depuis le 1er septembre 2026, l’envoi le sera au 1er septembre 2027 pour les PME et les micro-entreprises.");
+      lignes.push("Données à transmettre (e-reporting), si vous êtes concerné : les données de transaction et de paiement tous les deux mois civils.");
     }
 
     if (clients === "b2c" || clients === "mixte") {
-      actions.push("Cartographier vos ventes aux particuliers (B2C) et clients étrangers : elles relèvent de l’e-reporting via votre Plateforme Agréée.");
+      actions.push("Listez vos ventes aux particuliers et aux clients étrangers : leurs données se transmettent par votre plateforme agréée (e-reporting)" +
+        (estPme ? " à partir du 1er septembre 2027." : ". C’est déjà obligatoire pour vous."));
     } else {
-      actions.push("Vérifier si vous facturez des prestations de services soumises à l’e-reporting des données de paiement.");
+      actions.push("Si vous vendez des prestations de services, vérifiez si vous devez aussi transmettre les données de paiement (e-reporting).");
     }
 
     if (siren !== "oui") {
-      actions.push("Fiabiliser votre base clients (numéro SIREN obligatoire sur chaque facture B2B, adresse de livraison si distincte, catégorie d’opération)" + (estPme ? " avant l’échéance d’émission." : " : vos factures doivent déjà porter ces mentions."));
+      actions.push("Complétez votre fichier clients : numéro SIREN, obligatoire sur chaque facture entre entreprises, adresse de livraison si elle est différente et catégorie d’opération. " +
+        (estPme ? "Faites-le avant la date d’envoi." : "Vos factures doivent déjà porter ces mentions."));
     }
-    actions.push("Garder une trace écrite de vos démarches de mise en conformité. Amendes prévues : 50 € par facture non électronique (article 1737 du CGI) et 500 € par transmission d’e-reporting manquante (article 1788 D du CGI), chacune plafonnée à 15 000 € par année civile.");
+    actions.push("Gardez une trace écrite de vos démarches. Amendes prévues par le code général des impôts (CGI) : 50 € par facture non électronique (article 1737) et 500 € par transmission de données manquante (article 1788 D). Chacune est plafonnée à 15 000 € par année civile.");
 
     contenu.textContent = "";
     var hCal = document.createElement("h3");
-    hCal.textContent = "Votre calendrier applicable";
+    hCal.textContent = "Vos dates";
     contenu.appendChild(hCal);
     var ul = document.createElement("ul");
     lignes.forEach(function (l) {
@@ -69,7 +75,7 @@
     });
     contenu.appendChild(ul);
     var hAct = document.createElement("h3");
-    hAct.textContent = "Vos priorités d’action";
+    hAct.textContent = "Vos démarches";
     contenu.appendChild(hAct);
     var ol = document.createElement("ol");
     actions.forEach(function (a) {
@@ -80,12 +86,12 @@
     contenu.appendChild(ol);
 
     if (copie) {
-      copie.value = "Feuille de route Facture électronique 2027 (L’Expertise Augmentée)\n" +
+      copie.value = "Facture électronique 2027 : vos dates et vos démarches (L’Expertise Augmentée)\n" +
         lignes.map(function (l) { return "- " + l; }).join("\n") +
-        "\nPriorités :\n" +
+        "\nDémarches :\n" +
         actions.map(function (a, i) { return (i + 1) + ". " + a; }).join("\n") +
         "\nSources officielles : CGI art. 289 bis, 1737 et 1788 D, impots.gouv.fr, entreprendre.service-public.gouv.fr.\n" +
-        "Outil indicatif : https://expertise-augmentee.fr/reperes/diagnostic-facture-2027.html";
+        "Résultat indicatif : https://expertise-augmentee.fr/reperes/diagnostic-facture-2027.html";
     }
     zone.hidden = false;
     zone.focus();

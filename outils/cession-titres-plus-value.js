@@ -383,10 +383,10 @@
         textContent: r.moinsValue ? "Moins-value de " + EA.euros(r.moinsValue) + NNBSP + ": aucun impôt à payer" : "Ni gain ni perte" + NNBSP + ": aucun impôt à payer"
       }));
       zone.appendChild(el("p", {
-        textContent: "Aucune imposition n’est due sur cette opération. En application de l’article 150-0 D, 11 du CGI, la moins-value mobilière est imputable sur les plus-values de même nature de l’année et reportable pendant 10 ans."
+        textContent: "Aucun impôt n’est dû sur cette vente. La perte peut réduire vos gains de même nature de l’année, puis ceux des 10 années suivantes (article 150-0 D, 11 du CGI)."
       }));
       zone.appendChild(el("table", null, [
-        el("caption", { textContent: "Récapitulatif de la cession (moins-value)" }),
+        el("caption", { textContent: "Le calcul de la perte" }),
         el("thead", null, [
           el("tr", null, [
             el("th", { scope: "col", textContent: "Poste" }),
@@ -454,8 +454,8 @@
     if (r.conflitNonCumul) {
       zone.appendChild(el("p", {
         className: "alerte",
-        textContent: "Règle de non-cumul (art. 150-0 D ter CGI)" + NNBSP + ": l’abattement fixe départ à la retraite (" +
-          EA.eurosEntiers(r.plafondRetraite) + ") ne se cumule pas avec l’abattement proportionnel pour durée de détention. Le simulateur retient automatiquement l’abattement le plus favorable au barème (" +
+        textContent: "Les abattements ne s’ajoutent pas (art. 150-0 D ter CGI). Celui du départ à la retraite, limité à " +
+          EA.eurosEntiers(r.plafondRetraite) + ", remplace celui de la durée de détention. Au barème, l’outil retient le plus favorable (" +
           r.bareme.typeAbattement + ")."
       }));
     }
@@ -463,9 +463,9 @@
     if (r.alerteCehr) {
       zone.appendChild(el("p", {
         className: "alerte",
-        textContent: "Revenus élevés (art. 223 sexies CGI)" + NNBSP + ": vos revenus de l’année, vente comprise, dépassent " +
-          EA.eurosEntiers(r.seuilCehr) + ". La contribution exceptionnelle sur les hauts revenus (3" + NBSP + "% puis 4" + NBSP +
-          "%) peut s’appliquer en supplément, avec mécanisme de lissage éventuel (revenu exceptionnel). Une seconde contribution existe, la contribution différentielle. Elle vise les foyers domiciliés en France dont le revenu fiscal de référence dépasse " +
+        textContent: "Vos revenus de l’année, vente comprise, dépassent " +
+          EA.eurosEntiers(r.seuilCehr) + ". La contribution exceptionnelle sur les hauts revenus, de 3" + NBSP + "% puis 4" + NBSP +
+          "%, peut s’ajouter (art. 223 sexies CGI). Elle peut être lissée pour un revenu exceptionnel. Une seconde contribution existe, la contribution différentielle. Elle vise les foyers domiciliés en France dont le revenu fiscal de référence dépasse " +
           EA.eurosEntiers(250000) + " pour une personne seule ou " + EA.eurosEntiers(500000) + " pour un couple imposé ensemble. Elle complète l’impôt quand il reste sous un minimum proche de 20" + NBSP +
           "% de ce revenu. Cet outil ne la calcule pas. Si vous pensez la devoir pour vos revenus de 2026, un acompte était à payer entre le 1er et le 15" + NBSP + "décembre 2026."
       }));
@@ -490,14 +490,14 @@
 
     var tbody = el("tbody", null, [
       ligne("Plus-value brute de cession", EA.euros(r.pvBrute), EA.euros(r.pvBrute), EA.euros(0), false),
-      ligne("Abattement appliqué sur la base IR", EA.euros(r.pfu.abattement), EA.euros(r.bareme.abattement), diff(r.pfu.abattement, r.bareme.abattement), false),
+      ligne("Abattement sur la base de l’impôt sur le revenu", EA.euros(r.pfu.abattement), EA.euros(r.bareme.abattement), diff(r.pfu.abattement, r.bareme.abattement), false),
       ligne("CSG déductible imputée (" + EA.pct(r.tauxCsgDed) + ", barème seul)", EA.euros(0), EA.euros(r.bareme.csgDeductible), diff(0, r.bareme.csgDeductible), false),
       ligne("Base imposable à l’impôt sur le revenu", EA.euros(r.pfu.baseIr), EA.euros(r.bareme.baseIr), diff(r.pfu.baseIr, r.bareme.baseIr), false),
       ligne("Impôt sur le revenu (" + EA.pct(r.tauxPfuIr) + " vs barème 2026)", EA.euros(r.pfu.ir), EA.euros(r.bareme.ir), diff(r.pfu.ir, r.bareme.ir), false),
       ligne("Prélèvements sociaux (" + EA.pct(r.tauxPs) + " sur PV brute)", EA.euros(r.pfu.ps), EA.euros(r.bareme.ps), EA.euros(0), false),
-      ligne("Total fiscalité et prélèvements sociaux", EA.euros(r.pfu.totalImpot), EA.euros(r.bareme.totalImpot), diff(r.pfu.totalImpot, r.bareme.totalImpot), true),
-      ligne("Plus-value nette conservée après impôt", EA.euros(r.pfu.netApresImpot), EA.euros(r.bareme.netApresImpot), diff(r.pfu.netApresImpot, r.bareme.netApresImpot), true),
-      ligne("Taux effectif global d’imposition", EA.pct(r.pfu.tauxEffectif), EA.pct(r.bareme.tauxEffectif), (r.bareme.tauxEffectif - r.pfu.tauxEffectif > 0 ? "+" : "") + EA.pct(centimes(r.bareme.tauxEffectif - r.pfu.tauxEffectif)), false)
+      ligne("Total de l’impôt et des prélèvements sociaux", EA.euros(r.pfu.totalImpot), EA.euros(r.bareme.totalImpot), diff(r.pfu.totalImpot, r.bareme.totalImpot), true),
+      ligne("Gain qui vous reste après impôt", EA.euros(r.pfu.netApresImpot), EA.euros(r.bareme.netApresImpot), diff(r.pfu.netApresImpot, r.bareme.netApresImpot), true),
+      ligne("Part du gain payée en impôt et prélèvements", EA.pct(r.pfu.tauxEffectif), EA.pct(r.bareme.tauxEffectif), (r.bareme.tauxEffectif - r.pfu.tauxEffectif > 0 ? "+" : "") + EA.pct(centimes(r.bareme.tauxEffectif - r.pfu.tauxEffectif)), false)
     ]);
 
     var table = el("table", null, [
