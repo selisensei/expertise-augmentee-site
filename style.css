@@ -3206,7 +3206,7 @@ button:disabled, button[aria-disabled="true"] { cursor: not-allowed; opacity: .5
 }
 /* À l'impression, les aplats disparaissent souvent : un trait nuit garde le contour. */
 @media print {
-  .avertissement, .alerte, p.provisoire, .limites, .corps aside, .quiz-carte .quiz-reponse, .bilan-conformite { border: 1px solid var(--nuit); }
+  .avertissement, .alerte, p.provisoire, .limites, .corps aside, .quiz-carte .quiz-reponse, .bilan-conformite, .panneau-metier, .rubrique-veille, .comp-synthese { border: 1px solid var(--nuit); }
 }
 /* « À confirmer » dans le texte : une pastille, pas un encadré. */
 span.provisoire {

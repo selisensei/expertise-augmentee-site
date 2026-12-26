@@ -178,6 +178,13 @@
     return r;
   }
 
+  /* Loi adoptée le 18/12/2026, pas encore publiée : elle ramènerait la part sans cotisations à un plafond annuel. Le calcul ne
+     l’applique pas ; il le dit dès que le résultat en dépend. */
+  function reserveLoi(r) {
+    return r.exoneree > v("pass_2027_annuel") && r.calendrier.dateRupture >= "2027-01-01"
+      ? "La part sans cotisations dépasse un plafond annuel de la Sécurité sociale. Une loi adoptée, mais pas encore publiée au 25\u00a0décembre\u00a02026, la limiterait à un seul plafond pour les contrats qui prennent fin à partir du 1er\u00a0janvier\u00a02027. Le calcul suit les règles actuelles\u202f: le coût peut changer." : "";
+  }
+
   /* Montant exact si la part exonérée est connue, arrondi à l’euro si elle est supposée. */
   function montantTexte(r, x) { return r.exonereeSupposee ? "environ " + EA.eurosEntiers(Math.round(x)) : EA.euros(x); }
   function nomMin(r) { return r.parConvention ? "minimum de la convention" : "minimum légal"; }
@@ -242,7 +249,7 @@
         : "Prévoyez " + montantTexte(r, r.coutTotal) + ", pour une fin de contrat à fixer au " + EA.dateTexte(cal.dateRupture) + " ou après.",
       paragraphes: phrases,
       verifier: [
-        r.exonereeSupposee ? "La part exonérée de cotisations\u202f: elle est supposée ici, le service paie doit la confirmer." : "La part exonérée de cotisations, " + EA.euros(r.exoneree) + "\u202f: elle fixe le montant de la contribution.",
+        (r.exonereeSupposee ? "La part exonérée de cotisations\u202f: elle est supposée ici, le service paie doit la confirmer." : "La part exonérée de cotisations, " + EA.euros(r.exoneree) + "\u202f: elle fixe le montant de la contribution.") + (reserveLoi(r) ? " " + reserveLoi(r) : ""),
         p.minConvention ? "Le minimum de votre convention collective\u202f: il est saisi à la main, l’outil ne le contrôle pas." : "Votre convention collective\u202f: si elle prévoit une indemnité plus élevée, elle devient le minimum.",
         "Les autres sommes de fin de contrat, comme les congés payés, qui ne sont pas comptées ici.",
         "Le statut du salarié\u202f: pour un salarié protégé, ces dates ne valent pas. L’inspection du travail doit autoriser la rupture, et le contrat prend fin au plus tôt le lendemain de son autorisation. Sans réponse pendant deux mois, la demande est rejetée."
@@ -297,6 +304,7 @@
         noeuds.push(EA.el("p", { "class": "alerte" }, EA.el("strong", null, "Hypothèse à confirmer\u202f: "), "la part exonérée n’est pas renseignée. Le calcul suppose que " +
           (r.exoneree < r.montantRetenu ? EA.euros(r.exoneree) + " sont exonérés, soit deux plafonds annuels de la Sécurité sociale. Les cotisations sur le reste ne sont pas comptées." : "toute l’indemnité est exonérée.") + (r.supraLegale > 0 ? " Le montant négocié dépasse le minimum" + NNBSP + ": faites confirmer cette part en paie." : "")));
       }
+      if (reserveLoi(r)) { noeuds.push(EA.el("p", { "class": "alerte" }, EA.el("strong", null, "Règle qui peut changer\u202f: "), reserveLoi(r))); }
       if (r.sousPlancher) {
         noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, "Montant inférieur au " + nomMin(r) + NNBSP + ": l’administration du travail (la DREETS) refuse l’homologation si l’indemnité est inférieure à " + EA.euros(r.indemniteMin) + " (écart de " + EA.euros(centimes(r.indemniteMin - r.montantRetenu)) + ")."));
       }

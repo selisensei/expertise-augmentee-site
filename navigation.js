@@ -19,6 +19,13 @@
     if (table.classList.contains("table-courte")) return;   // deux colonnes de valeurs courtes : le tableau tient en largeur
     const colonnes = Array.from(table.tHead.rows[0].cells, c => c.textContent.trim());
     const corps = Array.from(table.tBodies);
+    // Une source écrite une fois pour plusieurs lignes (dernière colonne) revient sur chacune : une fiche se lit seule.
+    table.querySelectorAll("td[rowspan]:last-child").forEach(cellule => {
+      let ligne = cellule.parentNode;
+      const suivantes = cellule.rowSpan - 1;
+      cellule.removeAttribute("rowspan");
+      for (let n = 0; n < suivantes && (ligne = ligne.nextElementSibling); n++) ligne.append(cellule.cloneNode(true));
+    });
     const groupe = l => l.classList.contains("mois-groupe");   // le nom du mois, seul sur sa ligne
     const lignes = corps.flatMap(c => Array.from(c.rows)).filter(l => !groupe(l));
     if (colonnes.length < 3 || lignes.some(l => l.cells.length !== colonnes.length)) return;

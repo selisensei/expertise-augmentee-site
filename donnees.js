@@ -97,6 +97,17 @@ window.EA_DONNEES = {
       "valable_du": "2026-07-01",
       "valable_jusqu_au": "2026-12-31"
     },
+    "taux_legal_pro_2027_s1": {
+      "libelle": "Taux de l’intérêt légal, 1er semestre 2027, créancier professionnel (« autres cas »)",
+      "valeur": 3.33,
+      "unite": "%",
+      "precision": "Plancher d’un taux contractuel : 3 × 3,33 % = 9,99 %.",
+      "source_url": "https://www.legifrance.gouv.fr/eli/arrete/2026/12/17/ECOT2635111A/jo/texte",
+      "source_titre": "Journal officiel du 24 décembre 2026, arrêté du 17 décembre 2026 fixant le taux de l’intérêt légal",
+      "verifie_le": "2026-12-25",
+      "valable_du": "2027-01-01",
+      "valable_jusqu_au": "2027-06-30"
+    },
     "indemnite_forfaitaire": {
       "libelle": "Indemnité forfaitaire pour frais de recouvrement, par facture payée en retard",
       "valeur": 40,
@@ -252,6 +263,16 @@ window.EA_DONNEES = {
       "verifie_le": "2026-12-08",
       "valable_du": "2026-07-01",
       "valable_jusqu_au": "2026-12-31"
+    },
+    "taux_legal_part_2027_s1": {
+      "libelle": "Taux de l’intérêt légal, 1er semestre 2027, créancier particulier (personne physique n’agissant pas pour des besoins professionnels)",
+      "valeur": 7.57,
+      "unite": "%",
+      "source_url": "https://www.legifrance.gouv.fr/eli/arrete/2026/12/17/ECOT2635111A/jo/texte",
+      "source_titre": "Journal officiel du 24 décembre 2026, arrêté du 17 décembre 2026 fixant le taux de l’intérêt légal",
+      "verifie_le": "2026-12-25",
+      "valable_du": "2027-01-01",
+      "valable_jusqu_au": "2027-06-30"
     },
     "taux_legal_pro_2024_s1": {
       "libelle": "Taux de l’intérêt légal, 1er semestre 2024, créancier professionnel (« autres cas »)",
