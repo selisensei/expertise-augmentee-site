@@ -92,7 +92,7 @@
   // Les barèmes kilométriques sont assemblés lors de DOMContentLoaded.
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("main table").forEach(function (table) {
-      if (!table.closest(".resultat, #resultat") && !table.classList.contains("lecture-table")) presenter(table);
+      if (!table.closest(".resultat, #resultat, .face-a-face") && !table.classList.contains("lecture-table")) presenter(table);
     });
     document.querySelectorAll("main #resultat, main .table-defilante").forEach(defilementClavier);
   });

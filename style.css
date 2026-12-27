@@ -138,7 +138,6 @@ nav.ariane li + li::before { content: "›"; margin-right: var(--space-3xs); }
 nav.ariane li { display: flex; align-items: center; }
 nav.ariane a { color: var(--nuit); display: inline-flex; align-items: center; min-height: 2.75rem; }
 
-
 /* --- Boutons : style unique en fin de feuille, bloc « Composants unifiés (refonte n° 2) » --- */
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: var(--space-m) 0; max-width: none; }
 
@@ -182,9 +181,8 @@ ul.outils a { display: flex; flex-direction: column; gap: .4rem; height: 100%; b
 ul.outils a:hover { border-color: var(--trajectoire); }
 ul.outils a strong { color: var(--nuit); display: block; font-size: var(--t-corps); font-weight: 600; line-height: 1.25; }
 
-
 /* « À décider » : le même bloc teinté sur toutes les pages. */
-aside.decider { padding: var(--space-s) var(--space-m); margin: var(--space-l) 0; max-width: 40rem; border-radius: var(--rayon-m); background: var(--brume); }
+aside.decider { padding: var(--space-s) var(--space-m); margin: var(--space-l) 0; max-width: 40rem; border: 1px solid var(--brume); border-radius: var(--rayon-m); background: var(--brume); }
 aside.decider h2 { margin: 0 0 .3rem; font-size: var(--t-note); letter-spacing: 0; color: inherit; }
 aside.decider p { margin: 0; font-size: var(--t-corps); font-weight: 600; line-height: 1.5; }
 .atelier-col-saisie > .avertissement:first-child { margin: 0 0 .5rem; }
@@ -671,8 +669,8 @@ main details.commandes { margin: 0; border: 0; }
 
 .plan-guide div { display:flex; flex-wrap:wrap; gap:.1rem 1.5rem; }
 
-.plan-guide a, .retour-lecture, .agenda-direct { display:inline-flex; align-items:center; min-height:2.75rem; padding-block:.45rem; font-size: var(--t-petit); font-weight:600; text-decoration:none; }
-.plan-guide a:hover, .retour-lecture:hover, .agenda-direct:hover { text-decoration:underline; }
+.plan-guide a, .retour-lecture { display:inline-flex; align-items:center; min-height:2.75rem; padding-block:.45rem; font-size: var(--t-petit); font-weight:600; text-decoration:none; }
+.plan-guide a:hover, .retour-lecture:hover { text-decoration:underline; }
 
 body:has(.visionneuse[open]) { overflow:hidden; }
 .visionneuse { margin:auto; padding:.6rem; width:min(100%,65rem); height:100%; max-height:100dvh; max-width:100%; background:var(--nuit); border:none; color:var(--blanc); }
@@ -1033,15 +1031,39 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 }
 @media screen and (min-width: 67.5rem) {
   .article-grille { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 3rem; align-items: start; }
-  .article-grille > .rail-article { position: sticky; top: 1.5rem; display: grid; gap: 1.2rem; margin-top: 1.4rem; }
-  .rail-article .plan-article { display: grid; border-left: 2px solid var(--signal); padding-left: 1rem; }
-  .rail-article .plan-article a { padding-block: .35rem; color: var(--nuit); font-size: var(--t-note); line-height: 1.35; text-decoration: none; }
+  .article-grille > .rail-article { position: sticky; top: 5rem; display: grid; gap: 1.2rem; margin-top: 1.4rem; }
+  .rail-article .plan-article { display: grid; scroll-target-group: auto; }
+  /* `aria-current` vient de motion.js quand le navigateur ne connaît pas `:target-current`. */
+  .rail-article .plan-article a[aria-current] { font-weight: 600; }
+  .rail-article .plan-article a[aria-current]::before { border-color: var(--trajectoire); }
+  .rail-article .plan-article a { display: grid; grid-template-columns: .7rem 1fr; gap: .8rem; align-items: center; min-height: 2.75rem; padding-block: .3rem; color: var(--nuit); font-size: var(--t-note); line-height: 1.35; text-decoration: none; }
   .rail-article .plan-article a:hover { color: var(--trajectoire); text-decoration: underline; }
+  .rail-article .plan-article a::before { content: ""; width: .7rem; height: .7rem; border: 2px solid var(--signal); border-radius: 50%; }
+  .rail-article .plan-article a:target-current { font-weight: 600; }
+  .rail-article .plan-article a:target-current::before { border-color: var(--trajectoire); }
   .rail-bloc { display: flex; gap: .8rem; align-items: center; font-size: var(--t-note); }
   .rail-bloc p { margin: 0; }
   .rail-bloc img { flex: none; border-radius: var(--rayon-pilule); background: var(--brume); }
   .rail-actions, .rail-actions .ecoute { display: grid; justify-items: start; }
 }
+/* Le sommaire qui suit la lecture (26/12/2026) : sur grand écran, dans la marge que le texte laisse libre à droite. motion.js le
+   construit et l'écarte quand un tableau ou un bloc large passe ; la pastille prend alors le relais. */
+main:has(> .sommaire-suivi) { position: relative; }
+.sommaire-suivi { display: none; }
+@media screen and (min-width: 75.01rem) {
+  .sommaire-suivi { display: block; position: absolute; right: 2.4rem; bottom: var(--space-2xl); width: 19rem; pointer-events: none; }
+  .sommaire-suivi > nav { position: sticky; top: 7.5rem; max-height: calc(100vh - 9rem); overflow-y: auto; pointer-events: auto; }
+  .sommaire-suivi.est-ecarte > nav { visibility: hidden; translate: 1.5rem 0; transition-duration: var(--dur-rapide); }
+}
+.sommaire-titre { display: flex; align-items: center; gap: .7rem; margin: 0 0 .6rem; font-size: var(--t-petit); font-weight: 600; }
+.sommaire-suivi ol { margin: 0; padding: 0; list-style: none; }
+.sommaire-suivi li { max-width: none; margin: 0; }
+.sommaire-suivi a { display: grid; grid-template-columns: .7rem 1fr; gap: .8rem; align-items: center; min-height: 2.75rem; padding: .3rem 0 .3rem 1rem; color: var(--nuit); font-size: var(--t-note); line-height: 1.3; text-decoration: none; }
+.sommaire-suivi a::before { content: ""; width: .7rem; height: .7rem; border: 2px solid var(--signal); border-radius: 50%; }
+.sommaire-suivi a.est-lu::before { border-color: var(--trajectoire); background: var(--trajectoire); }
+.sommaire-suivi a[aria-current] { font-weight: 600; }
+.sommaire-suivi a[aria-current]::before { scale: 1.5; border-color: var(--trajectoire); background: var(--blanc); }
+.sommaire-suivi a:hover { text-decoration: underline; }
 @media print {
   .rail-article, .lire-ensuite, .ecoute, .carrousel, .test-concerne .parcours { display: none !important; }
   .test-concerne :is(ol, .sinon)[hidden] { display: block; }
@@ -1209,14 +1231,14 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
   background: var(--brume);
 }
 
-/* Parcours Facture electronique 4 etapes */
+/* Les étapes d'un sujet (parcours_sujets.py), trois ou quatre */
 .parcours-facture {
   margin: 1rem 0 1.6rem; padding: .75rem .9rem;
   background: var(--brume); border: 1px solid var(--signal); border-radius: var(--rayon-s);
 }
 .parcours-facture ol {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .55rem;
 }
 .parcours-facture li { margin: 0; max-width: none; }
 .parcours-facture a {
@@ -1231,7 +1253,8 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
   background: var(--trajectoire); color: var(--blanc); border-color: var(--trajectoire);
 }
 @media (max-width: 48rem) {
-  .parcours-facture ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parcours-facture ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parcours-facture li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 28rem) {
   .parcours-facture ol { grid-template-columns: 1fr; }
@@ -1463,7 +1486,6 @@ section[aria-labelledby^="api-"] button[data-copier-cible]:hover {
 .panneau-metier[hidden] { display: none; }
 .panneau-metier h3 { margin: 0 0 .45rem; font-size: var(--t-petit); letter-spacing: 0; color: var(--nuit); }
 .panneau-metier p { margin: 0; color: var(--nuit); }
-.intertitre-analyse { margin: 1.8rem 0 .65rem; font-size: var(--titre-3); color: var(--nuit); }
 
 /* Rubriques vivantes & 4 dossiers transverses 2027 */
 .rubrique-outils, .rubrique-constantes, .rubrique-fiches, .rubrique-echeances {
@@ -1896,20 +1918,6 @@ section.faq-accordeon-pret .faq-reponse[hidden] { display: none; }
 .orientateur-resultat { margin-top: 1.2rem; padding-top: 1.1rem; border-top: 1px solid var(--signal); }
 .orientateur-resultat[hidden] { display: none; }
 .orientateur-titre-res { font-weight: 600; color: var(--nuit); margin: 0 0 .85rem; }
-.orientateur-trio {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .85rem;
-}
-.orientateur-carte {
-  display: flex; flex-direction: column; gap: .3rem; padding: 1rem 1.1rem;
-  background: var(--blanc); color: var(--nuit); text-decoration: none;
-  border: 1px solid var(--signal); border-radius: var(--rayon-m);
-  transition: border-color var(--dur-rapide) var(--ease-editorial);
-}
-.orientateur-carte:hover { border-color: var(--nuit); }
-.orientateur-etape {
-  font-size: var(--t-note); font-weight: 600; color: var(--trajectoire);
-}
-.orientateur-carte strong { font-size: var(--t-petit); line-height: 1.3; color: var(--nuit); }
 
 /* Correctifs V13 : accessibilité sr-only, anti-débordement mobile, accès rapide outils et mascottes éditoriales */
 .sr-only {
@@ -1929,47 +1937,10 @@ html, body { overflow-x: clip; }
 .outils-une {
   margin-block: 0; padding: 1.4rem 0 .4rem; border-bottom: 1px solid var(--signal);
 }
-.outils-une-grille {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; margin-top: .75rem;
-}
-.outils-une-carte {
-  display: flex; flex-direction: column; gap: .3rem; padding: .95rem 1.05rem;
-  background: var(--brume); color: var(--nuit); text-decoration: none;
-  border-top: 3px solid var(--nuit); border-radius: 0 0 var(--rayon-s) var(--rayon-s);
-  transition: border-color var(--dur-rapide) var(--ease-editorial);
-}
-.outils-une-carte:hover { border-color: var(--trajectoire); }
-.outils-une-tag {
-  font-size: var(--t-note); font-weight: 600; color: var(--nuit);
-}
-.outils-une-carte strong { font-size: var(--t-petit); line-height: 1.28; color: var(--nuit); }
-.outils-une-carte span:last-child { font-size: var(--t-note); line-height: 1.38; color: var(--nuit); }
-@media (max-width: 60rem) { .outils-une-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 34rem) { .outils-une-grille { grid-template-columns: 1fr; } }
 
 /* Équipe de la rédaction (5 mascottes V3.6) */
 .equipe-mascottes { padding-block: .6rem 0; }
 .equipe-mascottes .chapo { margin: .35rem 0 1.25rem; font-size: var(--t-petit); }
-.equipe-grille {
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .9rem;
-  list-style: none; padding: 0; margin: 0;
-}
-.equipe-carte {
-  display: flex; flex-direction: column; background: var(--blanc);
-  border: 1px solid color-mix(in srgb, var(--signal) 48%, transparent); border-radius: var(--rayon-m); overflow: hidden;
-}
-.equipe-carte img {
-  display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: top;
-  background: var(--brume); border-bottom: 1px solid var(--brume);
-}
-.equipe-corps { padding: .75rem .85rem .9rem; display: flex; flex-direction: column; gap: .2rem; }
-.equipe-nom { font-size: var(--t-petit); font-weight: 600; color: var(--nuit); line-height: 1.2; }
-.equipe-role {
-  font-size: var(--t-note); font-weight: 600; color: var(--trajectoire);
-}
-.equipe-domaine { font-size: var(--t-note); line-height: 1.35; color: var(--nuit); margin: .25rem 0 0; }
-@media (max-width: 64rem) { .equipe-grille { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 38rem) { .equipe-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Mascotte Auguste dans l'orientateur IA */
 .orientateur-tete { display: flex; align-items: center; gap: 1rem; margin-bottom: .9rem; }
@@ -1990,13 +1961,6 @@ p.renvoi:has(.bouton) { display: flex; flex-wrap: wrap; gap: .65rem; align-items
 .outils-raccourcis {
   display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .95rem; padding-bottom: .5rem;
 }
-.outils-raccourcis a {
-  display: inline-flex; align-items: center; min-height: 2.35rem; padding: .28rem .78rem;
-  border: 1px solid var(--signal); border-radius: var(--rayon-pilule); background: var(--blanc); color: var(--nuit);
-  font-size: var(--t-note); font-weight: 600; text-decoration: none;
-  transition: border-color var(--dur-rapide) var(--ease-editorial), background-color var(--dur-rapide) var(--ease-editorial), color var(--dur-rapide) var(--ease-editorial);
-}
-.outils-raccourcis a:hover { border-color: var(--trajectoire); background: var(--brume); color: var(--nuit); }
 
 /* Badge mascotte discret dans la une */
 .accueil .une .kicker { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .55rem; }
@@ -2035,44 +1999,12 @@ main:has(.accueil-v2) { max-width: 78rem; padding-top: 0; padding-bottom: 3rem; 
   padding-inline: max(1.12rem, calc(50vw - 37rem));
   padding-block: clamp(1.8rem, 3vw, 2.8rem) clamp(2rem, 3.6vw, 3.2rem);
 }
-.hero-v2-grille {
-  display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
-  gap: clamp(2rem, 4.5vw, 4rem);
-  align-items: center;
-}
-.hero-v2-texte { min-width: 0; }
-.hero-pilule {
-  display: inline-flex; align-items: center; gap: .4rem;
-  margin: 0 0 1.25rem; padding: .35rem .9rem;
-  border-radius: var(--rayon-pilule);
-  border: 1px solid color-mix(in srgb, var(--blanc) 28%, transparent);
-  background-color: var(--nuit);
-  color: var(--blanc);
-  font-size: var(--t-note); font-weight: 600;
-}
 .hero-v2 h1 {
   margin: 0 0 1.25rem;
   font-size: var(--titre-1);
   font-weight: 750; line-height: 1.02;
   color: var(--blanc); max-width: 16ch; text-wrap: balance;
 }
-.hero-sous {
-  margin: 0 0 1.85rem;
-  font-size: var(--t-corps); line-height: 1.55;
-  color: var(--blanc); opacity: .9; max-width: 48ch;
-}
-.hero-sous strong { color: var(--blanc); font-weight: 600; }
-.hero-question label { display: block; margin: 0 0 .55rem; font-weight: 600; color: var(--blanc); }
-.hero-question > div {
-  display: flex; gap: .4rem; padding: .35rem; border-radius: var(--rayon-pilule); background: var(--blanc); max-width: 34rem;
-}
-.hero-v2 .hero-question input[type="search"] {
-  flex: 1 1 auto; min-width: 0; width: auto; max-width: none; margin: 0; padding: .7rem 1.1rem;
-  border: 0; border-radius: var(--rayon-pilule); background: var(--blanc); color: var(--nuit); font-size: var(--t-corps);
-}
-.hero-v2 .hero-question input:focus-visible { outline: 3px solid var(--trajectoire); outline-offset: -3px; }
-.hero-question button { flex: none; margin: 0; border-radius: var(--rayon-pilule); padding-inline: 1.35rem; }
 .hero-portes { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; max-width: 34rem; margin: 1.1rem 0 1.3rem; padding: 0; }
 .hero-portes li { margin: 0; max-width: none; }
 .hero-portes a {
@@ -2167,18 +2099,6 @@ main:has(.accueil-v2) { max-width: 78rem; padding-top: 0; padding-bottom: 3rem; 
   margin-top: calc(-1 * clamp(3.2rem, 6vw, 5.2rem)); padding-block: clamp(2.4rem, 5vw, 4.4rem);
 }
 .metiers-v2 h2 { margin: 0; font-size: var(--titre-2); font-weight: 750; color: var(--nuit); }
-.metiers-v2-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
-.metier-carte {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.1rem; align-items: start;
-  padding: clamp(1.2rem, 2.2vw, 1.65rem); border-radius: var(--rayon-m); background-color: var(--blanc); color: var(--nuit);
-}
-.metier-carte > img { width: 4rem; height: 4rem; border-radius: var(--rayon-pilule); background: var(--brume); object-fit: cover; }
-.metier-carte h3 { margin: 0; font-size: var(--titre-3); font-weight: 750; color: inherit; }
-.metier-carte p { margin: .45rem 0 0; font-size: var(--t-petit); line-height: 1.5; }
-.metier-carte ul { list-style: none; margin: .7rem 0 1rem; padding: 0; }
-.metier-carte li { margin: 0; border-top: 1px solid var(--brume); }
-.metier-carte li a { display: flex; align-items: center; min-height: 2.75rem; color: inherit; font-weight: 600; text-decoration: none; }
-.metier-carte li a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .metier-phare {
   grid-column: 1 / -1; gap: clamp(1.2rem, 3vw, 2.4rem); align-items: center;
   background-color: var(--nuit); color: var(--blanc);
@@ -2227,24 +2147,12 @@ main:has(.accueil-v2) { max-width: 78rem; padding-top: 0; padding-bottom: 3rem; 
   .accueil-v2 .media-v2-fil .fil-lignes li { grid-template-columns: minmax(0, 1fr); }
   .media-v2-fil .fil-lignes .fil-photo { grid-column: 1; grid-row: 3; width: 100%; max-width: 14rem; margin-top: .5rem; }
 }
-.media-v2-video {
-  display: flex; flex-direction: column; gap: .85rem;
-  padding: 1.75rem; border-radius: var(--rayon-m);
-  background-color: var(--nuit);
-  background-image: radial-gradient(ellipse 85% 75% at 85% 15%, color-mix(in srgb, var(--trajectoire) 38%, transparent), transparent 70%);
-  color: var(--blanc);
-}
 .video-avatars { display: flex; align-items: center; }
 .video-avatars img {
   width: 2.75rem; height: 2.75rem; border-radius: var(--rayon-pilule); object-fit: cover;
   border: 2px solid var(--nuit); background-color: var(--brume); margin-left: -.55rem;
 }
 .video-avatars img:first-child { margin-left: 0; }
-.media-v2-video .kicker { color: var(--blanc); margin: 0; }
-.media-v2-video h3 { margin: 0; font-size: var(--titre-3); font-weight: 750; line-height: 1.2; color: var(--blanc); }
-.media-v2-video p { margin: 0; font-size: var(--t-petit); line-height: 1.48; color: var(--blanc); }
-.media-v2-video a.bouton { background-color: var(--blanc); border-color: var(--blanc); color: var(--nuit); justify-content: center; border-radius: var(--rayon-pilule); }
-.media-v2-video a.bouton:hover { background-color: var(--brume); border-color: var(--brume); color: var(--nuit); }
 .video-lien-sec { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; font-size: var(--t-note); font-weight: 600; color: var(--blanc); text-decoration: underline; text-align: center; }
 
 .alerte-auguste {
@@ -2264,25 +2172,17 @@ main:has(.accueil-v2) { max-width: 78rem; padding-top: 0; padding-bottom: 3rem; 
 
 /* Responsive Accueil V2 */
 @media (max-width: 68rem) {
-  .hero-v2-grille { grid-template-columns: 1fr; }
   .hero-v2 h1 { max-width: 22ch; }
-  .metiers-v2-grille { grid-template-columns: 1fr; }
   .media-v2-grille { grid-template-columns: 1fr; }
 }
 @media (max-width: 52rem) {
   .alerte-auguste { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 38rem) {
-  .metier-carte { grid-template-columns: auto minmax(0, 1fr); column-gap: .9rem; row-gap: 0; align-items: center; }
-  .metier-carte > div, .metier-phare > div { display: contents; }
-  .metier-carte > img { width: 3.6rem; height: 3.6rem; }
-  .metier-carte > div > h3 { grid-column: 2; font-size: var(--titre-3); }
-  .metier-carte > div > :not(h3) { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
-  .metier-carte > div > ul { margin: .6rem 0 .9rem; width: 100%; }
+  .metier-phare > div { display: contents; }
   .metier-phare a.bouton { margin-top: 0; }
   /* Sur téléphone, les questions de chaque univers sont déjà dans le menu et la scène des guides. */
   .accueil-univers .univers-carte > ul, .accueil-univers .univers-carte-ouvrir { display: none; }
-  .accueil-univers .univers-cartes { gap: .6rem; }
   .accueil .media-v2-fil .fil-lignes .fil-cle { grid-column: 1; grid-row: 1; justify-self: end; width: auto; max-width: 11rem; margin: 0; padding: .2rem .2rem .2rem .8rem; border-radius: var(--rayon-pilule); aspect-ratio: auto; }
   .accueil .media-v2-fil .fil-lignes .fil-cle:not(:has(strong)) { padding: .2rem; }
   .accueil .fil-cle strong { font-size: var(--t-petit); }
@@ -2340,16 +2240,6 @@ main:has(.accueil-v2) { max-width: 78rem; padding-top: 0; padding-bottom: 3rem; 
 
 /* Boutons LinkedIn + TikTok dans la carte studio de l'accueil */
 .video-actions { display: flex; flex-direction: column; gap: .55rem; }
-.media-v2-video a.video-cta-linkedin {
-  background-color: var(--trajectoire); border-color: var(--trajectoire); color: var(--blanc);
-}
-.media-v2-video a.video-cta-linkedin:hover {
-  background-color: var(--blanc); border-color: var(--blanc); color: var(--nuit);
-}
-.media-v2-video a.video-cta-tiktok {
-  background-color: var(--blanc); border-color: var(--blanc); color: var(--nuit);
-}
-
 
 /* Catalogue /outils/ guidé par les 4 mascottes + cartes élevées V2 */
 h2.cat-mascotte {
@@ -2380,7 +2270,7 @@ h2.cat-mascotte small {
 .hero-v2 .hero-pilule,.ea-rubrique {
   background:none;border:0;border-radius:0;font-size: var(--t-note);line-height:1.55; font-weight:600;padding:0;
 }
-.hero-v2 .hero-pilule::before,.ea-rubrique::before {
+.ea-rubrique::before {
   content:"";display:inline-block;width:2.1rem;height:.22rem;background:var(--trajectoire);
   vertical-align:middle;margin-right:.65rem;
 }
@@ -2566,7 +2456,7 @@ details.menu-mobile[open] { grid-column: 1 / -1; grid-row: 3; }
 .volet-menu > nav > .mon-dossier { width: auto; }
 
 /* Bandeau d'univers : fond nuit, texte blanc uniquement. */
-.univers-hero { position: relative; overflow: hidden; margin-inline: calc(50% - 50vw); margin-block: .2rem var(--space-l); padding-inline: max(1.12rem, calc(50vw - 37rem)); padding-block: clamp(2rem, 4.5vw, 3.6rem); background-color: var(--nuit); background-image: radial-gradient(ellipse 60% 90% at 82% 30%, color-mix(in srgb, var(--trajectoire) 55%, transparent), transparent 70%); color: var(--blanc); }
+.univers-hero { position: relative; overflow: hidden; margin-inline: calc(50% - 50vw); margin-block: .2rem var(--space-l); padding-inline: max(1.12rem, calc(50vw - 37rem)); padding-block: clamp(2rem, 4.5vw, 3.6rem); background-color: var(--nuit); color: var(--blanc); }
 main:has(> .tete-page) { padding-top: 0; }
 .recherche-404 { max-width: 40rem; margin-block: var(--space-m); }
 .recherche-404 label { display: block; margin-bottom: .4rem; font-weight: 600; }
@@ -2576,7 +2466,7 @@ main:has(> .tete-page) { padding-top: 0; }
 .motifs li { max-width: none; padding: 1.15rem 1.2rem; border: 1px solid color-mix(in srgb, var(--signal) 48%, transparent); border-radius: var(--rayon-m); background: var(--blanc); box-shadow: var(--ombre-1); }
 .motifs strong { display: block; margin-bottom: .3rem; font-size: var(--t-corps); }
 /* Bandeau commun des pages intérieures (ea_media/tete_page.py) : même fond que les univers, plus court. */
-.tete-page { margin-inline: calc(50% - 50vw); margin-block: 0 var(--space-m); padding-inline: max(2rem, calc(50vw - var(--largeur) / 2 + 2rem)); padding-block: .9rem clamp(1.4rem, 3vw, 2.4rem); background-color: var(--nuit); background-image: radial-gradient(ellipse 55% 120% at 88% 20%, color-mix(in srgb, var(--trajectoire) 50%, transparent), transparent 70%); color: var(--blanc); }
+.tete-page { margin-inline: calc(50% - 50vw); margin-block: 0 var(--space-m); padding-inline: max(2rem, calc(50vw - var(--largeur) / 2 + 2rem)); padding-block: .9rem clamp(1.4rem, 3vw, 2.4rem); background-color: var(--nuit); color: var(--blanc); }
 .tete-page :focus-visible { outline-color: var(--blanc); outline-offset: 3px; }
 .tete-grille { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: center; }
 .avec-guide .tete-grille { grid-template-columns: minmax(0, 1fr) auto; }
@@ -2651,27 +2541,16 @@ main .univers-autres .univers-portrait { width: 3.5rem; height: 3.5rem; }
 
 /* Accueil : vue d'ensemble des cinq univers. */
 .accueil-univers { padding-block: 0 clamp(1rem, 3vw, 2rem); }
-.accueil-univers h2 { margin: .2rem 0 0; font-size: var(--titre-2); font-weight: 750; color: var(--nuit); }
-main .univers-cartes { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; max-width: none; }
-main .univers-cartes > li { max-width: none; }
 .univers-carte { display: flex; flex-direction: column; gap: .45rem; padding: 1.2rem 1.1rem 1rem; border: 1px solid color-mix(in srgb, var(--signal) 45%, transparent); border-radius: var(--rayon-m); background: var(--blanc); box-shadow: var(--ombre-2); transition: box-shadow var(--dur-rapide) var(--ease-editorial), border-color var(--dur-rapide); }
 .univers-carte:hover { border-color: var(--trajectoire); box-shadow: var(--ombre-3); }
-.univers-carte-image { width: 5.5rem; height: 5.5rem; border-radius: 50%; background: var(--brume); transition: transform var(--dur-moyen) var(--ease-editorial); }
-.univers-carte:hover .univers-carte-image { transform: scale(1.06) rotate(-3deg); }
 main .univers-carte h3 { margin: .35rem 0 0; font-size: var(--titre-3); font-weight: 750; }
 .univers-carte h3 a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--nuit); text-decoration: none; }
 .univers-carte h3 a:hover { text-decoration: underline; text-decoration-color: var(--trajectoire); }
-main .univers-carte-role { margin: 0; font-size: var(--t-note); font-weight: 400; }
 main .univers-carte ul { list-style: none; flex: 1 1 auto; margin: .3rem 0 0; padding: 0; }
 .univers-carte li a { display: flex; align-items: center; min-height: 2.75rem; padding-block: .3rem; border-top: 1px solid var(--brume); color: var(--nuit); font-size: var(--t-note); font-weight: 400; line-height: 1.3; text-decoration: none; }
 .univers-carte li a:hover { color: var(--trajectoire); text-decoration: underline; }
-a.univers-carte-ouvrir { font-size: var(--t-petit); display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; color: var(--trajectoire); font-weight: 600; text-decoration: none; }
-a.univers-carte-ouvrir .icone { transition: transform var(--dur-rapide) var(--ease-editorial); }
-a.univers-carte-ouvrir:hover .icone { transform: translateX(4px); }
 
-@media (max-width: 75rem) { main .univers-cartes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 52rem) {
-  main .univers-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .univers-hero-grille { grid-template-columns: 1fr; }
   .univers-scene { grid-row: 1; justify-items: start; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; }
   main .univers-scene .univers-portrait { width: 7.5rem; }
@@ -2680,11 +2559,9 @@ a.univers-carte-ouvrir:hover .icone { transform: translateX(4px); }
   .univers-scene::before { display: none; }
 }
 @media (max-width: 34rem) {
-  main .univers-cartes { grid-template-columns: 1fr; }
   .univers-carte { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .9rem; }
   .univers-carte > :is(h3, .univers-carte-role) { grid-column: 2; }
-  .univers-carte-image { grid-row: 1 / span 2; width: 4.2rem; height: 4.2rem; }
-  .univers-carte > ul, a.univers-carte-ouvrir { grid-column: 1 / -1; }
+  .univers-carte > ul { grid-column: 1 / -1; }
   main .cartes-liens { grid-template-columns: 1fr; }
 }
 
@@ -2711,7 +2588,6 @@ a.univers-carte-ouvrir:hover .icone { transform: translateX(4px); }
   .univers-hero-texte > :nth-child(2) { animation-delay: 60ms; }
   .univers-hero-texte > :nth-child(3) { animation-delay: 120ms; }
   .univers-hero-texte > :nth-child(4) { animation-delay: 180ms; }
-  .univers-scene .univers-portrait { animation: ea-portrait 700ms var(--ease-editorial) both; }
   .univers-bulle { animation: ea-bulle 420ms var(--ease-editorial) 520ms both; }
   .univers-famille h2:target .famille-icone { animation: ea-pouls 900ms var(--ease-editorial); }
   .volet-menu[open] { animation: ea-volet var(--dur-moyen) var(--ease-editorial); }
@@ -2722,7 +2598,7 @@ a.univers-carte-ouvrir:hover .icone { transform: translateX(4px); }
   .volet-menu[open] .menu-cartes > li:nth-child(4) { animation-delay: 135ms; }
   .volet-menu[open] .menu-cartes > li:nth-child(5) { animation-delay: 180ms; }
   @supports (animation-timeline: view()) {
-    main .cartes-liens > li, main .univers-cartes > li, main .univers-questions > li, .univers-autres ul > li {
+    main .cartes-liens > li, main .univers-questions > li, .univers-autres ul > li {
       animation: ea-apparait linear both; animation-timeline: view(); animation-range: entry 0% entry 60%;
     }
   }
@@ -2744,8 +2620,9 @@ a.univers-carte-ouvrir:hover .icone { transform: translateX(4px); }
 .menu-panneau details.menu-bloc > summary:hover, .menu-panneau details.menu-bloc[data-courant] > summary { background: var(--brume); color: var(--nuit); }
 .menu-panneau details.menu-bloc[data-courant] > summary { box-shadow: inset 4px 0 0 var(--trajectoire); }
 .menu-carte-texte { flex: 1 1 auto; min-width: 0; }
-.menu-chevron { color: var(--trajectoire); transition: transform var(--dur-moyen) var(--ease-editorial); }
-details.menu-bloc[open] .menu-chevron { transform: rotate(180deg); }
+/* Le chevron est dessiné en CSS (26/12/2026) : cinq images de moins dans chaque page. */
+.menu-panneau details.menu-bloc > summary::after { content: ""; flex: none; width: .55rem; height: .55rem; margin-inline: .3rem .45rem; border: solid var(--trajectoire); border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -.15rem; transition: rotate var(--dur-moyen) var(--ease-editorial), translate var(--dur-moyen) var(--ease-editorial); }
+.menu-panneau details.menu-bloc[open] > summary::after { rotate: 225deg; translate: 0 .15rem; }
 .menu-panneau .menu-questions { margin: .15rem 0 0; padding: 0 .8rem; }
 .menu-panneau .menu-questions li:first-child a { border-top: 0; }
 .menu-panneau a.menu-carte { display: flex; align-items: center; gap: .35rem; min-height: 2.75rem; margin: 0 .8rem .35rem; padding: .2rem 0; border: 0; border-top: 1px solid var(--brume); border-radius: 0; background: none; box-shadow: none; color: var(--trajectoire); font-size: var(--t-note); font-weight: 600; text-decoration: none; }
@@ -2768,7 +2645,7 @@ details.menu-bloc[open] .menu-chevron { transform: rotate(180deg); }
 .menu-recherche button .icone { color: currentColor; }
 @media not (max-width: 44rem) {
   .menu-panneau details.menu-bloc > summary { flex-direction: column; align-items: flex-start; gap: .5rem; cursor: default; }
-  .menu-panneau details.menu-bloc > summary .menu-chevron { display: none; }
+  .menu-panneau details.menu-bloc > summary::after { display: none; }
   .menu-panneau details.menu-bloc > summary:hover { background: transparent; }
   .menu-panneau details.menu-bloc[data-courant] > summary { background: var(--brume); }
 }
@@ -2779,7 +2656,7 @@ details.menu-mobile[open] > summary:hover { background: var(--nuit); color: var(
 @media print {
   .univers-hero { margin-inline: 0; padding: 0; background: none; color: var(--nuit); }
   .univers-hero :is(h1, p, .chapo, .univers-pilule) { color: var(--nuit); }
-  .univers-scene, .accueil-univers { display: none; }
+  .univers-scene { display: none; }
 }
 /* Le contour de focus du titre d'univers reste visible dans la carte (qui coupe ce qui dépasse). */
 .menu-panneau details.menu-bloc > summary:focus-visible { outline-offset: -3px; }
@@ -2995,25 +2872,23 @@ main .presentation-etapes > li::before { content: counter(etape); position: abso
 
 /* Mouvement commun (21/12/2026) : le portrait d'un guide voyage d'une page à l'autre, les bandeaux entrent en scène. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  :is(.accueil-univers .univers-carte[data-univers="antoine"] > img, .univers-hero[data-univers="antoine"] .univers-portrait, .tete-guide[data-univers="antoine"] img, .presentation-guides a[data-univers="antoine"] img, .univers-autres a[data-univers="antoine"] img) { view-transition-name: guide-antoine; }
-  :is(.accueil-univers .univers-carte[data-univers="ines"] > img, .univers-hero[data-univers="ines"] .univers-portrait, .tete-guide[data-univers="ines"] img, .presentation-guides a[data-univers="ines"] img, .univers-autres a[data-univers="ines"] img) { view-transition-name: guide-ines; }
-  :is(.accueil-univers .univers-carte[data-univers="claire"] > img, .univers-hero[data-univers="claire"] .univers-portrait, .tete-guide[data-univers="claire"] img, .presentation-guides a[data-univers="claire"] img, .univers-autres a[data-univers="claire"] img) { view-transition-name: guide-claire; }
-  :is(.accueil-univers .univers-carte[data-univers="hugo"] > img, .univers-hero[data-univers="hugo"] .univers-portrait, .tete-guide[data-univers="hugo"] img, .presentation-guides a[data-univers="hugo"] img, .univers-autres a[data-univers="hugo"] img) { view-transition-name: guide-hugo; }
-  :is(.accueil-univers .univers-carte[data-univers="auguste"] > img, .univers-hero[data-univers="auguste"] .univers-portrait, .tete-guide[data-univers="auguste"] img, .presentation-guides a[data-univers="auguste"] img, .univers-autres a[data-univers="auguste"] img) { view-transition-name: guide-auguste; }
+  :is(.rd-portes a[data-bureau="antoine"] img, .univers-hero[data-univers="antoine"] .univers-portrait, .tete-guide[data-univers="antoine"], .presentation-guides a[data-univers="antoine"] img, .univers-autres a[data-univers="antoine"] img) { view-transition-name: guide-antoine; }
+  :is(.rd-portes a[data-bureau="ines"] img, .univers-hero[data-univers="ines"] .univers-portrait, .tete-guide[data-univers="ines"], .presentation-guides a[data-univers="ines"] img, .univers-autres a[data-univers="ines"] img) { view-transition-name: guide-ines; }
+  :is(.rd-portes a[data-bureau="claire"] img, .univers-hero[data-univers="claire"] .univers-portrait, .tete-guide[data-univers="claire"], .presentation-guides a[data-univers="claire"] img, .univers-autres a[data-univers="claire"] img) { view-transition-name: guide-claire; }
+  :is(.rd-portes a[data-bureau="hugo"] img, .univers-hero[data-univers="hugo"] .univers-portrait, .tete-guide[data-univers="hugo"], .presentation-guides a[data-univers="hugo"] img, .univers-autres a[data-univers="hugo"] img) { view-transition-name: guide-hugo; }
+  :is(.rd-portes a[data-bureau="auguste"] img, .univers-hero[data-univers="auguste"] .univers-portrait, .tete-guide[data-univers="auguste"], .presentation-guides a[data-univers="auguste"] img, .univers-autres a[data-univers="auguste"] img) { view-transition-name: guide-auguste; }
   ::view-transition-group(*) { animation-duration: 460ms; animation-timing-function: var(--ease-editorial); }
+  /* La scène nuit de l'accueil se resserre en bandeau, et un bandeau devient le suivant (26/12/2026) : on reste dans le même lieu. */
+  :is(.redaction, .univers-hero, .tete-page) { view-transition-name: scene; }
+  ::view-transition-old(scene), ::view-transition-new(scene) { height: 100%; object-fit: cover; object-position: 50% 0; }
+  ::view-transition-group(entete) { z-index: 2; }
   .tete-texte > * { animation: ea-monte var(--dur-lent) var(--ease-editorial) both; }
   .tete-texte > h1 { animation-delay: 50ms; }
   .tete-texte > .chapo { animation-delay: 110ms; }
-  .tete-guide img { animation: ea-portrait 620ms var(--ease-editorial) both; }
-  .hero-v2-texte > * { animation: ea-monte var(--dur-lent) var(--ease-editorial) both; }
-  .hero-v2-texte > .hero-sous { animation-delay: 70ms; }
-  .hero-v2-texte > .hero-question { animation-delay: 130ms; }
-  .hero-v2-texte > .hero-portes, .hero-v2-texte > .hero-echeance { animation-delay: 190ms; }
   .bouton, button { transition: background-color var(--dur-rapide) var(--ease-editorial), color var(--dur-rapide) var(--ease-editorial), border-color var(--dur-rapide) var(--ease-editorial), transform var(--dur-rapide) var(--ease-editorial); }
   :is(.bouton, button):active { transform: scale(.97); }
   @supports (animation-timeline: view()) {
-    .metier-carte, .media-v2-fil li, .media-v2-video, .alerte-auguste, .preuve-v2 { animation: ea-apparait linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
-    .metier-carte > img { animation: ea-mascotte linear both; animation-timeline: view(); animation-range: entry 10% cover 28%; }
+    .media-v2-fil li, .alerte-auguste, .preuve-v2 { animation: ea-apparait linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
   }
 }
 
@@ -3064,7 +2939,7 @@ section[aria-labelledby="titre-faq"] { margin-top: 2.6rem; }
 @media (max-width: 62rem) { .bande-fin { grid-template-columns: minmax(0, 1fr); } }
 /* La saisie d'abord : sur un téléphone, le premier champ se voit sans défiler. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  body:has(.atelier-simulateur) :is(.tete-texte > *, .tete-guide img) { animation: none; }
+  body:has(.atelier-simulateur) .tete-texte > * { animation: none; }
 }
 @media screen and (max-width: 48rem) {
   body:has(.atelier-simulateur) .tete-guide { display: none; }
@@ -3088,6 +2963,231 @@ section[aria-labelledby="titre-faq"] { margin-top: 2.6rem; }
   body:not(:has(.ea-scenario)) .outils-lies { display: none; }
   .faq-reponse[hidden], button.faq-declencheur { display: block !important; }
   .faq-signe { display: none; }
+}
+
+/* === La rédaction continue (26/12/2026) =========================================================================
+   Le décor de l'accueil sur toutes les pages : le ciel, le sol, le fil bleu, le guide à son bureau et le signe du sujet.
+   Les bureaux sont des prises de vue de la scène 3D de l'accueil, en trois plans (outils/bureaux_pages.py).
+   L'état fixe d'abord ; tout mouvement vit dans un bloc « no-preference ». Rien n'est ajouté au HTML. */
+:is(.tete-page, .univers-hero) {
+  position: relative; isolation: isolate; overflow: clip;
+  background-image: linear-gradient(var(--trajectoire), var(--trajectoire)), radial-gradient(ellipse 58% 115% at 86% 22%, color-mix(in srgb, var(--trajectoire) 52%, transparent), transparent 70%);
+  background-size: 100% 3px, auto; background-position: 0 100%, 0 0; background-repeat: no-repeat;
+}
+/* Le ciel : neuf étoiles semées dans un grand carreau, pour qu'aucune trame ne se lise ; il s'efface sous le texte. */
+:is(.tete-page, .univers-hero)::before {
+  --vive: color-mix(in srgb, var(--blanc) 74%, transparent) 0 1px, transparent 1.7px; --pale: color-mix(in srgb, var(--blanc) 40%, transparent) 0 1px, transparent 1.6px;
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(circle at 6% 18%, var(--vive)), radial-gradient(circle at 17% 67%, var(--pale)), radial-gradient(circle at 29% 36%, var(--pale)), radial-gradient(circle at 38% 84%, var(--vive)), radial-gradient(circle at 51% 12%, var(--pale)),
+    radial-gradient(circle at 63% 55%, var(--vive)), radial-gradient(circle at 74% 27%, var(--pale)), radial-gradient(circle at 86% 76%, var(--pale)), radial-gradient(circle at 95% 43%, var(--vive));
+  background-size: 43rem 19rem; background-position: 3rem -2rem;
+  mask-image: linear-gradient(100deg, transparent 8%, var(--nuit) 58%);
+}
+/* Le sol : les cercles de la rédaction, vus de biais sous le guide. */
+:is(.tete-page, .univers-hero)::after {
+  content: ""; position: absolute; z-index: -1; right: -12rem; bottom: -23rem; width: 46rem; height: 46rem; border-radius: 50%; pointer-events: none;
+  background: repeating-radial-gradient(circle, transparent 0 2.6rem, color-mix(in srgb, var(--signal) 42%, transparent) 2.6rem calc(2.6rem + 2px));
+  mask-image: radial-gradient(circle, var(--nuit) 22%, transparent 68%); transform: scaleY(.3);
+}
+/* Le signe du sujet, très grand et très discret : il dit où l'on est avant qu'on ait lu. */
+.tete-guide::before, .univers-scene::after {
+  position: absolute; z-index: -1; top: -1.6rem; right: -.4rem; pointer-events: none;
+  color: color-mix(in srgb, var(--blanc) 9%, transparent); font-size: clamp(9rem, 19vw, 15rem); font-weight: 750; line-height: 1; letter-spacing: -.04em;
+}
+.tete-guide[data-univers="antoine"]::before, .univers-hero[data-univers="antoine"] .univers-scene::after { content: "%"; content: "%" / ""; }
+.tete-guide[data-univers="ines"]::before, .univers-hero[data-univers="ines"] .univers-scene::after { content: "≡"; content: "≡" / ""; }
+.tete-guide[data-univers="claire"]::before, .univers-hero[data-univers="claire"] .univers-scene::after { content: "§"; content: "§" / ""; }
+.tete-guide[data-univers="hugo"]::before, .univers-hero[data-univers="hugo"] .univers-scene::after { content: "€"; content: "€" / ""; }
+.tete-guide[data-univers="auguste"]::before, .univers-hero[data-univers="auguste"] .univers-scene::after { content: "?"; content: "?" / ""; }
+/* Le bureau du guide : le panneau, le guide, puis le bureau. `--leve` et `--glisse` écartent les trois plans pendant un mouvement. */
+@property --leve { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --glisse { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --tourne { syntax: "<length>"; inherits: true; initial-value: 0px; }
+[data-univers="antoine"]:is(.tete-guide, .univers-hero) { --fond: url("bureaux/antoine-fond.webp"); --guide: url("bureaux/antoine-guide.webp"); --bureau: url("bureaux/antoine-bureau.webp"); }
+[data-univers="ines"]:is(.tete-guide, .univers-hero) { --fond: url("bureaux/ines-fond.webp"); --guide: url("bureaux/ines-guide.webp"); --bureau: url("bureaux/ines-bureau.webp"); }
+[data-univers="claire"]:is(.tete-guide, .univers-hero) { --fond: url("bureaux/claire-fond.webp"); --guide: url("bureaux/claire-guide.webp"); --bureau: url("bureaux/claire-bureau.webp"); }
+[data-univers="hugo"]:is(.tete-guide, .univers-hero) { --fond: url("bureaux/hugo-fond.webp"); --guide: url("bureaux/hugo-guide.webp"); --bureau: url("bureaux/hugo-bureau.webp"); }
+[data-univers="auguste"]:is(.tete-guide, .univers-hero) { --fond: url("bureaux/auguste-fond.webp"); --guide: url("bureaux/auguste-guide.webp"); --bureau: url("bureaux/auguste-bureau.webp"); }
+@media screen {
+  main:not(:has(.atelier-simulateur)) .tete-guide { position: relative; display: block; align-self: end; width: clamp(18.5rem, 28vw, 23rem); margin: -.6rem 0 calc(-1 * clamp(1.4rem, 3vw, 2.4rem)); }
+  main .tete-guide img { display: none; }
+  .tete-guide::after {
+    content: ""; display: block; width: 100%; aspect-ratio: 6 / 5; background-image: var(--bureau), var(--guide), var(--fond); background-size: 100% 100%; background-repeat: no-repeat;
+    background-position: calc(-1 * var(--tourne)) calc(.55 * var(--leve)), 0 calc(var(--leve) + .5 * var(--glisse)), var(--tourne) calc(.8 * var(--leve) + var(--glisse));
+  }
+  /* Le sujet se lit sur le panneau ; le métier du guide, sur la plaque de son bureau. */
+  main:not(:has(.atelier-simulateur)) .tete-guide strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  main:not(:has(.atelier-simulateur)) .tete-guide span span { position: absolute; z-index: 1; left: 24%; bottom: 1.5%; display: grid; place-items: center; width: 56%; height: 16%; line-height: 1.2; text-align: center; text-wrap: balance; color: var(--blanc); translate: 0 calc(.55 * var(--leve)); }
+  .tete-guide::before { top: 48%; right: 78%; translate: 0 -50%; }
+  /* La page d'un sujet : le même bureau, en grand. Le portrait de la page est le plan du milieu. */
+  main .univers-scene { --large: 100%; display: block; isolation: isolate; padding-top: 83.33%; background-image: var(--fond); background-position: var(--tourne) calc(.8 * var(--leve) + var(--glisse)); background-size: var(--large) auto; background-repeat: no-repeat; }
+  main .univers-scene .univers-portrait { position: absolute; top: 0; left: calc(.223 * var(--large)); width: calc(.438 * var(--large)); max-width: none; margin-top: calc(.211 * var(--large)); border-radius: 0; background: none; box-shadow: none; translate: 0 calc(var(--leve) + .5 * var(--glisse)); }
+  main [data-univers="auguste"] .univers-portrait { margin-top: calc(.191 * var(--large)); }
+  .univers-scene::before { display: block; inset: 0 0 auto; z-index: 1; width: var(--large); aspect-ratio: 6 / 5; border-radius: 0; background-color: transparent; background-image: var(--bureau); background-position: calc(-1 * var(--tourne)) calc(.55 * var(--leve)); background-size: 100% 100%; background-repeat: no-repeat; }
+  .univers-scene::after { top: -3rem; right: 72%; }
+  .univers-bulle { z-index: 2; margin: -.6rem auto 0; }
+  /* Une page sans guide montre la salle entière. */
+  .tete-page:not(.avec-guide) .tete-grille::after { content: ""; align-self: end; width: clamp(24rem, 46vw, 40rem); aspect-ratio: 64 / 15; margin: 1rem 0 calc(-1 * clamp(1.4rem, 3vw, 2.4rem)); background-image: url("bureaux/redaction.webp"); background-position: 0 var(--glisse); background-size: 100% auto; background-repeat: no-repeat; }
+}
+@media screen and (min-width: 48.01rem) { .tete-page:not(.avec-guide) .tete-grille { grid-template-columns: minmax(0, 1fr) auto; } }
+/* Un simulateur garde son bandeau court : le bureau s'y tient sans prendre de hauteur, son métier écrit à côté. */
+@media screen and (min-width: 48.01rem) {
+  main:has(.atelier-simulateur) .tete-guide::after { position: absolute; right: max(1rem, calc(50vw - var(--largeur) / 2 + 1rem)); bottom: 0; width: 12.5rem; }
+  main:has(.atelier-simulateur) .tete-guide::before { top: 50%; right: 15rem; }
+}
+@media screen and (min-width: 48.01rem) and (max-width: 62rem) {
+  main:has(.atelier-simulateur) .tete-guide { align-self: end; margin-bottom: calc(-1 * clamp(1.4rem, 3vw, 2.4rem)); padding-bottom: 10.5rem; }
+}
+/* Page d'un sujet : le fil d'Ariane entre dans la scène, comme sur les autres pages. */
+@media screen {
+  main:has(> .univers-hero) { padding-top: 0; }
+  main > nav.ariane:has(+ .univers-hero) { position: relative; z-index: 1; margin: 0; padding-block: .9rem 0; color: var(--blanc); }
+  main > nav.ariane:has(+ .univers-hero) a { color: var(--blanc); }
+  main > nav.ariane + .univers-hero { margin-top: -3.65rem; padding-top: 4.4rem; }
+}
+@media screen and (max-width: 48rem) {
+  :is(.tete-page, .univers-hero)::after { right: -20rem; }
+  /* Sur téléphone, le texte d'abord : le bureau tient dans la hauteur de la ligne du guide et de la marge du bandeau ; le sujet et le métier s'écrivent à sa gauche. */
+  .avec-guide .tete-grille { gap: .45rem; }
+  main:not(:has(.atelier-simulateur)) .tete-guide { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; align-self: auto; width: auto; margin: 0; padding-right: 6rem; }
+  .tete-guide::after { position: absolute; right: -.4rem; bottom: calc(-1 * clamp(1.4rem, 3vw, 2.4rem)); width: 5.5rem; }
+  main:not(:has(.atelier-simulateur)) .tete-guide :is(strong, span span) { position: static; display: block; width: auto; height: auto; overflow: visible; clip-path: none; line-height: 1.2; text-align: left; translate: none; }
+  .tete-guide::before { display: none; }
+  /* La salle entière prendrait 80 px au-dessus du texte : sur téléphone, le ciel et le sol suffisent. */
+  .tete-page:not(.avec-guide) .tete-grille::after { display: none; }
+}
+/* Page d'un sujet sur une colonne : le bureau à gauche, la bulle à sa droite, puis les trois questions sans attendre. */
+@media screen and (max-width: 52rem) {
+  main .univers-scene { --large: 8.4rem; display: grid; grid-template-columns: var(--large) minmax(0, 1fr); min-height: calc(var(--large) / 1.2); padding-top: 0; }
+  .univers-scene::before { inset: 0 auto auto 0; }
+  .univers-scene::after { display: none; }
+  .univers-bulle { grid-column: 2; margin: 0; }
+}
+/* Une analyse s'ouvre dans la même scène : titre, chapô, repères et mention à gauche, le guide à droite. */
+@media screen {
+  main:has(> article > .tete-page) { padding-top: 0; }
+  .ouverture-article { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
+  .ouverture-article > * { grid-column: 1; }
+  .ouverture-article :is(.meta, .meta a, .mention-ia, .mention-ia a) { color: var(--blanc); }
+  .ouverture-article :is(.meta, .mention-ia) { margin: .8rem 0 0; padding: 0; border: 0; }
+}
+@media screen and (max-width: 48rem) { main .ouverture-article > .tete-guide.tete-guide { margin-top: 1.4rem; } }
+@media screen and (min-width: 48.01rem) {
+  .ouverture-article { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; }
+  .ouverture-article > .tete-guide { grid-column: 2; grid-row: 1 / span 6; }
+}
+body.mode-embed :is(.tete-page, .tete-guide)::before, body.mode-embed :is(.tete-page, .tete-grille)::after { display: none; }
+@media print {
+  :is(.tete-page, .univers-hero, .tete-guide, .univers-scene)::before, :is(.tete-page, .univers-hero, .univers-scene, .tete-grille)::after { display: none; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes ea-fil { from { background-size: 0 3px, auto; } }
+  @keyframes ea-bureau { from { --leve: 6rem; } }
+  @keyframes ea-recul { to { --glisse: 2.6rem; } }
+  @keyframes ea-derive { to { translate: 0 var(--derive, 2rem); } }
+  /* Le fil bleu se trace, le bureau se dresse plan par plan, le signe grandit. */
+  :is(.tete-page, .univers-hero) { animation: ea-fil 900ms var(--ease-editorial) 150ms backwards; }
+  :is(.tete-guide, .univers-scene) { animation: ea-bureau 780ms var(--ease-editorial) 60ms backwards; transition: --tourne var(--dur-lent) var(--ease-editorial); }
+  .tete-guide::before, .univers-scene::after { animation: ea-grandit 900ms var(--ease-editorial) backwards; }
+  /* Au survol, les plans s'écartent d'un rien : on tourne autour du bureau. La zone ne bouge pas. */
+  :is(.tete-guide, .univers-scene):hover { --tourne: 5px; }
+  /* En descendant, le ciel et le sol glissent à deux vitesses : le décor a de la profondeur. */
+  @supports (animation-timeline: scroll()) {
+    :is(.tete-page, .univers-hero)::before { animation: ea-derive linear both; animation-timeline: scroll(root); animation-range: 0 30rem; }
+    :is(.tete-guide, .univers-scene) { animation: ea-bureau 780ms var(--ease-editorial) 60ms backwards, ea-recul linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 30rem; }
+    .tete-grille::after { animation: ea-recul linear both; animation-timeline: scroll(root); animation-range: 0 30rem; }
+    :is(.tete-page, .univers-hero)::after { --derive: 5rem; animation: ea-derive linear both; animation-timeline: scroll(root); animation-range: 0 30rem; }
+  }
+  /* La saisie d'abord : sur un simulateur, le décor ne bouge pas. */
+  body:has(.atelier-simulateur) .tete-page, body:has(.atelier-simulateur) .tete-page::before, body:has(.atelier-simulateur) .tete-page::after,
+  body:has(.atelier-simulateur) .tete-guide, body:has(.atelier-simulateur) .tete-guide::before, body:has(.atelier-simulateur) .tete-grille::after { animation: none; }
+}
+
+/* Le corps de la page (26/12/2026) : le fil bleu ouvre chaque partie, les sources ferment la page dans une bande claire,
+   une carte répond au survol par un trait qui court sur son bord. */
+main > h2:not([class]) { padding-bottom: .55rem; background: linear-gradient(var(--trajectoire), var(--trajectoire)) 0 100% / 2.5rem 3px no-repeat; }
+main > section.sources { margin-inline: calc(50% - 50vw); padding: var(--space-l) max(2rem, calc(50vw - var(--largeur) / 2 + 2rem)); border-top: 0; background: var(--brume); }
+main > section.sources:last-child { margin-bottom: calc(-1 * var(--space-2xl)); }
+main:has(> section.sources:last-child) ~ footer.pied { margin-top: 0; }
+:is(a.carte-lien, ul.outils a, a.univers-question) { background-image: linear-gradient(var(--trajectoire), var(--trajectoire)); background-size: 0 3px; background-repeat: no-repeat; }
+:is(a.carte-lien, ul.outils a, a.univers-question):is(:hover, :focus-visible) { background-size: 100% 3px; }
+@media screen and (min-width: 64rem) {
+  main > section.sources ul { columns: 2; column-gap: 3rem; max-width: none; }
+  main > section.sources li { break-inside: avoid; }
+}
+@media screen and (max-width: 48rem) {
+  main > section.sources { padding-inline: 1.12rem; }
+  /* Le trait prend sa place dans la marge du titre : la page ne s'allonge pas. */
+  main > h2:not([class]) { padding-bottom: .35rem; margin-bottom: calc(var(--space-xs) - .35rem); }
+}
+body.mode-embed main > section.sources { margin-inline: 0; padding-inline: var(--space-s); }
+@media print {
+  main > section.sources { margin: var(--space-l) 0 0; padding: 0; background: none; }
+  main > h2:not([class]) { background: none; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes ea-trait { from { background-size: 0 3px; } }
+  :is(a.carte-lien, ul.outils a, a.univers-question) { transition: border-color var(--dur-rapide), box-shadow var(--dur-moyen) var(--ease-editorial), background-size var(--dur-moyen) var(--ease-editorial); }
+  /* En descendant, chaque bloc arrive à sa place et le trait de l'intertitre se trace. Un déplacement, jamais un fondu : le texte reste lisible. */
+  @supports (animation-timeline: view()) {
+    main:not(:has(.atelier-simulateur, .chemin)) > :is(h2, aside.decider, section:not(.univers-hero), .table-defilante, .bloc, details, dl),
+    main .checklist > li, main .grille > *, ul.outils > li, .comp-synthese, .bilan-conformite, .orientateur-ia {
+      animation: ea-apparait linear both; animation-timeline: view(); animation-range: entry 0% entry 7rem;
+    }
+    main:not(:has(.atelier-simulateur, .chemin)) > h2:not([class]) { animation: ea-apparait linear both, ea-trait linear both; animation-timeline: view(); animation-range: entry 0% cover 12%; }
+  }
+}
+
+/* « Dans cette page » (26/12/2026, site/motion.js) : en bas à gauche, la partie en cours ; le fil bleu de la pastille dit où l'on en est. */
+main h2[id] { scroll-margin-top: 5.5rem; }
+.repere-lecture { position: fixed; left: max(1rem, env(safe-area-inset-left)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 25; display: flex; flex-direction: column-reverse; align-items: flex-start; gap: .5rem; max-width: min(24rem, calc(100vw - 6.5rem)); }
+.repere-lecture[hidden], .repere-lecture [hidden] { display: none; }
+.repere-lecture > button {
+  display: flex; align-items: center; gap: .55rem; max-width: 100%; min-height: 2.75rem; margin: 0; padding: .3rem 1.1rem .3rem .4rem; overflow: hidden;
+  border: 1px solid var(--blanc); border-radius: var(--rayon-pilule); background: linear-gradient(var(--trajectoire), var(--trajectoire)) 0 100% / var(--part) 3px no-repeat, var(--nuit); color: var(--blanc);
+  font-size: var(--t-note); font-weight: 600; text-align: left; box-shadow: var(--ombre-2);
+}
+.repere-lecture > button::after { content: ""; flex: none; width: .45rem; height: .45rem; margin-left: .2rem; border: solid var(--blanc); border-width: 2px 2px 0 0; rotate: -45deg; translate: 0 .12rem; }
+.repere-lecture > button[aria-expanded="true"]::after { rotate: 135deg; translate: 0 -.12rem; }
+.repere-lecture img { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--brume); }
+.repere-titre { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.repere-lecture ol { list-style: none; width: min(22rem, calc(100vw - 2rem)); max-height: min(60dvh, 26rem); margin: 0; padding: .4rem; overflow-y: auto; border: 1px solid var(--nuit); border-radius: var(--rayon-m); background: var(--blanc); box-shadow: var(--ombre-3); }
+.repere-lecture li { max-width: none; margin: 0; }
+.repere-lecture a { display: flex; align-items: center; min-height: 2.75rem; padding: .45rem .7rem; border-radius: var(--rayon-s); color: var(--nuit); font-size: var(--t-note); line-height: 1.35; text-decoration: none; }
+.repere-lecture a:hover, .repere-lecture a[aria-current] { background: var(--brume); color: var(--nuit); }
+.repere-lecture a[aria-current] { font-weight: 600; }
+@media print { .repere-lecture { display: none; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .repere-lecture:not([hidden]) { animation: ea-monte var(--dur-moyen) var(--ease-editorial) both; }
+  .repere-lecture ol:not([hidden]) { animation: ea-monte var(--dur-rapide) var(--ease-editorial) both; }
+  .repere-lecture > button { transition: background-size var(--dur-moyen) var(--ease-editorial); }
+}
+
+/* Le sommaire qui suit la lecture : sa mise en page est avec celle du sommaire d'une analyse. */
+.sommaire-titre img { width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--brume); }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .sommaire-suivi > nav { transition: translate var(--dur-moyen) var(--ease-editorial), visibility var(--dur-moyen); }
+  .sommaire-suivi a::before { transition: scale var(--dur-moyen) var(--ease-editorial), background-color var(--dur-moyen), border-color var(--dur-moyen); }
+}
+
+/* Un résultat qui se construit (26/12/2026) : la première fois qu'une figure paraît à l'écran, ses barres poussent et ses courbes se tracent.
+   Aucun montant ne défile : le chiffre écrit est juste dès la première image. */
+.ir-ecart.est-reserve:not(:empty) { width: fit-content; padding: .3rem .8rem; border-radius: var(--rayon-s); background: var(--brume); }
+.passage-fait { display: inline-flex; align-items: center; gap: .6rem; }
+.passage-fait img { width: 3rem; height: 3rem; border-radius: 50%; background: var(--brume); }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes ea-remplit { from { width: 0; } }
+  @keyframes ea-pousse { from { height: 0; } }
+  @keyframes ea-trajet { from { clip-path: inset(-12px 100% -12px 0); } to { clip-path: inset(-12px); } }
+  @keyframes ea-surligne { from { background-color: var(--signal); } }
+  .est-premier :is(.fig-part, .fig-piste span, .fig-plein) { animation: ea-remplit 900ms var(--ease-editorial) 120ms backwards; }
+  .est-premier .fig-colonne > div span { animation: ea-pousse 900ms var(--ease-editorial) 120ms backwards; }
+  .est-premier .courbe-serie { animation: ea-trajet 1100ms var(--ease-editorial) 200ms backwards; }
+  .est-premier .courbe-point { animation: ea-pop 300ms var(--ease-editorial) 1100ms backwards; transform-box: fill-box; transform-origin: center; }
+  @keyframes ea-pop { from { transform: scale(0); } }
+  .est-premier figure:not(.est-vu) * { animation-play-state: paused; }
+  .ir-ecart.est-neuf { animation: ea-surligne 1200ms ease-out; }
+  .passage-fait img { animation: ea-pop 420ms cubic-bezier(.3, 1.5, .5, 1) backwards; }
 }
 
 /* Lien pour le client (21/12/2026) : panneau du professionnel, puis vue client du même simulateur. */

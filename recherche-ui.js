@@ -162,10 +162,10 @@
     if (client.test(q)) return "";
     if (/\b(salaires?|employeurs?|ma paie|ma paye|paie en retard|paye en retard)\b/.test(q) &&
         /\b(retards?|impayee?s?|non (paiement|verse\w*|paye\w*)|ne (me )?(paie|paye|verse) (pas|plus)|pas (recu|verse\w*|paye\w*))\b/.test(q) &&
-        !tva.test(q) && !/\bimpots?\b/.test(q)) return "salaire";
+        !tva.test(q) && !/\b(impots?|cotisations?|charges|urssaf|dsn|fournisseurs?)\b/.test(q)) return "salaire";
     if (tva.test(q) && /\b(retards?|trop tard|impayee?|ne peux (plus|pas) (la )?(payer|regler))\b/.test(q)) return "tva";
     if (/\bconges?\b/.test(q) && /\b(droits?|acquis|acquer\w*|combien de jours (de |des )?conges?)\b/.test(q) &&
-        !/\b(maladie|accident|arret|heures? sup\w*|jours? ouvr\w*)\b/.test(q)) return "conges";
+        !/\b(maladie|paternite|maternite|parental|accident|arret|heures? sup\w*|jours? ouvr\w*)\b/.test(q)) return "conges";
     return "";
   }
   var parcours = [
@@ -350,31 +350,58 @@
     }
   }
 
-  function creerCarte(item) {
+  /* Le guide de chaque sujet : son portrait, son prénom et son métier, écrits en entier. */
+  var GUIDES = {
+    "impots-et-tva": ["antoine", "Antoine, comptabilité et fiscalité"], "salaries-et-paie": ["ines", "Inès, gestionnaire de paie"],
+    "factures-et-regles": ["claire", "Claire, juriste"], "tresorerie-et-dirigeant": ["hugo", "Hugo, directeur financier"],
+    "agenda-et-nouveautes": ["auguste", "Auguste, veille et calendrier"]
+  };
+
+  /* Écrit `texte` dans `noeud` ; les mots tapés y sont surlignés, au début d'un mot, accents et majuscules ignorés. */
+  function surligner(noeud, texte, jetons) {
+    if (!jetons || !jetons.length || !document.createTextNode) { noeud.textContent = texte; return noeud; }
+    String(texte).split(/([\s’'(),.:;«»]+)/).forEach(function (mot, n) {
+      var simple = n % 2 ? "" : normaliser(mot);
+      if (simple && jetons.some(function (j) { return simple.indexOf(j) === 0; })) {
+        var marque = document.createElement("mark");
+        marque.textContent = mot;
+        noeud.appendChild(marque);
+      } else if (mot) { noeud.appendChild(document.createTextNode(mot)); }
+    });
+    return noeud;
+  }
+
+  function creerCarte(item, jetons) {
     var article = document.createElement("article");
     article.className = "carte";
+    var guide = item.type === "sujet" && !(jetons && jetons.length) && GUIDES[String(item.url).replace(/^univers\/|\.html$/g, "")];
+    if (guide) {
+      article.className = "carte carte-guide";
+      var portrait = document.createElement("img");
+      portrait.src = "mascottes/" + guide[0] + ".webp";
+      portrait.alt = "";
+      portrait.width = portrait.height = 112;
+      article.appendChild(portrait);
+    }
 
     var surtitre = document.createElement("p");
     surtitre.className = "surtitre";
-    var etiquette = LABELS[item.type] || item.type;
-    surtitre.textContent = etiquette;
+    surtitre.textContent = guide ? "avec " + guide[1] : LABELS[item.type] || item.type;
     article.appendChild(surtitre);
 
     var h2 = document.createElement("h2");
     if (urlSure(item.url)) {
       var lien = document.createElement("a");
       lien.setAttribute("href", item.url);
-      lien.textContent = item.titre;
+      surligner(lien, item.titre, jetons);
       h2.appendChild(lien);
     } else {
-      h2.textContent = item.titre;
+      surligner(h2, item.titre, jetons);
     }
     article.appendChild(h2);
 
     if (item.resume) {
-      var p = document.createElement("p");
-      p.textContent = item.resume;
-      article.appendChild(p);
+      article.appendChild(surligner(document.createElement("p"), item.resume, jetons));
     }
     return article;
   }
@@ -683,6 +710,9 @@
       statut.textContent = rechercher.partiel ? "Aucune page ne contient tous ces mots. Les plus proches : " + resultats.length + " " + pluriel + "." :
         resultats.length + " " + pluriel + (requete.trim() ? " pour « " + requete.trim() + " »." : " disponibles sur le site.");
 
+      // Champ vide : les cinq guides d'abord. Sinon, les mots de deux lettres et plus qui disent quelque chose sont surlignés.
+      var mots = lireRequete(requete).split(" ").filter(function (m) { return m.length > 1 && VIDES.indexOf(" " + m + " ") === -1; }).map(racine);
+      conteneur.className = "grille" + (mots.length || filtreActif !== "tout" ? "" : " est-accueil");
       var fragment = document.createDocumentFragment();
       var fin = suite ? Math.min(limite, resultats.length) : resultats.length;
       if (suite && fin < resultats.length) {
@@ -691,7 +721,7 @@
         statut.textContent += " Les " + fin + " premiers sont affichés.";
       }
       for (var i = deja; i < fin; i += 1) {   /* la première réponse est déjà dans « Par où commencer » */
-        fragment.appendChild(creerCarte(resultats[i]));
+        fragment.appendChild(creerCarte(resultats[i], mots));
       }
       conteneur.appendChild(fragment);
       if (suivant === true && conteneur.children[limite - 12 - deja]) {

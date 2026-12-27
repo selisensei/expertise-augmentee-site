@@ -1,0 +1,295 @@
+/* Le moment de chaque sorte de page (26/12/2026), posé par ea_media/moments_site.py : le corps de la page, après style.css.
+   Couleurs, tailles et rayons viennent de style.css. Chaque scène est complète sans script et sans animation ;
+   ce qui bouge est groupé à la fin, et rien n'y déplace un texte qu'on lit. */
+
+/* --- Analyse : le premier graphique passe au tableau, sur nuit. Sur nuit, la série clé est blanche, les autres en gris-bleu. --- */
+@media screen {
+  .au-tableau > .graphique, .extrait-officiel, .escalier, body:not(.vue-client) #resultat-contenu > .grand, #reponse {
+    border: 0; border-radius: var(--rayon-m); color: var(--blanc);
+    background: radial-gradient(ellipse 70% 120% at 92% 0, color-mix(in srgb, var(--trajectoire) 52%, transparent), transparent 72%), var(--nuit);
+  }
+  .au-tableau { margin-block: 2.2rem 2.6rem; }
+  .au-tableau > .graphique { padding: 1.5rem 1.25rem 1.7rem; }
+  .au-tableau > .graphique > :is(.titre-figure, h3) { line-height: 1.2; font-size: var(--titre-3); font-weight: 750; letter-spacing: -.015em; text-wrap: balance; }
+  .au-tableau .pentes { overflow: visible; fill: var(--blanc); }
+  .au-tableau .pentes line:not(.axe, .rappel) { stroke: var(--signal); }
+  .au-tableau .pentes .axe { stroke: color-mix(in srgb, var(--signal) 45%, transparent); }
+  .au-tableau .pentes circle { fill: var(--signal); stroke: var(--nuit); }
+  .au-tableau .pentes .cle line:not(.rappel) { stroke: var(--blanc); stroke-width: 4.5; }
+  .au-tableau .pentes .cle circle { fill: var(--blanc); }
+  .au-tableau .pentes.large .cle .val { font-size: 20px; }
+  .au-tableau .barre { height: 1.15rem; fill: var(--signal); }
+  .au-tableau .barre .fond { fill: color-mix(in srgb, var(--signal) 22%, transparent); }
+  .au-tableau .cle .barre { fill: var(--blanc); }
+  .au-tableau .barres .cle .val { font-size: var(--titre-1); }
+  .au-tableau .frise li { border-left-color: color-mix(in srgb, var(--signal) 60%, transparent); }
+  .au-tableau .frise li:last-child { border-left-color: transparent; }
+  .au-tableau .frise li::before { background: var(--nuit); border-color: var(--signal); }
+  .au-tableau .frise .passe::before { background: var(--signal); }
+  .au-tableau .frise .maintenant::before { background: var(--blanc); border-color: var(--blanc); box-shadow: 0 0 0 5px color-mix(in srgb, var(--signal) 45%, transparent); }
+  /* L'extrait officiel : la phrase de la source, surlignée là où l'analyse s'appuie. */
+  .extrait-officiel { margin: 2.2rem 0; padding: 1.5rem 1.25rem; }
+  .extrait-officiel blockquote { margin: .7rem 0 1rem; }
+  .corps .extrait-officiel p { margin: 0; max-width: 38ch; font-size: clamp(1.35rem, 1rem + 1.4vw, 2.1rem); font-weight: 600; line-height: 1.35; letter-spacing: -.015em; text-wrap: pretty; }
+  .extrait-officiel mark { padding: 0 .12em; margin-right: .06em; color: var(--nuit); background: linear-gradient(var(--blanc), var(--blanc)) no-repeat 0 / 100% 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .extrait-officiel figcaption, .extrait-officiel a { font-size: var(--t-petit); }
+  .extrait-officiel a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--blanc); }
+}
+@media screen and (min-width: 64rem) {
+  .au-tableau > .graphique { display: grid; grid-template-columns: 17rem minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 2.5rem; padding: 2rem 2.2rem 2.2rem; }
+  .au-tableau > .graphique > * { grid-column: 1; }
+  .au-tableau > .graphique > :is(.pentes, .barres, .frise) { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .extrait-officiel { padding: 2rem 2.2rem 1.6rem; }
+}
+/* À côté du rail, la scène prend toute la colonne : le texte, lui, garde sa largeur de lecture. */
+@media screen and (min-width: 67.5rem) { .corps > :is(.au-tableau, .extrait-officiel) { width: calc(min(100vw - 1rem, 81rem) - 24rem); max-width: none; } }
+@media print { .extrait-officiel { margin: 1rem 0; } .escalier { display: none; } }
+
+/* --- Fiche : le chemin. Une case cochée remplit son tronçon ; la pastille compte la partie. --- */
+@media screen {
+  .chemin-coche { --fil: .8rem; }
+  .chemin-coche::before { content: attr(data-compte); display: block; width: fit-content; margin-bottom: .2rem; padding: .25rem .85rem; border-radius: var(--rayon-pilule); background: var(--brume); font-size: var(--t-petit); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .chemin-coche.est-fait::before { background: var(--trajectoire); color: var(--blanc); }
+  ul.checklist.chemin-coche > li { position: relative; display: flow-root; margin: 0; animation: none; border-bottom: 0; }
+  .chemin-coche > li::before, .chemin-coche > li::after { content: ""; position: absolute; left: var(--fil); top: 0; bottom: 0; width: 4px; translate: -50% 0; background: var(--brume); }
+  .chemin-coche > li::after { background: var(--trajectoire); transform: scaleY(0); transform-origin: 0 0; }
+  .chemin-coche > li:has(input:checked)::after { transform: none; }
+  ul.checklist.chemin-coche label { padding-inline-start: 2.7rem; }
+  ul.checklist.chemin-coche .aide { padding-inline-start: 2.7rem; }
+  ul.checklist.chemin-coche input { z-index: 1; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; margin: .1rem 0 0; appearance: none; -webkit-appearance: none; border: 2px solid var(--nuit); border-radius: 50%; background: var(--blanc); cursor: pointer; }
+  ul.checklist.chemin-coche input::before { content: ""; width: .75rem; height: .4rem; margin-top: -.2rem; border: solid var(--blanc); border-width: 0 0 3px 3px; rotate: -45deg; scale: 0; }
+  ul.checklist.chemin-coche input:checked { border-color: var(--trajectoire); background: var(--trajectoire); }
+  ul.checklist.chemin-coche input:checked::before { scale: 1; }
+  ul.checklist.chemin-coche input:focus-visible { outline: 3px solid var(--trajectoire); outline-offset: 3px; }
+  /* Une étape faite s'efface un peu, sans être rayée : on relit ce qu'on a fait. */
+  ul.checklist.chemin-coche label:has(input:checked) { text-decoration: none; font-weight: 600; }
+  :is(.sommaire-suivi, .repere-lecture) a[data-fait]::after { content: attr(data-fait); }
+  .sommaire-suivi a[data-fait] { grid-template-columns: .7rem 1fr auto; }
+  .repere-lecture a[data-fait]::after { margin-left: auto; padding-left: .8rem; }
+  :is(.sommaire-suivi, .repere-lecture) a[data-fait]::after { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sommaire-suivi a.est-termine::before { border-color: var(--nuit); background: var(--nuit); }
+  /* Sans case : une date ou un ordre en tête de chaque étape, reliés par le même fil. */
+  .chemin-dates { list-style: none; max-width: calc(var(--mesure) + 3rem); margin: 1.6rem 0 2rem; padding: 0; counter-reset: etape; }
+  .chemin-dates > li { position: relative; max-width: none; margin: 0; padding: 0 0 1.5rem 3.4rem; counter-increment: etape; }
+  .chemin-dates > li:last-child { padding-bottom: 0; }
+  .chemin-dates > li::before { content: counter(etape); position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--nuit); color: var(--blanc); font-weight: 750; font-variant-numeric: tabular-nums; }
+  .chemin-dates > li:not(:last-child)::after { content: ""; position: absolute; left: 1.1rem; top: 1.1rem; bottom: -1.1rem; width: 4px; translate: -50% 0; background: var(--trajectoire); transform-origin: 0 0; }
+  .chemin-dates > li > strong:first-child { display: block; padding-top: .3rem; font-size: var(--titre-3); font-weight: 750; line-height: 1.25; letter-spacing: -.015em; }
+}
+@media screen and (forced-colors: active) { ul.checklist.chemin-coche input { appearance: auto; -webkit-appearance: auto; } }
+
+/* --- Agenda et calendrier : l'année en ruban. Un trait par date limite ; le mois lu est sur nuit. --- */
+.ruban-annee ol { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); max-width: none; margin: 0; padding: 0; list-style: none; }
+.ruban-annee li { max-width: none; margin: 0; }
+.ruban-annee a { display: grid; grid-template-rows: auto 1fr; justify-items: center; align-content: start; height: 100%; min-height: 4.4rem; padding: .45rem .1rem .5rem; border-radius: var(--rayon-s); color: var(--nuit); text-decoration: none; }
+.ruban-annee b { font-size: var(--t-note); }
+.ruban-annee small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ruban-annee .traits { display: flex; flex-direction: column-reverse; gap: 2px; width: 100%; max-width: 2.6rem; padding-top: .3rem; }
+.ruban-annee i { height: 3px; border-radius: var(--rayon-pilule); background: var(--trajectoire); }
+/* Glossaire : une lettre vidée par le filtre disparaît en entier, et un terme visé par un lien passe sous la lettre collée. */
+section[id^="lettre-"]:has(> h2[hidden]) { display: none !important; }
+@media screen and (max-width: 63.99rem) { section[id^="lettre-"] dt[id] { scroll-margin-top: 9.5rem; } }
+.ruban-annee i[hidden] { display: block !important; background: var(--brume); }
+.annee-voyage { margin-top: 1.6rem; }
+.filtres:has(~ .annee-voyage) { margin-top: 1.4rem; }
+@media screen {
+  .ruban-annee { position: sticky; top: 3.9rem; z-index: 6; margin-inline: -.4rem; padding: .3rem .4rem; border-bottom: 2px solid var(--nuit); background: var(--blanc); }
+  .ruban-annee a:hover { background: var(--brume); }
+  .ruban-annee a[aria-current] { background: var(--nuit); color: var(--blanc); }
+  .ruban-annee a[aria-current] i { background: var(--blanc); }
+  .ruban-annee a[aria-current] i[hidden] { background: color-mix(in srgb, var(--signal) 45%, transparent); }
+  main .annee-voyage :is(tr, li)[id] { scroll-margin-top: 9.6rem; }
+  /* Le nom du mois ouvre ses dates. */
+  .annee-voyage .mois-groupe th { padding-top: 1.8rem; font-size: var(--titre-2); font-weight: 750; letter-spacing: -.015em; }
+  .annee-voyage tbody tr.mois-groupe:target > :first-child { background: none; color: var(--nuit); }
+  .annee-voyage .mois-groupe a { font-size: var(--t-petit); letter-spacing: 0; }
+  .agenda > li.tete-mois { border-top: 0; }
+  .agenda > li.tete-mois::before { content: attr(data-titre); display: block; grid-column: 1 / -1; padding-block: 1rem .4rem; font-size: var(--titre-2); font-weight: 750; line-height: 1.1; letter-spacing: -.015em; }
+  .agenda > li.est-prochaine time { width: fit-content; height: fit-content; padding: .3rem .6rem; border-radius: var(--rayon-s); background: var(--trajectoire); color: var(--blanc); }
+  .agenda > li.est-prochaine b { font-weight: 600; }
+}
+@media screen and (max-width: 48rem) {
+  .ruban-annee b { font-size: 0; }
+  .ruban-annee b span { font-size: var(--t-petit); }
+  .ruban-annee a { margin-inline: 1px; }
+}
+@media screen and (min-width: 69.01rem) { .ruban-annee { top: 2.85rem; } main .annee-voyage :is(tr, li)[id] { scroll-margin-top: 8.4rem; } }
+@media print { .ruban-annee { display: none; } }
+
+/* --- Comparatif : les deux choix se font face autour d'un axe. --- */
+@media screen {
+  .vt-duel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-inline: 0; overflow: clip; }
+  .vt-duel > :not(.vt-cote) { grid-column: 1 / -1; margin-inline: 1.5rem; justify-self: start; }
+  .vt-duel > :is(.vt-reglage, .vt-note) { justify-self: stretch; }
+  .vt-duel > .vt-verdict { justify-self: center; margin-bottom: 1.6rem; max-width: 30ch; font-size: var(--titre-2); line-height: 1.15; text-align: center; }
+  .vt-duel > .vt-cote { grid-column: 1; margin: 0; padding: .2rem 0 .6rem; border-right: 3px solid var(--nuit); text-align: right; }
+  .vt-duel > .vt-cote + .vt-cote { grid-column: 2; margin: 0; border-right: 0; text-align: left; }
+  .vt-cote-tete { display: grid; margin: 0 0 .7rem; padding-inline: 1.4rem; }
+  .vt-nom { font-size: var(--titre-3); }
+  .vt-net { font-size: clamp(1.5rem, .6rem + 3.6vw, 3.1rem); font-weight: 750; line-height: 1.05; letter-spacing: -.04em; }
+  .vt-plus .vt-net { color: var(--trajectoire); }
+  .vt-mention, .vt-mention[hidden] { display: block !important; min-height: 1.5em; }
+  .vt-mention[hidden] { visibility: hidden; }
+  .vt-duel .vt-barre { height: 3.4rem; border-radius: 0; }
+  .vt-duel > .vt-cote:not(.vt-cote + .vt-cote) .vt-barre { transform: scaleX(-1); }
+  .vt-parts { display: grid; gap: .3rem; margin-top: .8rem; padding-inline: 1.4rem; }
+  /* Le tableau : le critère au milieu, une réponse de chaque côté, et les deux noms qui restent en vue. */
+  .face-a-face { margin: 1.4rem 0 2.6rem; }
+  .face-a-face table, .face-a-face :is(thead, tbody) { display: block; margin: 0; }
+  .face-a-face tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .face-a-face thead { position: sticky; top: 3.7rem; z-index: 5; background: var(--nuit); border-radius: var(--rayon-s); }
+  .face-a-face thead th { padding: .8rem 1rem; border: 0; background: none; color: var(--blanc); font-size: var(--t-corps); font-weight: 750; line-height: 1.25; }
+  .face-a-face thead th:first-child { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .face-a-face tr > :nth-child(2) { text-align: right; }
+  .face-a-face tr > :nth-child(3) { border-left: 3px solid var(--nuit); text-align: left; }
+  .face-a-face thead th:nth-child(3) { border-left-color: var(--signal); }
+  .face-a-face tbody th { grid-column: 1 / -1; padding: 1.3rem 1rem .4rem; border: 0; background: none; text-align: center; font-size: var(--t-petit); }
+  .face-a-face tbody td { padding: .3rem 1rem 1rem; border: 0; font-size: var(--t-petit); line-height: 1.5; text-wrap: pretty; }
+  main .face-a-face table :is(td, th) { overflow-wrap: break-word; hyphens: auto; }
+  .face-a-face tbody tr { border-bottom: 1px solid var(--brume); background: none; }
+  .face-a-face tbody td::before { content: none; }
+}
+@media screen and (min-width: 64rem) {
+  .face-a-face tr { grid-template-columns: minmax(0, 1fr) 14rem minmax(0, 1fr); }
+  .face-a-face tr > * { grid-row: 1; }
+  .face-a-face tr > :nth-child(2) { grid-column: 1; }
+  .face-a-face tbody th { grid-column: 2; align-self: center; margin: .9rem 0; padding: .55rem 1rem; border-radius: var(--rayon-s); background: var(--brume); }
+  .face-a-face tr > :nth-child(3) { grid-column: 3; border-left: 0; }
+  .face-a-face tbody td { align-self: center; padding: 1.1rem 1.4rem; font-size: var(--t-corps); }
+  .face-a-face thead th { padding-inline: 1.4rem; font-size: var(--titre-3); }
+}
+@media screen and (min-width: 69.01rem) { .face-a-face thead { top: 2.85rem; } }
+@media screen and (max-width: 48rem) {
+  .vt-duel > :not(.vt-cote) { margin-inline: 1rem; }
+  .vt-cote-tete, .vt-parts { padding-inline: .75rem; }
+  .vt-parts b { display: block; }
+  .vt-nom { min-height: 2.5em; align-content: end; line-height: 1.2; font-size: var(--t-corps); }
+  .face-a-face :is(tbody td, thead th) { padding-inline: .7rem; }
+}
+
+/* --- Simulateur : la réponse sur le devant de la scène. Le guide se tient à côté, et ce qui change se dit dessous. --- */
+@media screen {
+  body:not(.vue-client) #resultat:has(#resultat-contenu > .grand) { border-top-color: transparent; border-color: var(--nuit); }
+  body:not(.vue-client) #resultat-contenu:has(> .mascotte-calcul) { --guide: 7.6rem; position: relative; }
+  body:not(.vue-client) #resultat-contenu > .grand { align-content: center; anchor-name: --reponse; min-height: 8.6rem; margin: 0; padding: 1.1rem 1.3rem; border-radius: var(--rayon-m) var(--rayon-m) 0 0; text-wrap: balance; }
+  body:not(.vue-client) #resultat-contenu:has(> .mascotte-calcul) > .grand { padding-right: calc(var(--guide) + 1.2rem); }
+  body:not(.vue-client) #resultat-contenu > .ir-ecart { max-width: none; width: auto; margin: 0; padding: .45rem 1.3rem; min-height: 2.4rem; border-radius: 0; background: var(--nuit); color: var(--blanc); }
+  body:not(.vue-client) #resultat-contenu > .ir-ecart:empty { display: none; }
+  body:not(.vue-client) #resultat-contenu > .ir-ecart.est-reserve:empty { display: block; }
+  body:not(.vue-client) #resultat-contenu > .mascotte-calcul { position: static; margin: 0 0 1.2rem; border-radius: 0 0 var(--rayon-m) var(--rayon-m); border-top: 0; }
+  body:not(.vue-client) #resultat-contenu > .mascotte-calcul .mascotte-calcul-img { position: absolute; top: calc(8.6rem - var(--guide)); right: .7rem; width: var(--guide); height: var(--guide); border: 0; border-radius: 0; background: none; box-shadow: none; object-fit: contain; object-position: 50% 100%; }
+}
+
+/* Le guide garde les pieds au bas de la scène, même quand la réponse prend plus de lignes. */
+@supports (anchor-name: --a) {
+  @media screen { body:not(.vue-client) #resultat-contenu > .mascotte-calcul .mascotte-calcul-img { top: auto; bottom: anchor(--reponse bottom); } }
+}
+@media screen and (max-width: 48rem) {
+  body:not(.vue-client) #resultat-contenu:has(> .mascotte-calcul) { --guide: 5.4rem; }
+  body:not(.vue-client) #resultat-contenu:has(> .mascotte-calcul) > .grand { min-height: 10.2rem; padding-right: calc(var(--guide) + .7rem); }
+  body:not(.vue-client) #resultat-contenu > .mascotte-calcul .mascotte-calcul-img { right: .4rem; }
+}
+
+/* --- Page d'un sujet : le rayonnage. Le nom du rayon reste en vue, ses pages se lisent en lignes. --- */
+@media screen {
+  .univers-famille .famille-icone { background: var(--nuit); color: var(--blanc); }
+  .univers-famille .cartes-liens { gap: 0 2rem; border-top: 2px solid var(--nuit); margin-top: 1.1rem; }
+  .univers-famille .cartes-liens > li:not(.carte-serie) { border-bottom: 1px solid color-mix(in srgb, var(--signal) 55%, transparent); }
+  .univers-famille a.carte-lien { padding: 1rem .2rem; border: 0; border-radius: 0; box-shadow: none; gap: .25rem .8rem; background-position: 0 100%; }
+  .univers-famille .carte-titre { font-size: var(--t-corps); }
+}
+@media screen and (min-width: 64rem) {
+  .univers-famille { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); column-gap: 2.5rem; }
+  .univers-famille > * { grid-column: 2; }
+  .univers-famille > h2 { grid-column: 1; grid-row: 1 / span 9; position: sticky; top: 4.6rem; align-self: start; flex-wrap: wrap; margin: 0; font-size: 2.1rem; line-height: 1.05; }
+  .univers-famille > h2 .famille-icone { width: 4.2rem; height: 4.2rem; margin-right: calc(100% - 4.2rem); }
+  .univers-famille > h2 .famille-icone .icone { width: 2.2rem; height: 2.2rem; }
+  .univers-famille > :nth-child(2) { margin-top: 0; }
+  .univers-famille .cartes-liens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Les noms de rayon tiennent lieu de sommaire dans la marge ; la pastille « Où en suis-je » reste. */
+@media screen { main:has(.univers-famille) > .sommaire-suivi { display: none; } }
+
+/* --- Glossaire : une page de dictionnaire. La lettre reste, le mot à gauche, sa définition en face. --- */
+@media screen {
+  main > section[id^="lettre-"] { position: relative; margin-block: 0 2.5rem; border-top: 2px solid var(--nuit); scroll-margin-top: 0; }
+  main > section[id^="lettre-"] > h2 { position: sticky; top: 3.6rem; z-index: 3; margin: 0; padding: .5rem 0; background: linear-gradient(var(--blanc) 82%, transparent); font-size: 3.4rem; line-height: 1; letter-spacing: -.04em; }
+  section[id^="lettre-"] > dl.glossaire { max-width: none; }
+}
+@media screen and (min-width: 64rem) {
+  main > section[id^="lettre-"] { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); }
+  main > section[id^="lettre-"] > h2 { align-self: start; padding: 1.1rem 0; background: none; font-size: 7.5rem; }
+  section[id^="lettre-"] > dl.glossaire { display: grid; grid-template-columns: 17rem minmax(0, 1fr); column-gap: 2.5rem; margin: 0; }
+  section[id^="lettre-"] > dl.glossaire > * { margin: 0; padding-block: 1.1rem; border-bottom: 1px solid var(--brume); }
+  section[id^="lettre-"] > dl.glossaire dt { font-size: var(--t-corps); line-height: 1.35; }
+  section[id^="lettre-"] > dl.glossaire dd { max-width: 40rem; }
+}
+@media screen and (min-width: 69.01rem) { main > section[id^="lettre-"] > h2 { top: 2.85rem; } }
+/* La marge de droite reste libre pour l'alphabet, qui suit la lecture. */
+@media screen and (min-width: 75.01rem) {
+  main > section[id^="lettre-"] { grid-template-columns: 6.8rem minmax(0, 1fr); width: 55rem; }
+  section[id^="lettre-"] > dl.glossaire { grid-template-columns: 13rem minmax(0, 1fr); column-gap: 2rem; }
+}
+
+/* --- Repère chiffré : une marche par date. --- */
+@media screen {
+  .escalier { margin: 1.6rem 0 2rem; padding: 1.4rem 1.25rem 1.2rem; }
+  .escalier p { max-width: none; margin: 0 0 1rem; font-weight: 600; }
+  .escalier ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; height: 15rem; max-width: none; margin: 0 0 1rem; padding: 0; list-style: none; }
+  .escalier li { display: flex; flex-direction: column; gap: .2rem; height: var(--h); max-width: none; margin: 0; padding: .7rem .8rem; border-top: 4px solid var(--signal); background: color-mix(in srgb, var(--signal) 16%, transparent); }
+  .escalier li:last-child { border-top-color: var(--blanc); background: color-mix(in srgb, var(--blanc) 16%, transparent); }
+  .escalier b { font-size: clamp(1.1rem, .5rem + 2.6vw, 2.4rem); font-weight: 750; line-height: 1.05; letter-spacing: -.04em; white-space: nowrap; }
+  .escalier span { font-size: var(--t-note); line-height: 1.3; }
+}
+@media screen and (max-width: 48rem) { .escalier { padding-inline: .7rem; } .escalier li { padding: .5rem .1rem .5rem .25rem; } }
+
+/* --- Recherche : la première réponse sur scène, les autres en liste, les mots tapés surlignés. Champ vide : les cinq guides. --- */
+@media screen {
+  #reponse { margin: 1.2rem 0 1.6rem; padding: 1.6rem 1.5rem; }
+  #reponse h2 { margin: 0 0 .5rem; font-size: var(--t-petit); font-weight: 600; letter-spacing: 0; }
+  #reponse > a { color: var(--blanc); }
+  #reponse > a:first-of-type { display: block; width: fit-content; font-size: var(--titre-2); font-weight: 750; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; text-decoration-thickness: 2px; }
+  #reponse p { max-width: var(--mesure); margin: .7rem 0 0; }
+  #reponse blockquote { padding-left: 0; border-left: 0; }
+  #resultats-recherche { display: block; max-width: none; }
+  #resultats-recherche > .carte { padding: 1.1rem 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--signal) 55%, transparent); border-radius: 0; box-shadow: none; }
+  #resultats-recherche > .carte :is(h2, p) { max-width: var(--mesure); }
+  #resultats-recherche > .carte p:last-child { margin: 0; }
+  #resultats-recherche mark { color: inherit; background: linear-gradient(var(--brume), var(--brume)) no-repeat 0 / 100% 100%; box-shadow: inset 0 -2px 0 var(--trajectoire); }
+  #resultats-recherche > .carte-guide { padding: 1rem; border: 1px solid color-mix(in srgb, var(--signal) 48%, transparent); border-radius: var(--rayon-m); background: linear-gradient(var(--brume) 5.5rem, var(--blanc) 5.5rem); text-align: center; }
+  #resultats-recherche > .carte-guide img { width: 6.5rem; height: 6.5rem; margin: 0 auto .6rem; border: 4px solid var(--blanc); border-radius: 50%; background: var(--brume); aspect-ratio: 1; }
+  #resultats-recherche > .carte-guide:hover { border-color: var(--trajectoire); }
+  #resultats-recherche.est-accueil { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  #resultats-recherche.est-accueil > .carte-guide { margin-bottom: .8rem; }
+}
+@media screen and (min-width: 52rem) {
+  #resultats-recherche > .carte:not(.carte-guide) { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 1.5rem; }
+  #resultats-recherche > .carte:not(.carte-guide) > * { grid-column: 2; }
+  #resultats-recherche > .carte:not(.carte-guide) > .surtitre { grid-column: 1; grid-row: 1 / span 2; }
+  #resultats-recherche.est-accueil { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 1rem; }
+  #resultats-recherche.est-accueil > .carte:not(.carte-guide) { grid-column: 1 / -1; }
+  #resultats-recherche.est-accueil > .carte-guide { margin-bottom: 1.6rem; }
+}
+@media screen and (max-width: 51.99rem) {
+  #resultats-recherche > .carte-guide { display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: 1rem; background: var(--blanc); text-align: left; }
+  #resultats-recherche > .carte-guide img { grid-row: 1 / span 3; width: 4rem; height: 4rem; margin: 0; border: 0; background: var(--brume); }
+}
+
+/* --- Le mouvement : ce qui se trace à l'arrivée, ce qui répond à un geste. --- */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .chemin-coche > li::after { transition: transform var(--dur-moyen) var(--ease-editorial); }
+  .chemin-coche input, .chemin-coche input::before { transition: background-color var(--dur-rapide), border-color var(--dur-rapide), scale var(--dur-rapide) var(--ease-editorial); }
+  .chemin-coche::before { transition: background-color var(--dur-moyen), color var(--dur-moyen); }
+  .ruban-annee a { transition: background-color var(--dur-rapide), color var(--dur-rapide); }
+  @supports (animation-timeline: view()) {
+    @keyframes mo-large { from { transform: scaleX(0); } }
+    @keyframes mo-haut { from { transform: scaleY(0); } }
+    @keyframes mo-trace { from { clip-path: inset(-12px 100% -12px 0); } to { clip-path: inset(-12px); } }
+    @keyframes mo-surligne { from { background-size: 0 100%; color: var(--blanc); } 60% { color: var(--nuit); } }
+    .au-tableau .barre rect:not(.fond) { transform-box: fill-box; transform-origin: 0 0; animation: mo-large linear both; animation-timeline: view(); animation-range: entry 60% cover 38%; }
+    .au-tableau .pentes g > line:not(.rappel) { animation: mo-trace linear both; animation-timeline: view(); animation-range: entry 100% cover 45%; }
+    .chemin-dates > li:not(:last-child)::after { animation: mo-haut linear both; animation-timeline: view(); animation-range: entry 100% cover 50%; }
+    .extrait-officiel mark { animation: mo-surligne linear both; animation-timeline: view(); animation-range: entry 100% cover 40%; }
+  }
+}

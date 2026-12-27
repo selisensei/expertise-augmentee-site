@@ -1291,16 +1291,16 @@
       "verifie_le": "2026-12-16"
     },
     "micro_plafond_ventes": {
-      "libelle": "Micro-entreprise, plafond annuel de chiffre d’affaires HT pour la vente de marchandises et l’hôtellerie",
+      "libelle": "Micro-entreprise : plafond annuel de chiffre d’affaires HT (ventes de marchandises et hôtellerie, hors location meublée et chambres d’hôtes)",
       "valeur": 203100,
       "unite": "€",
       "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F32353",
       "source_titre": "Entreprendre.Service-Public, plafonds de la micro-entreprise selon l’activité",
       "verifie_le": "2026-12-26",
-      "precision": "Ce plafond ne s’applique ni aux chambres d’hôtes ni aux locations meublées. Il vaut du 1er janvier 2026 au 31 décembre 2028 (article 50-0 du CGI)."
+      "precision": "Valable du 1er janvier 2026 au 31 décembre 2028 (article 50-0 du CGI). Les chambres d’hôtes et les meublés de tourisme classés suivent le plafond des services (Entreprendre.Service-Public, F32353 et F39451, lus le 26 décembre 2026)."
     },
     "micro_plafond_services": {
-      "libelle": "Micro-entreprise : plafond annuel de chiffre d’affaires HT (prestations de services BIC et BNC)",
+      "libelle": "Micro-entreprise : plafond annuel de chiffre d’affaires HT (prestations de services BIC, chambres d’hôtes, meublés de tourisme classés et BNC)",
       "valeur": 83600,
       "unite": "€",
       "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F32353",

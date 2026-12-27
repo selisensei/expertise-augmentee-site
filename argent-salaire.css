@@ -9,6 +9,7 @@ html:not(.sal-jeu, .sal-vu) .sal-vide { display: none; }
 
 /* Scène nuit, dans la suite du bandeau de la page. */
 .tete-page:has(~ .sal-scene) { margin-bottom: 0; background-image: none; padding-bottom: .4rem; }
+@media screen and (min-width: 48.01rem) { main:not(:has(.atelier-simulateur)) .tete-page:has(~ .sal-scene) .tete-guide { margin-bottom: 0; } }
 .sal-scene {
   margin-inline: calc(50% - 50vw); padding: .6rem max(2rem, calc(50vw - var(--largeur) / 2 + 2rem)) clamp(1.6rem, 4vw, 3.4rem);
   background: var(--nuit); color: var(--blanc);

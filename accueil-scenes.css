@@ -200,10 +200,4 @@
   html:not(.sans-mouvement) .as-deroule .as-ruban:nth-child(2) { animation-delay: 90ms; }
   html:not(.sans-mouvement) .as-deroule .as-ruban:nth-child(3) { animation-delay: 180ms; }
   html:not(.sans-mouvement) .as-deroule .as-ruban:nth-child(4) { animation-delay: 270ms; }
-  /* Le portrait d'un guide voyage de la ligne des thèmes à la page de son thème. */
-  html:not(.sans-mouvement) .as-themes li[data-univers="antoine"] img { view-transition-name: guide-antoine; }
-  html:not(.sans-mouvement) .as-themes li[data-univers="ines"] img { view-transition-name: guide-ines; }
-  html:not(.sans-mouvement) .as-themes li[data-univers="claire"] img { view-transition-name: guide-claire; }
-  html:not(.sans-mouvement) .as-themes li[data-univers="hugo"] img { view-transition-name: guide-hugo; }
-  html:not(.sans-mouvement) .as-themes li[data-univers="auguste"] img { view-transition-name: guide-auguste; }
 }

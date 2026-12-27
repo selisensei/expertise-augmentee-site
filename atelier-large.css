@@ -12,8 +12,7 @@
   html:not(.mode-embed) body:not(.vue-client):has(.atelier-simulateur) .tete-page nav.ariane { margin-bottom: 0; }
   html:not(.mode-embed) body:not(.vue-client) main:has(#formulaire) .tete-page h1 { max-width: none; margin-bottom: .2rem; font-size: 1.75rem; }
   html:not(.mode-embed) body:not(.vue-client):has(.atelier-simulateur) .tete-page .chapo { font-size: 1rem; line-height: 1.4; }
-  html:not(.mode-embed) body:not(.vue-client):has(.atelier-simulateur) .tete-guide { grid-template-columns: auto 1fr; align-items: center; width: auto; max-width: 17rem; text-align: left; }
-  html:not(.mode-embed) body:not(.vue-client):has(.atelier-simulateur) .tete-guide img { width: 3.25rem; height: 3.25rem; }
+  html:not(.mode-embed) body:not(.vue-client):has(.atelier-simulateur) .tete-guide { display: block; width: 25rem; padding-right: 13rem; text-align: left; }
   html:not(.mode-embed) body:not(.vue-client) .atelier-simulateur { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1rem 1.6rem; margin-top: .9rem; padding-top: 0; border-top: 0; }
   html:not(.mode-embed) body:not(.vue-client) .atelier-col-resultat .resultat .grand { font-size: clamp(1.6rem, 2.3vw, 2.2rem); }
   html:not(.mode-embed) body:not(.vue-client) .atelier-attente { margin-bottom: .5rem; padding: 0; border: 0; background: none; }

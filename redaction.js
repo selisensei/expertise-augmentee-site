@@ -1,5 +1,5 @@
 /* La rédaction à visiter (24/12/2026, ea_media/redaction_accueil.py) : ouvre et ferme les cinq bureaux déjà écrits dans la page,
-   note l'avis du lecteur sur chaque réponse d'IA, et charge le décor 3D à la demande. Rien n'est enregistré ni envoyé. */
+   note l'avis du lecteur sur chaque réponse d'IA, et charge le décor 3D après la première image (à la demande si le lecteur réduit les mouvements). Rien n'est enregistré ni envoyé. */
 (function () {
   "use strict";
   var scene = document.querySelector("[data-redaction]");
@@ -34,9 +34,11 @@
   }
   function disposer(enVisite) {
     if (!question || !invitation) return;
-    if (enVisite) place.after(question);
-    else invitation.after(question);
+    var saisie = question.contains(document.activeElement) ? document.activeElement : null;
+    if (!enVisite) { invitation.after(question); } else if (place.nextSibling !== question) { place.after(question); }
     invitation.hidden = !enVisite;
+    /* Déplacer un champ lui retire le curseur : le lecteur qui écrivait déjà continue sa phrase. */
+    if (saisie && document.activeElement !== saisie) { saisie.focus({ preventScroll: true }); }
   }
 
   function calme() {
@@ -230,8 +232,13 @@
     }).finally(function () { if (pret) visite.disabled = false; });
   }
   var module3d = document.querySelector("[data-scene-3d]");
-  sansDecor();
   visite.hidden = !module3d || !window.WebGL2RenderingContext || !!(navigator.connection && navigator.connection.saveData);
+  /* Choix de l'éditeur : la rédaction en 3D accueille le lecteur. La liste reste pour les appareils sans 3D, l'économie de
+     données et les mouvements réduits, où la visite s'ouvre au bouton. */
+  if (visite.hidden || calme()) { sansDecor(); } else {
+    demande = true;
+    if (document.readyState === "complete") { charger(); } else { window.addEventListener("load", charger); }
+  }
   visite.addEventListener("click", function () {
     demande = !decor;
     if (!demande) sansDecor();

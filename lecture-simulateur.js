@@ -174,7 +174,7 @@
   /* Range le résultat en deux lectures. La légende de la courbe porte déjà les montants : la liste de chiffres est alors retirée. Le choix de l'onglet survit au recalcul. */
   var lecture = "dossier";
   /* Effet du dernier réglage : deux gestes terminés se comparent, jamais deux pas du même curseur. */
-  var GESTE = 700, reference = null, aComparer = false, ecartVu = false, dernierEcart = "", saisie = true;
+  var GESTE = 700, reference = null, aComparer = false, ecartVu = false, dernierEcart = "", saisie = true, premiere = true;
   function valeurAffichee() { return valeurCle(api.derniere.spec, function (x) { return window.EA.eurosEntiers(Math.round(x)); }); }
   api.montant = function () { return api.derniere ? valeurAffichee() : null; };
   function comparerReglages() {
@@ -185,10 +185,12 @@
     var texte = ecartReglage(reference, valeur), ligne = document.querySelector("#resultat-contenu .ir-ecart");
     reference = valeur;
     dernierEcart = texte;
-    if (ligne && texte) { ecartVu = true; ligne.classList.add("est-reserve"); ligne.textContent = texte; }
+    if (ligne && texte) { ecartVu = true; ligne.classList.add("est-reserve", "est-neuf"); ligne.textContent = texte; }
     return texte;
   }
   function presenter(zone, spec) {
+    /* La première réponse se dessine sous les yeux ; ensuite, seul ce qui change bouge (style.css). Les montants, eux, sont justes tout de suite. */
+    zone.classList.toggle("est-premier", premiere && typeof IntersectionObserver !== "undefined");
     var verdict = zone.querySelector(".grand");
     /* L'image à garder (image-reponse.js) part de la dernière réponse affichée. */
     api.derniere = { spec: spec, verdict: verdict ? verdict.textContent : "" };
@@ -227,6 +229,13 @@
     choisir();
     var barre = el("div", { "class": "lecture-choix", role: "group", "aria-label": "Présentation du résultat", "data-hors-impression": "" }, boutons);
     window.EA.remplacer(zone, verdict, ecart, barre, vues.dossier, vues.client);
+    /* Une figure attend d'être à l'écran pour se dessiner : sinon, le lecteur la trouverait déjà finie. */
+    if (zone.classList.contains("est-premier")) {
+      var guet = new IntersectionObserver(function (entrees) {
+        entrees.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("est-vu"); guet.unobserve(e.target); } });
+      }, { threshold: 0.35 });
+      zone.querySelectorAll("figure").forEach(function (f) { guet.observe(f); });
+    }
   }
   api.presenter = presenter;
 
@@ -279,6 +288,11 @@
     }
     function attendreFin() { window.clearTimeout(chrono); chrono = window.setTimeout(finDeGeste, GESTE); }
     form.addEventListener("input", function () { saisie = true; attendreFin(); });
+    /* Avant le calcul que ce geste déclenche (capture) : le dessin d'ouverture ne se rejoue pas. */
+    form.addEventListener("input", function () {
+      premiere = false;
+      document.querySelectorAll(".est-premier").forEach(function (n) { n.classList.remove("est-premier"); });
+    }, true);
     atelier.appendChild(boite);
     resultat.removeAttribute("aria-live");
     function maj() {
