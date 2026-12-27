@@ -1,0 +1,59 @@
+/* Les coulisses (27/12/2026) : un document suivi de bout en bout. La scène reste derrière le texte, qui défile normalement.
+   Sans script ou sans WebGL, la scène est absente et les étapes se lisent l'une sous l'autre. */
+.cl-film { position: relative; overflow-x: clip; width: 100vw; margin-inline: calc(50% - 50vw); background: var(--nuit); color: var(--blanc); }
+.cl-scene { position: sticky; top: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; overflow: hidden; }
+.cl-scene[hidden] { display: none; }
+.cl-scene canvas { display: block; width: 100%; height: 100%; }
+.cl-etape { position: relative; max-width: var(--largeur); margin: 0 auto; padding: var(--space-xl) var(--bord); }
+.cl-texte { max-width: 27rem; }
+.cl-film :is(h1, h2, p, dt, dd, li, label) { color: var(--blanc); }
+.cl-film h1 { font-size: var(--titre-scene); line-height: 1.04; margin: 0 0 var(--space-s); text-wrap: balance; }
+.cl-film h2 { font-size: var(--titre-1); line-height: 1.1; margin: 0 0 var(--space-s); padding: 0; border: 0; text-wrap: balance; }
+.cl-film p { margin: 0 0 var(--space-s); }
+.cl-film a:not(.bouton) { color: var(--blanc); text-underline-offset: .2em; }
+.cl-film a.bouton, .cl-film button { background: var(--blanc); color: var(--nuit); border-color: var(--blanc); min-height: 3rem; }
+.cl-film a.bouton:hover, .cl-film button:hover { background: var(--brume); color: var(--nuit); }
+.cl-film :focus-visible { outline: 3px solid var(--blanc); outline-offset: 3px; }
+.cl-film .ariane :is(a, li) { color: var(--blanc); }
+
+.cl-faits { margin: 0; display: grid; gap: var(--space-xs); }
+.cl-faits div { display: grid; grid-template-columns: 8.5rem 1fr; gap: .25rem 1rem; }
+.cl-faits dt { font-weight: 750; }
+.cl-faits dd { margin: 0; color: var(--blanc); font-size: var(--t-petit); }
+.cl-reglage { margin: 0 0 var(--space-s); }
+.cl-reglage label { display: block; font-weight: 600; margin-bottom: .4rem; }
+.cl-reglage input { width: 100%; min-height: 2.75rem; margin: 0; accent-color: var(--blanc); }
+.cl-resultat strong { display: block; font-size: var(--titre-scene); line-height: 1.05; font-weight: 750; font-variant-numeric: tabular-nums; }
+.cl-phrases { list-style: none; margin: 0 0 var(--space-s); padding: 0; display: grid; gap: .6rem; }
+.cl-phrases li { margin: 0; }
+.cl-phrases button { display: block; width: 100%; min-height: 3.5rem; margin: 0; padding: .8rem 1rem; text-align: left; font-size: 1rem; font-weight: 400; line-height: 1.4;
+  color: var(--blanc); background: var(--nuit); border: 1px solid var(--signal); border-radius: var(--rayon-m); transition: background-color var(--dur-rapide), color var(--dur-rapide); }
+.cl-phrases button:hover { background: var(--brume); color: var(--nuit); }
+.cl-phrases button[aria-pressed="true"] { background: var(--blanc); color: var(--nuit); border-color: var(--blanc); }
+.cl-verdict { scroll-margin-block: 6rem 2rem; }
+.cl-film .cl-replique { font-size: var(--titre-3); line-height: 1.35; font-weight: 600; }
+.cl-suites { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; }
+
+.cl-bureau { position: relative; aspect-ratio: 6 / 5; width: 100%; max-width: 40rem; margin: var(--space-m) auto 0; --ecart: 0; }
+.cl-bureau img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+.cl-bureau img:first-child { transform: translate(calc(var(--ecart) * -11%), calc(var(--ecart) * -9%)); }
+.cl-bureau img:last-child { transform: translate(calc(var(--ecart) * 11%), calc(var(--ecart) * 12%)); }
+
+/* La scène est vivante : une étape par écran. */
+.cl-vivant .cl-etape { min-height: 135vh; min-height: 135svh; display: flex; align-items: center; }
+.cl-vivant .cl-ouverture { min-height: 100vh; min-height: 100svh; }
+.cl-vivant #publier { min-height: 100vh; min-height: 100svh; }
+@media (min-width: 60.01rem) {
+  #decor { display: flex; align-items: center; gap: var(--space-xl); }
+  #decor .cl-texte { flex: 0 0 27rem; }
+  .cl-bureau { flex: 1; margin-top: 0; }
+}
+@media (max-width: 60rem) {
+  /* La figure occupe le haut de l'écran, le texte passe dessous sur un fond plein. */
+  .cl-vivant .cl-etape { align-items: flex-end; padding-block: 54vh 0; padding-block: 54svh 0; }
+  .cl-vivant .cl-texte { max-width: 34rem; min-height: 46vh; min-height: 46svh; margin-inline: auto; width: 100%; background: var(--nuit); padding-block: var(--space-s) var(--space-l); }
+  .cl-vivant #decor { flex-direction: column-reverse; justify-content: flex-start; padding-top: var(--space-xl); }
+  .cl-faits div { grid-template-columns: 1fr; gap: 0; }
+  .cl-bureau { margin-bottom: 11%; }
+  .repere-lecture { display: none; }  /* le texte est en bas de l’écran : la pastille le couvrirait */
+}

@@ -4,7 +4,7 @@
 /* --- Simulateurs : trois cartes de front, la première de chaque groupe en double largeur --- */
 main:has(.vt-texte) ul.outils { grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); grid-auto-flow: row dense; }
 ul.outils a:has(.vt-texte) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .5rem 1.1rem; }
-ul.outils li.vt-illustree a:has(.vt-texte) { grid-template-columns: minmax(0, 1fr) 9.375rem; grid-template-rows: auto 1fr auto; }
+ul.outils li.vt-illustree a:has(.vt-texte) { grid-template-columns: minmax(0, 1fr) 10.6rem; grid-template-rows: auto 1fr auto; }
 ul.outils .vt-illustree a > strong { grid-column: 1; }
 ul.outils .vt-illustree .vt-texte { grid-column: 1; }
 ul.outils .vt-dessin { grid-column: 2; grid-row: 1 / span 2; }

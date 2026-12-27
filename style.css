@@ -30,7 +30,7 @@
   --space-2xl: clamp(4.2500rem, 4.0455rem + 0.9091vw, 4.7500rem);
   --mesure: 54ch; /* de 60 à 72 caractères réels par ligne, comptés dans le navigateur */
   --titre: "Inter", Arial, system-ui, sans-serif;
-  --largeur: 81rem;
+  --largeur: 81rem; --bord: 2rem;
   /* Rayons (refonte n° 2) : 8 px petits contrôles, 16 px cartes et encadrés, pilule pour boutons et filtres. */
   --rayon-s: 8px;
   --rayon-m: 16px;
@@ -232,7 +232,7 @@ td.nombre, th.nombre { text-align: right; }
 
 /* --- Pied de page --- */
 footer.pied { background: var(--nuit); color: var(--blanc); margin-top: var(--space-xl); }
-.pied-interne { max-width: var(--largeur); margin: 0 auto; padding: var(--space-xl) var(--space-s) calc(var(--space-l) + 3.5rem); }
+.pied-interne { max-width: var(--largeur); margin: 0 auto; padding: var(--space-xl) var(--bord) calc(var(--space-l) + 3.5rem); }
 footer.pied :focus-visible { outline-color: var(--blanc); }
 footer.pied p { color: var(--blanc); margin: 0; }
 footer.pied ul { list-style: none; padding: 0; margin: 0; }
@@ -632,7 +632,6 @@ main:has(#form-recherche) #champ-recherche { display: block; width: 100%; max-wi
   .indicateur .serie { display: block; margin: .7rem 0 0; }
   .indicateur .choix-metier { justify-content: flex-start; }
   nav.ariane { margin-bottom: .6rem; }
-  nav.ariane li[aria-current] { display: none; }
   .travail .gestion p.note { font-size: var(--t-note); }
   .dossiers > nav a { padding-inline: .35rem; }
 }
@@ -960,7 +959,7 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 .pentes .cle circle { fill: var(--trajectoire); }
 .pentes .val { font-size: 16px; font-weight: 750; }
 .pentes .tete { font-weight: 600; }
-.limites { margin: 2.2rem 0; padding: .9rem 1.1rem; background: var(--brume); border: 1px solid var(--brume); border-radius: var(--rayon-m); }
+.limites { max-width: 40rem; margin: 2.2rem 0; padding: .9rem 1.1rem; background: var(--brume); border: 1px solid var(--brume); border-radius: var(--rayon-m); }
 .limites h2 { margin-top: 0; }
 .limites p:last-child { margin: 0; }
 .action-cabinet h3 { margin: 0 0 .6rem; font-size: var(--titre-3); }
@@ -1473,7 +1472,7 @@ section[aria-labelledby^="api-"] button[data-copier-cible]:hover {
   box-sizing: border-box; resize: vertical;
 }
 .kit-emails .studio-formats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
-.kit-emails textarea { field-sizing: content; }
+.studio-bloc textarea { field-sizing: content; }
 
 /* Lecture par métier & comparatif Avant / Après (Lot 3) */
 .lecture-metier, .comparatif-avant-apres { margin: 2rem 0; }
@@ -1987,7 +1986,7 @@ main a.suivre, main a.suivre:visited { color: var(--blanc); }
 /* ==========================================================================
    Accueil V2 — Direction artistique « Produit » (strictement 5 couleurs V3.6)
    ========================================================================== */
-main:has(.accueil-v2) { max-width: 78rem; padding-top: 0; padding-bottom: 3rem; }
+main:has(.accueil-v2) { max-width: var(--largeur); padding-top: 0; padding-bottom: 3rem; }
 .accueil-v2 { display: flex; flex-direction: column; gap: clamp(3.2rem, 6vw, 5.2rem); }
 
 /* Écran 1 : Une et guides illustrés */
@@ -1996,7 +1995,7 @@ main:has(.accueil-v2) { max-width: 78rem; padding-top: 0; padding-bottom: 3rem; 
   background-color: var(--nuit);
   color: var(--blanc);
   margin-inline: calc(50% - 50vw);
-  padding-inline: max(1.12rem, calc(50vw - 37rem));
+  padding-inline: max(var(--bord), calc(50vw - 38.5rem));
   padding-block: clamp(1.8rem, 3vw, 2.8rem) clamp(2rem, 3.6vw, 3.2rem);
 }
 .hero-v2 h1 {
@@ -2452,11 +2451,11 @@ details.menu-mobile[open] { grid-column: 1 / -1; grid-row: 3; }
 .menu-panneau .menu-questions a { display: flex; align-items: center; min-height: 2.75rem; padding: .2rem 0; border: 0; border-top: 1px solid var(--brume); color: var(--nuit); font-size: var(--t-petit); font-weight: 400; line-height: 1.3; text-decoration: none; }
 .menu-panneau .menu-questions a:hover { color: var(--trajectoire); text-decoration: underline; }
 .menu-panneau .icone { color: var(--trajectoire); }
-.volet.volet-menu { width: min(100%, 74rem); max-width: none; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 4vw, 2.75rem); border-top: 0; border-left: 5px solid var(--trajectoire); overflow-y: auto; }
+.volet.volet-menu { width: min(100%, 74rem); max-width: none; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 4vw, 2.75rem); border: 0; overflow-y: auto; }
 .volet-menu > nav > .mon-dossier { width: auto; }
 
 /* Bandeau d'univers : fond nuit, texte blanc uniquement. */
-.univers-hero { position: relative; overflow: hidden; margin-inline: calc(50% - 50vw); margin-block: .2rem var(--space-l); padding-inline: max(1.12rem, calc(50vw - 37rem)); padding-block: clamp(2rem, 4.5vw, 3.6rem); background-color: var(--nuit); color: var(--blanc); }
+.univers-hero { position: relative; overflow: hidden; margin-inline: calc(50% - 50vw); margin-block: .2rem var(--space-l); padding-inline: max(var(--bord), calc(50vw - 38.5rem)); padding-block: clamp(2rem, 4.5vw, 3.6rem); background-color: var(--nuit); color: var(--blanc); }
 main:has(> .tete-page) { padding-top: 0; }
 .recherche-404 { max-width: 40rem; margin-block: var(--space-m); }
 .recherche-404 label { display: block; margin-bottom: .4rem; font-weight: 600; }
@@ -3327,3 +3326,18 @@ input:is([type="number"], [type="date"], [type="text"], [type="search"], [type="
 }
 .champ textarea { width: 100%; padding: .75rem .9rem; line-height: 1.5; }
 :is(input, select, textarea):focus-visible { outline: 3px solid var(--trajectoire); outline-offset: 2px; border-color: var(--trajectoire); }
+
+/* Finitions du 27/12/2026 : même bord gauche partout, listes de suite cliquables, zones de toucher. */
+.tete-page.avec-guide nav.ariane li[aria-current] { display: none; }
+@media (max-width: 49rem) { :root { --bord: 1.12rem; } nav.ariane li[aria-current] { display: none; } }
+::placeholder { color: var(--nuit); opacity: .7; }
+ul.outils + .calcul-une { margin-top: var(--space-xl); }
+.rail-mascotte a, h2.cat-mascotte a { display: inline-block; padding-block: .4rem; }
+@media screen {
+  section[data-bloc="suite"] > ul:not([class]) { max-width: 40rem; margin: 0; padding: 0; list-style: none; }
+  section[data-bloc="suite"] > ul:not([class]) li { max-width: none; margin: 0; border-top: 1px solid var(--signal); }
+  section[data-bloc="suite"] > ul:not([class]) li > a:only-child { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; padding-block: .6rem; color: var(--nuit); font-weight: 600; text-decoration: none; }
+  section[data-bloc="suite"] > ul:not([class]) li > a:only-child::after { content: "→"; color: var(--trajectoire); }
+  section[data-bloc="suite"] > ul:not([class]) li > a:only-child:hover { color: var(--trajectoire); text-decoration: underline; }
+}
+@media screen and (min-width: 48rem) { .studio-cabinet .studio-bloc button { align-self: flex-start; } }

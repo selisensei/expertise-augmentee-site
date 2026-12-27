@@ -246,3 +246,57 @@
     else if (!perdu) avecDecor();
   });
 }());
+
+(function () {
+  "use strict";
+  const root = document.querySelector(".ar");
+  if (!root) return;
+  const cards = Array.from(root.querySelectorAll(".ar-cas"));
+  const links = root.querySelectorAll("nav a");
+  function show(card) {
+    cards.forEach((c, i) => {
+      c.hidden = c !== card;
+      if (c === card) links[i].setAttribute("aria-current", "true");
+      else links[i].removeAttribute("aria-current");
+    });
+  }
+  function follow() {
+    const card = cards.find(c => "#" + c.id === location.hash);
+    if (!card) return;
+    show(card);
+    card.querySelector("h3").focus({preventScroll: true});
+    root.scrollIntoView({block: "start"});
+  }
+  cards.forEach(card => {
+    const choices = card.querySelector(".ar-choix");
+    const status = card.querySelector(".ar-retour");
+    choices.hidden = false;
+    Array.from(choices.children).forEach((button, index) => {
+      button.addEventListener("click", () => {
+        for (const other of choices.children) other.setAttribute("aria-pressed", String(other === button));
+        status.textContent = (index === Number(card.dataset.juste) ? "Bien vu. " : "À revoir. ") + button.dataset.motif;
+        card.querySelector("details").open = true;
+      });
+    });
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "ar-lien";
+      copy.textContent = "Copier le lien du cas";
+      card.querySelector(".ar-suite").append(copy);
+      copy.addEventListener("click", async () => {
+        const url = new URL(location.pathname, location.origin);
+        url.hash = card.id;
+        try {
+          await navigator.clipboard.writeText(url.href);
+          copy.textContent = "Lien copié";
+        } catch {
+          copy.textContent = url.href;
+        }
+      });
+    }
+  });
+  show(cards[0]);
+  window.addEventListener("hashchange", follow);
+  follow();
+})();

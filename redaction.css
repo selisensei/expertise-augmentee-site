@@ -2,7 +2,7 @@
    style.css : couleurs, rayons et titres viennent de ses variables. Sur nuit, le texte est blanc. L'état sans script et sans 3D
    est complet : cinq grands portraits qui mènent aux cinq sujets. */
 
-.redaction { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; margin-inline: calc(50% - 50vw); padding: clamp(1.4rem, 2.6vw, 2.2rem) max(1.12rem, calc(50vw - 38.5rem)) 1.4rem; background: var(--nuit); color: var(--blanc); overflow: hidden; }
+.redaction { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; margin-inline: calc(50% - 50vw); padding: clamp(1.4rem, 2.6vw, 2.2rem) max(var(--bord), calc(50vw - 38.5rem)) 1.4rem; background: var(--nuit); color: var(--blanc); overflow: hidden; }
 .redaction :focus-visible { outline-color: var(--blanc); }
 .rd-scene { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; touch-action: pan-y; cursor: grab; }
 .redaction > :not(.rd-scene) { position: relative; }
@@ -15,6 +15,7 @@
 .rd-une:hover strong { text-decoration: underline; text-decoration-color: var(--trajectoire); text-underline-offset: .2em; }
 .rd-reglages { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
 .rd-reglages p { font-size: var(--t-note); color: var(--blanc); margin: 0; }
+.rd-reglages p a { color: var(--blanc); font-weight: 600; }
 .rd-reglages button[hidden] { display: none; }
 .rd-retour { margin: 0; }
 .rd-retour:not(:has(button:not([hidden]))) { display: none; }
@@ -138,7 +139,7 @@
 @media screen and (min-width: 60.01rem) {
   .sans-3d:not(.est-ouvert) {
     display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    align-items: center; padding-inline: max(var(--space-l), calc(50vw - 37rem));
+    align-items: center; padding-inline: max(var(--bord), calc(50vw - 38.5rem));
   }
   .sans-3d .rd-reglages { grid-column: 1 / -1; }
   .sans-3d.est-ouvert .rd-portes { display: none; }
@@ -169,9 +170,13 @@
 }
 @media screen and (max-width: 60rem) {
   /* La rangée glisse sous le doigt ; le sujet suivant dépasse toujours, pour montrer qu'il y en a d'autres. */
-  .redaction:not(.sans-3d) .rd-portes { margin-inline: -1.12rem; overflow-x: auto; scroll-snap-type: x proximity; padding: .8rem 1.12rem .4rem; }
+  .redaction:not(.sans-3d) .rd-portes { margin-inline: -1.12rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 1.12rem; padding: .8rem 1.12rem .4rem; }
   .redaction:not(.sans-3d) .rd-portes ul { display: flex; }
-  .redaction:not(.sans-3d) .rd-portes li { flex: 0 0 15.5rem; scroll-snap-align: center; }
+  .redaction:not(.sans-3d) .rd-portes li { flex: 0 0 10.2rem; scroll-snap-align: start; }
+  .redaction:not(.sans-3d) .rd-portes a { gap: .5rem; padding: .5rem; }
+  .redaction:not(.sans-3d) .rd-portes img { width: 2.6rem; height: 2.6rem; }
+  .redaction:not(.sans-3d) .rd-portes strong { font-size: .95rem; }
+  .redaction:not(.sans-3d) .rd-portes strong + span { font-size: var(--t-note); }
   .sans-3d .rd-portes img { width: 3rem; height: 3rem; }
   .redaction:not(.sans-3d) { height: clamp(46.5rem, calc(100svh - 5rem), 54rem); }
   .redaction:not(.sans-3d) .rd-tete { display: contents; }
@@ -225,3 +230,31 @@
   .rd-epreuve { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
 }
 @media print { .rd-scene, .rd-reglages, .rd-question { display: none; } .redaction { padding: 0; margin: 0; } .rd-portes ul { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* À vous de trancher (27/12/2026, ea_media/cas_decision.py) : quatre cas fictifs, un guide par cas. */
+.ar {margin:2rem 0 3rem; padding:clamp(1rem,3vw,2.4rem); background:var(--brume); color:var(--nuit); border-radius:var(--rayon-m); scroll-margin-top:5rem}
+.ar [hidden]{display:none!important}
+.ar h2,.ar h3{margin:0;color:var(--nuit);line-height:1.15;text-wrap:balance}
+.ar h2{margin-bottom:.4rem;font-size:var(--titre-2)}
+.ar .ar-cas h3{margin-bottom:1rem;font-size:var(--titre-3)}
+.ar nav,.ar-suite{display:flex;flex-wrap:wrap;gap:.45rem 1rem;align-items:center}
+.ar nav{border-bottom:1px solid var(--signal);margin-bottom:1.4rem}
+.ar nav a,.ar .ar-suite a,.ar .ar-lien{color:var(--nuit);font-weight:600;padding:.65rem 0}
+.ar nav a[aria-current]{box-shadow:inset 0 -4px var(--trajectoire);text-decoration:none}
+.ar-cas{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:center;gap:1.5rem;scroll-margin-top:6rem}
+.ar-cas img{max-width:100%;height:auto;justify-self:center}
+.ar .ar-voix{margin:0 0 .65rem;font-weight:600}
+.ar button,.ar summary{font:inherit;cursor:pointer;color:var(--nuit)}
+.ar-choix{display:grid;gap:.45rem}
+.ar-choix button{border:1px solid var(--signal);border-radius:var(--rayon-s);background:var(--blanc);text-align:left;padding:.8rem 1rem;min-height:44px}
+.ar-choix button:hover{border-color:var(--trajectoire)}
+.ar-choix button[aria-pressed=true]{background:var(--nuit);color:var(--blanc)}
+.ar :focus-visible{outline:3px solid var(--trajectoire);outline-offset:3px}
+.ar .ar-retour{font-weight:600;margin-top:1rem}
+.ar .ar-retour:empty{margin:0}
+.ar .ar-suite{padding-bottom:1rem}
+.ar .ar-cas details{margin:.5rem 0}
+.ar details{padding:.75rem 0}
+.ar summary{text-decoration:underline;font-weight:600}
+.ar .ar-lien{background:none;border:0;text-decoration:underline;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:700px){.ar-cas{display:block;position:relative}.ar-cas img{position:absolute;top:0;right:0;width:4rem}.ar .ar-voix{display:flex;align-items:center;padding-right:4.25rem;min-height:4rem}.ar nav{display:grid;grid-template-columns:1fr 1fr}.ar nav a{text-align:center}}
