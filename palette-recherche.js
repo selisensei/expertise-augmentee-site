@@ -311,7 +311,7 @@
     if (!fond || fond.hidden) { return; }
     var requete = (champ && champ.value ? champ.value : "").trim();
     if (lienComplet) {
-      lienComplet.setAttribute("href", requete ? racine + "recherche.html?q=" + encodeURIComponent(requete) : racine + "recherche.html");
+      lienComplet.setAttribute("href", requete ? racine + "recherche.html#q=" + encodeURIComponent(requete) : racine + "recherche.html");
     }
     vider(liste);
     itemsAffiches = [];

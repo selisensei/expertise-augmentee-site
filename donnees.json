@@ -1,7 +1,7 @@
 {
   "meta": {
-    "verifie_le": "2026-12-19",
-    "verifie_le_texte": "19 décembre 2026",
+    "verifie_le": "2026-12-26",
+    "verifie_le_texte": "26 décembre 2026",
     "note": "Source unique des constantes du site. Après modification, régénérer donnees.js (voir LISEZMOI.md)."
   },
   "constantes": {
@@ -1289,21 +1289,21 @@
       "verifie_le": "2026-12-16"
     },
     "micro_plafond_ventes": {
-      "libelle": "Micro-entreprise : plafond annuel de chiffre d’affaires HT (ventes de marchandises et hébergement)",
+      "libelle": "Micro-entreprise, plafond annuel de chiffre d’affaires HT pour la vente de marchandises et l’hôtellerie",
       "valeur": 203100,
       "unite": "€",
-      "source_url": "https://entreprendre.service-public.gouv.fr/actualites/A18813",
-      "source_titre": "Entreprendre.Service-Public, plafonds de la micro-entreprise 2026-2028 (arrêté du 27 janvier 2026)",
-      "verifie_le": "2026-12-19",
-      "precision": "Révision triennale (article 50-0 du CGI) : valable du 1er janvier 2026 au 31 décembre 2028."
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F32353",
+      "source_titre": "Entreprendre.Service-Public, plafonds de la micro-entreprise selon l’activité",
+      "verifie_le": "2026-12-26",
+      "precision": "Ce plafond ne s’applique ni aux chambres d’hôtes ni aux locations meublées. Il vaut du 1er janvier 2026 au 31 décembre 2028 (article 50-0 du CGI)."
     },
     "micro_plafond_services": {
       "libelle": "Micro-entreprise : plafond annuel de chiffre d’affaires HT (prestations de services BIC et BNC)",
       "valeur": 83600,
       "unite": "€",
-      "source_url": "https://entreprendre.service-public.gouv.fr/actualites/A18813",
-      "source_titre": "Entreprendre.Service-Public, plafonds de la micro-entreprise 2026-2028 (arrêté du 27 janvier 2026)",
-      "verifie_le": "2026-12-19",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F32353",
+      "source_titre": "Entreprendre.Service-Public, plafonds de la micro-entreprise selon l’activité",
+      "verifie_le": "2026-12-26",
       "precision": "Révision triennale (article 50-0 du CGI) : valable du 1er janvier 2026 au 31 décembre 2028."
     },
     "micro_abattement_ventes": {

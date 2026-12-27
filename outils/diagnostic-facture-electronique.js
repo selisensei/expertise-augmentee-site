@@ -315,6 +315,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    // La saisie exige les données de la page. Le diagnostic peut aussi recevoir les valeurs via EA.c.
+    if (!window.EA || !window.EA_DONNEES) { return; }
     var form = document.getElementById("formulaire");
     if (!form) { return; }
     form.addEventListener("change", function () { rendre(false); });

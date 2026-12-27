@@ -1,6 +1,10 @@
 /* Atelier large et réglable (24/12/2026) : largeur, bandeau court, barre « Adapter », variantes côte à côte, présentation au client.
    Boutons, champs et couleurs viennent de style.css. Rien ici ne s'applique au cadre d'un cabinet ni à la vue client. */
 
+/* Sans JavaScript, l’explication de la page prend le relais du message de chargement. */
+#alerte-calcul { grid-column: 1 / -1; }
+@media (scripting: none) { #alerte-calcul { display: none; } }
+
 /* 1. Ordinateur : la réponse se lit sans défiler, à côté de la saisie. */
 @media screen and (min-width: 62.01rem) {
   html:not(.mode-embed) body:not(.vue-client):has(.atelier-simulateur) { --largeur: min(96rem, 100vw); }
@@ -135,7 +139,36 @@
   .ea-variantes tr:not(.variante-gestes) td::before { content: attr(data-nom) "\202f: "; font-weight: 600; }
   .ea-variantes td.est-change { padding-inline: .5rem; }
 }
+/* Une seule transmission volontaire entre deux simulateurs. */
+.ea-passage {
+  margin-block: var(--space-m);
+  padding: var(--space-s);
+  background: var(--brume);
+  color: var(--nuit);
+  overflow-wrap: anywhere;
+  scroll-margin-block-start: 7rem;
+}
+.ea-passage h2 { margin: var(--space-2xs) 0; font-size: var(--titre-3); line-height: 1.2; }
+.ea-passage p { margin-block: var(--space-xs); }
+.ea-passage > p:first-child { margin-top: 0; font-size: var(--t-note); font-weight: 600; }
+.ea-passage p:empty, .vue-client .ea-passage, .mode-embed .ea-passage { display: none; }
+.ea-passage [role="status"]:not(:empty) { margin-block: var(--space-xs); }
+.ea-passage dl {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3xs) var(--space-xs);
+  margin: 0; font-size: var(--t-petit);
+}
+.ea-passage dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.ea-passage dl :nth-last-child(-n+2) { border-top: 1px solid var(--signal); padding-top: var(--space-3xs); font-weight: 600; }
+.ea-passage button, .ea-passage a {
+  display: inline-flex; align-items: center; min-height: 44px; margin: var(--space-3xs) var(--space-xs) 0 0;
+  max-width: 100%; font-size: var(--t-petit); text-align: left; white-space: normal;
+}
+.ea-passage button + button, .ea-passage a {
+  background: none; color: var(--nuit); padding-inline: 0; text-decoration: underline; border: 0;
+}
+.ea-passage:focus-visible { outline: 3px solid var(--trajectoire); outline-offset: 3px; }
 @media print {
+  .ea-passage { display: none; }
   .adapter, .presentation-sortie, .choix-entier, .variante-gestes { display: none; }
   body:has(.ea-scenario) main > .ea-croise.ea-variantes { display: block !important; border: 0; }
 }

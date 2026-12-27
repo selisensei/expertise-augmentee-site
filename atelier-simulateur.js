@@ -345,7 +345,9 @@
         if (!champ.id || !champ.validity || champ.type === "range") { return; }
         var visible = champ.getClientRects().length > 0 && !champ.disabled;
         var note = document.getElementById("motif-" + champ.id);
-        if (visible && !champ.validity.valid) {
+        var limite = visible && champ.type === "number" && champ.value && champ.validity.valid
+          ? window.EA.limiteSaisie(champ.valueAsNumber) : "";
+        if (visible && (!champ.validity.valid || limite)) {
           fautes.push(champ);
           if (!note) {
             note = document.createElement("p");
@@ -355,7 +357,7 @@
             (champ.closest(".champ") || champ.parentNode).appendChild(note);
             champ.setAttribute("aria-describedby", ((champ.getAttribute("aria-describedby") || "") + " " + note.id).trim());
           }
-          var texte = motif(champ);
+          var texte = limite || motif(champ);
           if (note.textContent !== texte) { note.textContent = texte; }
           champ.setAttribute("aria-invalid", "true");
         } else if (note) {
@@ -482,6 +484,7 @@
   }
 
   function boot() {
+    if (document.querySelector("#alerte-calcul:not([hidden])")) { initialiserFaqAccordeon(); return; }
     try {
       var demo = JSON.parse(sessionStorage.getItem("ea:apercu") || "null");
       var fields = {

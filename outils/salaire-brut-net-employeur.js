@@ -313,6 +313,7 @@
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
+    if (window.EA_PASSAGE) { window.EA_PASSAGE.proposer(r.erreur ? null : r.coutCompletAn); }
     res.focus();
   }
 

@@ -2857,7 +2857,7 @@ details.menu-mobile[open] > summary:hover { background: var(--nuit); color: var(
 }
 .appel > img { width: 5.5rem; height: 5.5rem; border-radius: var(--rayon-pilule); background: var(--brume); object-fit: cover; }
 .appel p { margin: 0; max-width: none; color: var(--blanc); }
-.appel p.kicker { margin-bottom: .4rem; color: var(--blanc); }
+.appel p.kicker { margin-bottom: .4rem; color: inherit; }
 main .appel h2 { margin: 0 0 1rem; padding: 0; border: 0; color: var(--blanc); font-size: var(--titre-2); line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
 .appel-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .7rem; }
 .appel-form > div { flex: 1 1 12rem; min-width: 0; max-width: 17rem; }

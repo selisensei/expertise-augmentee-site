@@ -315,7 +315,7 @@
     var form = document.getElementById("formulaire");
     var resultat = document.getElementById("resultat");
     var details = document.getElementById("resultat-contenu");
-    if (!atelier || !form || !resultat || !details) { return; }
+    if (!atelier || !form || !resultat || !details || !window.EA || document.querySelector("#alerte-calcul:not([hidden])")) { return; }
     poserCurseurs(form);
     poserReponse(atelier, form, resultat, details);
     suivreSaisie(atelier.querySelector(".atelier-col-saisie"));

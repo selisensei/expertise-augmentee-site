@@ -8,6 +8,20 @@
     if (texte) e.textContent = texte;
     return e;
   }
+  // Le fragment reste dans le navigateur. La page de recherche le retire dès la lecture.
+  // Le formulaire cloné dans le volet mobile utilise le même gestionnaire.
+  document.addEventListener("submit", e => {
+    const form = e.target;
+    if (!form.matches(".menu-recherche, .recherche-404, .rd-question form")) return;
+    const saisie = form.querySelector('input[type="search"]');
+    if (!saisie) return;
+    e.preventDefault();
+    const texte = saisie.value.trim().slice(0, 250);
+    const volet = form.closest("dialog");
+    if (volet) volet.close();
+    window.location.assign(up + "recherche.html" + (texte ? "#q=" + encodeURIComponent(texte) : ""));
+  });
+  document.querySelectorAll(".menu-recherche input").forEach(champ => { champ.disabled = false; });
   // Le montant de l’exemple emprunte le format de partage local du simulateur.
   document.querySelectorAll("a[data-exemple-ca]").forEach(function (lien) {
     const ca = lien.getAttribute("data-exemple-ca");
@@ -228,6 +242,7 @@
   function afficher() {
     liste.replaceChildren();
     const texte = champ.value.trim();
+    plus.href = up + "recherche.html" + (texte ? "#q=" + encodeURIComponent(texte) : "");
     if (texte && !index) {
       info.textContent = "Chargement de l’index…";
       if (!attente) attente = preparer().then(afficher).catch(() => {
@@ -237,7 +252,8 @@
       return;
     }
     const resultats = texte ? window.EA_RECHERCHE_UI.rechercher(index, texte, "tout").filter(autorise) : raccourcis;
-    info.textContent = !texte ? "Accès directs" : !resultats.length ? "Aucune page trouvée avec ces mots. Essayez un seul mot." :
+    const source = texte && window.EA_RECHERCHE_UI.sourceDirecte && window.EA_RECHERCHE_UI.sourceDirecte(texte);
+    info.textContent = !texte ? "Accès directs" : source ? "Une source officielle est disponible dans la recherche complète." : !resultats.length ? "Aucune page trouvée avec ces mots. Essayez un seul mot." :
       window.EA_RECHERCHE_UI.rechercher.partiel ? "Aucune page ne contient tous ces mots. Les plus proches :" :
       resultats.length > 6 ? "6 premiers résultats sur " + resultats.length :
       resultats.length + (resultats.length === 1 ? " résultat" : " résultats");
@@ -251,11 +267,18 @@
       liste.append(li);
     });
   }
+  plus.addEventListener("click", e => {
+    if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) recherche.close();
+  });
   champ.oninput = afficher;
   champ.onkeydown = e => {
     // Échap ferme la fenêtre du premier coup, au lieu de vider seulement le champ.
     if (e.key === "Escape") { e.preventDefault(); recherche.close(); }
-    if (e.key === "Enter" && !e.isComposing && liste.firstChild) liste.querySelector("a").click();
+    if (e.key === "Enter" && !e.isComposing) {
+      e.preventDefault();
+      if (liste.firstChild) liste.querySelector("a").click();
+      else if (champ.value.trim()) plus.click();
+    }
   };
   function ouvrir() {
     mobile.close();

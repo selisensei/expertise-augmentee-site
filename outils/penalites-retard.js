@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  if (!window.EA || !window.EA_DONNEES) { return; }
   var EA = window.EA, NBSP = " ", NNBSP = " ";
   var JOUR = 86400000;
   var REF_BCE = EA.tauxParSemestre("refi");

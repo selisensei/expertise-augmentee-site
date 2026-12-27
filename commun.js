@@ -10,6 +10,11 @@
     if (!v) { throw new Error("Constante absente de donnees.json : " + cle); }
     return v;
   }
+  /* Borne technique commune, sans rapport avec un plafond fiscal. Laisser de la
+     marge aux produits et aux conversions en centimes des simulateurs. */
+  function limiteSaisie(x) {
+    return Number.isFinite(x) && Math.abs(x) < 1e12 ? "" : "Limite du calcul. Saisissez au plus 12 chiffres avant la virgule.";
+  }
   function nombre(x, decimales) {
     return new Intl.NumberFormat("fr-FR", { minimumFractionDigits: decimales, maximumFractionDigits: decimales }).format(x);
   }
@@ -96,6 +101,7 @@
   }
   /* Remplit les éléments marqués data-valeur="cle" et data-source="cle", puis la liste des sources. */
   function remplir() {
+    if ((!D || !D.constantes) && document.getElementById("alerte-calcul")) { return; }
     Array.prototype.forEach.call(document.querySelectorAll("[data-valeur]"), function (noeud) { noeud.textContent = valeurTexte(noeud.getAttribute("data-valeur")); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-source]"), function (noeud) {
       if (typeof document.createElement === "function" && typeof noeud.appendChild === "function") {
@@ -219,7 +225,31 @@
     });
     return refs;
   }
-  var EA = { tauxParSemestre: tauxParSemestre, c: c, nombre: nombre, euros: euros, eurosEntiers: eurosEntiers, pct: pct, dateIso: dateIso, dateTexte: dateTexte, echapper: echapper, vider: vider, el: el, remplacer: remplacer, citation: citation, valeurTexte: valeurTexte, remplir: remplir, verification: verification, texteVerification: texteVerification };
+  /* Les pages construites gardent les deux colonnes fermées tant que le calcul
+     ne peut pas démarrer. Les compléments (images, export) restent facultatifs. */
+  function attendreCalcul() {
+    var alerte = document.getElementById("alerte-calcul");
+    if (!alerte) { return; }
+    var atelier = alerte.parentElement;
+    var principal = atelier.getAttribute("data-outil") + ".js";
+    var requis = alerte.getAttribute("data-moteurs").split(" ");
+    function verifier(e) {
+      if (e.target.tagName !== "SCRIPT" || (e.target.getAttribute("src") || "").split("?")[0] !== principal) { return; }
+      document.removeEventListener("load", verifier, true);
+      document.removeEventListener("error", verifier, true);
+      if (e.type === "error" || !D || !D.constantes || !requis.every(function (nom) { return !!window[nom]; })) {
+        alerte.textContent = "Le calcul n’a pas pu démarrer. Rechargez la page pour réessayer. La méthode reste accessible plus bas.";
+        return;
+      }
+      alerte.hidden = true;
+      atelier.querySelector(".atelier-col-saisie").hidden = false;
+      atelier.querySelector(".atelier-col-resultat").hidden = false;
+    }
+    document.addEventListener("load", verifier, true);
+    document.addEventListener("error", verifier, true);
+  }
+  if (typeof document !== "undefined" && document.currentScript) { attendreCalcul(); }
+  var EA = { limiteSaisie: limiteSaisie, tauxParSemestre: tauxParSemestre, c: c, nombre: nombre, euros: euros, eurosEntiers: eurosEntiers, pct: pct, dateIso: dateIso, dateTexte: dateTexte, echapper: echapper, vider: vider, el: el, remplacer: remplacer, citation: citation, valeurTexte: valeurTexte, remplir: remplir, verification: verification, texteVerification: texteVerification };
   if (typeof window !== "undefined") { window.EA = EA; }
   if (typeof module !== "undefined" && module.exports) { module.exports = EA; }
   if (typeof document !== "undefined" && typeof document.addEventListener === "function") { document.addEventListener("DOMContentLoaded", remplir); }

@@ -129,6 +129,11 @@
     return lignes;
   }
 
+  function comparaison(r, autre) {
+    return (r.mode === "lineaire" ? "Si le bien a droit au mode dégressif, " : "En mode linéaire, avec des parts égales, ") +
+      "la part de " + exercice(r, r.lignes[0]) + " serait de " + EA.euros(autre.lignes[0].dotation) + " au lieu de " + EA.euros(r.lignes[0].dotation) + ".";
+  }
+
   /* Explication à remettre au client : montants exacts du plan. */
   function lectureClient(r) {
     var p = r.saisie, l = r.lignes, autre = autreMode(r), phrases = [], debut = exercice(r, l[0]), fin = exercice(r, l[l.length - 1]);
@@ -144,9 +149,7 @@
     }
     var plusLong = calculer({ valeur: p.valeur, duree: p.duree + 1, debut: p.debut, mode: p.mode, cloture: p.cloture, residuelle: p.residuelle });
     if (!plusLong.erreur) { phrases.push("Sur " + ans(p.duree + 1) + " au lieu de " + ans(p.duree) + ", la part de " + debut + " serait de " + EA.euros(plusLong.lignes[0].dotation) + "."); }
-    if (autre) {
-      phrases.push((lineaire ? "Si le bien a droit au mode dégressif, " : "En mode linéaire, avec des parts égales, ") + "la part de " + debut + " serait de " + EA.euros(autre.lignes[0].dotation) + " au lieu de " + EA.euros(l[0].dotation) + ".");
-    }
+    if (autre) { phrases.push(comparaison(r, autre)); }
     var verifier = ["La durée d’utilisation retenue\u202f: " + ans(p.duree) + "."];
     if (autre) { verifier.push("Le droit au mode dégressif\u202f: tous les biens n’y ont pas droit."); }
     verifier.push(r.cloture === 12 ? "La date de clôture\u202f: le plan suppose un exercice du 1er janvier au 31 décembre." : "La date de clôture\u202f: le plan suppose des exercices de 12 mois clos fin " + MOIS[r.cloture - 1] + ".");
@@ -183,6 +186,11 @@
           EA.el("strong", null, EA.pct(r.taux)),
           ", première année au prorata de " + r.prorataJours + " jours sur 360. " + phraseExercices(r)
         ));
+      }
+      /* Même comparaison si le module de lecture n’a pas pu se charger. */
+      if (!window.EA_LECTURE || !window.EA_LECTURE.presenter) {
+        var autre = autreMode(r);
+        if (autre) { noeuds.push(EA.el("p", null, comparaison(r, autre))); }
       }
       var plan = EA.el("table", null,
         EA.el("caption", null, "Plan d’amortissement de " + EA.euros(p.valeur) + ", valeur nette comptable en fin d’exercice"),

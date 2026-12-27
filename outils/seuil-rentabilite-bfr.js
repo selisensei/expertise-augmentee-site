@@ -86,8 +86,8 @@
 
     /* Facultatifs : retard des clients à tester (15 jours par défaut) et résultat visé (0 par défaut). */
     var retardTeste = p.retardTeste === undefined || p.retardTeste === null ? 15 : p.retardTeste;
-    if (!(retardTeste >= 1 && retardTeste <= 365)) { return { erreur: "Indiquez un retard à tester de 1 à 365 jours." }; }
-    var resultatVise = p.resultatVise || 0;
+    if (!Number.isInteger(retardTeste) || retardTeste < 1 || retardTeste > 365) { return { erreur: "Indiquez un retard de 1 à 365 jours entiers." }; }
+    var resultatVise = p.resultatVise == null ? 0 : p.resultatVise;
     if (!(resultatVise >= 0 && Number.isFinite(resultatVise))) { return { erreur: "Indiquez un résultat visé positif ou nul." }; }
 
     var cvEuros = modeCv === "pct" ? centimes(p.ca * p.chargesVariables / 100) : centimes(p.chargesVariables);
@@ -98,10 +98,12 @@
 
     var tauxMcv = Math.round((mcv / p.ca) * 10000) / 100;
     var seuilRentabilite = centimes(p.chargesFixes / (mcv / p.ca));
-    var pointMortJours = Math.round(((seuilRentabilite / p.ca) * 365) * 10) / 10;
+    /* La première journée qui couvre les charges se calcule avant l’arrondi d’affichage.
+       En centimes, une égalité exacte ne déborde pas sur le lendemain. */
+    var pointExact = Math.round(p.chargesFixes * 100) * 365 / Math.round(mcv * 100);
+    var pointMortJours = Math.round(pointExact * 10) / 10;
     var margeSecurite = centimes(p.ca - seuilRentabilite);
-    /* S’il manque quelques euros, le jour arrondi vaut 365,0 : c’est le manque qui dit que l’équilibre n’est pas atteint. */
-    var datePointMort = datePointMortTexte(margeSecurite < 0 ? Math.max(pointMortJours, 366) : pointMortJours);
+    var datePointMort = datePointMortTexte(pointExact);
     var indiceSecurite = Math.round((margeSecurite / p.ca) * 10000) / 100;
     var resultatExploitation = centimes(mcv - p.chargesFixes);
 
@@ -247,10 +249,10 @@
       : r.bfr > 0
       ? "Vos clients paient en " + jours(r.delaiClients) + " et vous réglez vos fournisseurs en " + jours(r.delaiFournisseurs) + ". " + (r.stocks > 0 ? "Avec votre stock, ce" : "Ce") + " décalage vous oblige à avancer environ " + entiers(r.bfr) + "."
       : "Vous encaissez vos clients avant de régler vos fournisseurs. Ce décalage laisse environ " + entiers(-r.bfr) + " à votre disposition, de façon provisoire.");
-    phrases.push("Si vos clients payaient " + jours(r.stress.retardJours) + " plus tard, il faudrait trouver environ " + entiers(r.stress.impactCash) + " de plus.");
+    phrases.push("Si tous vos clients payaient " + jours(r.stress.retardJours) + " plus tard, il faudrait trouver environ " + entiers(r.stress.impactCash) + " de plus.");
     var verifier = ["Le partage entre charges fixes et charges qui suivent les ventes" + NNBSP + ": il change directement le résultat.",
       "Les périodes creuses" + NNBSP + ": le calcul suppose la même activité toute l’année."];
-    if (r.alerteDelaiLegal) { verifier.push("Les délais de paiement" + NNBSP + ": l’un d’eux dépasse " + r.delaiMaxLegal + NBSP + "jours, le maximum entre professionnels à partir de la date de facture."); }
+    if (r.alerteDelaiLegal) { verifier.push("Les délais de paiement" + NNBSP + ": la moyenne dépasse " + r.delaiMaxLegal + NBSP + "jours, le maximum à compter de la facture dans le cas général. Vérifiez le contrat et les règles de votre secteur."); }
     verifier.push("Les remboursements d’emprunt, vos prélèvements personnels et l’impôt, à ajouter s’ils ne sont pas dans les charges indiquées.");
     return {
       titre: manque ? "Il vous manque " + entiers(-r.margeSecurite) + " de ventes pour couvrir vos charges." : sansFixes ? "Sans charge fixe, chaque vente vous rapporte." : "Vos charges sont couvertes à partir de " + entiers(r.seuilRentabilite) + " de ventes par an.",
@@ -326,8 +328,13 @@
     if (r.alerteDelaiLegal) {
       zone.appendChild(el("p", {
         className: "alerte",
-        textContent: "Un de vos délais de paiement dépasse le maximum fixé par l’article L.441-10 du Code de commerce : " +
-          r.delaiMaxLegal + " jours à partir de la facture, ou " + val("delai_fdm_jours", 45) + " jours fin de mois si le contrat le prévoit. La DGCCRF peut prononcer une amende, jusqu’à 2 millions d’euros pour une personne morale."
+        textContent: "Un délai moyen dépasse " + r.delaiMaxLegal + NBSP + "jours. Cette moyenne ne suffit pas à établir un manquement. " +
+          "Vérifiez pour chaque facture si le délai convenu dépasse le maximum fixé par l’article L.441-10 du Code de commerce. " +
+          "Sous conditions, le contrat peut prévoir " + val("delai_fdm_jours", 45) + NBSP + "jours fin de mois. Certains secteurs ont des règles particulières."
+      }));
+      zone.appendChild(el("p", {
+        textContent: "En cas de manquement, l’article L.441-16 prévoit une sanction. " +
+          "La DGCCRF peut prononcer une amende, jusqu’à 2 millions d’euros pour une personne morale."
       }));
     }
 
@@ -391,6 +398,21 @@
     return x === "" ? null : Number(x);
   }
 
+  function lireParametres() {
+    return {
+      ca: Number(String(document.getElementById("ca").value).replace(",", ".")),
+      modeCv: document.getElementById("mode_cv").value,
+      chargesVariables: Number(String(document.getElementById("charges_variables").value).replace(",", ".")),
+      chargesFixes: Number(String(document.getElementById("charges_fixes").value).replace(",", ".")),
+      delaiClients: Number(String(document.getElementById("delai_clients").value).replace(",", ".")),
+      delaiFournisseurs: Number(String(document.getElementById("delai_fournisseurs").value).replace(",", ".")),
+      joursStock: Number(String(document.getElementById("jours_stock").value).replace(",", ".")),
+      tauxTva: Number(String(document.getElementById("taux_tva").value).replace(",", ".")),
+      retardTeste: facultatif("retard_teste"),
+      resultatVise: facultatif("resultat_vise")
+    };
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var form = document.getElementById("formulaire");
     if (!form) { return; }
@@ -415,22 +437,11 @@
     }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      rendre(calculer({
-        ca: Number(String(document.getElementById("ca").value).replace(",", ".")),
-        modeCv: document.getElementById("mode_cv").value,
-        chargesVariables: Number(String(document.getElementById("charges_variables").value).replace(",", ".")),
-        chargesFixes: Number(String(document.getElementById("charges_fixes").value).replace(",", ".")),
-        delaiClients: Number(String(document.getElementById("delai_clients").value).replace(",", ".")),
-        delaiFournisseurs: Number(String(document.getElementById("delai_fournisseurs").value).replace(",", ".")),
-        joursStock: Number(String(document.getElementById("jours_stock").value).replace(",", ".")),
-        tauxTva: Number(String(document.getElementById("taux_tva").value).replace(",", ".")),
-        retardTeste: facultatif("retard_teste"),
-        resultatVise: facultatif("resultat_vise")
-      }));
+      rendre(calculer(lireParametres()));
     });
   });
 
-  var api = { calculer: calculer, figures: figures, courbe: courbe, origines: origines, lectureClient: lectureClient };
+  var api = { calculer: calculer, lireParametres: lireParametres, figures: figures, courbe: courbe, origines: origines, lectureClient: lectureClient };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   window.EA_SR_BFR = api;
   window.EA_EXEMPLES = [

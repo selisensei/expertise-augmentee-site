@@ -1,5 +1,5 @@
 /* La rédaction à visiter (24/12/2026, ea_media/redaction_accueil.py) : ouvre et ferme les cinq bureaux déjà écrits dans la page,
-   note l'avis du lecteur sur chaque réponse d'IA, et charge le décor 3D s'il peut l'être. Rien n'est enregistré ni envoyé. */
+   note l'avis du lecteur sur chaque réponse d'IA, et charge le décor 3D à la demande. Rien n'est enregistré ni envoyé. */
 (function () {
   "use strict";
   var scene = document.querySelector("[data-redaction]");
@@ -9,6 +9,35 @@
   var portes = tous(".rd-portes a"), bureaux = tous(".rd-bureau"), retour = un("[data-retour]"), voix = un("[data-voix]");
   var rangee = un(".rd-portes"), annonce = un("[data-annonce]"), total = Number(un(".rd-bureaux").getAttribute("data-total"));
   var ouvert = -1, decor = null, pret = null, perdu = false, son = null, avis = {}, enRetour = false;
+
+  var visite = un("[data-visite]"), demande = false;
+  var question = document.querySelector(".rd-question"), invitation = un(".rd-invitation");
+  // Un seul formulaire, avec son libellé et ses accès directs. Il reste sous la scène en mode visite.
+  var place = document.createComment("Recherche");
+  if (question) {
+    question.before(place);
+    const liste = un("ul",question);
+    const entree = document.createElement("li"), plus = document.createElement("button");
+    liste.id = "rd-acces";
+    entree.className = "rd-autres";
+    plus.type = "button";
+    plus.setAttribute("aria-expanded","false");
+    plus.setAttribute("aria-controls",liste.id);
+    plus.textContent = "Autres accès";
+    plus.addEventListener("click", function () {
+      const deploye = liste.classList.toggle("rd-deplie");
+      plus.setAttribute("aria-expanded",String(deploye));
+      plus.textContent = deploye ? "Réduire" : "Autres accès";
+    });
+    entree.appendChild(plus);
+    liste.firstElementChild.after(entree);
+  }
+  function disposer(enVisite) {
+    if (!question || !invitation) return;
+    if (enVisite) place.after(question);
+    else invitation.after(question);
+    invitation.hidden = !enVisite;
+  }
 
   function calme() {
     return document.documentElement.classList.contains("sans-mouvement") || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -164,31 +193,49 @@
     scene.classList.remove("avec-3d");
     scene.classList.add("sans-3d");
     scene.setAttribute("data-etat", "sans");
+    disposer(false);
+    visite.textContent = "Visiter les bureaux en 3D";
   }
   function avecDecor() {
     decor = pret;
     scene.classList.remove("sans-3d");
     scene.classList.add("avec-3d");
     scene.setAttribute("data-etat", "avec");
+    disposer(true);
+    visite.textContent = "Vue liste";
     Object.keys(avis).forEach(function (n) { decor.juger(Number(n), un(".rd-defi", bureaux[n]).getAttribute("data-juste") === "oui"); });
     decor.aller(ouvert);
     if (ouvert < 0) { suivreRangee(); }
   }
   function charger() {
-    var lien = document.querySelector("[data-scene-3d]"), eco = navigator.connection && navigator.connection.saveData;
-    if (eco || !lien || !window.WebGL2RenderingContext) { sansDecor(); return; }
-    import(lien.href).then(function (m) {
+    visite.disabled = true;
+    visite.textContent = "Ouverture des bureaux…";
+    import(new URL(module3d.getAttribute("data-scene-3d"), document.baseURI).href).then(function (m) {
       return m.creer(un(".rd-scene"), {
         sujets: portes.map(function (p, i) { return { cle: bureaux[i].getAttribute("data-bureau"), titre: un("strong", p).textContent }; }),
-        fil: scene.getAttribute("data-fil"), calme: calme, choisir: choisir,
+        fil: scene.getAttribute("data-fil"), calme: calme, choisir: choisir, actif: function () { return !!decor; },
         /* La puce graphique peut reprendre sa mémoire à tout moment : les portraits reviennent, puis le décor s'il est rendu. */
         perdre: function () { perdu = true; sansDecor(); },
-        rendre: function () { perdu = false; if (pret) { avecDecor(); } }
+        rendre: function () { perdu = false; if (pret && demande) { avecDecor(); } }
       });
     }).then(function (d) {
       pret = d;
-      if (!perdu) { avecDecor(); }
-    }).catch(sansDecor);
+      if (!perdu && demande) avecDecor();
+    }).catch(function () {
+      demande = false;
+      sansDecor();
+      annonce.textContent = "Visite 3D indisponible. Tous les sujets restent accessibles dans la liste.";
+      visite.textContent = "3D indisponible";
+      visite.disabled = true;
+    }).finally(function () { if (pret) visite.disabled = false; });
   }
-  if (document.readyState === "complete") { charger(); } else { window.addEventListener("load", charger); }
+  var module3d = document.querySelector("[data-scene-3d]");
+  sansDecor();
+  visite.hidden = !module3d || !window.WebGL2RenderingContext || !!(navigator.connection && navigator.connection.saveData);
+  visite.addEventListener("click", function () {
+    demande = !decor;
+    if (!demande) sansDecor();
+    else if (!pret) charger();
+    else if (!perdu) avecDecor();
+  });
 }());

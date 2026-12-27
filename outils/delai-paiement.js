@@ -157,6 +157,7 @@
     }
     var res = document.getElementById("resultat");
     res.hidden = false;
+    if (window.EA_PASSAGE) { window.EA_PASSAGE.proposer(r.erreur || r.depasse ? null : r.echeance); }
     res.focus();
   }
 

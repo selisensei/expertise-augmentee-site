@@ -13,8 +13,9 @@
 .rd-une span { display: block; margin-bottom: .3rem; font-size: .92rem; font-weight: 600; }
 .rd-une strong { word-spacing: .06em; display: block; font-size: 1.15rem; font-weight: 750; line-height: 1.25; letter-spacing: -.02em; text-wrap: pretty; }
 .rd-une:hover strong { text-decoration: underline; text-decoration-color: var(--trajectoire); text-underline-offset: .2em; }
-.rd-reglages { display: flex; flex-wrap: wrap; gap: .5rem; }
-.rd-reglages:not(:has(button:not([hidden]))) { display: none; }
+.rd-reglages { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
+.rd-reglages p { font-size: var(--t-note); color: var(--blanc); margin: 0; }
+.rd-reglages button[hidden] { display: none; }
 .rd-retour { margin: 0; }
 .rd-retour:not(:has(button:not([hidden]))) { display: none; }
 .rd-reglages button, .rd-reglages button:hover, .rd-retour button, .rd-retour button:hover { min-height: 2.75rem; margin: 0; padding: .4rem 1.1rem; background: var(--nuit); color: var(--blanc); border: 1.5px solid var(--signal); font-size: .95rem; }
@@ -81,7 +82,7 @@
   .avec-3d .rd-bureau h2 { font-size: 1.3rem; letter-spacing: -.015em; }
   .sans-3d .rd-bureau { max-width: 46rem; }
 }
-@media (scripting: none) { .rd-reglages { display: none; } }
+@media (scripting: none) { .rd-reglages button { display: none; } }
 
 /* La question du lecteur. */
 .rd-question { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
@@ -92,7 +93,66 @@
 .rd-question form button { flex: none; min-height: 3.6rem; margin: 0; font-size: 1.05rem; }
 .rd-question ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; list-style: none; margin: 0; padding: 0; max-width: none; }
 .rd-question li { margin: 0; }
+.rd-autres { display: none; }
 .rd-question li a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--nuit); font-weight: 600; text-underline-offset: .25em; }
+
+/* Mode liste : formulaire en premier, une ligne par guide. */
+@media screen {
+  .sans-3d:not(.est-ouvert) { gap: var(--space-m) var(--space-2xl); }
+  .sans-3d .rd-tete { grid-template-columns: minmax(0, 1fr); gap: var(--space-m); }
+  .sans-3d .rd-tete h1 { font-size: var(--titre-1); letter-spacing: -.025em; max-width: 16em; margin-bottom: var(--space-s); }
+  .sans-3d .rd-question { margin: 0; gap: var(--space-2xs); }
+  .sans-3d .rd-question h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sans-3d .rd-question form {
+    flex-wrap: nowrap; gap: var(--space-3xs); align-items: center; background: var(--blanc);
+    border-radius: var(--rayon-s); padding: var(--space-3xs);
+  }
+  .sans-3d .rd-question input[type="search"] {
+    flex: 1 1 0; min-height: 3rem; padding-inline: var(--space-xs); font-size: var(--t-petit);
+    border: 0; outline-color: var(--trajectoire); outline-offset: -3px;
+  }
+  .sans-3d .rd-question form button {
+    flex: none; min-height: 3rem; padding: var(--space-2xs) var(--space-s);
+    font-size: var(--t-petit); border-radius: var(--rayon-s);
+  }
+  .sans-3d .rd-question form button:focus-visible { outline-color: var(--nuit); }
+  .sans-3d .rd-question ul { gap: 0 var(--space-s); }
+  .sans-3d .rd-question li a { color: var(--blanc); font-size: var(--t-petit); }
+  .sans-3d .rd-une { border-radius: var(--rayon-s); max-width: none; }
+  .sans-3d .rd-une:focus-visible { outline-offset: 4px; }
+  .sans-3d .rd-portes ul { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .sans-3d .rd-portes a {
+    flex-direction: row; gap: var(--space-s); text-align: left; padding: var(--space-xs) 0;
+    background: none; border: 0; border-radius: var(--rayon-s); color: var(--blanc);
+  }
+  .sans-3d .rd-portes li + li { border-top: 1px solid var(--signal); }
+  .sans-3d .rd-portes a::after { content: "→"; margin-left: auto; }
+  .sans-3d .rd-portes a:hover strong { text-decoration-color: var(--blanc); }
+  .sans-3d .rd-portes a[aria-current="true"] strong { text-decoration: underline; }
+  .sans-3d .rd-portes img { width: 4rem; height: 4rem; }
+  .sans-3d .rd-portes strong { font-size: var(--t-corps); }
+  .sans-3d .rd-portes strong + span { font-size: var(--t-petit); color: var(--blanc); }
+  .sans-3d .rd-note { position: static; font-size: var(--t-note); }
+  .sans-3d .rd-bureaux:not(:has(article:not([hidden]))) { display: none; }
+}
+@media screen and (min-width: 60.01rem) {
+  .sans-3d:not(.est-ouvert) {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center; padding-inline: max(var(--space-l), calc(50vw - 37rem));
+  }
+  .sans-3d .rd-reglages { grid-column: 1 / -1; }
+  .sans-3d.est-ouvert .rd-portes { display: none; }
+  .sans-3d.est-ouvert .rd-bureau { margin-inline: auto; }
+}
+@media screen and (max-width: 60rem) {
+  .sans-3d:not(.est-ouvert), .sans-3d .rd-tete { gap: var(--space-xs); }
+  .sans-3d .rd-question input[type="search"] { padding-inline: var(--space-2xs); }
+  .sans-3d .rd-question form button { padding-inline: var(--space-xs); }
+  .sans-3d .rd-une { padding: var(--space-xs); }
+  .sans-3d .rd-une strong, .sans-3d .rd-portes strong { font-size: var(--t-petit); }
+  .sans-3d .rd-portes a { padding-block: var(--space-2xs); gap: var(--space-xs); }
+  .sans-3d .rd-portes strong + span { font-size: var(--t-note); }
+}
 
 /* La page simple. */
 .rd-epreuve { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0 1.6rem; margin-block: 0; padding-block: 2rem; border-top: 1px solid var(--signal); }
@@ -112,14 +172,18 @@
   .redaction:not(.sans-3d) .rd-portes { margin-inline: -1.12rem; overflow-x: auto; scroll-snap-type: x proximity; padding: .8rem 1.12rem .4rem; }
   .redaction:not(.sans-3d) .rd-portes ul { display: flex; }
   .redaction:not(.sans-3d) .rd-portes li { flex: 0 0 15.5rem; scroll-snap-align: center; }
-  .sans-3d .rd-portes ul { grid-template-columns: minmax(0, 1fr); }
-  .sans-3d .rd-portes a { flex-direction: row; text-align: left; }
-  .sans-3d .rd-portes img { width: 4.4rem; height: 4.4rem; }
+  .sans-3d .rd-portes img { width: 3rem; height: 3rem; }
   .redaction:not(.sans-3d) { height: clamp(46.5rem, calc(100svh - 5rem), 54rem); }
   .redaction:not(.sans-3d) .rd-tete { display: contents; }
   body:has(.est-ouvert) .assistant-lanceur { visibility: hidden; }
-  .redaction:not(.sans-3d) .rd-tete > div { margin-bottom: auto; position: relative; }
-  .redaction:not(.sans-3d) .rd-une { order: 1; position: relative; max-width: none; }
+  .redaction:not(.sans-3d) .rd-tete > div { position: relative; }
+  .avec-3d .rd-une { display: none; }
+  .avec-3d:not(.est-ouvert) { gap: var(--space-xs); }
+  .avec-3d:not(.est-ouvert) .rd-reglages { order: 0; padding: 0; gap: var(--space-2xs); }
+  .avec-3d:not(.est-ouvert) .rd-portes { order: 2; margin-top: auto; }
+  .avec-3d:not(.est-ouvert) .rd-tete h1 { font-size: var(--titre-2); letter-spacing: -.015em; }
+  .avec-3d:not(.est-ouvert) .rd-tete p { font-size: var(--t-petit); }
+  .avec-3d:not(.est-ouvert) .rd-reglages button { padding-inline: var(--space-xs); }
   .redaction:not(.sans-3d) .rd-reglages { order: 2; }
   .est-ouvert .rd-portes, .est-ouvert .rd-tete > * { display: none; }
   .avec-3d.est-ouvert .rd-bureaux { align-items: flex-end; margin-top: 12.5rem; margin-inline: -.5rem; }
@@ -129,7 +193,7 @@
   .avec-3d .rd-bureau h2 { font-size: 1.18rem; letter-spacing: 0; }
   .avec-3d .rd-bureau p { font-size: 1rem; }
 }
-/* Sur téléphone, les deux réglages tiennent sur deux lignes : la scène gagne cette hauteur, les visages restent dégagés. */
+/* Le haut est réservé aux commandes, la rangée de sujets reste au bas du décor. */
 @media screen and (max-width: 40rem) and (prefers-reduced-motion: no-preference) {
   .redaction:not(.sans-3d) { height: clamp(49.5rem, calc(100svh - 2rem), 57rem); }
 }
@@ -143,6 +207,16 @@
   .rd-portes img { width: 4.4rem; height: 4.4rem; }
 }
 @media (max-width: 40rem) {
+  .sans-3d .rd-autres { display: block; }
+  .sans-3d .rd-autres button {
+    background: none; color: var(--blanc); font-size: var(--t-note); font-weight: 400;
+    min-height: 2.75rem; margin: 0; border: 0; padding: 0;
+  }
+  .rd-autres button::after { content: " +"; }
+  .rd-autres button[aria-expanded="true"]::after { content: " −"; }
+  .sans-3d .rd-question ul:not(.rd-deplie) .rd-autres ~ li { display: none; }
+  .sans-3d .rd-question ul { justify-content: space-between; gap: 0 var(--space-2xs); }
+  .sans-3d .rd-question li a { font-size: var(--t-note); }
   .rd-reglages { padding-right: 4.5rem; }  /* la place du bouton rond de l'assistant */
   .rd-reglages button, .rd-reglages button:hover { padding-inline: .8rem; font-size: .88rem; }
   .rd-question form { flex-wrap: wrap; }

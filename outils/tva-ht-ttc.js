@@ -3,27 +3,30 @@
   var EA = window.EA, NBSP = " ";
   var TAUX = { normal: "tva_taux_normal", intermediaire: "tva_taux_intermediaire", reduit: "tva_taux_reduit", particulier: "tva_taux_particulier" };
 
-  function centimes(x) { return Math.round(x * 100 + 1e-9) / 100; }
+  /* Les montants restent en centimes entiers. Scinder le produit en quotient et
+     reste évite de dépasser les entiers exacts et de perdre un demi-centime. */
+  function proportion(cents, num, den) {
+    return Math.floor(cents / den) * num + Math.round((cents % den) * num / den);
+  }
 
-  /* Calcul pur, exposé pour les tests : p = { montant, sens ("ht" ou "ttc"), taux (clé de TAUX), remise (en %, facultative) }.
-     La remise réduit le montant saisi avant le calcul de la TVA. */
   function calculer(p) {
-    if (!(p.montant > 0)) { return { erreur: "Indiquez un montant positif." }; }
-    var cle = TAUX[p.taux];
-    if (!cle) { return { erreur: "Choisissez un taux." }; }
-    var remise = p.remise || 0;
-    if (!(remise >= 0 && remise < 100)) { return { erreur: "Indiquez une remise de 0 à moins de 100\u00a0%." }; }
-    var t = EA.c(cle).valeur, montant = remise ? p.montant * (1 - remise / 100) : p.montant, ht, tva, ttc;
-    if (p.sens === "ttc") {
-      ttc = centimes(montant);
-      ht = centimes(ttc / (1 + t / 100));
-      tva = centimes(ttc - ht);
-    } else {
-      ht = centimes(montant);
-      tva = centimes(ht * t / 100);
-      ttc = centimes(ht + tva);
+    if (!Number.isFinite(p.montant) || p.montant <= 0) { return { erreur: "Indiquez un montant positif." }; }
+    var limite = EA.limiteSaisie(p.montant);
+    if (limite) { return { erreur: limite }; }
+    var brut = Math.round(p.montant * 100);
+    if (brut / 100 !== p.montant) { return { erreur: "Deux chiffres après la virgule au maximum." }; }
+    if (!Object.prototype.hasOwnProperty.call(TAUX, p.taux)) { return { erreur: "Choisissez un taux." }; }
+    if (p.sens !== "ht" && p.sens !== "ttc") { return { erreur: "Précisez si le prix est HT ou TTC." }; }
+    var remise = p.remise == null ? 0 : p.remise, reduction = Math.round(remise * 100);
+    if (!Number.isFinite(remise) || remise < 0 || remise >= 100 || reduction / 100 !== remise) {
+      return { erreur: "Indiquez une remise entre 0 et 99,99 %, avec deux décimales au maximum." };
     }
-    return { taux: t, ht: ht, tva: tva, ttc: ttc, remise: remise, saisie: p, cle: cle };
+    var cle = TAUX[p.taux], t = EA.c(cle).valeur, tauxPoints = Math.round(t * 100);
+    if (!Number.isFinite(t) || t < 0 || tauxPoints / 100 !== t) { return { erreur: "Taux de TVA à vérifier." }; }
+    var net = proportion(brut, 10000 - reduction, 10000);
+    var ht = p.sens === "ttc" ? proportion(net, 10000, 10000 + tauxPoints) : net;
+    var tva = p.sens === "ttc" ? net - ht : proportion(ht, tauxPoints, 10000);
+    return { taux: t, ht: ht / 100, tva: tva / 100, ttc: (ht + tva) / 100, remise: remise, saisie: p, cle: cle };
   }
 
   function taux(t) { return EA.nombre(t, t % 1 ? 1 : 0) + "\u00a0%"; }

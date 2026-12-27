@@ -4,6 +4,7 @@
 
   var donnees = typeof module !== "undefined" && module.exports
     ? require("../donnees.json") : window.EA_DONNEES;
+  if (!donnees) { return; }
   var constantes = donnees.constantes;
 
   function valeur(cle) {

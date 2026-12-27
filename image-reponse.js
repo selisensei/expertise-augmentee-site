@@ -505,6 +505,8 @@
 
   /* ---- Page ---- */
   function demarrer() {
+    /* L’explication et son dessin peuvent manquer si le chargement est interrompu. Le calcul reste disponible. */
+    if (!EA || !L || !F || document.querySelector("#alerte-calcul:not([hidden])")) { return; }
     var atelier = document.querySelector(".atelier-simulateur"), form = document.getElementById("formulaire");
     var resultat = document.getElementById("resultat"), details = document.getElementById("resultat-contenu");
     var actions = document.querySelector(".actions-calcul"), titre = document.querySelector("main h1"), outil = atelier && atelier.getAttribute("data-outil");

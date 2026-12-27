@@ -5,16 +5,20 @@
   var NNBSP = "\u202f";
 
 
-  function val(cle, defaut) {
-    try {
-      return EA.c(cle).valeur;
-    } catch (_e) {
-      return defaut;
-    }
+  var baremeAbsent = new Error("Un barème nécessaire au calcul est indisponible. Rechargez la page avant de comparer.");
+  var tranchesDecalees = new Error("Les tranches d’impôt et le simulateur ne sont pas à jour ensemble. Rechargez la page.");
+  function val(cle, temoin) {
+    var entree;
+    try { entree = EA.c(cle); } catch (_e) { throw baremeAbsent; }
+    if (!entree || !Number.isFinite(entree.valeur)) { throw baremeAbsent; }
+    /* La bascule annuelle met aussi à jour les quatre anciens repères des tranches (lois_2027.py).
+       Une divergence entre scripts bloque le calcul. Le repère ne remplace jamais la donnée vérifiée. */
+    if (temoin !== undefined && temoin !== entree.valeur) { throw tranchesDecalees; }
+    return entree.valeur;
   }
 
   /* Cotisations au réel : ordre de grandeur, en part du revenu net (site/donnees.json). */
-  function tauxTns() { return val("statut_tns_cotisations_taux_indicatif", 45) / 100; }
+  function tauxTns() { return val("statut_tns_cotisations_taux_indicatif") / 100; }
 
   function centimes(x) {
     return Math.round(x * 100 + 1e-9) / 100;
@@ -73,12 +77,12 @@
     var impotSansPlafond = irSurQuotient(revenu / partsEff) * partsEff;
     var impotBase = irSurQuotient(revenu / baseParts) * baseParts;
     var demiPartsSupp = Math.max(0, (partsEff - baseParts) * 2);
-    var plafondGain = demiPartsSupp * val("ir_plafond_demi_part", 1807);
+    var plafondGain = demiPartsSupp * val("ir_plafond_demi_part");
     var impotBrut = (impotBase - impotSansPlafond) > plafondGain + 1e-6
       ? (impotBase - plafondGain)
       : impotSansPlafond;
-    var forfait = couple ? val("ir_decote_couple", 1483) : val("ir_decote_seul", 897);
-    var tauxDec = val("ir_decote_taux", 45.25) / 100;
+    var forfait = couple ? val("ir_decote_couple") : val("ir_decote_seul");
+    var tauxDec = val("ir_decote_taux") / 100;
     var decote = Math.max(0, forfait - impotBrut * tauxDec);
     return Math.max(0, Math.round(impotBrut - decote));
   }
@@ -86,41 +90,41 @@
   function parametresActivite(activite) {
     if (activite === "bic_ventes") {
       return {
-        libelle: "Ventes de marchandises / hébergement (BIC)",
-        plafondMicro: val("micro_plafond_ventes", 203100),
-        abattementTaux: val("micro_abattement_ventes", 71),
-        vlTaux: val("micro_vl_ventes", 1),
-        cotisMicroTaux: val("micro_cotisations_ventes", 12.3),
-        seuilTva: val("tva_seuil_ventes", 85000),
-        seuilTvaMajore: val("tva_seuil_majore_ventes", 93500)
+        libelle: "Ventes de marchandises ou hôtellerie (BIC)",
+        plafondMicro: val("micro_plafond_ventes"),
+        abattementTaux: val("micro_abattement_ventes"),
+        vlTaux: val("micro_vl_ventes"),
+        cotisMicroTaux: val("micro_cotisations_ventes"),
+        seuilTva: val("tva_seuil_ventes"),
+        seuilTvaMajore: val("tva_seuil_majore_ventes")
       };
     }
     if (activite === "bic_services") {
       return {
         libelle: "Prestations de services commerciales / artisanales (BIC)",
-        plafondMicro: val("micro_plafond_services", 83600),
-        abattementTaux: val("micro_abattement_services", 50),
-        vlTaux: val("micro_vl_services", 1.7),
-        cotisMicroTaux: val("micro_cotisations_services", 21.2),
-        seuilTva: val("tva_seuil_services", 37500),
-        seuilTvaMajore: val("tva_seuil_majore_services", 41250)
+        plafondMicro: val("micro_plafond_services"),
+        abattementTaux: val("micro_abattement_services"),
+        vlTaux: val("micro_vl_services"),
+        cotisMicroTaux: val("micro_cotisations_services"),
+        seuilTva: val("tva_seuil_services"),
+        seuilTvaMajore: val("tva_seuil_majore_services")
       };
     }
     return {
       libelle: "Professions libérales / prestations intellectuelles (BNC)",
-      plafondMicro: val("micro_plafond_services", 83600),
-      abattementTaux: val("micro_abattement_bnc", 34),
-      vlTaux: val("micro_vl_bnc", 2.2),
-      cotisMicroTaux: val("micro_cotisations_bnc", 25.6),
-      seuilTva: val("tva_seuil_services", 37500),
-      seuilTvaMajore: val("tva_seuil_majore_services", 41250)
+      plafondMicro: val("micro_plafond_services"),
+      abattementTaux: val("micro_abattement_bnc"),
+      vlTaux: val("micro_vl_bnc"),
+      cotisMicroTaux: val("micro_cotisations_bnc"),
+      seuilTva: val("tva_seuil_services"),
+      seuilTvaMajore: val("tva_seuil_majore_services")
     };
   }
 
   /* `reel` porte les réglages facultatifs du régime réel : frais de comptabilité en euros et taux de cotisations. */
   function evaluerScenarios(ca, chargesEuros, cfg, vl, couple, parts, reel) {
     var compta = reel ? reel.compta : 0, taux = reel ? reel.taux : tauxTns();
-    var abMin = val("micro_abattement_min", 305);
+    var abMin = val("micro_abattement_min");
     var abattementMicro = ca > 0
       ? Math.min(ca, Math.max(abMin, centimes(ca * cfg.abattementTaux / 100)))
       : 0;
@@ -181,6 +185,16 @@
   }
 
   function calculer(p) {
+    if (p.activite !== undefined && ["bic_ventes", "bic_services", "bnc"].indexOf(p.activite) < 0) {
+      return { erreur: "Vérifiez votre activité. Ce calcul ne couvre pas les chambres d’hôtes et les locations meublées." };
+    }
+    try { return comparer(p); } catch (e) {
+      if (e !== baremeAbsent && e !== tranchesDecalees) { throw e; }
+      return { erreur: e.message };
+    }
+  }
+
+  function comparer(p) {
     if (!Number.isFinite(p.ca) || p.ca < 0) {
       return { erreur: "Indiquez un chiffre d’affaires HT annuel positif ou nul." };
     }
@@ -197,7 +211,8 @@
     }
 
     var compta = Number(p.fraisCompta) || 0;
-    var tauxReel = p.tauxCotisations === undefined || p.tauxCotisations === null ? tauxTns() : Number(p.tauxCotisations) / 100;
+    var defautReel = tauxTns();
+    var tauxReel = p.tauxCotisations === undefined || p.tauxCotisations === null ? defautReel : Number(p.tauxCotisations) / 100;
     if (compta < 0 || !(tauxReel >= 0 && tauxReel <= 2)) {
       return { erreur: "Vérifiez les frais de comptabilité et le taux de cotisations au réel." };
     }

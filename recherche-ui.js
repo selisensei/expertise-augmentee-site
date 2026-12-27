@@ -135,6 +135,39 @@
   }
 
   // Les questions du métier et les pages choisies pour y répondre, dans l'ordre. La première règle qui convient s'applique.
+  // L'ordre des mots est libre. Les exclusions évitent de confondre recrutement, effectifs et fin de contrat.
+  function ensemble(a, b, sauf) {
+    return {test: function (q) { return a.test(q) && b.test(q) && !(sauf && sauf.test(q)); }};
+  }
+  var emploi = /\b(salariee?s?|employee?s?|postes?|recrut\w*|embauch\w*)\b/;
+  var budget = /\b(cout\w*|prix|combien|budget|charges?|bruts?|nets?|revient|reviendr\w*)\b/;
+  var sortie = /\b(licenci\w*|ruptures?|depart|preavis|indemnites?|chomage)\b/;
+  var facture = /\bfactures?\b/;
+  var tva = /\btva\b/;
+  var client = /\b(cliente?s?|factures?|creances?|debiteurs?)\b/;
+  var impaye = {test: function (q) {
+    return (client.test(q) || !/\b(tva|impots?|salaires?|employeur)\b/.test(q)) &&
+      /\b(impayee?s?|recouvrer|relancer?|recouvrement|ne (me )?(pai[et]|paye|regle)|non payee?|pas payee?|non reglee?|tarde\w* a (me )?(payer|regler))\b/.test(q);
+  }};
+  var temps = /\b(conges?|jours? (ouvr\w*|travaill\w*)|heures? sup\w*)\b/;
+  var taille = /\b(pme|tpe|eti|taille de (l |mon )?entreprise)\b/;
+  var franchise = ensemble(tva, /\b(ne (paie|paye|facture) pas|quand (dois je )?facturer|exonere\w*|sans tva|non assujetti\w*)\b/, client);
+
+  /* Les simulateurs de paie, de jours et de pénalités entre professionnels
+     ne répondent pas à ces demandes. Liens fixes dans recherche.html. */
+  function sourceDirecte(texte) {
+    var q = normaliser(texte);
+    if (!tva.test(q) && /\b(chambres? d hotes?|locations? meublees?|meubles? (de )?(tourisme|classes?|non classes?))\b/.test(q) &&
+        (/\b(micro|plafonds?|seuils?|abattements?)\b/.test(q) || /^(chambres? d hotes?|locations? meublees?|meubles? de tourisme)$/.test(q))) return "hebergement";
+    if (client.test(q)) return "";
+    if (/\b(salaires?|employeurs?|ma paie|ma paye|paie en retard|paye en retard)\b/.test(q) &&
+        /\b(retards?|impayee?s?|non (paiement|verse\w*|paye\w*)|ne (me )?(paie|paye|verse) (pas|plus)|pas (recu|verse\w*|paye\w*))\b/.test(q) &&
+        !tva.test(q) && !/\bimpots?\b/.test(q)) return "salaire";
+    if (tva.test(q) && /\b(retards?|trop tard|impayee?|ne peux (plus|pas) (la )?(payer|regler))\b/.test(q)) return "tva";
+    if (/\bconges?\b/.test(q) && /\b(droits?|acquis|acquer\w*|combien de jours (de |des )?conges?)\b/.test(q) &&
+        !/\b(maladie|accident|arret|heures? sup\w*|jours? ouvr\w*)\b/.test(q)) return "conges";
+    return "";
+  }
   var parcours = [
     [/^(outils?|simulateurs?|calculateurs?)$/,["outils/index.html"]],
     [/^(analyses?|decryptages?|articles?|actualites?)$/,["publications/index.html","reperes/radar.html"]],
@@ -144,13 +177,37 @@
       ["reperes/agenda.html","reperes/calendrier-fiscal-2027.html"]],
     [/\bai act\b|\bia act\b|\bhypertrucages?\b/,["outils/diagnostic-ai-act.html","fiches/ia-au-cabinet.html"]],
     [/\b(csrd|vsme|durabilite)\b/,["outils/diagnostic-csrd.html","dossiers/reformes-2027.html"]],
+    [franchise, ["outils/franchise-tva.html","fiches/depassement-seuil-tva.html"]],
+    [ensemble(/\b(quand|dates?|delais?|echeances?|calendrier)\b/, /\b(impots?|declaration de revenus)\b/, /\b(tva|societes?)\b/),
+      ["reperes/calendrier-fiscal-2027.html","reperes/agenda.html"]],
+    [ensemble(tva, /\b(numero|n[o°]|cle|siren|siret|intracommunautaire)\b/, /\b(mentions?|obligatoires?)\b/),
+      ["outils/numero-tva-siren.html"]],
+    [ensemble(/\b(tva|franchise)\b/, /\b(depass\w*|franchi(?:r|ss\w*|e?s?)|sortie|sortir|sors|perds|perte)\b/, /\b(taux|ttc|ht)\b/),
+      ["fiches/depassement-seuil-tva.html","outils/franchise-tva.html"]],
+    [ensemble(tva, /\b(plafonds?|assujetti\w*|chiffre d affaires|redevable\w*)\b/, /\b(date|echeance|ttc|ht|mensuel\w*|regime reel)\b/),
+      ["outils/franchise-tva.html","fiches/depassement-seuil-tva.html","outils/regime-tva-2027.html"]],
+    [ensemble(/\bsasu\b/, /\beurl\b/, /\b(chomage|dividendes?|remuneration)\b/),
+      ["comparatifs/sasu-ou-eurl-2027.html","outils/comparateur-statut-dirigeant.html"]],
+    [ensemble(/\bmicro\b/, /\breel\b/, tva),["outils/micro-vs-reel.html","comparatifs/micro-entreprise-ou-reel-2027.html"]],
+    [/\b(point mort|charges fixes|besoin de tresorerie)\b/,["outils/seuil-rentabilite-bfr.html"]],
+    [/\bamorti\w*\b/,["outils/amortissement.html"]],
+    [/^(?:calcul\w* |simul\w* )?(?:de |d |mon |l )*ir(?: 20\d\d)?$/,["outils/impot-revenu.html"]],
+    [ensemble(/\blicenci\w*\b/, /\brupture\w*\b/),["comparatifs/rupture-conventionnelle-ou-licenciement-2027.html","outils/rupture-conventionnelle.html","outils/indemnite-licenciement.html"]],
+    [/^(?!.*\bchomage\b).*\blicenci\w*\b/,["outils/indemnite-licenciement.html","comparatifs/rupture-conventionnelle-ou-licenciement-2027.html"]],
+    [/^(?!.*\bchomage\b).*\bruptures? conventionnelles?\b/,["outils/rupture-conventionnelle.html","comparatifs/rupture-conventionnelle-ou-licenciement-2027.html"]],
+    [ensemble(/\b(effectifs?|salariee?s?)\b/, /\b(seuils?|depass\w*|effectifs?|franchi\w*)\b/, /\b(tva|conges?|heures?)\b/),["outils/seuils-sociaux.html"]],
+    [ensemble(taille, /\b(combien (d |de )?(salariee?s?|employee?s?)|effectifs?|nombre de salariee?s?)\b/),["outils/taille-entreprise.html"]],
+    [ensemble(emploi, budget, {test: function (q) { return sortie.test(q) || temps.test(q); }}),["outils/salaire-brut-net-employeur.html","cas-pratiques/salaire-brut-net-employeur.html","outils/seuil-rentabilite-bfr.html"]],
+    [/\b(charges? patronales?|cout patronal|cout salarial|du brut au net|du net au brut|touche en net)\b/,["outils/salaire-brut-net-employeur.html"]],
+    [ensemble(/\b(penalites?|interets?)\b/, /\b(retards?|factures?|impayee?s?)\b/),["outils/penalites-retard.html","outils/facture-impayee.html"]],
+    [ensemble(facture, /\b(echeances?|jours?|quand|date limite|delais?)\b/, /\b(impayee?s?|retard|electroniques?|emission|emettre|declar\w*)\b/),
+      ["outils/delai-paiement.html","outils/penalites-retard.html"]],
     [/\bfactures? impayees?\b/,["outils/facture-impayee.html","fiches/recouvrement-impayes.html","outils/penalites-retard.html","outils/delai-paiement.html"]],
-    [/\bdepass\w*\b.*\b(tva|franchise)\b|\b(tva|franchise)\b.*\bdepass\w*\b/,["fiches/depassement-seuil-tva.html","outils/franchise-tva.html"]],
     [/\bconges?\b.*\b(maladies?|arrets?|accidents?)\b|\b(maladies?|arrets?|accidents?)\b.*\bconges?\b/,["fiches/conges-payes-arret-maladie-report.html","outils/jours-ouvres.html"]],
     [/\bheures? sup\w*\b.*\bconges?\b|\bconges?\b.*\bheures? sup\w*\b/,["fiches/heures-supplementaires-conges-payes.html","outils/jours-ouvres.html"]],
     [/\bseuils?\b.*\btva\b|\btva\b.*\bseuils?\b|\bfranchise\b/,["outils/franchise-tva.html","outils/regime-tva-2027.html"]],
     [/\bcalcul\w*\b.*\btva\b|\btva\b.*\bcalcul\w*\b/,["outils/tva-ht-ttc.html","outils/franchise-tva.html"]],
-    [/\blettres? de relance\b|\brelances?\b|\bmises? en demeure\b/,["outils/facture-impayee.html","fiches/recouvrement-impayes.html","outils/penalites-retard.html"]],
+    [/\b(relance[rs]?|mises? en demeure)\b/,["outils/facture-impayee.html","fiches/recouvrement-impayes.html","outils/penalites-retard.html"]],
     [/^penalites?$|\bpenalites?\b.*\b(retards?|paiements?|factures?)\b/,["outils/penalites-retard.html","outils/delai-paiement.html"]],
     [/\b(echeances?|dates?|quand|prochaines?|calendrier|agenda|declar\w*)\b.*\btva\b|\btva\b.*\b(echeances?|dates?|quand|prochaines?|calendrier|agenda)\b/,
       ["reperes/agenda.html","outils/regime-tva-2027.html","fiches/fin-rsi-tva-2027.html"]],
@@ -192,7 +249,9 @@
     [/\bfactures?\b.*\b(envoyer|relire|verifier)\b|\b(envoyer|relire|verifier)\b.*\bfactures?\b/,
       ["outils/controleur-mentions-facture.html","cas-pratiques/controleur-mentions-facture.html"]],
     [/\b(videos?|films?|cas pratiques?)\b/,["cas-pratiques/index.html"]],
-    [/\b(impaye|impayes|recouvrer|relance|relancer|recouvrement|ne pai[et]|ne regl[e]|non paye|pas paye|non reglee)\b/,
+    [ensemble(/\bcliente?s?\b/, /\b(pas ete payee?|refuse\w*|refus|toujours pas|jamais paye)\b/),
+      ["fiches/recouvrement-impayes.html","outils/facture-impayee.html","outils/penalites-retard.html"]],
+    [impaye,
       ["fiches/recouvrement-impayes.html","outils/facture-impayee.html","outils/penalites-retard.html","outils/delai-paiement.html"]],
     [/\b(bilan|cloture|cloturer|inventaire)\b/,["fiches/cloture-annuelle.html","outils/amortissement.html"]],
     [/\b(recrut\w*|chomage|embauch\w*)\b/,["reperes/observatoire.html","outils/jours-ouvres.html"]],
@@ -225,7 +284,8 @@
 
   /* `rechercher.partiel` : vrai quand aucune page n'a tous les mots, et que les plus proches sont montrées. */
   function rechercher(index, requeteBrute, filtre) {
-    var requete = lireRequete(requeteBrute);
+    var requete = lireRequete(String(requeteBrute || "").slice(0, 250));
+    if (sourceDirecte(requete)) { rechercher.partiel = false; return []; }
     var mots = requete ? requete.split(" ") : [];
     var utiles = mots.filter(function (m) { return VIDES.indexOf(" " + m + " ") === -1; });
     var nouveau = /\b(derni\w*|recent\w*)\b/.test(requete);
@@ -325,18 +385,22 @@
     if (!box) return;
     vider(box);
     box.hidden = true;
-    if (filtre !== "tout" || !requete.trim()) return;
+    if (filtre !== "tout" || !requete.trim() || sourceDirecte(requete)) return;
     var sujets = [
       [/\b(micro|reel|independant|regime)\b/, "antoine", "Antoine", "Comparer les régimes selon vos charges", "micro-vs-reel"],
       [/\b(sasu|eurl|statut|societe)\b/, "antoine", "Antoine", "Comparer les statuts du dirigeant", "comparateur-statut-dirigeant"],
-      [/\b(embauch\w*|salaires?|paie|recrut\w*|bulletin)\b/, "ines", "Inès", "Estimer le coût du poste", "salaire-brut-net-employeur"],
+      [/\b(embauch\w*|salaires?|salariee?s?|employee?s?|charges patronales|recrut\w*|bulletin|fiche de paie)\b/, "ines", "Inès", "Estimer le coût du poste", "salaire-brut-net-employeur"],
       [/\b(tresorerie|bfr|rentable|rentabilite|financement|embauch\w*)\b/, "hugo", "Hugo", "Tester la marge de trésorerie", "seuil-rentabilite-bfr"],
+      [impaye, "claire", "Claire", "Préparer une relance", "facture-impayee"],
+      [impaye, "hugo", "Hugo", "Estimer les pénalités de retard", "penalites-retard"],
       [/\b(factures?|mentions?)\b/, "claire", "Claire", "Vérifier les mentions de facture", "controleur-mentions-facture"],
       [/\b(echeances?|calendrier|2027|facturation electronique)\b/, "auguste", "Auguste", "Préparer les échéances", "feuille-de-route-2027"]
     ];
     var noms = new Set();
+    var q = normaliser(requete);
     sujets.forEach(function (s) {
-      if (!s[0].test(normaliser(requete)) || noms.has(s[1]) || noms.size >= 4) return;
+      if (s[1] === "ines" && (temps.test(q) || sortie.test(q) || taille.test(q) || franchise.test(q))) return;
+      if (!s[0].test(q) || noms.has(s[1]) || noms.size >= 4) return;
       noms.add(s[1]);
       var a = document.createElement("a");
       a.href = "outils/" + s[4] + ".html";
@@ -359,7 +423,7 @@
     if (!field || !box || !menu || !step || !next || !ai || !window.EA_RECHERCHE_UI ||
         typeof box.replaceChildren !== "function" || typeof window.addEventListener !== "function") return;
     const topics = {
-      embauche: ["Embaucher", /embauch|recrut|salaire|salari[eé]|brut|paie\b|budget employeur/,
+      embauche: ["Embaucher", /embauch|recrut|salaire|salarie|employe|brut|paie\b|charges patronales/,
         "Quel montant voulez-vous expliquer ?",
         ["Le salaire ou le coût du poste", "Inès", "salaire-brut-net-employeur", "Choisissez votre point de départ, puis comparez le net et le coût complet sur la même période."],
         ["La trésorerie disponible", "Hugo", "seuil-rentabilite-bfr", "Ajoutez le coût du poste aux charges fixes et regardez à partir de quand vous êtes rentable."],
@@ -423,10 +487,15 @@
     function refresh() {
       stop();
       const q = window.EA_RECHERCHE_UI.normaliser(field.value);
-      const matches = names.filter(k => topics[k][1].test(q));
+      if (sourceDirecte(q)) { box.hidden = true; return; }
+      const matches = names.filter(k => {
+        if (k === "embauche" && (temps.test(q) || taille.test(q) || franchise.test(q) || sortie.test(q) || (/\b(client\w*|facture\w*)\b/.test(q) && !emploi.test(q)))) return false;
+        if (k === "factures" && impaye.test(q)) return true;
+        return topics[k][1].test(q);
+      });
       const all = document.querySelector('[data-filtre="tout"]');
       box.hidden = !q || (all && all.getAttribute("aria-pressed") !== "true") ||
-        (!matches.length && !available && !!document.querySelector("#resultats-recherche a"));
+        (!matches.length && !available && !!document.querySelector("#reponse a, #resultats-recherche a"));
       menu.replaceChildren();
       next.replaceChildren();
       step.textContent = "";
@@ -508,9 +577,26 @@
       var params = new URLSearchParams(window.location.search);
       var qInit = params.get("q");
       var tInit = params.get("type");
-      if (qInit) { champ.value = qInit; }
+      if (qInit) { champ.value = qInit.slice(0, 250); }
       if (tInit && (tInit === "tout" || LABELS[tInit])) { filtreActif = tInit; }
     }
+
+    function reprendreQuestion() {
+      if (!window.location || !/^#q=/.test(window.location.hash) || typeof URLSearchParams !== "function") return false;
+      const texte = new URLSearchParams(window.location.hash.slice(1)).get("q");
+      champ.value = (texte || "").slice(0, 250);
+      filtreActif = "tout";
+      try { window.history.replaceState(window.history.state, "", window.location.pathname); }
+      catch (_) { /* Fichier local sans accès à l’historique. */ }
+      return true;
+    }
+    const reprise = reprendreQuestion();
+    if (typeof window.addEventListener === "function") window.addEventListener("hashchange", function () {
+      if (!reprendreQuestion()) return;
+      majBoutons();
+      champ.dispatchEvent(new Event("input", {bubbles:true}));
+      champ.focus();
+    });
 
     function majBoutons() {
       boutons.forEach(function (btn) {
@@ -576,6 +662,16 @@
       var guide = document.getElementById("reponse") && requete.trim().length > 2 && resultats[0], deja = guide ? 1 : 0;
       if (suivant !== true) { guider(guide); }
 
+      var source = sourceDirecte(requete);
+      ["salaire", "tva", "conges", "hebergement"].forEach(function (nom) {
+        var carte = document.getElementById("source-" + nom);
+        if (carte) carte.hidden = filtreActif !== "tout" || source !== nom;
+      });
+      if (source) {
+        statut.textContent = filtreActif === "tout" ? "Pour cette question, consultez la source officielle." :
+          "Aucun résultat dans cette catégorie. Sélectionnez « Tout » pour consulter la source officielle.";
+        return;
+      }
       if (!resultats.length) {
         statut.textContent = document.getElementById("avis-guides") && !document.getElementById("avis-guides").hidden
           ? "Plusieurs sujets repérés. Suivez les étapes proposées ou précisez votre question."
@@ -624,9 +720,11 @@
     majBoutons();
     afficher();
     initEntretien();
+    if (reprise) champ.focus();
   }
 
   window.EA_RECHERCHE_UI = {
+    sourceDirecte: sourceDirecte,
     LABELS: LABELS,
     normaliser: normaliser,
     preparer: preparer,

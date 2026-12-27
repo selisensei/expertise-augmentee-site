@@ -548,7 +548,7 @@
 
   function brancher() {
     var f = document.getElementById("formulaire"), depot = document.getElementById("depot"), champ = depot && depot.querySelector("input");
-    if (!f || !champ) { return; }
+    if (!f || !champ || !EA) { return; }
     var zone = document.getElementById("resultat-contenu"), res = document.getElementById("resultat"), etat = document.getElementById("etat-lecture"), barre = document.getElementById("avancement");
     var attente = document.querySelector(".atelier-attente"); // absent si la page est ouverte sans construction du site
     /* L’atelier montre « attente » avec un résultat seulement : l’accueil d’avant le premier fichier est donc un bloc à part. */

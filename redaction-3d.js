@@ -335,13 +335,22 @@ export async function creer(canevas,o){const postes=o.sujets.map(s=>({...s,objet
   lots.push({g,a,o,v,qui,y0:qui.position.y,t0:-9,verdict:null,tv:0})}
  // la caméra : un angle, une distance, une hauteur ; elle glisse vers sa consigne
  const etat={a:-1.24,d:900,y:640,vy:430,cx:0},but={...etat};let choisi=-1,vise=0,etroit=false,tire=0,sx=0,sy=0;
- const cadrer=()=>{const w=canevas.clientWidth,h=canevas.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.setSize(w,h,false);cam.aspect=w/h;etroit=w/h<.95;cam.fov=etroit?58:42;cam.updateProjectionMatrix();viser();neuf=true};
+ const cadrer=()=>{const w=canevas.clientWidth,h=canevas.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.setSize(w,h,false);cam.aspect=w/h;etroit=w/h<.95;cam.fov=etroit?58:42;cam.updateProjectionMatrix();planifier();viser();neuf=true};
  const viser=()=>{if(choisi<0){but.a=etroit?lots[vise].a:0;Object.assign(but,etroit?{d:330,y:600,vy:490,cx:0}:{d:Math.max(900,2280/(Math.tan(cam.fov*Math.PI/360)*cam.aspect)-570),y:860,vy:640,cx:0});monde.fog.near=Math.max(3300,but.d+RAYON+300);monde.fog.far=monde.fog.near+3200}else{but.a=lots[choisi].a;Object.assign(but,etroit?{d:-290,y:430,vy:150,cx:0}:{d:-190,y:440,vy:400,cx:300})}};
  new ResizeObserver(cadrer).observe(canevas);
- const h0=performance.now();let vu=true,dernier=0;
- new IntersectionObserver(e=>{vu=e[0].isIntersecting;neuf=true}).observe(canevas);
+ const h0=performance.now();let vu=true,dernier=0,image=null;
+ // Un changement réveille le décor. Aucun rappel en boucle quand on lit la liste,
+ // quand le dessin sort de l'écran ou quand le lecteur réduit les mouvements.
+ function planifier(){
+  if(image===null && vu && !document.hidden && (!o.actif || o.actif())) image=requestAnimationFrame(pas);
+ }
+ new IntersectionObserver(e=>{vu=e[0].isIntersecting;neuf=true;planifier()}).observe(canevas);
  document.addEventListener('visibilitychange',()=>neuf=true);
- const pas=ms=>{requestAnimationFrame(pas);if(!vu||document.hidden)return;const avant=calme;calme=o.calme();if(calme&&avant&&!neuf)return;neuf=false;const t=(ms-h0)/1000,dt=Math.min(.05,t-dernier);dernier=t;const k=calme?1:1-Math.exp(-dt*3.2);if(!calme)ruban.rotation.y=t*.018;
+ document.addEventListener('visibilitychange',planifier);
+ const mouvement=()=>{neuf=true;planifier()};
+ window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',mouvement);
+ new MutationObserver(mouvement).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+ const pas=ms=>{image=null;if(!vu||document.hidden||(o.actif&&!o.actif()))return;const avant=calme;calme=o.calme();if(!calme)planifier();if(calme&&avant&&!neuf)return;neuf=false;const t=(ms-h0)/1000,dt=Math.min(.05,t-dernier);dernier=t;const k=calme?1:1-Math.exp(-dt*3.2);if(!calme)ruban.rotation.y=t*.018;
   if(choisi<0&&!tire&&!calme&&!etroit)but.a=Math.sin(t*.2)*.09;
   for(const c in etat)etat[c]+=(but[c]-etat[c])*k;
   const a=etat.a+(calme?0:sx*.035),fx=Math.sin(a),fz=-Math.cos(a),rx=Math.cos(a),rz=Math.sin(a),e=-etat.d;
@@ -350,16 +359,16 @@ export async function creer(canevas,o){const postes=o.sujets.map(s=>({...s,objet
   lots.forEach((l,i)=>{const s=t-l.t0;if(l.verdict){const q=l.v[l.verdict];q.pose(calme?9:t-l.tv,{})}else l.o.pose(calme?9:s,ARGS[postes[i].objet]||{});
    if(!calme){const b=i==choisi?1:.45;l.qui.position.y=l.y0+Math.sin(t*1.7+i)*(i==4?12:3.2)*b;l.qui.rotation.z=Math.sin(t*1.1+i*2)*.008*b;const p=l.parle?1+Math.abs(Math.sin(t*9))*.012:1;l.qui.scale.set(1,p,1)}});
   R.render(monde,cam)};
- requestAnimationFrame(pas);
+ planifier();
  let x0=0,a0=0,bouge=0;
  canevas.addEventListener('pointerdown',e=>{x0=e.clientX;a0=but.a;tire=1;bouge=0;canevas.setPointerCapture(e.pointerId)});
- canevas.addEventListener('pointermove',e=>{sx=e.clientX/innerWidth*2-1;sy=e.clientY/innerHeight*2-1;if(tire){bouge=Math.max(bouge,Math.abs(e.clientX-x0));if(choisi<0){but.a=borne(a0-(e.clientX-x0)*.0022,-1.5,1.5);neuf=true}}
+ canevas.addEventListener('pointermove',e=>{sx=e.clientX/innerWidth*2-1;sy=e.clientY/innerHeight*2-1;if(tire){bouge=Math.max(bouge,Math.abs(e.clientX-x0));if(choisi<0){but.a=borne(a0-(e.clientX-x0)*.0022,-1.5,1.5);neuf=true;planifier()}}
   else{canevas.style.cursor=toucher(e)!=null&&choisi<0?'pointer':'grab'}});
  canevas.addEventListener('pointercancel',()=>tire=0);
  const rayon=new T.Raycaster(),toucher=e=>{const b=canevas.getBoundingClientRect();rayon.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);const r=rayon.intersectObjects(cibles)[0];return r?r.object.userData.i:null};
  canevas.addEventListener('pointerup',e=>{if(bouge<8){const i=toucher(e);if(i!=null&&i!=choisi)choisir(i)}setTimeout(()=>tire=0,choisi<0?2500:0)});
  canevas.addEventListener('pointercancel',()=>tire=0);
- return{aller(i){neuf=true;choisi=i;tire=0;viser();if(i>=0&&!lots[i].verdict)lots[i].t0=(performance.now()-h0)/1000+.25},
-  regarder(i){neuf=true;vise=i;if(choisi<0&&etroit)but.a=lots[i].a},
-  juger(i,juste){const l=lots[i];if(l.verdict)return;neuf=true;l.verdict=juste?'coche':'croix';l.tv=(performance.now()-h0)/1000;l.o.g.visible=false;l.v[l.verdict].g.visible=true},
+ return{aller(i){neuf=true;planifier();choisi=i;tire=0;viser();if(i>=0&&!lots[i].verdict)lots[i].t0=(performance.now()-h0)/1000+.25},
+  regarder(i){neuf=true;planifier();vise=i;if(choisi<0&&etroit)but.a=lots[i].a},
+  juger(i,juste){const l=lots[i];if(l.verdict)return;neuf=true;l.verdict=juste?'coche':'croix';l.tv=(performance.now()-h0)/1000;l.o.g.visible=false;l.v[l.verdict].g.visible=true;planifier()},
   parler(i){lots.forEach((l,k)=>l.parle=k==i)}}}

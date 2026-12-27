@@ -35,3 +35,14 @@ body:has(.volet[open]) { overflow: visible; }
 
 /* La sorte de page, devant chaque résultat de la recherche rapide. */
 .volet-recherche li span { display: block; font-size: .875rem; font-weight: 400; }
+
+/* Une question hors du champ des simulateurs mène à la source officielle. */
+.source-directe { max-width: 39rem; background: var(--brume); color: var(--nuit); padding: 1rem; border-radius: var(--rayon-m); }
+.source-directe h2 { margin: 0 0 .75rem; font-size: 1.24rem; line-height: 1.2; }
+.source-directe p { margin: 0 0 .6rem; }
+.source-directe a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .15em; }
+
+/* Sans moteur de recherche, les listes et les accès directs restent utilisables. */
+@media (scripting: none) {
+  #form-recherche, .recherche-404, form.menu-recherche, main .rd-question form, main .rd-question label, .rd-tete .rd-invitation { display: none; }
+}

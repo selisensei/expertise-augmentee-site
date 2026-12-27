@@ -111,7 +111,7 @@
       fil.appendChild(choix(autres(trouves[0].q, trouves[0].cle)));
     } else {
       dire("auguste", [el("p", null, trouves.length ? "Voici les questions les plus proches." : donnees.repli),
-        el("ul", { "class": "assistant-liens" }, el("li", null, el("a", { href: racine + "recherche.html?q=" + encodeURIComponent(texte) }, "Chercher sur tout le site")))]);
+        el("ul", { "class": "assistant-liens" }, el("li", null, el("a", { href: racine + "recherche.html#q=" + encodeURIComponent(texte) }, "Chercher sur tout le site")))]);
       if (trouves.length) { fil.appendChild(choix(trouves)); }
     }
     montrer(question);

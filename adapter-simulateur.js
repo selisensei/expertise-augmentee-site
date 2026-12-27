@@ -29,7 +29,7 @@
   if (typeof document === "undefined") { return; }
 
   var atelier = document.querySelector(".atelier-simulateur"), form = document.getElementById("formulaire"), J = window.EA_JUSTIFICATIF;
-  if (!atelier || !form || !J || !J.scenario || J.estModeEmbed(window.location.search, window.location.hash) || (window.EA_LIEN_CLIENT && window.EA_LIEN_CLIENT.vue)) { return; }
+  if (!atelier || !form || !window.EA || document.querySelector("#alerte-calcul:not([hidden])") || !J || !J.scenario || J.estModeEmbed(window.location.search, window.location.hash) || (window.EA_LIEN_CLIENT && window.EA_LIEN_CLIENT.vue)) { return; }
   var el = window.EA.el, racine = document.documentElement, page = window.location.href.split("#")[0];
   /* Un fichier, une liste ou un texte libre ne tient pas dans une adresse : ces outils n'y gardent que l'affichage. */
   var sansValeurs = Boolean(form.querySelector("textarea, input[type=file]"));

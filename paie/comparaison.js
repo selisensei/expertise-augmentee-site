@@ -2,7 +2,8 @@
   "use strict";
   const form = document.getElementById("formulaire");
   const box = document.getElementById("paie-modele");
-  if (!form || !box || window.top !== window) return;
+  const attente = document.getElementById("alerte-calcul");
+  if (!form || !box || window.top !== window || !window.EA_SALAIRE || (attente && !attente.hidden)) return;
   // Règles embarquées : modele-social 12.0.0, situation au 01/12/2026 (moteur-local.js).
   // Passé cette date, le contre-calcul reste masqué tant que le modèle n'est pas mis à jour.
   const VALABLE_JUSQU_AU = "2026-12-31";
