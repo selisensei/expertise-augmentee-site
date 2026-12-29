@@ -220,14 +220,7 @@
 - `tva_taux_particulier` — TVA : taux particulier : **2.1 %** ; Notamment les médicaments remboursables et la presse. ; source : [economie.gouv.fr, Entreprises : ce que vous devez savoir sur la TVA](https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/entreprises-ce-que-vous-devez-savoir-sur-la-tva) ; vérifié le 2026-12-08
 - `tva_taux_reduit` — TVA : taux réduit : **5.5 %** ; Notamment la plupart des produits alimentaires, certains travaux de rénovation énergétique. ; source : [economie.gouv.fr, Entreprises : ce que vous devez savoir sur la TVA](https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/entreprises-ce-que-vous-devez-savoir-sur-la-tva) ; vérifié le 2026-12-08
 
-## 4. Analyses publiées (13)
-
-### L’ordonnance se signifie en moitié moins de temps
-- URL : https://expertise-augmentee.fr/publications/20261226-recouvrement-judiciaire-injonction-de-payer-en-f.html
-- Date : 2026-12-28T08:30:57.239000+01:00 | Rubrique : Trésorerie
-- Synthèse : Injonction de payer : 3 mois pour signifier l’ordonnance, contre 6 mois avant
-- À décider : Vérifier que la créance est écrite, chiffrée et échue avant la requête, et suivre la date limite de signification de l’ordonnance.
-- Source officielle : Service Public Entreprendre — [Recouvrement judiciaire : injonction de payer en France et en Europe](https://entreprendre.service-public.gouv.fr/vosdroits/F38156)
+## 4. Analyses publiées (12)
 
 ### Maître-restaurateur, vérifiez la durée inscrite sur votre plaque
 - URL : https://expertise-augmentee.fr/publications/20261223-quelles-sont-les-principales-evolutions-introdui.html

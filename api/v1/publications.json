@@ -3,27 +3,8 @@
   "editeur": "L’Expertise Augmentée",
   "domaine": "expertise-augmentee.fr",
   "mention_ia": "Texte écrit par une IA, sans relecture humaine.",
-  "nombre": 13,
+  "nombre": 12,
   "publications": [
-    {
-      "id": "20261226-recouvrement-judiciaire-injonction-de-payer-en-f",
-      "url": "https://expertise-augmentee.fr/publications/20261226-recouvrement-judiciaire-injonction-de-payer-en-f.html",
-      "date": "2026-12-28T08:30:57.239000+01:00",
-      "rubrique": "Trésorerie",
-      "titre": "L’ordonnance se signifie en moitié moins de temps",
-      "accroche": "Injonction de payer : 3 mois pour signifier l’ordonnance, contre 6 mois avant",
-      "decision": "Vérifier que la créance est écrite, chiffrée et échue avant la requête, et suivre la date limite de signification de l’ordonnance.",
-      "chiffres_sources": 6,
-      "sources": [
-        {
-          "editeur": "Service Public Entreprendre",
-          "titre": "Recouvrement judiciaire : injonction de payer en France et en Europe",
-          "date": "2026-12-19",
-          "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F38156",
-          "sha256": "e6d3118acf7fcc31"
-        }
-      ]
-    },
     {
       "id": "20261223-quelles-sont-les-principales-evolutions-introdui",
       "url": "https://expertise-augmentee.fr/publications/20261223-quelles-sont-les-principales-evolutions-introdui.html",

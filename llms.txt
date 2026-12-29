@@ -222,7 +222,6 @@
 - `tva_taux_reduit` : 5.5 % (vérifié le 2026-12-08)
 
 ## Dernières analyses publiées
-- [L’ordonnance se signifie en moitié moins de temps](https://expertise-augmentee.fr/publications/20261226-recouvrement-judiciaire-injonction-de-payer-en-f.html) (2026-12-28T08:30:57.239000+01:00 · Trésorerie)
 - [Maître-restaurateur, vérifiez la durée inscrite sur votre plaque](https://expertise-augmentee.fr/publications/20261223-quelles-sont-les-principales-evolutions-introdui.html) (2026-12-25T08:30:41.911000+01:00 · Conformité et obligations)
 - [Arrêt maladie, 31 jours au départ et 62 jours par prolongation, sauf exception justifiée](https://expertise-augmentee.fr/publications/20261220-la-duree-des-arrets-de-travail-plafonnee-depuis.html) (2026-12-24T08:30:50.859000+01:00 · Social et paie)
 - [Une entreprise neuve peut obtenir son attestation fiscale pour un marché public](https://expertise-augmentee.fr/publications/20261219-entreprises-nouvelles-la-delivrance-de-lattestat.html) (2026-12-23T08:30:52.167000+01:00 · Fiscalité)
