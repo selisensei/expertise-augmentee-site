@@ -3,8 +3,27 @@
   "editeur": "L’Expertise Augmentée",
   "domaine": "expertise-augmentee.fr",
   "mention_ia": "Texte écrit par une IA, sans relecture humaine.",
-  "nombre": 12,
+  "nombre": 13,
   "publications": [
+    {
+      "id": "20261228-bail-commercial-fixer-et-reviser-le-loyer",
+      "url": "https://expertise-augmentee.fr/publications/20261228-bail-commercial-fixer-et-reviser-le-loyer.html",
+      "date": "2026-12-29T08:30:57.594000+01:00",
+      "rubrique": "Trésorerie",
+      "titre": "Une somme contestée ne bloque pas le loyer mensuel",
+      "accroche": "Loyer mensuel depuis le 28 mai 2026 : un impayé contesté ne bloque pas la demande",
+      "decision": "Relire la clause de paiement du bail de votre client et préparer la demande écrite de loyer mensuel, après avoir fait régler tout impayé non contesté.",
+      "chiffres_sources": 8,
+      "sources": [
+        {
+          "editeur": "Service Public Entreprendre",
+          "titre": "Bail commercial : fixer et réviser le loyer",
+          "date": "2026-05-28",
+          "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F31925",
+          "sha256": "d78e7c709c34ae4e"
+        }
+      ]
+    },
     {
       "id": "20261223-quelles-sont-les-principales-evolutions-introdui",
       "url": "https://expertise-augmentee.fr/publications/20261223-quelles-sont-les-principales-evolutions-introdui.html",
