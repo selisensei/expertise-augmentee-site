@@ -290,7 +290,7 @@
       new ResizeObserver(function (e) { var l = Math.round(e[0].contentRect.width); if (l !== largeurVue) { largeurVue = l; mesurerListes(); } }).observe(form);
     }
 
-    var attente = document.querySelector(".atelier-attente");
+    var attente = document.querySelector(".atelier-attente"), texteAttente = attente && attente.firstElementChild ? attente.firstElementChild.textContent : "";
     var dejaCalcule = !result.hidden && Boolean(details.textContent.trim());
     /* L’avis « exemple » reste tant que le lecteur n’a rien saisi. Un lien partagé apporte déjà ses propres chiffres. */
     var chiffresDuLecteur = /[#&]s=/.test(location.hash);
@@ -306,7 +306,15 @@
       placerDecision();
       var texteRes = details.textContent.trim();
       var actif = !result.hidden && Boolean(texteRes);
-      if (attente) { attente.hidden = chiffresDuLecteur || !actif; }
+      /* Un champ vidé ou refusé retire le résultat : la colonne dit alors quoi faire, au lieu de rester blanche. */
+      var aCompleter = dejaCalcule && !actif;
+      if (attente) {
+        attente.hidden = !aCompleter && (chiffresDuLecteur || !actif);
+        if (attente.classList.contains("est-a-completer") !== aCompleter) {
+          attente.classList.toggle("est-a-completer", aCompleter);
+          attente.firstElementChild.textContent = aCompleter ? "Complétez le champ signalé pour revoir le résultat." : texteAttente;
+        }
+      }
       /* Sans résultat (champ vide ou refusé), le bouton revient : lui seul fait dire au navigateur ce qui manque. */
       if (atelier) { atelier.classList.toggle("est-direct", actif); }
       if (actif) {

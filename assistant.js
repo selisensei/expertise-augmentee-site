@@ -59,7 +59,7 @@
   if (!script || /[?&]embed=1(?:&|$)/.test(location.search) || /^#embed(?:$|&|=1)/.test(location.hash)) { return; }
   var racine = script.getAttribute("data-racine") || "", page = script.getAttribute("data-page") || "", guide = script.getAttribute("data-guide") || "auguste";
   var NOMS = { antoine: "Antoine", ines: "Inès", claire: "Claire", hugo: "Hugo", auguste: "Auguste" };
-  var fil, saisie, panneau, lanceur, donnees = null;
+  var fil, saisie, panneau, lanceur, donnees = null, enAttente = "", panne = false;
 
   function el(tag, attrs, enfants) {
     var n = document.createElement(tag);
@@ -131,9 +131,10 @@
     panneau.querySelector("h2").focus();
     if (donnees) { return; }
     if (window.EA_ASSISTANT) { donnees = window.EA_ASSISTANT; accueillir(); return; }
+    fil.replaceChildren(el("p", null, "Je prépare les réponses…"));
     var s = el("script", { src: racine + "assistant-donnees.js" + (script.src.split("?")[1] ? "?" + script.src.split("?")[1] : "") });
-    s.onload = function () { donnees = window.EA_ASSISTANT; accueillir(); };
-    s.onerror = function () { s.remove(); fil.replaceChildren(el("p", null, "Les réponses n’ont pas pu être chargées. "), el("a", { href: racine + "recherche.html" }, "Ouvrir la recherche")); };
+    s.onload = function () { donnees = window.EA_ASSISTANT; accueillir(); if (enAttente) { traiter(enAttente); enAttente = ""; } };
+    s.onerror = function () { s.remove(); panne = true; saisie.value = saisie.value || enAttente; enAttente = ""; fil.replaceChildren(el("p", null, "Les réponses n’ont pas pu être chargées. "), el("a", { href: racine + "recherche.html" }, "Ouvrir la recherche")); };
     document.head.appendChild(s);
   }
   function construire() {
@@ -145,7 +146,10 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var t = saisie.value.trim();
-      if (t && donnees) { saisie.value = ""; traiter(t); }
+      if (!t) { saisie.focus(); return; }
+      if (panne) { window.location.href = racine + "recherche.html#q=" + encodeURIComponent(t); return; }
+      saisie.value = "";
+      if (donnees) { traiter(t); } else { enAttente = t; }
     });
     panneau = el("section", { "class": "assistant-panneau", id: "assistant-panneau", role: "dialog", "aria-labelledby": "assistant-titre" }, [
       el("div", { "class": "assistant-tete" }, [el("h2", { id: "assistant-titre", tabindex: "-1" }, "Une question sur un dossier\u202f?"), croix]),

@@ -134,3 +134,11 @@ i.vt-p3 { background: var(--brume); }
 }
 /* Sans JavaScript, la question ne peut rien trier : les cartes suffisent. */
 @media (scripting: none) { .orientateur-ia { display: none; } }
+/* Sur téléphone, les simulateurs se lisent en liste ; seuls les quatre plus utiles gardent leur dessin. */
+@media screen and (max-width: 38rem) {
+  main:has(.vt-texte) ul.outils { gap: 0; }
+  main ul.outils:is(ul, .outils) li:is(li, .vt-illustree) a:has(.vt-texte) { padding: .85rem 0; border-width: 0 0 1px; border-radius: 0; box-shadow: none; }
+  main ul.outils li:not(.vt-vedette) a:has(.vt-texte) { display: flex; }
+  ul.outils li:not(.vt-vedette) .vt-dessin, ul.outils .vt-exemple { display: none; }
+}
+h2.cat-mascotte small a { display: inline; padding-block: .8rem; }

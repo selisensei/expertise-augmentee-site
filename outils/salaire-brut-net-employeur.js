@@ -140,7 +140,8 @@
       : "Ce salaire ne dépasse pas le Smic\u202f: une réduction de cotisations peut s’appliquer. Avec le profil «\u00a0salaire proche du Smic\u00a0», le coût serait d’environ " + entiers(x.coutCompletMensuel) + " par mois au lieu de " + entiers(r.coutCompletMensuel) + ".";
   }
   function phraseReponse(r) {
-    return entiers(r.coutCompletMensuel) + " par mois pour vous, " + entiers(r.netApresIrMensuel) + " net pour le salarié";
+    /* Sous environ 3 Smic, la réduction de cotisations n'est pas comptée : c'est un maximum. */
+    return entiers(r.coutCompletMensuel) + (coutPlafond(r) ? " au plus" : "") + " par mois pour vous, " + entiers(r.netApresIrMensuel) + " net pour le salarié";
   }
 
   /* Coût et net en poche par mois selon le brut annuel. Pas de courbe pour le profil proche du Smic : son taux patronal ne vaut qu’à ce niveau. */
@@ -216,6 +217,9 @@
   var RESERVE_REDUCTION = "Ce coût est une estimation haute pour les salaires inférieurs à environ 3\u00a0Smic. L’employeur a souvent droit à une réduction de cotisations, qui diminue quand le salaire augmente. Elle n’est pas comptée ici.";
   function coutHaut(r) { return (r.statut === "non_cadre" || r.statut === "cadre") && r.tauxPatronal === null && r.brutMensuel < 3 * c("smic_mensuel_brut", 1897.35); }
 
+  /* Un budget fixé par le lecteur n’est pas un maximum : c’est son propre chiffre. */
+  function coutPlafond(r) { return coutHaut(r) && r.sens !== "cout_annuel"; }
+
   function sousLeSmic(r) { return r.statut !== "public" && r.brutMensuel < c("smic_mensuel_brut", 1897.35) - 0.005; }
 
   /* Le client est ici l’employeur. */
@@ -242,7 +246,7 @@
     verifier.push("Les cotisations réelles\u202f: elles dépendent de la convention collective, de la prévoyance et de la taille de votre entreprise.");
     verifier.push("L’impôt du salarié\u202f: il est estimé avec ce seul salaire et " + partsTexte(r.parts) + ". Les autres revenus du foyer peuvent le changer.");
     return {
-      titre: "Ce salaire vous coûte environ " + entiers(r.coutCompletMensuel) + " par mois.",
+      titre: "Ce salaire vous coûte " + (coutPlafond(r) ? "au plus " : "environ ") + entiers(r.coutCompletMensuel) + " par mois.",
       paragraphes: phrases,
       verifier: verifier,
       reserve: "Estimation indicative avec " + (r.tauxSalarial !== null && r.tauxPatronal !== null ? "les taux de cotisations saisis" : "des taux moyens") + " et le barème d’impôt de 2026. Un bulletin de paie réel peut donner un autre montant."
@@ -283,7 +287,7 @@
         coutHaut(r) ? EA.el("p", { "class": "aide" }, RESERVE_REDUCTION) : null,
         r.statut === "smic" && r.tauxPatronal === null ? EA.el("p", { "class": "aide" }, "Profil proche du Smic\u202f: le taux patronal réduit ne vaut qu’autour de " + EA.euros(c("smic_mensuel_brut", 1897.35)) + " brut par mois à temps plein. Ici, le brut mensuel est de " + EA.euros(r.brutMensuel) + ".") : null,
         EA.el("p", null,
-          "Sur l’année, le poste vous coûte environ ",
+          "Sur l’année, le poste vous coûte " + (coutPlafond(r) ? "au plus " : "environ "),
           EA.el("strong", null, entiers(r.coutCompletAn)),
           r.ratioCoutSurNetPoche > 0 ? ". Pour 1" + NBSP + "€ net en poche après impôt, vous dépensez environ " + EA.euros(r.ratioCoutSurNetPoche) + "." : "."
         ),

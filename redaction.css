@@ -96,6 +96,8 @@
 .rd-question li { margin: 0; }
 .rd-autres { display: none; }
 .rd-question li a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--nuit); font-weight: 600; text-underline-offset: .25em; }
+.rd-question li:first-child a { padding: .3rem 1.4rem; border-radius: var(--rayon-pilule); background: var(--nuit); color: var(--blanc); text-decoration: none; }
+.rd-question li:first-child a:hover { text-decoration: underline; }
 
 /* Mode liste : formulaire en premier, une ligne par guide. */
 @media screen {
@@ -119,6 +121,7 @@
   .sans-3d .rd-question form button:focus-visible { outline-color: var(--nuit); }
   .sans-3d .rd-question ul { gap: 0 var(--space-s); }
   .sans-3d .rd-question li a { color: var(--blanc); font-size: var(--t-petit); }
+  .sans-3d .rd-question li:first-child a { background: var(--blanc); color: var(--nuit); }
   .sans-3d .rd-une { border-radius: var(--rayon-s); max-width: none; }
   .sans-3d .rd-une:focus-visible { outline-offset: 4px; }
   .sans-3d .rd-portes ul { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -182,13 +185,14 @@
   .redaction:not(.sans-3d) .rd-tete { display: contents; }
   body:has(.est-ouvert) .assistant-lanceur { visibility: hidden; }
   .redaction:not(.sans-3d) .rd-tete > div { position: relative; }
-  .avec-3d .rd-une { display: none; }
-  .avec-3d:not(.est-ouvert) { gap: var(--space-xs); }
-  .avec-3d:not(.est-ouvert) .rd-reglages { order: 0; padding: 0; gap: var(--space-2xs); }
-  .avec-3d:not(.est-ouvert) .rd-portes { order: 2; margin-top: auto; }
-  .avec-3d:not(.est-ouvert) .rd-tete h1 { font-size: var(--titre-2); letter-spacing: -.015em; }
-  .avec-3d:not(.est-ouvert) .rd-tete p { font-size: var(--t-petit); }
-  .avec-3d:not(.est-ouvert) .rd-reglages button { padding-inline: var(--space-xs); }
+  /* La place du décor est prise dès le premier affichage : rien ne disparaît sous le doigt quand il arrive. */
+  .redaction:not(.sans-3d) .rd-une { display: none; }
+  .redaction:not(.sans-3d, .est-ouvert) { gap: var(--space-xs); }
+  .redaction:not(.sans-3d, .est-ouvert) .rd-reglages { order: 0; padding: 0; gap: var(--space-2xs); }
+  .redaction:not(.sans-3d, .est-ouvert) .rd-portes { order: 2; margin-top: auto; }
+  .redaction:not(.sans-3d, .est-ouvert) .rd-tete h1 { font-size: var(--titre-2); letter-spacing: -.015em; }
+  .redaction:not(.sans-3d, .est-ouvert) .rd-tete p { font-size: var(--t-petit); }
+  .redaction:not(.sans-3d, .est-ouvert) .rd-reglages button { padding-inline: var(--space-xs); }
   .redaction:not(.sans-3d) .rd-reglages { order: 2; }
   .est-ouvert .rd-portes, .est-ouvert .rd-tete > * { display: none; }
   .avec-3d.est-ouvert .rd-bureaux { align-items: flex-end; margin-top: 12.5rem; margin-inline: -.5rem; }
@@ -206,6 +210,7 @@
 @media screen and (scripting: none) and (max-width: 60rem) {
   .redaction:not(.sans-3d) { height: auto; }
   .redaction:not(.sans-3d) .rd-tete { display: grid; }
+  .redaction:not(.sans-3d) .rd-une { display: block; }
   .redaction:not(.sans-3d) .rd-portes { margin-inline: 0; padding: 0; overflow: visible; }
   .redaction:not(.sans-3d) .rd-portes ul { display: grid; grid-template-columns: minmax(0, 1fr); }
   .rd-portes a { flex-direction: row; text-align: left; }

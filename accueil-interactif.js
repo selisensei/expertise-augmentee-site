@@ -7,6 +7,9 @@
 
   function euro(n) { return Math.round(n).toLocaleString("fr-FR").replace(/\s/g, NN) + NN + "€"; }
 
+  /* Sous 3 Smic, la réduction de cotisations n'est pas comptée : le coût affiché est un maximum. */
+  function sousTroisSmic(brut) { return brut < 36 * window.EA.c("smic_mensuel_brut").valeur; }
+
   function calculerSalaire(value) {
     var brut = Number(value), params = { sens: "brut_annuel", montant: brut, statut: "cadre", parts: 1, avantages: 180 };
     var r = window.EA_SALAIRE.calculer(params);
@@ -19,7 +22,7 @@
         { cle: "cotisations", nom: "Cotisations", montant: (r.cotSalAn + r.cotPatAn) / 12 },
         { cle: "autres", nom: "Avantages", montant: r.avantagesAn / 12 }
       ],
-      reponse: "Votre salarié garde " + euro(r.netApresIrMensuel) + " par mois. Vous en dépensez " + euro(r.coutCompletMensuel) + ".",
+      reponse: "Votre salarié garde " + euro(r.netApresIrMensuel) + " par mois. Vous en dépensez " + (sousTroisSmic(brut) ? "au plus " : "") + euro(r.coutCompletMensuel) + ".",
       hypotheses: "Exemple 2026" + NN + ": cadre, une part fiscale, " + euro(params.avantages) + " d’avantages par mois. Estimation avec des taux de cotisations moyens. Jusqu’à environ 3\u00a0Smic, une réduction de cotisations peut baisser ce coût" + NN + ": elle n’est pas comptée ici."
     };
   }
@@ -160,7 +163,7 @@
       dire = setTimeout(function () { annonce.textContent = courant.reponse; }, 700);
     }
     function choisir(cle) {
-      var m = MODES[cle], rubans = scene.querySelector(".as-flux");
+      var m = MODES[cle];
       mode = cle;
       boutons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-calcul") === cle)); });
       guides.forEach(function (g) { g.hidden = g.getAttribute("data-guide") !== cle; });
@@ -168,9 +171,6 @@
       $("scene-libelle").textContent = m.libelle;
       rendre();
       annoncer();
-      rubans.classList.remove("as-deroule");
-      void rubans.offsetWidth;
-      rubans.classList.add("as-deroule");
     }
 
     boutons.forEach(function (b) { b.addEventListener("click", function () { choisir(b.getAttribute("data-calcul")); }); });
@@ -181,6 +181,14 @@
       } catch (_) { /* Stockage bloqué : l'outil s'ouvre avec ses valeurs de départ. */ }
     });
     rendre();
+    /* Les rubans se déroulent quand on arrive devant eux ; ensuite ils se transforment, sans jamais se vider. */
+    var flux = scene.querySelector(".as-flux.as-deroule");
+    if (flux && window.IntersectionObserver) {
+      flux.classList.remove("as-deroule");
+      new IntersectionObserver(function (vus, guet) {
+        if (vus.some(function (v) { return v.isIntersecting; })) { guet.disconnect(); flux.classList.add("as-deroule"); }
+      }, { threshold: 0.15 }).observe(flux);
+    }
   }
 
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", boot); } else { boot(); }

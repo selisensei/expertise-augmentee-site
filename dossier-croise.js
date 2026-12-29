@@ -151,7 +151,6 @@
     const warning = !!result.querySelector('[role="alert"]:not([hidden]),[aria-invalid="true"]');
     const invalid = form.matches(":invalid") || dirty || !active || warning;
     root.hidden = !active && !kept.length;
-    jump.hidden = root.hidden;
     save.disabled = invalid || kept.length >= 3;
     if (raccourci) raccourci.disabled = save.disabled;
     get("[data-lecture]").textContent = invalid
@@ -187,13 +186,6 @@
   new MutationObserver(() => { dirty = false; refresh(); }).observe(details,
     {childList:true, characterData:true, subtree:true});
   new MutationObserver(refresh).observe(result, {attributes:true, attributeFilter:["hidden"]});
-  const jump = action("Comparer des variantes", () => {
-    root.scrollIntoView({block:"start"});
-    const target = root.querySelector("button:not(:disabled):not([hidden])");
-    if (target) target.focus({preventScroll:true});
-  });
-  jump.className = "secondaire ea-saut-comparaison";
-  result.insertAdjacentElement("afterend", jump);
   const print = action("Imprimer la comparaison / PDF", () => window.print());
   get(".ea-actions").append(print);
   // Les deux gestes sont aussi dans la barre « Adapter » (adapter-simulateur.js), chargée après ce script.

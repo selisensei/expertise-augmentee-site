@@ -366,6 +366,7 @@ main .note { font-size: var(--t-note); line-height: 1.43; margin-top: .65rem; }
 .agenda button { font-size: var(--t-note); padding: .6rem .95rem; }
 .choix-lettre ol { padding-left: 1.85rem; }
 .choix-lettre li { border-top: 1px solid var(--brume); padding: 1rem 0; margin-top: .7rem; }
+@media screen and (min-width: 64rem) { .choix-lettre ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.5rem; max-width: none; } }
 .choix-lettre li::marker { font-weight: 600; color: var(--trajectoire); }
 .choix-lettre li a { font-size: var(--t-petit); margin-right: .9rem; }
 .choix-lettre li p { margin-bottom: .5rem; }
@@ -428,6 +429,7 @@ main .note { font-size: var(--t-note); line-height: 1.43; margin-top: .65rem; }
   .tri-archives span { margin-left: auto; }
 }
 .volet { color: var(--nuit); background: var(--blanc); width: min(94%, 38rem); max-height: 90dvh; border: none; border-top: 5px solid var(--trajectoire); padding: clamp(1.2rem,4vw,2rem); }
+.volet:not(.volet-menu) { margin-block: 12dvh auto; max-height: 84dvh; }
 .volet::backdrop { background: var(--nuit); opacity: .63; }
 body:has(.volet[open]) { overflow: hidden; }
 .volet > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: var(--titre-3); letter-spacing: -.015em; margin-bottom: 1rem; }
@@ -741,7 +743,9 @@ tr.mois-groupe a { margin-inline-start: .6rem; font-size: var(--t-petit); font-w
   .lecture-table tbody tr:target { border-color:var(--trajectoire); }
   .lecture-table tbody tr:target > :first-child { background:var(--trajectoire); color:var(--blanc); }
   .lecture-table .colonne { display:block; font-size: var(--t-note); font-weight:400; line-height:1.45; color:var(--trajectoire); }
-  .lecture-table :first-child > .colonne { color:inherit; }
+  .lecture-table tbody tr > :first-child > .colonne { display:none; }
+  .lecture-table tr:has(> .jour) { display:grid; grid-template-columns:auto minmax(0,1fr); }
+  .lecture-table tr:has(> .jour) > :is(:first-child, :last-child) { grid-column:1/-1; }
   .lecture-table a { display:inline-block; padding-block:.35rem; }
   .lecture-table:has([id^="mois-"]) tbody .colonne { display:none; }
   .lecture-table tbody tr.mois-groupe { margin:1.75rem 0 .5rem; border:0; }
@@ -751,9 +755,17 @@ tr.mois-groupe a { margin-inline-start: .6rem; font-size: var(--t-petit); font-w
 .lecture-table td.nombre { white-space:normal; }
 /* Laisser les valeurs et leurs références se répartir dans la largeur disponible. */
 main .lecture-table :is(td, th, caption, a, .val) { white-space:normal; overflow-wrap:anywhere; }
+/* Pas de carte seule sur sa rangée. */
+@media screen and (min-width:64rem) {
+  main .grille:not(.archives):has(> :nth-child(3n+1):last-child:not(:first-child)) { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  main ul.outils:has(> :nth-child(4n+1):last-child:not(:first-child)) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
 main .table-mois :is(td, th, a, .val) { overflow-wrap:break-word; }
 /* Au-delà du téléphone, l'intitulé de ligne garde ses mots entiers. */
-@media screen and (min-width:45.01rem) { main .lecture-table tbody th[scope="row"] { overflow-wrap:break-word; } }
+@media screen and (min-width:45.01rem) {
+  main .lecture-table tbody th[scope="row"] { overflow-wrap:break-word; }
+  main .lecture-table:not(.changements) :is(td.nombre, td.nombre *, td.jour) { white-space:nowrap; overflow-wrap:normal; }
+}
 main .lecture-table [hidden] { display:none; }
 @media screen and (max-width:45rem) {
   main .lecture-table :is(a, button, code, span) { max-width:100%; overflow-wrap:anywhere; white-space:normal; }
@@ -936,7 +948,7 @@ html.mode-embed main { border-top: 0; padding-top: .75rem; }
 .publication .meta { margin: 0; font-size: var(--t-note); line-height: 1.5; }
 .mention-ia { margin: .8rem 0 0; padding-top: .8rem; border-top: 1px solid var(--signal); max-width: none; font-size: var(--t-petit); line-height: 1.5; }
 .univers-hero .mention-ia a { color: inherit; }
-.tete-page + .mention-ia { margin-top: .5rem; padding-top: 0; border-top: 0; }
+.tete-page + .mention-ia { margin: .5rem 0 1.2rem; padding-top: 0; border-top: 0; }
 .article-flux { min-width: 0; }
 .article-flux > * { max-width: 40rem; }
 .article-flux h2 { margin: 2.2rem 0 .7rem; line-height: 1.18; text-wrap: balance; }
@@ -1194,7 +1206,9 @@ main:has(> .sommaire-suivi) { position: relative; }
 }
 @media (max-width: 47rem) {
 
-  .filtres-rubriques .filtres-compteur { width: 100%; margin: .25rem 0 0; }
+  .filtres-rubriques { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1.12rem; padding: .3rem 1.12rem; }
+  .filtres-rubriques > * { flex: none; }
+  .carte-vignette:not(:has(strong)) { display: none; }
 }
 @media print {
   .entete, .pied, .kit-client, .bloc, .retour-lecture, .progression-lecture, .filtres-rubriques,
@@ -1532,6 +1546,11 @@ body.mode-embed main { max-width: 58rem; padding-top: 1.2rem; padding-bottom: 1.
 .baremes-table th { background: var(--brume); font-weight: 600; }
 .baremes-table td.val { font-weight: 750; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .baremes-table tr[hidden] { display: none; }
+.baremes-tout { display: none; }
+@media screen and (max-width: 45rem) {
+  .baremes-famille:not(.est-entiere) tbody tr:nth-child(n+7) { display: none; }
+  .baremes-famille:not(.est-entiere) .baremes-tout { display: block; width: 100%; margin-top: .8rem; }
+}
 .baremes-table td .aide { font-weight: 400; }
 .baremes-table.paliers thead th:not(:first-child) { text-align: right; }
 .pastilles + .renvoi { margin-top: .9rem; }
@@ -1683,6 +1702,8 @@ html.ea-motion-pret .ea-reveler.ea-visible {
 }
 .atelier-attente p { margin: 0; font-size: var(--t-petit); font-weight: 600; }
 .atelier-attente[hidden] { display: none; }
+/* Le formulaire arrive avec le script : sa place est gardée, la suite de la page ne saute pas. */
+@media (scripting: enabled) { .atelier-simulateur:has(> .atelier-col-saisie[hidden]) { min-height: 100svh; } }
 .atelier-col-resultat .resultat {
   margin-top: 0; border-top: 3px solid var(--trajectoire); background: var(--blanc);
   border-right: 1px solid var(--brume); border-bottom: 1px solid var(--brume); border-left: 1px solid var(--brume);
@@ -2320,10 +2341,8 @@ h2.cat-mascotte small {
   .ea-croise details p {max-height:none;overflow:visible}
 }
 
-.ea-saut-comparaison {display:none}
 .ea-croise {scroll-margin-top:6rem}
 @media screen and (max-width:760px) {
-  .ea-saut-comparaison:not([hidden]) {display:flex;width:100%;margin-block:.75rem}
 }
 
 @media print {
@@ -2683,7 +2702,7 @@ details.menu-mobile[open] > summary:hover { background: var(--nuit); color: var(
 .assistant-message { display: flex; align-items: flex-start; gap: .6rem; margin: 0 0 .9rem; }
 .assistant-bulle { flex: 1 1 auto; min-width: 0; padding: .8rem .95rem; border-radius: 0 var(--rayon-m) var(--rayon-m) var(--rayon-m); background: var(--brume); }
 .assistant-bulle p { margin: 0; font-size: var(--t-petit); line-height: 1.5; }
-.assistant-panneau p.assistant-demande { width: fit-content; max-width: 85%; margin: 0 0 .9rem auto; padding: .65rem .95rem; border-radius: var(--rayon-m) var(--rayon-m) 0 var(--rayon-m); background: var(--nuit); color: var(--blanc); font-size: var(--t-petit); line-height: 1.4; }
+.assistant-panneau p.assistant-demande { overflow-wrap: anywhere; width: fit-content; max-width: 85%; margin: 0 0 .9rem auto; padding: .65rem .95rem; border-radius: var(--rayon-m) var(--rayon-m) 0 var(--rayon-m); background: var(--nuit); color: var(--blanc); font-size: var(--t-petit); line-height: 1.4; }
 .assistant-fil ul { list-style: none; margin: 0; padding: 0; max-width: none; }
 .assistant-fil li { margin: 0; max-width: none; }
 .assistant-fil ul.assistant-liens { margin-top: .5rem; }
@@ -2795,10 +2814,10 @@ main .presentation-guides li { max-width: none; margin: 0; }
 .presentation-guides span { font-size: var(--t-petit); }
 .presentation-guides a:hover span { text-decoration: underline; }
 .chemin { padding-block: clamp(2.6rem, 6vw, 5rem) var(--space-xl); }
-.chemin > h2, .presentation-confiance > h2 { margin: 0; font-size: var(--titre-1); letter-spacing: -.025em; line-height: 1.05; }
+:is(.chemin, .presentation-roles, .presentation-confiance) > h2 { margin: 0 0 var(--space-xs); font-size: var(--titre-1); letter-spacing: -.025em; line-height: 1.05; }
 .chemin-intro { font-size: var(--t-corps); }
 main .chemin-etapes { list-style: none; max-width: none; margin: 2rem 0 0; padding: 0; }
-main .chemin-etapes > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.4rem, 5vw, 4rem); align-items: center; max-width: none; min-height: min(30rem, 68vh); margin: 0 0 1.4rem; padding: clamp(1.5rem, 4.5vw, 3.6rem); border-radius: var(--rayon-m); }
+main .chemin-etapes > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.4rem, 5vw, 4rem); align-items: center; max-width: none; min-height: min(22rem, 68vh); margin: 0 0 1.4rem; padding: clamp(1.5rem, 4.5vw, 3.6rem); border-radius: var(--rayon-m); }
 .chemin h3 { margin: 0 0 .7rem; color: inherit; font-size: var(--titre-2); line-height: 1.12; letter-spacing: var(--serre); }
 .chemin-texte p { margin: 0 0 .5rem; color: inherit; }
 .chemin-texte a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
@@ -2829,8 +2848,8 @@ main .presentation-etapes > li::before { content: counter(etape); position: abso
 .presentation-etapes strong { display: block; font-size: var(--titre-3); font-weight: 750; letter-spacing: -.015em; }
 .presentation-limites { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.6rem, 5vw, 4rem); padding-block: var(--space-l) var(--space-xl); }
 .presentation-limites h2:first-child { margin-top: 0; }
-.presentation-fin { margin: 0 calc(50% - 50vw) calc(-1 * var(--space-xl)); padding: clamp(2.8rem, 7vw, 5.5rem) max(1.12rem, calc(50vw - var(--largeur) / 2 + 2rem)); background: var(--brume); }
-.presentation-fin h2 { margin: 0; font-size: var(--titre-1); letter-spacing: -.025em; line-height: 1.04; }
+.presentation-fin { margin: 0 calc(50% - 50vw) calc(-1 * var(--space-xl)); padding: clamp(2.8rem, 7vw, 5.5rem) max(clamp(1.12rem, 5vw, 2rem), calc(50vw - var(--largeur) / 2 + 2rem)); background: var(--brume); }
+.presentation-fin h2 { margin: 0 0 var(--space-xs); font-size: var(--titre-1); letter-spacing: -.025em; line-height: 1.04; }
 .presentation-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.6rem; max-width: none; }
 .presentation-actions a:not(.bouton) { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 @media (max-width: 52rem) {
@@ -3016,7 +3035,7 @@ section[aria-labelledby="titre-faq"] { margin-top: 2.6rem; }
   }
   /* Le sujet se lit sur le panneau ; le métier du guide, sur la plaque de son bureau. */
   main:not(:has(.atelier-simulateur)) .tete-guide strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  main:not(:has(.atelier-simulateur)) .tete-guide span span { position: absolute; z-index: 1; left: 24%; bottom: 1.5%; display: grid; place-items: center; width: 56%; height: 16%; line-height: 1.2; text-align: center; text-wrap: balance; color: var(--blanc); translate: 0 calc(.55 * var(--leve)); }
+  main:not(:has(.atelier-simulateur)) .tete-guide span span { position: absolute; z-index: 1; left: 24%; bottom: 1.5%; display: grid; place-items: center; width: 56%; height: 16%; padding-inline: clamp(0px, calc(2.5vw - 1.2rem), .6rem); line-height: 1.2; text-align: center; text-wrap: balance; color: var(--blanc); translate: 0 calc(.55 * var(--leve)); }
   .tete-guide::before { top: 48%; right: 78%; translate: 0 -50%; }
   /* La page d'un sujet : le même bureau, en grand. Le portrait de la page est le plan du milieu. */
   main .univers-scene { --large: 100%; display: block; isolation: isolate; padding-top: 83.33%; background-image: var(--fond); background-position: var(--tourne) calc(.8 * var(--leve) + var(--glisse)); background-size: var(--large) auto; background-repeat: no-repeat; }
@@ -3117,7 +3136,7 @@ main:has(> section.sources:last-child) ~ footer.pied { margin-top: 0; }
 @media screen and (max-width: 48rem) {
   main > section.sources { padding-inline: 1.12rem; }
   /* Le trait prend sa place dans la marge du titre : la page ne s'allonge pas. */
-  main > h2:not([class]) { padding-bottom: .35rem; margin-bottom: calc(var(--space-xs) - .35rem); }
+  main > h2:not([class]) { padding-bottom: .35rem; margin-bottom: .8rem; }
 }
 body.mode-embed main > section.sources { margin-inline: 0; padding-inline: var(--space-s); }
 @media print {
@@ -3212,7 +3231,7 @@ main h2[id] { scroll-margin-top: 5.5rem; }
 .client-invitation a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 /* La vue client ne garde que ce qui sert au client : ni outils du professionnel, ni appels à s’abonner. */
 body.vue-client :is(.tete-page .chapo, .tete-guide, .cabinet-nom, .mascotte-calcul, .atelier-attente, .atelier-scenarios,
-  .outils-lies, .ea-saut-comparaison, .parcours-facture, .bande-fin, .assistant, .perso-cabinet) { display: none; }
+  .outils-lies, .parcours-facture, .bande-fin, .assistant, .perso-cabinet) { display: none; }
 body.vue-client .actions-calcul > .secondaire:not([data-vue-client]) { display: none; }
 body.vue-client .tete-page.avec-guide .tete-grille { grid-template-columns: minmax(0, 1fr); }
 body.vue-client :is(.atelier-col-resultat, .atelier-col-saisie) { position: static; }
@@ -3230,7 +3249,8 @@ main .lecture-table.changements :is(td, th) { overflow-wrap: break-word; }
 @media screen and (max-width: 45rem) { main .changements td.nombre { text-align: left; } }
 
 /* Champ refusé : le motif, sous le champ. */
-.champ-motif { margin: .4rem 0 0; padding-left: .7rem; border-left: 3px solid var(--nuit); color: var(--nuit); font-size: var(--t-petit); font-weight: 600; line-height: 1.4; }
+main [aria-invalid="true"] { box-shadow: 0 0 0 1px var(--nuit); }
+.champ-motif { margin: .4rem 0 0; color: var(--nuit); font-size: var(--t-petit); font-weight: 600; line-height: 1.4; }
 :is(input, select, textarea)[aria-invalid="true"] { border-width: 2.5px; border-color: var(--nuit); }
 .champ, .champ :is(input, select, textarea) { min-width: 0; max-width: 100%; }
 /* Le bouton d'aide flottant ne recouvre pas l'élément atteint au clavier. */

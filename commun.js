@@ -238,6 +238,7 @@
       document.removeEventListener("load", verifier, true);
       document.removeEventListener("error", verifier, true);
       if (e.type === "error" || !D || !D.constantes || !requis.every(function (nom) { return !!window[nom]; })) {
+        atelier.style.minHeight = "0";   // la place gardée pour le formulaire ne sert plus
         alerte.textContent = "Le calcul n’a pas pu démarrer. Rechargez la page pour réessayer. La méthode reste accessible plus bas.";
         return;
       }

@@ -271,11 +271,15 @@
     const choices = card.querySelector(".ar-choix");
     const status = card.querySelector(".ar-retour");
     choices.hidden = false;
+    let essais = 0;
     Array.from(choices.children).forEach((button, index) => {
       button.addEventListener("click", () => {
         for (const other of choices.children) other.setAttribute("aria-pressed", String(other === button));
-        status.textContent = (index === Number(card.dataset.juste) ? "Bien vu. " : "À revoir. ") + button.dataset.motif;
-        card.querySelector("details").open = true;
+        const juste = index === Number(card.dataset.juste);
+        essais += 1;
+        status.textContent = (juste ? "Bien vu. " : "À revoir. ") + button.dataset.motif;
+        // Au premier faux pas, le lecteur peut encore chercher : le raisonnement s'ouvre à la bonne réponse ou au second essai.
+        if (juste || essais > 1) card.querySelector("details").open = true;
       });
     });
     if (navigator.clipboard && navigator.clipboard.writeText) {

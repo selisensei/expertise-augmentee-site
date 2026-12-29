@@ -187,10 +187,30 @@
 
   hydraterDepuisDonnees();
 
+  /* Sur téléphone, chaque thème montre ses six premières valeurs (style.css) ; ce bouton, une recherche ou un filtre ouvre le reste. */
+  var ouvertes = [];
+  sections.forEach(function (sec) {
+    var n = sec.querySelectorAll("tbody tr").length;
+    if (n <= 6) { ouvertes.push(sec); return; }
+    var plus = document.createElement("button");
+    plus.type = "button";
+    plus.className = "secondaire baremes-tout";
+    plus.textContent = "Afficher les " + n + " valeurs";
+    plus.addEventListener("click", function () {
+      var suite = sec.querySelectorAll("tbody tr")[6].querySelector("a, button");
+      ouvertes.push(sec);
+      appliquer();
+      if (suite) { suite.focus({ preventScroll: true }); }
+    });
+    sec.appendChild(plus);
+  });
+  var etroit = window.matchMedia ? window.matchMedia("(max-width: 45rem)") : { matches: false };
+  if (etroit.addEventListener) { etroit.addEventListener("change", function () { appliquer(); }); }
+
   var familleActive = "";
   function appliquer() {
     var q = champ ? champ.value : "";
-    var visibles = 0;
+    var visibles = 0, resume = false;
     sections.forEach(function (sec) {
       var fam = sec.getAttribute("data-section-famille") || "";
       var okFam = !familleActive || fam === familleActive;
@@ -202,9 +222,13 @@
         if (ok) { vSec += 1; visibles += 1; }
       });
       sec.hidden = vSec === 0;
+      var entiere = Boolean(q.trim() || familleActive) || ouvertes.indexOf(sec) !== -1;
+      sec.classList.toggle("est-entiere", entiere);
+      if (!entiere) { resume = true; }
     });
     if (compteur) {
       compteur.textContent = visibles + " valeur" + (visibles > 1 ? "s" : "") + " affichée" + (visibles > 1 ? "s" : "") + ".";
+      if (resume && etroit.matches) { compteur.textContent = visibles + " valeurs, dont les six premières de chaque thème sont affichées."; }
     }
   }
   boutons.forEach(function (btn) {

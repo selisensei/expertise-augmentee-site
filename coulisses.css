@@ -22,6 +22,7 @@
 .cl-faits dd { margin: 0; color: var(--blanc); font-size: var(--t-petit); }
 .cl-reglage { margin: 0 0 var(--space-s); }
 .cl-reglage label { display: block; font-weight: 600; margin-bottom: .4rem; }
+main:has(> .cl-film) { padding-top: 0; }
 .cl-reglage input { width: 100%; min-height: 2.75rem; margin: 0; accent-color: var(--blanc); }
 .cl-resultat strong { display: block; font-size: var(--titre-scene); line-height: 1.05; font-weight: 750; font-variant-numeric: tabular-nums; }
 .cl-phrases { list-style: none; margin: 0 0 var(--space-s); padding: 0; display: grid; gap: .6rem; }
@@ -32,6 +33,7 @@
 .cl-phrases button[aria-pressed="true"] { background: var(--blanc); color: var(--nuit); border-color: var(--blanc); }
 .cl-verdict { scroll-margin-block: 6rem 2rem; }
 .cl-film .cl-replique { font-size: var(--titre-3); line-height: 1.35; font-weight: 600; }
+.cl-suites a:not(.bouton) { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .cl-suites { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; }
 
 .cl-bureau { position: relative; aspect-ratio: 6 / 5; width: 100%; max-width: 40rem; margin: var(--space-m) auto 0; --ecart: 0; }
@@ -56,4 +58,10 @@
   .cl-faits div { grid-template-columns: 1fr; gap: 0; }
   .cl-bureau { margin-bottom: 11%; }
   .repere-lecture { display: none; }  /* le texte est en bas de l’écran : la pastille le couvrirait */
+}
+/* Sans script, ni scène ni hauteur d'écran imposée : les étapes se suivent. */
+@media (scripting: none) {
+  .cl-scene { display: none; }
+  .cl-vivant .cl-etape { min-height: 0; padding-block: var(--space-xl); }
+  .cl-vivant .cl-texte { min-height: 0; }
 }

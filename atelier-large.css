@@ -98,7 +98,7 @@
 /* 4. Présenter : la réponse en grand, les réglages à portée de main, rien d'autre. */
 @media screen {
   body.mode-presentation :is(header.entete, footer.pied, .ariane, .chapo, .tete-guide, .mascotte-calcul, .assistant, .retour-haut, .atelier-scenarios,
-    .actions-calcul, .outils-lies, .bande-fin, .parcours-facture, .comprendre-calcul, .lecture-choix, .adapter, .ea-saut-comparaison, .barre-progression,
+    .actions-calcul, .outils-lies, .bande-fin, .parcours-facture, .comprendre-calcul, .lecture-choix, .adapter, .barre-progression,
     .lecture-client button, .lecture-client [data-hors-impression]) { display: none; }
   body.mode-presentation main > .ea-variantes :is(.ea-actions, .ea-verifier, .note, [data-lecture], .variante-gestes) { display: none; }
   body.mode-presentation .lecture-client { font-size: 1.25rem; }
@@ -171,3 +171,5 @@
   .adapter, .presentation-sortie, .choix-entier, .variante-gestes { display: none; }
   body:has(.ea-scenario) main > .ea-croise.ea-variantes { display: block !important; border: 0; }
 }
+/* Sur téléphone, une seule bordure entre la page et la réponse. */
+@media screen and (max-width: 38rem) { .atelier-simulateur .resultat { border-inline: 0; border-bottom: 0; border-radius: 0; padding-inline: 0; } }
