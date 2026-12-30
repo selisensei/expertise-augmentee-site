@@ -1,0 +1,112 @@
+/* Guide « Le trajet de votre facture » (30/12/2026). Classes tf- seulement ; boutons, champs, sources et encadrés gardent le style
+   commun de style.css. Sans script, toutes les situations se lisent à la suite. Mouvement : le pli, dans trajet-facture.js, une
+   fois par geste ; il montre qui envoie quoi à qui. */
+html:not(.tf-actif) .tf-js { display: none; }
+.tf-actif .tf-scene:not(.tf-seule) .tf-fiche:not(.est-choisie) { display: none; }
+
+.tf-questions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem clamp(1rem, 3vw, 2.4rem); max-width: none; }
+.tf-questions fieldset { min-width: 0; margin: 0; }
+.tf-questions .aide { grid-column: 1 / -1; margin: 0; }
+html:not(.tf-actif) :is(.tf-questions, .tf-cabinet) { display: none; }
+#tf-questions, .tf-scene, .tf-fiche { scroll-margin-top: 5.5rem; }
+.tf-questions .choix label { padding-block: .35rem; }
+.tf-voir {
+  position: sticky; bottom: 0; z-index: 2; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .8rem; max-width: none;
+  margin: 0; padding: .6rem 1rem; border-radius: var(--rayon-m) var(--rayon-m) 0 0; background: var(--nuit); color: var(--blanc);
+}
+.tf-voir a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--blanc); font-weight: 600; }
+.tf-scene a:not(.bouton):focus-visible, .tf-voir a:focus-visible, .tf-fiche figure button:focus-visible { outline-color: var(--blanc); }
+
+.tf-scene {
+  margin-inline: calc(50% - 50vw); margin-block: 1.6rem 2.4rem;
+  padding: clamp(1.4rem, 3vw, 2.4rem) max(2rem, calc(50vw - var(--largeur) / 2 + 2rem)) clamp(1.6rem, 4vw, 3.2rem);
+  background: var(--nuit); color: var(--blanc);
+}
+.tf-scene > h2 { margin: 0 0 1rem; color: var(--blanc); }
+.tf-fiche { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.tf-fiche + .tf-fiche { margin-top: 2.4rem; }
+.tf-actif .tf-fiche + .tf-fiche { margin-top: 0; }
+.tf-fiche figure { position: sticky; top: 1.25rem; margin: 0; }
+.tf-fiche figure figcaption { max-width: var(--mesure); margin: 0 0 1rem; font-size: var(--t-petit); line-height: 1.5; color: var(--blanc); }
+.tf-dessin { display: block; width: 100%; max-width: 30rem; max-height: 70svh; margin-inline: auto; overflow: visible; }
+.tf-dessin text { fill: var(--blanc); font-size: 14.5px; font-weight: 600; }
+.tf-dessin circle { fill: var(--nuit); stroke: var(--signal); stroke-width: 2; }
+.tf-signe { fill: none; stroke: var(--blanc); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.tf-dessin circle.est-vu { fill: var(--trajectoire); stroke: var(--blanc); }
+.tf-dessin [data-etape] { fill: none; stroke: var(--signal); stroke-width: 2.5; }
+.tf-dessin :is(.tf-donnees, .tf-statut) { stroke-dasharray: 6 5; }
+.tf-dessin .est-passe { stroke: var(--blanc); stroke-width: 3.5; }
+.tf-pli { visibility: hidden; }
+.tf-pli.est-la { visibility: visible; }
+.tf-pli path:first-child { fill: var(--blanc); stroke: var(--trajectoire); stroke-width: 1.6; }
+.tf-pli path:last-child { fill: none; stroke: var(--trajectoire); stroke-width: 1.4; }
+
+.tf-carte { padding: clamp(1.1rem, 2.4vw, 1.9rem); border-radius: var(--rayon-m); background: var(--blanc); color: var(--nuit); }
+.tf-scene:not(.tf-seule) .tf-carte > h3 { margin: 0 0 .5rem; font-size: var(--titre-3); }
+.tf-precision { max-width: var(--mesure); margin: 0 0 1.4rem; padding: .9rem 1.1rem; border-radius: var(--rayon-m); background: var(--brume); color: var(--nuit); }
+.tf-precision[hidden] { display: none; }
+.tf-reserve { position: absolute; }
+.tf-toutes ul { columns: 2; column-gap: clamp(1.5rem, 4vw, 3.5rem); }
+.tf-toutes, .tf-toutes ul { max-width: none; }
+.tf-toutes li { break-inside: avoid; }
+.tf-carte > :first-child { margin-top: 0; }
+.tf-carte > h3 + p { font-weight: 600; }
+.tf-ici { min-height: 3rem; margin: .8rem 0 0; font-weight: 600; color: var(--blanc); }
+.tf-fiche figure .tf-pas .secondaire { border-color: var(--blanc); background: transparent; color: var(--blanc); }
+.tf-fleche { fill: var(--blanc); }
+.tf-carte .tf-etapes { margin-top: 1.2rem; }
+.tf-pas { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1rem; }
+.tf-etapes { margin: 0; padding: 0; list-style: none; counter-reset: tf; }
+.tf-etapes li { position: relative; margin: 0; padding: .7rem .8rem .7rem 3rem; border-radius: var(--rayon-m); counter-increment: tf; }
+.tf-etapes li::before {
+  content: counter(tf); position: absolute; left: .6rem; top: .8rem; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  background: var(--brume); font-size: var(--t-note); font-weight: 750; line-height: 1.7rem; text-align: center;
+}
+.tf-etapes li.est-ici { background: var(--brume); }
+.tf-etapes li.est-ici::before { background: var(--trajectoire); color: var(--blanc); }
+.tf-etapes :is(h3, h4) { margin: 0 0 .2rem; font-size: var(--t-corps); line-height: 1.35; }
+.tf-etapes p { margin: 0; }
+.tf-etapes + p { margin: 1rem 0 0; }
+.tf-aussi { margin-top: 1.4rem; }
+.tf-aussi h3 { color: var(--blanc); }
+.tf-aussi a { color: var(--blanc); }
+
+.tf-groupes, .tf-plans { margin: 0; padding: 0; list-style: none; }
+.tf-groupes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1rem, 4vw, 3rem); }
+.tf-groupe { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0; padding-block: .5rem; border-bottom: 1px solid var(--brume); }
+.tf-groupe label { margin: 0; font-weight: 400; }
+.tf-groupe input { flex: 0 0 5.5rem; width: 5.5rem; min-height: 2.75rem; margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.tf-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 4vw, 3.5rem); max-width: none; }
+#tf-plan > h2 { margin-top: 0; }
+.tf-plan { margin: 0; padding-block: 1rem; border-bottom: 1px solid var(--brume); }
+.tf-plan h3 { margin: 0 0 .3rem; }
+.tf-plan textarea { width: 100%; max-width: 100%; }
+.tf-plan summary { min-height: 2.75rem; padding: .6rem 0; font-weight: 600; cursor: pointer; }
+.tf-plan.est-vide { display: none; }
+
+@media (max-width: 60rem) {
+  .tf-questions, .tf-fiche, .tf-groupes, .tf-plans { grid-template-columns: minmax(0, 1fr); }
+  .tf-toutes ul { columns: 1; }
+  .tf-fiche figure { position: static; }
+  .tf-dessin { max-width: 25rem; max-height: none; }
+}
+@media (max-width: 45rem) {
+  .tf-scene { padding-inline: 1.12rem; }
+  .tf-etapes li { padding-right: .3rem; }
+  .tf-voir { gap: 0 .6rem; padding: .4rem 1rem 0; font-size: var(--t-petit); line-height: 1.35; }
+}
+@media print {
+  .tf-js, .tf-pas, .tf-ici, .tf-pli, .tf-etapes + p, .tf-questions, .tf-cabinet { display: none !important; }
+  .tf-etapes li.est-ici { background: none; }
+  .tf-fleche { fill: var(--nuit); }
+  .tf-carte { margin-top: 1rem; }
+  .tf-scene { margin-inline: 0; padding: 0; background: none; color: var(--nuit); }
+  .tf-scene > h2, .tf-fiche figure figcaption { color: var(--nuit); }
+  .tf-fiche { display: block; }
+  .tf-fiche figure { position: static; break-inside: avoid; }
+  .tf-dessin { height: 9cm; }
+  .tf-dessin text { fill: var(--nuit); }
+  .tf-dessin circle, .tf-dessin circle.est-vu { fill: none; stroke: var(--nuit); }
+  .tf-signe, .tf-dessin [data-etape], .tf-dessin .est-passe { stroke: var(--nuit); }
+  .tf-carte { padding: 0; }
+}

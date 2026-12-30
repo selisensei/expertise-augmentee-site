@@ -172,7 +172,7 @@
     [/^(outils?|simulateurs?|calculateurs?)$/,["outils/index.html"]],
     [/^(analyses?|decryptages?|articles?|actualites?)$/,["publications/index.html","reperes/radar.html"]],
     [/^(modeles?|e?mails?|e mails?)$/,["kits/index.html"]],
-    [/^factur\w* electroniques?( 20\d\d)?$/,["reperes/facture-electronique.html","outils/facture-electronique.html","outils/diagnostic-facture-electronique.html","reperes/dossier-factures.html"]],
+    [/^factur\w* electroniques?( 20\d\d)?$/,["reperes/facture-electronique.html","outils/facture-electronique.html","outils/diagnostic-facture-electronique.html","reperes/dossier-factures.html","reperes/trajet-facture-electronique.html"]],
     [/\b(dates?|limites?|echeances?|quand)\b.*\b(das ?2|cfe|cvae|is|ca ?12|taxes? sur les salaires|honoraires)\b|\b(das ?2|cfe|cvae|is|ca ?12|taxes? sur les salaires|honoraires)\b.*\b(dates?|limites?|echeances?|quand)\b|\btaxes? sur les salaires\b/,
       ["reperes/agenda.html","reperes/calendrier-fiscal-2027.html"]],
     [/\bai act\b|\bia act\b|\bhypertrucages?\b/,["outils/diagnostic-ai-act.html","fiches/ia-au-cabinet.html"]],
