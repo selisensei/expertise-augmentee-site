@@ -3,8 +3,27 @@
   "editeur": "L’Expertise Augmentée",
   "domaine": "expertise-augmentee.fr",
   "mention_ia": "Texte écrit par une IA, sans relecture humaine.",
-  "nombre": 13,
+  "nombre": 14,
   "publications": [
+    {
+      "id": "20261229-ouverture-le-1er-janvier-2027-dun-guichet-de-mis",
+      "url": "https://expertise-augmentee.fr/publications/20261229-ouverture-le-1er-janvier-2027-dun-guichet-de-mis.html",
+      "date": "2026-12-31T08:30:58.600000+01:00",
+      "rubrique": "Fiscalité",
+      "titre": "Régulariser comptes étrangers et crypto-actifs : le guichet ouvre",
+      "accroche": "Le 18 décembre 2026, une circulaire a instauré un guichet de mise en conformité fiscale. À partir du 1er janvier 2027, vous pouvez y déposer votre demande, jusqu’au 31 décembre 2027.",
+      "decision": "Dresser la liste des comptes à l’étranger et des crypto-actifs de l’entreprise ou du dirigeant, puis faire chiffrer la régularisation avant de déposer la demande.",
+      "chiffres_sources": 5,
+      "sources": [
+        {
+          "editeur": "DGFiP - impots.gouv.fr",
+          "titre": "Ouverture le 1er janvier 2027 d’un guichet de mise en conformité fiscale pour les détenteurs d’actifs",
+          "date": "2026-12-18",
+          "url": "https://www.impots.gouv.fr/actualite/ouverture-le-1er-janvier-2027-dun-guichet-de-mise-en-conformite-fiscale-pour-les",
+          "sha256": "090bd49ecf25acd1"
+        }
+      ]
+    },
     {
       "id": "20261228-bail-commercial-fixer-et-reviser-le-loyer",
       "url": "https://expertise-augmentee.fr/publications/20261228-bail-commercial-fixer-et-reviser-le-loyer.html",

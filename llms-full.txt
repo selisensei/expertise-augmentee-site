@@ -220,7 +220,14 @@
 - `tva_taux_particulier` — TVA : taux particulier : **2.1 %** ; Notamment les médicaments remboursables et la presse. ; source : [economie.gouv.fr, Entreprises : ce que vous devez savoir sur la TVA](https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/entreprises-ce-que-vous-devez-savoir-sur-la-tva) ; vérifié le 2026-12-08
 - `tva_taux_reduit` — TVA : taux réduit : **5.5 %** ; Notamment la plupart des produits alimentaires, certains travaux de rénovation énergétique. ; source : [economie.gouv.fr, Entreprises : ce que vous devez savoir sur la TVA](https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/entreprises-ce-que-vous-devez-savoir-sur-la-tva) ; vérifié le 2026-12-08
 
-## 4. Analyses publiées (13)
+## 4. Analyses publiées (14)
+
+### Régulariser comptes étrangers et crypto-actifs : le guichet ouvre
+- URL : https://expertise-augmentee.fr/publications/20261229-ouverture-le-1er-janvier-2027-dun-guichet-de-mis.html
+- Date : 2026-12-31T08:30:58.600000+01:00 | Rubrique : Fiscalité
+- Synthèse : Le 18 décembre 2026, une circulaire a instauré un guichet de mise en conformité fiscale. À partir du 1er janvier 2027, vous pouvez y déposer votre demande, jusqu’au 31 décembre 2027.
+- À décider : Dresser la liste des comptes à l’étranger et des crypto-actifs de l’entreprise ou du dirigeant, puis faire chiffrer la régularisation avant de déposer la demande.
+- Source officielle : DGFiP - impots.gouv.fr — [Ouverture le 1er janvier 2027 d’un guichet de mise en conformité fiscale pour les détenteurs d’actifs](https://www.impots.gouv.fr/actualite/ouverture-le-1er-janvier-2027-dun-guichet-de-mise-en-conformite-fiscale-pour-les)
 
 ### Une somme contestée ne bloque pas le loyer mensuel
 - URL : https://expertise-augmentee.fr/publications/20261228-bail-commercial-fixer-et-reviser-le-loyer.html
