@@ -176,7 +176,7 @@
     if (r.acomptes > 0) { phrases[phrases.length - 1] += " " + phraseSolde(r); }
     if (r.csbMotif === "duree") { verifier.push("La contribution sociale sur l’impôt\u202f: elle n’est pas calculée ici, car l’exercice ne dure pas 12 mois."); }
     verifier.push("Les crédits et réductions d’impôt, qui ne sont pas comptés ici." + (r.deficit > 0 ? " Le montant des déficits encore reportables est aussi à contrôler." : ""));
-    verifier.push("La loi de finances pour 2027, qui peut changer les taux et les plafonds.");
+    verifier.push("Votre droit au taux réduit de 15\u00a0%. La loi de finances pour 2027 n’a changé ni ce taux, ni son plafond de 42\u202f500\u00a0€.");
     return {
       titre: p.benefice > 0 && !(r.imposable > 0) ? "Vos déficits des années passées effacent le bénéfice\u202f: pas d’impôt sur les sociétés cette année."
         : p.benefice > 0 ? "Sur " + entiers(p.benefice) + " de bénéfice, votre société paie " + entiers(r.is) + " d’impôt." : "Sans bénéfice imposable, votre société ne paie pas d’impôt sur les sociétés.",

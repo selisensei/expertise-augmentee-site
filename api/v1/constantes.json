@@ -757,7 +757,7 @@
       "libelle": "Impôt sur les sociétés : plafond de bénéfice imposé au taux réduit, par période de 12 mois",
       "valeur": 42500,
       "unite": "€",
-      "precision": "Ramené au prorata pour un exercice plus court ou plus long que 12 mois. Montant inchangé dans l’article 219 du CGI en vigueur au 8 décembre 2026 ; la loi de finances pour 2027 n’était pas publiée à cette date.",
+      "precision": "Ramené au prorata pour un exercice plus court ou plus long que 12 mois. Montant inchangé dans l’article 219 du CGI en vigueur au 8 décembre 2026 ; la loi de finances pour 2027 ne le modifie pas.",
       "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046868562",
       "source_titre": "Légifrance, Code général des impôts, article 219 (version en vigueur depuis le 21 février 2026)",
       "verifie_le": "2026-12-08"

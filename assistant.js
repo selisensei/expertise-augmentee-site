@@ -188,4 +188,10 @@
     });
     [scene, decision].forEach(function (x) { if (x) { guet.observe(x); } });
   }
+  /* L'invitation à suivre la page LinkedIn, chargée une fois la page prête et seulement à l'arrivée sur le site. */
+  if (window.addEventListener && document.referrer !== undefined && (document.referrer + "/").indexOf(location.origin + "/") !== 0) {
+    window.addEventListener("load", function () {
+      document.head.appendChild(el("script", { src: racine + "invitation.js" + (script.src.split("?")[1] ? "?" + script.src.split("?")[1] : ""), "data-racine": racine, "data-page": page, "data-guide": guide }));
+    });
+  }
 })();

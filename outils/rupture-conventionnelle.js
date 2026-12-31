@@ -164,8 +164,17 @@
     };
   }
 
-  /* Part exonérée non renseignée : toute l’indemnité est supposée exonérée, dans la limite de deux plafonds annuels
-     de la Sécurité sociale. L’hypothèse est annoncée partout où le montant apparaît. */
+  /* Part sans cotisations : un plafond annuel de la Sécurité sociale pour un contrat qui prend fin à partir du 1er janvier 2027
+     (loi n° 2026-1331, article 8). Avant, deux plafonds, mais seulement sur la part non imposable, réduite dès les revenus de 2026 par la
+     loi n° 2026-1330 : à confirmer en paie. Au-delà de dix plafonds, rien n’est exonéré.
+     PASS_2026 : « ancienne_valeur » de pass_2027_annuel dans historique_constantes.json, comparée par un test. */
+  var PASS_2026 = 48060;
+  function plafondExonere(dateRupture) { return dateRupture >= "2027-01-01" ? v("pass_2027_annuel") : 2 * PASS_2026; }
+  function toutSoumis(dateRupture, montant) { return montant > 10 * (dateRupture >= "2027-01-01" ? v("pass_2027_annuel") : PASS_2026); }
+  function nomPlafond(r) { return r.calendrier.dateRupture >= "2027-01-01" ? "un plafond annuel" : "deux plafonds annuels"; }
+
+  /* Part exonérée non renseignée : toute l’indemnité est supposée exonérée, dans cette limite.
+     L’hypothèse est annoncée partout où le montant apparaît. */
   function calculerAvecHypothese(p) {
     if (!Number.isNaN(p.exoneree)) { return calculer(p); }
     function avec(exoneree) {
@@ -173,16 +182,28 @@
     }
     var base = avec(0);
     if (base.erreur) { return base; }
-    var r = avec(Math.min(base.montantRetenu, 2 * v("pass_2027_annuel")));
+    var r = avec(toutSoumis(base.calendrier.dateRupture, base.montantRetenu) ? 0 : Math.min(base.montantRetenu, plafondExonere(base.calendrier.dateRupture)));
     r.exonereeSupposee = true;
     return r;
   }
 
-  /* Loi adoptée le 18/12/2026, pas encore publiée : elle ramènerait la part sans cotisations à un plafond annuel. Le calcul ne
-     l’applique pas ; il le dit dès que le résultat en dépend. */
+  function autreAnnee(r) {
+    return r.calendrier.dateRupture >= "2028-01-01" ? " Le calcul prend le plafond annuel de 2027\u202f: indiquez la part exonérée établie avec celui de l’année où le contrat prend fin." : "";
+  }
+
+  /* Ce que la limite change pour ce résultat : part saisie trop haute, ou contrat de fin 2026 qui peut glisser en 2027. */
   function reserveLoi(r) {
-    return r.exoneree > v("pass_2027_annuel") && r.calendrier.dateRupture >= "2027-01-01"
-      ? "La part sans cotisations dépasse un plafond annuel de la Sécurité sociale. Une loi adoptée, mais pas encore publiée au 25\u00a0décembre\u00a02026, la limiterait à un seul plafond pour les contrats qui prennent fin à partir du 1er\u00a0janvier\u00a02027. Le calcul suit les règles actuelles\u202f: le coût peut changer." : "";
+    var limite = plafondExonere(r.calendrier.dateRupture), pass = v("pass_2027_annuel");
+    if (toutSoumis(r.calendrier.dateRupture, r.montantRetenu)) {
+      return "L’indemnité dépasse dix plafonds annuels de la Sécurité sociale\u202f: elle est alors soumise en entier aux cotisations." + (r.exoneree > 0 ? " Faites vérifier la part exonérée que vous avez saisie." : "") + autreAnnee(r);
+    }
+    if (r.exoneree > limite) {
+      return "La part exonérée que vous avez saisie dépasse " + EA.eurosEntiers(limite) + ", soit " + nomPlafond(r) + " de la Sécurité sociale. C’est la limite pour un contrat qui prend fin " + (r.calendrier.dateRupture >= "2027-01-01" ? "à partir du" : "avant le") + " 1er\u00a0janvier\u00a02027\u202f: faites vérifier ce montant en paie." + (r.calendrier.dateRupture < "2027-01-01" ? " Elle ne vaut que pour la part non imposable, qui baisse dès les revenus de 2026." : autreAnnee(r));
+    }
+    if (r.calendrier.dateRupture < "2027-01-01" && r.exoneree > PASS_2026) {
+      return "La limite de deux plafonds annuels ne vaut que pour la part non imposable, qui baisse dès les revenus de 2026\u202f: au-delà de " + EA.eurosEntiers(PASS_2026) + ", faites confirmer le montant en paie. Si le contrat prend fin à partir du 1er\u00a0janvier\u00a02027, la limite est de " + EA.eurosEntiers(pass) + ".";
+    }
+    return r.exoneree >= pass ? autreAnnee(r).trim() : "";
   }
 
   /* Montant exact si la part exonérée est connue, arrondi à l’euro si elle est supposée. */
@@ -210,8 +231,9 @@
       liste.push({ libelle: "Minimum de la convention collective", calcul: EA.euros(p.minConvention) + (r.parConvention ? ", plus que la loi\u202f: il s’applique" : ", pas plus que la loi\u202f: le minimum légal s’applique"), hypothese: "Hypothèse\u202f: montant que vous avez saisi" });
     }
     liste.push(
-      { libelle: "Part exonérée", calcul: EA.euros(r.exoneree), hypothese: r.exonereeSupposee
-        ? "Hypothèse\u202f: toute l’indemnité est exonérée, dans la limite de deux plafonds annuels de la Sécurité sociale (2027). À confirmer en paie"
+      { libelle: "Part exonérée", calcul: EA.euros(r.exoneree), hypothese: r.exonereeSupposee && r.exoneree === 0
+        ? "Hypothèse\u202f: rien n’est exonéré, car l’indemnité dépasse dix plafonds annuels de la Sécurité sociale. À confirmer en paie"
+        : r.exonereeSupposee ? "Hypothèse\u202f: toute l’indemnité est exonérée, dans la limite de " + EA.eurosEntiers(plafondExonere(cal.dateRupture)) + ", soit " + nomPlafond(r) + " de la Sécurité sociale. À confirmer en paie"
         : "Montant saisi" },
       { libelle: "Contribution patronale", calcul: EA.euros(r.exoneree) + " × " + EA.nombre(r.tauxContribution, 0) + "\u00a0% = " + EA.euros(r.contributionPatronale), cle: "rupture_contribution_patronale" },
       { libelle: "Total à prévoir", calcul: EA.euros(r.montantRetenu) + " + " + EA.euros(r.contributionPatronale) + " = " + EA.euros(r.coutTotal) },
@@ -235,12 +257,13 @@
       phrases.push(r.supraLegale > 0
         ? "Vous prévoyez de verser " + EA.euros(r.montantRetenu) + " au salarié. C’est " + EA.euros(r.supraLegale) + " de plus que le " + nomMin(r) + " pour " + duree + " d’ancienneté."
         : "Vous versez au salarié une indemnité de " + EA.euros(r.montantRetenu) + ". C’est le " + nomMin(r) + " pour " + duree + " d’ancienneté.");
-      phrases.push("Vous payez aussi une contribution de " + taux + " sur la part de l’indemnité exonérée de cotisations\u202f: " + montantTexte(r, r.contributionPatronale) + ".");
+      phrases.push(r.exoneree === 0 ? "Sans part exonérée, la contribution de " + taux + " n’est pas due. Les cotisations sur l’indemnité s’ajoutent, et l’outil ne les compte pas."
+        : "Vous payez aussi une contribution de " + taux + " sur la part de l’indemnité exonérée de cotisations\u202f: " + montantTexte(r, r.contributionPatronale) + ".");
     }
     phrases.push("Après la signature, chacun peut changer d’avis jusqu’au " + EA.dateTexte(cal.finRetractation) + ". L’administration a ensuite jusqu’au " + EA.dateTexte(cal.finHomologation) + " pour se prononcer, si la demande part " + (p.dateEnvoi ? "le " : "dès le ") + EA.dateTexte(cal.envoiHomologation) + "." +
       (r.sousPlancher ? "" : " Le contrat prend fin au plus tôt le lendemain de l’homologation. Comme la date s’écrit dans la convention avant la réponse, le calcul laisse à l’administration tout son délai. Sans réponse à son terme, la convention est homologuée."));
-    /* Au-delà de deux plafonds annuels, rien de plus n’est exonéré : la phrase serait fausse. */
-    if (!r.sousPlancher && r.exoneree + 1000 <= 2 * v("pass_2027_annuel")) {
+    /* Au-delà de la limite, rien de plus n’est exonéré : la phrase serait fausse. */
+    if (!r.sousPlancher && r.exoneree + 1000 <= plafondExonere(cal.dateRupture) && !toutSoumis(cal.dateRupture, r.montantRetenu + 1000)) {
       var plus = calculer({ salaire: p.salaire, annees: p.annees, mois: p.mois, dateSignature: p.dateSignature, exoneree: centimes(r.exoneree + 1000), negocie: centimes(r.montantRetenu + 1000), alsace: p.alsace, minConvention: p.minConvention, dateEnvoi: p.dateEnvoi });
       phrases.push("Si vous négociez 1\u202f000\u00a0€ de plus et que cette somme est exonérée, il vous en coûtera " + EA.eurosEntiers(plus.coutTotal - r.coutTotal) + ".");
     }
@@ -302,9 +325,9 @@
       ));
       if (r.exonereeSupposee) {
         noeuds.push(EA.el("p", { "class": "alerte" }, EA.el("strong", null, "Hypothèse à confirmer\u202f: "), "la part exonérée n’est pas renseignée. Le calcul suppose que " +
-          (r.exoneree < r.montantRetenu ? EA.euros(r.exoneree) + " sont exonérés, soit deux plafonds annuels de la Sécurité sociale. Les cotisations sur le reste ne sont pas comptées." : "toute l’indemnité est exonérée.") + (r.supraLegale > 0 ? " Le montant négocié dépasse le minimum" + NNBSP + ": faites confirmer cette part en paie." : "")));
+          (r.exoneree === 0 ? "rien n’est exonéré, car l’indemnité dépasse dix plafonds annuels de la Sécurité sociale. Les cotisations dues ne sont pas comptées." : r.exoneree < r.montantRetenu ? EA.euros(r.exoneree) + " sont exonérés, soit " + nomPlafond(r) + " de la Sécurité sociale. Les cotisations sur le reste ne sont pas comptées." : "toute l’indemnité est exonérée.") + (r.supraLegale > 0 ? " Le montant négocié dépasse le minimum" + NNBSP + ": faites confirmer cette part en paie." : "")));
       }
-      if (reserveLoi(r)) { noeuds.push(EA.el("p", { "class": "alerte" }, EA.el("strong", null, "Règle qui peut changer\u202f: "), reserveLoi(r))); }
+      if (reserveLoi(r)) { noeuds.push(EA.el("p", { "class": "alerte" }, EA.el("strong", null, "Limite à vérifier\u202f: "), reserveLoi(r))); }
       if (r.sousPlancher) {
         noeuds.push(EA.el("p", { "class": "alerte", role: "alert" }, "Montant inférieur au " + nomMin(r) + NNBSP + ": l’administration du travail (la DREETS) refuse l’homologation si l’indemnité est inférieure à " + EA.euros(r.indemniteMin) + " (écart de " + EA.euros(centimes(r.indemniteMin - r.montantRetenu)) + ")."));
       }

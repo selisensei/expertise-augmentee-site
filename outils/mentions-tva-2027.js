@@ -44,7 +44,7 @@
       ancienne: ["Exonération de TVA, art. 261 D, 2° du CGI"],
       nouvelle: ["Exonération de TVA, location d’un local professionnel nu", "Exonération de TVA, location d’un terrain non aménagé"],
       pourquoi: "L’administration admet que la facture nomme clairement l’opération exonérée, sans citer d’article. Prenez la mention qui correspond à votre bien.",
-      plus: "La loi de finances pour 2027, pas encore promulguée, pourrait modifier le nouvel article" + FINE + ": il n’est donc pas cité ici. Si vous avez choisi de soumettre le loyer à la TVA, cette mention ne vous concerne pas.",
+      plus: "La loi de finances pour 2027 a retouché le nouveau code de la TVA" + FINE + ": l’article n’est donc pas cité ici, par prudence. Si vous avez choisi de soumettre le loyer à la TVA, cette mention ne vous concerne pas.",
       source: FACTURES },
     { id: "formation", genre: "mots", nom: "Je suis organisme de formation, avec l’attestation d’exonération de TVA",
       ancienne: ["Exonération de TVA, art. 261, 4, 4° a du CGI"], nouvelle: ["Exonération de TVA, formation professionnelle continue"],

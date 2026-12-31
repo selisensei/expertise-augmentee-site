@@ -133,7 +133,7 @@
     }
     verifier.push("Le chiffre d’affaires définitif de chaque année, hors taxes.");
     verifier.push("Les cas particuliers\u202f: activité créée en cours d’année, avocats, auteurs et artistes-interprètes suivent d’autres règles.");
-    if (r.alerte2027) { verifier.push("Les seuils de 2027, après la publication de la loi de finances pour 2027."); }
+    if (r.alerte2027) { verifier.push("Les seuils de 2027 sur le site des impôts\u202f: la loi de finances pour 2027 ne les a pas modifiés."); }
     return { titre: titre, paragraphes: phrases, verifier: verifier, reserve: "Réponse indicative d’après les seuils vérifiés le " + EA.dateTexte(EA.c("tva_seuil_ventes").verifie_le) + ". Elle ne remplace pas l’étude de votre dossier." };
   }
 
@@ -182,7 +182,7 @@
         )));
       }
       if (r.alerte2027) {
-        noeuds.push(EA.el("p", { "class": "alerte" }, "Pour 2027, le simulateur applique les seuils vérifiés le 6" + NBSP + "décembre 2026. Aucune source officielle consultée ne fixe d’autres montants pour 2027" + NNBSP + "; vérifiez-les après la loi de finances pour 2027."));
+        noeuds.push(EA.el("p", { "class": "alerte" }, "Pour 2027, le simulateur applique les seuils vérifiés le 6" + NBSP + "décembre 2026. La loi de finances pour 2027 ne les modifie pas."));
       }
     }
     var zone = document.getElementById("resultat-contenu");

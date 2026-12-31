@@ -1,0 +1,30 @@
+/* La carte d'invitation LinkedIn (site/invitation.js). Couleurs, tailles et rayons viennent de style.css. */
+.invitation {
+  position: fixed; left: max(1rem, env(safe-area-inset-left)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 29;
+  display: flex; gap: .9rem; align-items: flex-start; box-sizing: border-box; width: min(23rem, calc(100vw - 2rem)); padding: 1rem;
+  border: 1px solid var(--nuit); border-radius: var(--rayon-m); background: var(--blanc); color: var(--nuit); box-shadow: var(--ombre-3);
+}
+.invitation img { flex: none; width: 3.5rem; height: 3.5rem; border-radius: var(--rayon-pilule); background: var(--brume); }
+.invitation p { margin: 0; font-size: var(--t-petit); line-height: 1.45; }
+.invitation p.invitation-titre { padding-right: 2rem; font-size: var(--t-corps); font-weight: 750; }
+.invitation p.invitation-guide { margin: .2rem 0 .7rem; font-size: var(--t-note); }
+.invitation a.bouton { margin: 0; padding: .55rem 1.1rem; font-size: var(--t-petit); }
+.invitation button.invitation-fermer {
+  position: absolute; top: .2rem; right: .2rem; width: 2.75rem; min-height: 2.75rem; margin: 0; padding: 0; border: 0;
+  background: transparent; color: var(--nuit); font-size: var(--titre-2); line-height: 1;
+}
+.invitation button.invitation-fermer:hover { background: var(--brume); color: var(--nuit); }
+/* Le bouton « Dans cette page » occupe le même coin : il revient dès la carte fermée. */
+.invitation-ouverte .repere-lecture { visibility: hidden; }
+:is(.vue-client, .mode-presentation, .mode-embed) .invitation { display: none; }
+@media (max-width: 38rem) {
+  .invitation-ouverte .assistant { visibility: hidden; }
+  .invitation { right: .75rem; bottom: .75rem; left: .75rem; width: auto; gap: .7rem; padding: .75rem; }
+  .invitation img { width: 2.75rem; height: 2.75rem; }
+  .invitation p.invitation-guide { margin-bottom: .5rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .invitation { animation: invitation-entre .35s var(--ease-editorial) both; }
+  @keyframes invitation-entre { from { transform: translateY(1rem); } }
+}
+@media print { .invitation { display: none; } }

@@ -569,16 +569,16 @@
       "guide": "claire",
       "nom": "Claire",
       "verifier": {
-        "page": "outils/diagnostic-facture-electronique.html",
-        "titre": "Facture électronique : ce qu’il vous reste à préparer",
+        "page": "outils/numero-tva-siren.html",
+        "titre": "Numéro de TVA et contrôle SIREN ou SIRET",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
-        "page": "outils/delai-paiement.html",
-        "titre": "Date limite pour payer une facture",
-        "guide": "hugo",
-        "nom": "Hugo"
+        "page": "outils/diagnostic-facture-electronique.html",
+        "titre": "Facture électronique : ce qu’il vous reste à préparer",
+        "guide": "auguste",
+        "nom": "Auguste"
       }
     },
     "numero-tva-siren": {
@@ -629,16 +629,16 @@
       "guide": "claire",
       "nom": "Claire",
       "verifier": {
-        "page": "outils/controleur-mentions-facture.html",
-        "titre": "Votre facture est-elle complète ?",
+        "page": "outils/numero-tva-siren.html",
+        "titre": "Numéro de TVA et contrôle SIREN ou SIRET",
         "guide": "auguste",
         "nom": "Auguste"
       },
       "comparer": {
-        "page": "outils/franchise-tva.html",
-        "titre": "Franchise de TVA : êtes-vous sous les seuils ?",
-        "guide": "antoine",
-        "nom": "Antoine"
+        "page": "outils/controleur-mentions-facture.html",
+        "titre": "Votre facture est-elle complète ?",
+        "guide": "auguste",
+        "nom": "Auguste"
       }
     },
     "controle-fec": {
