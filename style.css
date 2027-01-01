@@ -1544,7 +1544,7 @@ body.mode-embed main { max-width: 58rem; padding-top: 1.2rem; padding-bottom: 1.
   padding: .6rem .75rem; border-bottom: 1px solid var(--brume); text-align: left; vertical-align: top; color: var(--nuit);
 }
 .baremes-table th { background: var(--brume); font-weight: 600; }
-.baremes-table td.val { font-weight: 750; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.baremes-table td.val, .baremes-table.paliers td { font-weight: 750; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .baremes-table tr[hidden] { display: none; }
 .baremes-tout { display: none; }
 @media screen and (max-width: 45rem) {
@@ -1993,7 +1993,7 @@ p.renvoi:has(.bouton) { display: flex; flex-wrap: wrap; gap: .65rem; align-items
 main a.suivre, main a.suivre:visited { color: var(--blanc); }
 
 /* Bouton Copier 1-clic dans le tableau des barèmes */
-.baremes-table td.val { vertical-align: top; }
+.baremes-table td.val, .baremes-table.paliers td { vertical-align: top; }
 .baremes-copier {
   display: inline-block; margin-left: .5rem; padding: .12rem .45rem;
   font-size: var(--t-note); font-weight: 600; border: 1px solid var(--signal); border-radius: var(--rayon-s);
@@ -3269,7 +3269,7 @@ html { scroll-padding-bottom: 5rem; }
   main details:not([open], .comprendre-calcul, .precisions, .origines) { display: none; }
   .baremes-table { font-size: 8.5pt; }
   .baremes-table :is(th, td) { overflow-wrap: break-word; }
-  .baremes-table td.val { white-space: normal; }
+  .baremes-table td.val, .baremes-table.paliers td { white-space: normal; }
   main .baremes-table a[href^="http"]::after { content: none; }
   .accueil-v2 > section, .accueil-v2 > section :not(svg, svg *), .chemin-etapes > li, .chemin-etapes > li :not(svg, svg *) { background: none !important; color: var(--nuit) !important; }
   .accueil-v2 > section::before, .accueil-v2 > section::after { content: none !important; }
@@ -3336,6 +3336,7 @@ span.provisoire {
 th, td { border-bottom: 1px solid color-mix(in srgb, var(--nuit) 18%, transparent); }
 thead th { background: var(--brume); color: var(--nuit); font-weight: 600; border-bottom: 1px solid var(--nuit); }
 td.nombre, th.nombre, td.val { text-align: right; font-variant-numeric: tabular-nums; }
+.paliers td { text-align: right; font-variant-numeric: tabular-nums; }
 /* Chiffres de même largeur dans les cases de valeurs seulement : ailleurs, ils écartent « 01-07 » et « CA-12 ». */
 .table-chiffres td, .table-courte td { font-variant-numeric: tabular-nums; }
 

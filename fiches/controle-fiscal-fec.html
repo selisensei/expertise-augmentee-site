@@ -9,9 +9,10 @@
 <meta name="description" content="Contrôle fiscal et FEC : remise à la première intervention en vérification, sous 15 jours en examen de comptabilité, 18 champs et justificatifs.">
 <link rel="canonical" href="https://expertise-augmentee.fr/fiches/controle-fiscal-fec.html">
 <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=ba2c11d7e8">
+<link rel="stylesheet" href="../style.css?v=4cb899fc8e">
 <link rel="stylesheet" href="../reperage.css?v=c36e36bea9">
 <link rel="stylesheet" href="../moments.css?v=fd46bf67cd">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Sous quel délai faut-il remettre le FEC ?", "acceptedAnswer": {"@type": "Answer", "text": "En vérification de comptabilité, sur place, vous le remettez lors de la première intervention. En examen de comptabilité, à distance, vous avez 15 jours à compter de la réception de l’avis."}}, {"@type": "Question", "name": "Quelle amende si le FEC manque ou n’est pas conforme ?", "acceptedAnswer": {"@type": "Answer", "text": "L’amende est de 5 000 €, une seule fois par contrôle. En vérification, elle passe à 10 % des droits rappelés si ce montant est supérieur. Avec 80 000 € de droits rappelés, l’amende serait donc de 8 000 €."}}, {"@type": "Question", "name": "Quels points relire avant l’arrivée du vérificateur ?", "acceptedAnswer": {"@type": "Answer", "text": "Commencez par l’écart entre le chiffre d’affaires comptable, les déclarations de TVA et la liasse fiscale. Passez ensuite aux immobilisations, aux provisions, aux notes de frais et aux conventions entre sociétés du groupe. Chaque montant important doit avoir sa pièce."}}, {"@type": "Question", "name": "Combien d’années faut-il préparer ?", "acceptedAnswer": {"@type": "Answer", "text": "Celles que cite l’avis. En droit commun, l’administration peut contrôler un exercice jusqu’à la fin de la troisième année qui le suit. Un exercice clos le 31 décembre 2024 peut donc être contrôlé jusqu’au 31 décembre 2027. Si des déficits plus anciens sont imputés sur la période contrôlée, préparez aussi leurs années d’origine."}}]}</script>
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Contrôle fiscal : préparer le fichier comptable (FEC)">
@@ -55,12 +56,12 @@
     </div>
     <a class="tete-guide" data-univers="antoine" href="../univers/impots-et-tva.html"><img src="../mascottes/antoine.webp" width="112" height="112" alt="Antoine, comptabilité et fiscalité" loading="lazy"><span><strong>Impôts et TVA</strong><span>avec Antoine, comptabilité et fiscalité</span></span></a>
 </div></div>
-  <p class="meta" data-bloc="reperes">Mis à jour le 26&nbsp;décembre 2026 · 14&nbsp;étapes à cocher · rien n’est enregistré, la page s’imprime</p>
+  <p class="meta" data-bloc="reperes">Mis à jour le 1er&nbsp;janvier 2027 · 14&nbsp;étapes à cocher · rien n’est enregistré, la page s’imprime</p>
   <p class="mention-ia" data-bloc="mention">Avec Antoine, personnage dessiné. Texte écrit par une IA, sans relecture humaine. <a href="../methode.html">Notre méthode</a></p>
 
   <aside class="decider" aria-labelledby="titre-decider">
     <h2 id="titre-decider">À décider</h2>
-    <p>Si votre comptabilité est informatisée, testez le fichier sans attendre un avis de contrôle. Si vous avez reçu un avis, lisez son titre&#8239;: il fixe votre délai. Désignez aussi un seul interlocuteur.</p>
+    <p>Si votre comptabilité est informatisée, testez le fichier sans attendre un avis de contrôle. Si vous avez reçu un avis, lisez son titre&#8239;: il fixe votre délai. Un fichier absent ou non conforme coûte au moins 5&#8239;000&nbsp;€.</p>
   </aside>
   <p class="renvoi"><a href="../outils/controle-fec.html">Votre fichier comptable passerait-il un contrôle ? →</a></p>
 
@@ -150,7 +151,38 @@
     </details>
   </section>
 
+  <section aria-labelledby="titre-piste">
+    <h2 id="titre-piste">La piste d’audit, sur la même facture</h2>
+    <p>La piste d’audit fiable relie chaque facture à une vente ou à un achat réel. Reprenez la facture F2026-041 de l’exemple et suivez-la jusqu’au paiement.</p>
+    <div class="table-defilante" tabindex="0" role="region" aria-label="Suivre une facture, de la commande au paiement">
+    <table class="baremes-table">
+      <caption class="sr-only">Suivre une facture, de la commande au paiement</caption>
+      <thead><tr><th scope="col">Étape</th><th scope="col">Pièce à retrouver</th><th scope="col">Repère dans le FEC</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Commande</th><td>Devis signé ou bon de commande</td><td>Aucun&#8239;: classez la pièce avec la facture</td></tr>
+        <tr><th scope="row">Travail fait</th><td>Compte rendu, relevé d’heures ou bon de livraison</td><td>Aucun&#8239;: même classement</td></tr>
+        <tr><th scope="row">Facture</th><td>F2026-041, 1&#8239;200&nbsp;€ toutes taxes comprises</td><td>PieceRef et PieceDate</td></tr>
+        <tr><th scope="row">Écriture</th><td>Journal des ventes, VE0041</td><td>EcritureNum, Debit et Credit</td></tr>
+        <tr><th scope="row">Paiement</th><td>Après le paiement&#8239;: relevé bancaire, 1&#8239;200&nbsp;€ reçus</td><td>EcritureLet et DateLet, une fois la facture rapprochée</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Faites l’essai sur cinq factures, ventes et achats mélangés. Une pièce introuvable ou un montant différent montre ce qu’il reste à compléter. Écrivez aussi, sur une page, qui contrôle quoi et à quel moment.</p>
+  </section>
+
   <p>À lire aussi&#8239;: <a href="scanner-factures-papier-conservation.html">scanner puis jeter ses factures papier</a> et <a href="compte-courant-associe-debiteur.html">régulariser un compte courant d’associé débiteur</a>.</p>
+
+  <section aria-labelledby="titre-faq">
+    <h2 id="titre-faq">Questions fréquentes</h2>
+    <h3>Sous quel délai <span class="insecable">faut-il</span> remettre le FEC&#8239;?</h3>
+    <p>En vérification de comptabilité, sur place, vous le remettez lors de la première intervention. En examen de comptabilité, à distance, vous avez 15&nbsp;jours à compter de la réception de l’avis.</p>
+    <h3>Quelle amende si le FEC manque ou n’est pas conforme&#8239;?</h3>
+    <p>L’amende est de 5&#8239;000&nbsp;€, une seule fois par contrôle. En vérification, elle passe à 10&nbsp;% des droits rappelés si ce montant est supérieur. Avec 80&#8239;000&nbsp;€ de droits rappelés, l’amende serait donc de 8&#8239;000&nbsp;€.</p>
+    <h3>Quels points relire avant l’arrivée du vérificateur&#8239;?</h3>
+    <p>Commencez par l’écart entre le chiffre d’affaires comptable, les déclarations de TVA et la liasse fiscale. Passez ensuite aux immobilisations, aux provisions, aux notes de frais et aux conventions entre sociétés du groupe. Chaque montant important doit avoir sa pièce.</p>
+    <h3>Combien d’années <span class="insecable">faut-il</span> préparer&#8239;?</h3>
+    <p>Celles que cite l’avis. En droit commun, l’administration peut contrôler un exercice jusqu’à la fin de la troisième année qui le suit. Un exercice clos le 31&nbsp;décembre 2024 peut donc être contrôlé jusqu’au 31&nbsp;décembre 2027. Si des déficits plus anciens sont imputés sur la période contrôlée, préparez aussi leurs années d’origine.</p>
+  </section>
 
   <section class="sources" aria-labelledby="titre-sources">
     <h2 id="titre-sources">Sources</h2>

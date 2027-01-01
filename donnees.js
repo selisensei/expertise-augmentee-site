@@ -1399,7 +1399,7 @@ window.EA_DONNEES = {
       "libelle": "Cession de titres par un dirigeant partant à la retraite : abattement fixe (article 150-0 D ter du CGI)",
       "valeur": 500000,
       "unite": "€",
-      "precision": "Applicable sous conditions au gain net soumis à l’impôt sur le revenu (au PFU comme au barème progressif), hors prélèvements sociaux.",
+      "precision": "Applicable sous conditions au gain net soumis à l’impôt sur le revenu (au PFU comme au barème progressif), hors prélèvements sociaux. Porté à 1 000 000 € pour certaines ventes du 1er janvier 2027 au 31 décembre 2029, à des salariés ou à de nouveaux agriculteurs (loi n° 2026-1330, article 36).",
       "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049022634",
       "source_titre": "Légifrance, Code général des impôts, article 150-0 D ter",
       "verifie_le": "2026-12-16"
