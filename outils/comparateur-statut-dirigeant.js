@@ -221,12 +221,12 @@
         ? eur(s.ca - assiette) + " × " + EA.pct(r.micro.tauxCotisations) + " + " + eur(assiette) + " × " + EA.pct(r.acre.taux) + " (ACRE) = " + eur(r.micro.cotisations)
         : eur(s.ca) + " × " + EA.pct(r.micro.tauxCotisations) + " = " + eur(r.micro.cotisations), cle: "micro_cotisations_" + s.activite },
       { libelle: "Revenu imposable en micro-entreprise", calcul: eur(s.ca) + " moins " + EA.pct(r.micro.abattement) + " = " + eur(r.micro.imposable), cle: "micro_abattement_" + s.activite },
-      { libelle: "Impôt en micro-entreprise", calcul: "Barème 2026 sur " + eur(r.micro.imposable) + suite + eur(r.micro.ir), cle: "ir_tranche_2_max" },
+      { libelle: "Impôt en micro-entreprise", calcul: "Barème des revenus de 2026 sur " + eur(r.micro.imposable) + suite + eur(r.micro.ir), cle: "ir_tranche_2_max" },
       { libelle: "Net en micro-entreprise", calcul: eur(s.ca) + " − " + eur(s.charges) + " − " + eur(r.micro.cotisations) + " − " + eur(r.micro.ir) + " = " + eur(r.micro.netDisponible) },
       { libelle: "Rémunération en EURL", calcul: eur(r.beneficeAvantRemu) + " ÷ " + diviseur(s.options.tauxEurl) + " = " + eur(r.eurl.netAvantIr) + ", après " + eur(r.eurl.cotisations) + " de cotisations", hypothese: indicatif("statut_tns_cotisations_taux_indicatif", s.options.tauxEurl) },
-      { libelle: "Impôt en EURL", calcul: "Barème 2026 sur " + eur(r.eurl.netAvantIr) + abattu(r.eurl.netAvantIr) + suite + eur(r.eurl.ir), cle: "ir_tranche_2_max" },
+      { libelle: "Impôt en EURL", calcul: "Barème des revenus de 2026 sur " + eur(r.eurl.netAvantIr) + abattu(r.eurl.netAvantIr) + suite + eur(r.eurl.ir), cle: "ir_tranche_2_max" },
       { libelle: "Rémunération en SASU", calcul: eur(r.beneficeAvantRemu) + " ÷ " + diviseur(s.options.tauxSasu) + " = " + eur(r.sasu.netAvantIr) + ", après " + eur(r.sasu.cotisations) + " de cotisations", hypothese: indicatif("statut_sasu_cotisations_sur_net_indicatif", s.options.tauxSasu) },
-      { libelle: "Impôt en SASU", calcul: "Barème 2026 sur " + eur(r.sasu.netAvantIr) + abattu(r.sasu.netAvantIr) + suite + eur(r.sasu.ir), cle: "ir_tranche_2_max" }
+      { libelle: "Impôt en SASU", calcul: "Barème des revenus de 2026 sur " + eur(r.sasu.netAvantIr) + abattu(r.sasu.netAvantIr) + suite + eur(r.sasu.ir), cle: "ir_tranche_2_max" }
     ];
     /* Au-dessus du plafond, la micro-entreprise n’est pas ouverte : ses quatre lignes disparaissent. */
     return r.micro.eligible ? lignes : [{ libelle: "Micro-entreprise", calcul: "Non applicable" + NNBSP + ": " + eur(s.ca) + " dépasse le plafond de " + eur(r.micro.plafond), cle: s.activite === "ventes" ? "micro_plafond_ventes" : "micro_plafond_services" }].concat(lignes.slice(4));

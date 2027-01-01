@@ -151,8 +151,8 @@
 
   /* L'année des règles : celle que l'outil écrit lui-même, sinon la date de la dernière vérification. Jamais devinée. */
   function regles(question, client, reponse, verifieLe) {
-    var ecrit = /(?:règles|[Bb]arème(?: d’impôt)?)\s+(?:de\s+)?(20\d\d)\b/.exec(plat(client && client.reserve) + " " + plat(reponse));
-    if (ecrit) { return "règles de " + ecrit[1]; }
+    var ecrit = /(?:règles|[Bb]arème(?: d’impôt)?)\s+(?:de\s+|des revenus de\s+)?(20\d\d)\b/.exec(plat(client && client.reserve) + " " + plat(reponse));
+    if (ecrit) { return (ecrit[0].indexOf("des revenus de") > 0 ? "barème des revenus de " : "règles de ") + ecrit[1]; }
     var annees = (plat(question).match(/\b20\d\d\b/g) || []).filter(function (a, i, t) { return t.indexOf(a) === i; });
     if (annees.length) { return "règles de " + annees.join(" et "); }
     return verifieLe ? "règles vérifiées le " + EA.dateTexte(verifieLe) : "";

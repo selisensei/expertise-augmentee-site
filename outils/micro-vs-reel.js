@@ -51,10 +51,10 @@
   }
 
   function irSurQuotient(q) {
-    var t1 = val("ir_tranche_1_max", 11600);
-    var t2 = val("ir_tranche_2_max", 29579);
-    var t3 = val("ir_tranche_3_max", 84577);
-    var t4 = val("ir_tranche_4_max", 181917);
+    var t1 = val("ir_tranche_1_max", 11855);
+    var t2 = val("ir_tranche_2_max", 30230);
+    var t3 = val("ir_tranche_3_max", 86438);
+    var t4 = val("ir_tranche_4_max", 185919);
     var tranches = [
       [0, t1, 0],
       [t1, t2, 0.11],
@@ -329,11 +329,11 @@
       { libelle: "Cotisations en micro", calcul: ca + " × " + EA.pct(r.cotisMicroTaux) + " = " + EA.euros(r.micro.cotisations), cle: "micro_cotisations_" + suffixe },
       r.versementLiberatoire
         ? { libelle: "Impôt en micro, versement libératoire", calcul: ca + " × " + EA.pct(r.vlTaux) + " = " + EA.euros(r.micro.ir), cle: "micro_vl_" + suffixe }
-        : { libelle: "Impôt en micro", calcul: "Barème 2026 sur " + EA.euros(r.micro.baseIr) + ", " + foyer + ", décote comprise = " + EA.euros(r.micro.ir), cle: "ir_tranche_2_max" },
+        : { libelle: "Impôt en micro", calcul: "Barème des revenus de 2026 sur " + EA.euros(r.micro.baseIr) + ", " + foyer + ", décote comprise = " + EA.euros(r.micro.ir), cle: "ir_tranche_2_max" },
       { libelle: "Revenu net en micro", calcul: ca + " − " + charges + " − " + EA.euros(r.micro.cotisations) + " − " + EA.euros(r.micro.ir) + " = " + EA.euros(r.micro.netAnnuel) },
       { libelle: "Cotisations au réel", calcul: "Bénéfice de " + EA.euros(r.reel.beneficeAvantCotis) + ", dont " + EA.euros(r.reel.cotisations) + " de cotisations",
         hypothese: "Hypothèse" + NNBSP + ": " + taux(r.reglages.taux * 100) + " du revenu net, " + (tauxModifie(r) ? "taux saisi par vous" : "un ordre de grandeur et non un taux officiel") },
-      { libelle: "Impôt au réel", calcul: "Barème 2026 sur " + EA.euros(r.reel.baseIr) + ", " + foyer + ", décote comprise = " + EA.euros(r.reel.ir), cle: "ir_tranche_2_max" },
+      { libelle: "Impôt au réel", calcul: "Barème des revenus de 2026 sur " + EA.euros(r.reel.baseIr) + ", " + foyer + ", décote comprise = " + EA.euros(r.reel.ir), cle: "ir_tranche_2_max" },
       { libelle: "Revenu net au réel", calcul: (r.ca < r.chargesEuros + compta ? ca + " − " + charges + retire : EA.euros(r.reel.baseIr) + " − " + EA.euros(r.reel.ir)) + " = " + EA.euros(r.reel.netAnnuel) }
     ]);
   }
@@ -468,7 +468,7 @@
       className: "aide",
       textContent: "Calcul indicatif. Cotisations en micro" + NNBSP + ": " + EA.pct(r.cotisMicroTaux) +
         " du chiffre d’affaires. Au réel" + NNBSP + ": environ " + taux(r.reglages.taux * 100) + " du revenu net, soit " + EA.pct(r.reglages.taux / (1 + r.reglages.taux) * 100) + " du bénéfice avant cotisations. Impôt en micro" + NNBSP + ": " +
-        (r.versementLiberatoire ? "versement libératoire de " + EA.pct(r.vlTaux) + "." : "barème 2026.")
+        (r.versementLiberatoire ? "versement libératoire de " + EA.pct(r.vlTaux) + "." : "barème des revenus de 2026.")
     });
     var exclus = el("p", {
       className: "aide",

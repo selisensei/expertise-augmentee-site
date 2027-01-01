@@ -13,6 +13,7 @@
     "tva_seuil_services": 37500,
     "tva_seuil_majore_services": 41250,
     "tva_seuils_2026_inchanges": true,
+    "tva_seuils_2027_inchanges": true,
     "fe_reception_toutes": "2026-09-01",
     "fe_emission_ge_eti": "2026-09-01",
     "fe_emission_pme_micro": "2027-09-01",
@@ -306,7 +307,14 @@
     "micro_cotisations_ventes": 12.3,
     "amende_fec": 5000
   },
-  "attendus": [],
+  "attendus": [
+    {
+      "cle": "ir_abattement_10_max",
+      "objet": "Abattement de 10 % sur les salaires, minimum et maximum",
+      "note": "Ce maximum et le minimum de 509 € sont ceux des revenus de 2025. Les montants des revenus de 2026 ne sont pas encore inscrits ici.",
+      "a_partir_du": "2026-12-31"
+    }
+  ],
   "changements": [
     {
       "cle": "taux_legal_part_2024_s2",
@@ -514,7 +522,7 @@
       "source_titre": "Banque centrale européenne, Key ECB interest rates",
       "lu_le": "2026-12-21",
       "consigne_le": "2026-12-21",
-      "precision": "Il servira de référence aux pénalités de retard du 1er semestre 2027 s’il est toujours en vigueur au 1er janvier 2027."
+      "precision": "Il sert de référence aux pénalités de retard du 1er semestre 2027."
     },
     {
       "cle": "acre_taux_exoneration_micro",
@@ -652,6 +660,118 @@
       "source_titre": "Loi n° 2026-1331 de financement de la Sécurité sociale pour 2027, article 8",
       "lu_le": "2026-12-31",
       "consigne_le": "2026-12-31"
+    },
+    {
+      "cle": "ir_tranche_1_max",
+      "type": "règle",
+      "objet": "Impôt sur le revenu, fin de la tranche à 0 % (par part)",
+      "ancienne_valeur": 11600,
+      "nouvelle_valeur": 11855,
+      "precision": "Pour les revenus de 2026, déclarés en 2027.",
+      "unite": "€",
+      "date_effet": "2026-12-31",
+      "source_url": "https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte",
+      "source_titre": "Loi de finances pour 2027 (n° 2026-1330), article 2",
+      "lu_le": "2026-12-31",
+      "consigne_le": "2026-12-31"
+    },
+    {
+      "cle": "ir_tranche_2_max",
+      "type": "règle",
+      "objet": "Impôt sur le revenu, fin de la tranche à 11 % (par part)",
+      "ancienne_valeur": 29579,
+      "nouvelle_valeur": 30230,
+      "precision": "Pour les revenus de 2026, déclarés en 2027.",
+      "unite": "€",
+      "date_effet": "2026-12-31",
+      "source_url": "https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte",
+      "source_titre": "Loi de finances pour 2027 (n° 2026-1330), article 2",
+      "lu_le": "2026-12-31",
+      "consigne_le": "2026-12-31"
+    },
+    {
+      "cle": "ir_tranche_3_max",
+      "type": "règle",
+      "objet": "Impôt sur le revenu, fin de la tranche à 30 % (par part)",
+      "ancienne_valeur": 84577,
+      "nouvelle_valeur": 86438,
+      "precision": "Pour les revenus de 2026, déclarés en 2027.",
+      "unite": "€",
+      "date_effet": "2026-12-31",
+      "source_url": "https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte",
+      "source_titre": "Loi de finances pour 2027 (n° 2026-1330), article 2",
+      "lu_le": "2026-12-31",
+      "consigne_le": "2026-12-31"
+    },
+    {
+      "cle": "ir_tranche_4_max",
+      "type": "règle",
+      "objet": "Impôt sur le revenu, fin de la tranche à 41 % (par part)",
+      "ancienne_valeur": 181917,
+      "nouvelle_valeur": 185919,
+      "precision": "Pour les revenus de 2026, déclarés en 2027.",
+      "unite": "€",
+      "date_effet": "2026-12-31",
+      "source_url": "https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte",
+      "source_titre": "Loi de finances pour 2027 (n° 2026-1330), article 2",
+      "lu_le": "2026-12-31",
+      "consigne_le": "2026-12-31"
+    },
+    {
+      "cle": "ir_plafond_demi_part",
+      "type": "règle",
+      "objet": "Impôt sur le revenu, avantage maximal par demi-part",
+      "ancienne_valeur": 1807,
+      "nouvelle_valeur": 1847,
+      "precision": "Pour les revenus de 2026, déclarés en 2027.",
+      "unite": "€",
+      "date_effet": "2026-12-31",
+      "source_url": "https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte",
+      "source_titre": "Loi de finances pour 2027 (n° 2026-1330), article 2",
+      "lu_le": "2026-12-31",
+      "consigne_le": "2026-12-31"
+    },
+    {
+      "cle": "ir_decote_seul",
+      "type": "règle",
+      "objet": "Impôt sur le revenu, décote d’une personne seule",
+      "ancienne_valeur": 897,
+      "nouvelle_valeur": 915,
+      "precision": "Pour les revenus de 2026, déclarés en 2027.",
+      "unite": "€",
+      "date_effet": "2026-12-31",
+      "source_url": "https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte",
+      "source_titre": "Loi de finances pour 2027 (n° 2026-1330), article 2",
+      "lu_le": "2026-12-31",
+      "consigne_le": "2026-12-31"
+    },
+    {
+      "cle": "ir_decote_couple",
+      "type": "règle",
+      "objet": "Impôt sur le revenu, décote d’un couple",
+      "ancienne_valeur": 1483,
+      "nouvelle_valeur": 1513,
+      "precision": "Pour les revenus de 2026, déclarés en 2027.",
+      "unite": "€",
+      "date_effet": "2026-12-31",
+      "source_url": "https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte",
+      "source_titre": "Loi de finances pour 2027 (n° 2026-1330), article 2",
+      "lu_le": "2026-12-31",
+      "consigne_le": "2026-12-31"
+    },
+    {
+      "cle": "bce_refi_2027_s1",
+      "cle_avant": "bce_refi_2026_s2",
+      "type": "règle",
+      "objet": "Taux BCE de référence du semestre (pénalités de retard)",
+      "ancienne_valeur": 2.4,
+      "nouvelle_valeur": 2.9,
+      "unite": "%",
+      "date_effet": "2027-01-01",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23211",
+      "source_titre": "Entreprendre.Service-Public, Délais de paiement entre professionnels et pénalités de retard",
+      "lu_le": "2027-01-01",
+      "consigne_le": "2027-01-01"
     }
   ]
 }

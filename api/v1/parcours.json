@@ -76,7 +76,7 @@
       },
       "comparer": {
         "page": "outils/impot-revenu.html",
-        "titre": "Impôt sur le revenu 2026",
+        "titre": "Impôt sur les revenus de 2026",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -376,7 +376,7 @@
       },
       "comparer": {
         "page": "outils/impot-revenu.html",
-        "titre": "Impôt sur le revenu 2026",
+        "titre": "Impôt sur les revenus de 2026",
         "guide": "antoine",
         "nom": "Antoine"
       }
@@ -384,7 +384,7 @@
     "impot-revenu": {
       "question": "Vérifiez le nombre de parts et l’année des revenus déclarés.",
       "champ": "parts",
-      "titre": "Impôt sur le revenu 2026",
+      "titre": "Impôt sur les revenus de 2026",
       "page": "outils/impot-revenu.html",
       "guide": "antoine",
       "nom": "Antoine",
@@ -456,7 +456,7 @@
       },
       "comparer": {
         "page": "outils/impot-revenu.html",
-        "titre": "Impôt sur le revenu 2026",
+        "titre": "Impôt sur les revenus de 2026",
         "guide": "auguste",
         "nom": "Auguste"
       }
@@ -496,7 +496,7 @@
       },
       "comparer": {
         "page": "outils/impot-revenu.html",
-        "titre": "Impôt sur le revenu 2026",
+        "titre": "Impôt sur les revenus de 2026",
         "guide": "antoine",
         "nom": "Antoine"
       }

@@ -49,15 +49,26 @@
       "valable_du": "2026-07-01",
       "valable_jusqu_au": "2026-12-31"
     },
+    "bce_refi_2027_s1": {
+      "libelle": "Taux de refinancement BCE en vigueur au 1er janvier 2027 (référence du 1er semestre 2027)",
+      "valeur": 2.9,
+      "unite": "%",
+      "precision": "En vigueur depuis le 23 décembre 2026. Taux de pénalités correspondant : 12,90 %.",
+      "source_url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23211",
+      "source_titre": "Entreprendre.Service-Public, Délais de paiement entre professionnels et pénalités de retard",
+      "verifie_le": "2027-01-01",
+      "valable_du": "2027-01-01",
+      "valable_jusqu_au": "2027-06-30"
+    },
     "bce_refi_dernier": {
       "libelle": "Dernier taux de refinancement BCE publié",
       "valeur": 2.9,
       "unite": "%",
       "depuis": "2026-12-23",
-      "precision": "Décision du 17 décembre 2026, applicable à compter du 23 décembre 2026. Il deviendra la référence du 1er semestre 2027 s’il est toujours en vigueur au 1er janvier 2027.",
-      "source_url": "https://www.banque-france.fr/en/policy-rates",
-      "source_titre": "Banque de France, taux directeurs de la BCE",
-      "verifie_le": "2026-12-19"
+      "precision": "Décision du 17 décembre 2026, applicable à compter du 23 décembre 2026. C’est la référence du 1er semestre 2027, car ce taux était en vigueur au 1er janvier 2027.",
+      "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+      "source_titre": "Banque centrale européenne, Key ECB interest rates",
+      "verifie_le": "2027-01-01"
     },
     "majoration_points": {
       "libelle": "Majoration du taux BCE pour les pénalités de retard (à défaut de clause contraire)",
@@ -161,6 +172,17 @@
       "verifie_le": "2026-12-06",
       "valable_du": "2026-01-01",
       "valable_jusqu_au": "2026-12-31"
+    },
+    "tva_seuils_2027_inchanges": {
+      "libelle": "Seuils de la franchise en base inchangés pour 2027",
+      "valeur": true,
+      "unite": "",
+      "precision": "Seuils fixés par l’article L. 233-9 du code des impositions sur les biens et services. La loi de finances pour 2027 ne les modifie pas.",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054524566",
+      "source_titre": "Code des impositions sur les biens et services, article L. 233-9, en vigueur au 1er janvier 2027",
+      "verifie_le": "2027-01-01",
+      "valable_du": "2027-01-01",
+      "valable_jusqu_au": "2027-12-31"
     },
     "fe_reception_toutes": {
       "libelle": "Facture électronique : obligation de réception pour toutes les entreprises",
@@ -1103,68 +1125,76 @@
       "verifie_le": "2026-12-21"
     },
     "ir_tranche_1_max": {
-      "libelle": "Impôt sur le revenu 2026 (revenus 2025) : plafond de la tranche à 0 %",
-      "valeur": 11600,
+      "libelle": "Impôt sur les revenus de 2026 (déclarés en 2027) : plafond de la tranche à 0 %",
+      "valeur": 11855,
       "unite": "€",
-      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1419",
-      "source_titre": "Service-Public, Barème de l’impôt sur le revenu 2026 (revenus 2025)",
-      "verifie_le": "2026-12-16"
+      "source_url": "https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte",
+      "source_titre": "Loi de finances pour 2027 (n° 2026-1330), article 2",
+      "verifie_le": "2026-12-31",
+      "valable_du": "2026-12-31"
     },
     "ir_tranche_2_max": {
-      "libelle": "Impôt sur le revenu 2026 : plafond de la tranche à 11 %",
-      "valeur": 29579,
+      "libelle": "Impôt sur les revenus de 2026 (déclarés en 2027) : plafond de la tranche à 11 %",
+      "valeur": 30230,
       "unite": "€",
-      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1419",
-      "source_titre": "Service-Public, Barème de l’impôt sur le revenu 2026 (revenus 2025)",
-      "verifie_le": "2026-12-16"
+      "source_url": "https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte",
+      "source_titre": "Loi de finances pour 2027 (n° 2026-1330), article 2",
+      "verifie_le": "2026-12-31",
+      "valable_du": "2026-12-31"
     },
     "ir_tranche_3_max": {
-      "libelle": "Impôt sur le revenu 2026 : plafond de la tranche à 30 %",
-      "valeur": 84577,
+      "libelle": "Impôt sur les revenus de 2026 (déclarés en 2027) : plafond de la tranche à 30 %",
+      "valeur": 86438,
       "unite": "€",
-      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1419",
-      "source_titre": "Service-Public, Barème de l’impôt sur le revenu 2026 (revenus 2025)",
-      "verifie_le": "2026-12-16"
+      "source_url": "https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte",
+      "source_titre": "Loi de finances pour 2027 (n° 2026-1330), article 2",
+      "verifie_le": "2026-12-31",
+      "valable_du": "2026-12-31"
     },
     "ir_tranche_4_max": {
-      "libelle": "Impôt sur le revenu 2026 : plafond de la tranche à 41 % (45 % au-delà)",
-      "valeur": 181917,
+      "libelle": "Impôt sur les revenus de 2026 (déclarés en 2027) : plafond de la tranche à 41 % (45 % au-delà)",
+      "valeur": 185919,
       "unite": "€",
-      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1419",
-      "source_titre": "Service-Public, Barème de l’impôt sur le revenu 2026 (revenus 2025)",
-      "verifie_le": "2026-12-16"
+      "source_url": "https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte",
+      "source_titre": "Loi de finances pour 2027 (n° 2026-1330), article 2",
+      "verifie_le": "2026-12-31",
+      "valable_du": "2026-12-31"
     },
     "ir_abattement_10_min": {
-      "libelle": "Impôt sur le revenu 2026 : minimum de la déduction forfaitaire de 10 % sur les salaires",
+      "libelle": "Impôt sur les revenus de 2025 : minimum de la déduction forfaitaire de 10 % sur les salaires (dernier montant publié)",
       "valeur": 509,
       "unite": "€",
       "source_url": "https://www.impots.gouv.fr/particulier/questions/comment-puis-je-beneficier-de-la-deduction-forfaitaire-de-10",
       "source_titre": "DGFiP, Déduction forfaitaire de 10 % pour frais professionnels",
-      "verifie_le": "2026-12-20"
+      "verifie_le": "2026-12-20",
+      "precision": "Le montant pour les revenus de 2026 n’a pas été trouvé dans une source officielle au 31 décembre 2026 : à confirmer."
     },
     "ir_abattement_10_max": {
-      "libelle": "Impôt sur le revenu 2026 : plafond de la déduction forfaitaire de 10 % sur les salaires",
+      "libelle": "Impôt sur les revenus de 2025 : plafond de la déduction forfaitaire de 10 % sur les salaires (dernier montant publié)",
       "valeur": 14555,
       "unite": "€",
       "source_url": "https://www.impots.gouv.fr/particulier/questions/comment-puis-je-beneficier-de-la-deduction-forfaitaire-de-10",
       "source_titre": "DGFiP, Déduction forfaitaire de 10 % pour frais professionnels",
-      "verifie_le": "2026-12-20"
+      "verifie_le": "2026-12-20",
+      "precision": "Le montant pour les revenus de 2026 n’a pas été trouvé dans une source officielle au 31 décembre 2026 : à confirmer."
     },
     "ir_decote_seul": {
-      "libelle": "Impôt sur le revenu 2026 : forfait de décote (personne seule)",
-      "valeur": 897,
+      "libelle": "Impôt sur les revenus de 2026 (déclarés en 2027) : forfait de décote (personne seule)",
+      "valeur": 915,
       "unite": "€",
-      "source_url": "https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mon-impot-sur-le-revenu/comment-calculer-votre-impot-dapres-le-bareme-de-limpot-sur-le-revenu",
-      "source_titre": "Économie.gouv.fr, Barème et décote de l’impôt sur le revenu 2026",
-      "verifie_le": "2026-12-16"
+      "source_url": "https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte",
+      "source_titre": "Loi de finances pour 2027 (n° 2026-1330), article 2",
+      "verifie_le": "2026-12-31",
+      "valable_du": "2026-12-31"
     },
     "ir_decote_couple": {
-      "libelle": "Impôt sur le revenu 2026 : forfait de décote (couple soumis à imposition commune)",
-      "valeur": 1483,
+      "libelle": "Impôt sur les revenus de 2026 (déclarés en 2027) : forfait de décote (couple soumis à imposition commune)",
+      "valeur": 1513,
       "unite": "€",
-      "source_url": "https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mon-impot-sur-le-revenu/comment-calculer-votre-impot-dapres-le-bareme-de-limpot-sur-le-revenu",
-      "source_titre": "Économie.gouv.fr, Barème et décote de l’impôt sur le revenu 2026",
-      "verifie_le": "2026-12-16"
+      "source_url": "https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte",
+      "source_titre": "Loi de finances pour 2027 (n° 2026-1330), article 2",
+      "verifie_le": "2026-12-31",
+      "valable_du": "2026-12-31"
     },
     "ir_decote_taux": {
       "libelle": "Impôt sur le revenu : taux appliqué à l’impôt brut dans la formule de décote",
@@ -1172,15 +1202,17 @@
       "unite": "%",
       "source_url": "https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mon-impot-sur-le-revenu/comment-calculer-votre-impot-dapres-le-bareme-de-limpot-sur-le-revenu",
       "source_titre": "Économie.gouv.fr, Barème et décote de l’impôt sur le revenu 2026",
-      "verifie_le": "2026-12-16"
+      "verifie_le": "2026-12-16",
+      "precision": "Aucune modification de ce taux trouvée dans la loi de finances pour 2027."
     },
     "ir_plafond_demi_part": {
-      "libelle": "Impôt sur le revenu 2026 : plafonnement du quotient familial par demi-part supplémentaire",
-      "valeur": 1807,
+      "libelle": "Impôt sur les revenus de 2026 (déclarés en 2027) : plafonnement du quotient familial par demi-part supplémentaire",
+      "valeur": 1847,
       "unite": "€",
-      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1419",
-      "source_titre": "Service-Public, Quotient familial et barème 2026",
-      "verifie_le": "2026-12-16"
+      "source_url": "https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte",
+      "source_titre": "Loi de finances pour 2027 (n° 2026-1330), article 2",
+      "verifie_le": "2026-12-31",
+      "valable_du": "2026-12-31"
     },
     "smic_horaire_brut": {
       "libelle": "Smic horaire brut (en vigueur depuis le 1er décembre 2026)",

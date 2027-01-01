@@ -43,10 +43,10 @@
   }
 
   function irSurQuotient(q) {
-    var t1 = val("ir_tranche_1_max", 11600);
-    var t2 = val("ir_tranche_2_max", 29579);
-    var t3 = val("ir_tranche_3_max", 84577);
-    var t4 = val("ir_tranche_4_max", 181917);
+    var t1 = val("ir_tranche_1_max", 11855);
+    var t2 = val("ir_tranche_2_max", 30230);
+    var t3 = val("ir_tranche_3_max", 86438);
+    var t4 = val("ir_tranche_4_max", 185919);
     var tranches = [
       [0, t1, 0],
       [t1, t2, 0.11],
@@ -69,11 +69,11 @@
     var impotSansPlafond = irSurQuotient(revenu / partsEff) * partsEff;
     var impotBase = irSurQuotient(revenu / baseParts) * baseParts;
     var demiPartsSupp = Math.max(0, (partsEff - baseParts) * 2);
-    var plafondGain = demiPartsSupp * val("ir_plafond_demi_part", 1807);
+    var plafondGain = demiPartsSupp * val("ir_plafond_demi_part", 1847);
     var impotBrut = (impotBase - impotSansPlafond) > plafondGain + 1e-6
       ? (impotBase - plafondGain)
       : impotSansPlafond;
-    var forfait = couple ? val("ir_decote_couple", 1483) : val("ir_decote_seul", 897);
+    var forfait = couple ? val("ir_decote_couple", 1513) : val("ir_decote_seul", 915);
     var tauxDec = val("ir_decote_taux", 45.25) / 100;
     var decote = Math.max(0, forfait - impotBrut * tauxDec);
     return Math.max(0, Math.round(impotBrut - decote));
@@ -157,7 +157,7 @@
     var netPfu = centimes(pvBrute - totalPfu);
     var tauxEffPfu = Math.round((totalPfu / pvBrute) * 10000) / 100;
 
-    /* Option 2 : Barème progressif IR 2026 + abattement (non-cumul retraite 500k vs durée pré-2018) + CSG déductible 6,8 % */
+    /* Option 2 : Barème progressif des revenus de 2026 + abattement (non-cumul retraite 500k vs durée pré-2018) + CSG déductible 6,8 % */
     var tauxProp = tauxAbattementDuree(avant2018, p.dureeDetention, pmeMoins10Ans);
     var abatPropEuros = centimes(pvBrute * tauxProp / 100);
     var abatRetraiteEuros = departRetraite ? Math.min(pvBrute, plafondRetraite) : 0;
@@ -320,7 +320,7 @@
 
   /* Explication à remettre au client, le vendeur : phrases fixes, montants du calcul arrondis à l’euro. */
   function lectureClient(r) {
-    var s = r.saisie, reserve = "Estimation indicative d’après les règles de 2026. Elle ne remplace pas l’étude de votre dossier.";
+    var s = r.saisie, reserve = "Estimation indicative pour une vente de 2026, d’après les règles de 2026. Elle ne remplace pas l’étude de votre dossier.";
     if (r.estMoinsValue) {
       return {
         titre: r.moinsValue ? "Cette vente vous fait perdre " + entiers(r.moinsValue) + ", sans impôt à payer." : "Cette vente ne produit ni gain ni perte.",
@@ -443,7 +443,7 @@
       ]),
       el("li", null, [
         el("strong", { textContent: EA.euros(r.bareme.totalImpot) }),
-        "Fiscalité totale au barème 2026 (" + EA.pct(r.bareme.tauxEffectif) + " effectif)"
+        "Fiscalité totale au barème (" + EA.pct(r.bareme.tauxEffectif) + " effectif)"
       ]),
       el("li", null, [
         el("strong", { textContent: EA.euros(r.economie) }),
@@ -493,7 +493,7 @@
       ligne("Abattement sur la base de l’impôt sur le revenu", EA.euros(r.pfu.abattement), EA.euros(r.bareme.abattement), diff(r.pfu.abattement, r.bareme.abattement), false),
       ligne("CSG déductible imputée (" + EA.pct(r.tauxCsgDed) + ", barème seul)", EA.euros(0), EA.euros(r.bareme.csgDeductible), diff(0, r.bareme.csgDeductible), false),
       ligne("Base imposable à l’impôt sur le revenu", EA.euros(r.pfu.baseIr), EA.euros(r.bareme.baseIr), diff(r.pfu.baseIr, r.bareme.baseIr), false),
-      ligne("Impôt sur le revenu (" + EA.pct(r.tauxPfuIr) + " vs barème 2026)", EA.euros(r.pfu.ir), EA.euros(r.bareme.ir), diff(r.pfu.ir, r.bareme.ir), false),
+      ligne("Impôt sur le revenu (" + EA.pct(r.tauxPfuIr) + " vs barème)", EA.euros(r.pfu.ir), EA.euros(r.bareme.ir), diff(r.pfu.ir, r.bareme.ir), false),
       ligne("Prélèvements sociaux (" + EA.pct(r.tauxPs) + " sur PV brute)", EA.euros(r.pfu.ps), EA.euros(r.bareme.ps), EA.euros(0), false),
       ligne("Total de l’impôt et des prélèvements sociaux", EA.euros(r.pfu.totalImpot), EA.euros(r.bareme.totalImpot), diff(r.pfu.totalImpot, r.bareme.totalImpot), true),
       ligne("Gain qui vous reste après impôt", EA.euros(r.pfu.netApresImpot), EA.euros(r.bareme.netApresImpot), diff(r.pfu.netApresImpot, r.bareme.netApresImpot), true),
@@ -501,7 +501,7 @@
     ]);
 
     var table = el("table", null, [
-      el("caption", { textContent: "Détail des deux options, barème 2026" }),
+      el("caption", { textContent: "Détail des deux options, revenus de 2026" }),
       el("thead", null, [
         el("tr", null, [
           el("th", { scope: "col", textContent: "Poste" }),

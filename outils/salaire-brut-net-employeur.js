@@ -17,10 +17,10 @@
   function tauxSaisi(x) { return x === undefined || x === null || String(x).trim() === "" ? null : Number(String(x).replace(",", ".")); }
 
   function irBrutParPart(quotient) {
-    var t1 = c("ir_tranche_1_max", 11600);
-    var t2 = c("ir_tranche_2_max", 29579);
-    var t3 = c("ir_tranche_3_max", 84577);
-    var t4 = c("ir_tranche_4_max", 181917);
+    var t1 = c("ir_tranche_1_max", 11855);
+    var t2 = c("ir_tranche_2_max", 30230);
+    var t3 = c("ir_tranche_3_max", 86438);
+    var t4 = c("ir_tranche_4_max", 185919);
     var impot = 0;
     if (quotient > t1) { impot += (Math.min(quotient, t2) - t1) * 0.11; }
     if (quotient > t2) { impot += (Math.min(quotient, t3) - t2) * 0.30; }
@@ -39,9 +39,9 @@
     var impotBase = irBrutParPart(rni / baseParts) * baseParts;
     var impotParts = irBrutParPart(rni / parts) * parts;
     var demiPartsSupp = Math.max(0, (parts - baseParts) * 2);
-    var gainMax = demiPartsSupp * c("ir_plafond_demi_part", 1807);
+    var gainMax = demiPartsSupp * c("ir_plafond_demi_part", 1847);
     var impotBrut = Math.max(impotParts, impotBase - gainMax);
-    var forfait = couple ? c("ir_decote_couple", 1483) : c("ir_decote_seul", 897);
+    var forfait = couple ? c("ir_decote_couple", 1513) : c("ir_decote_seul", 915);
     var tauxDec = c("ir_decote_taux", 45.25) / 100;
     var decote = Math.max(0, forfait - impotBrut * tauxDec);
     var impotNet = Math.max(0, Math.round(impotBrut - decote));
@@ -206,7 +206,7 @@
       { libelle: "Salaire net avant impôt", calcul: brut + " − " + EA.euros(r.cotSalAn) + " = " + EA.euros(r.netAvantIrAn) },
       { libelle: "Net imposable", calcul: EA.euros(r.netAvantIrAn) + " + " + EA.euros(r.netImposableAn - r.netAvantIrAn) + " de CSG et CRDS non déductibles = " + EA.euros(r.netImposableAn), cle: "csg_crds_non_deductible" },
       { libelle: "Revenu après abattement pour frais", calcul: EA.euros(r.netImposableAn) + " − " + EA.euros(r.abattementIr) + " = " + EA.euros(r.rni), cle: "ir_abattement_10_max" },
-      { libelle: "Impôt sur le revenu", calcul: "Barème 2026 sur " + EA.euros(r.rni) + ", " + partsTexte(r.parts) + ", décote comprise = " + EA.euros(r.impotAn), cle: "ir_tranche_2_max" },
+      { libelle: "Impôt sur le revenu", calcul: "Barème des revenus de 2026 sur " + EA.euros(r.rni) + ", " + partsTexte(r.parts) + ", décote comprise = " + EA.euros(r.impotAn), cle: "ir_tranche_2_max" },
       { libelle: "Net en poche", calcul: EA.euros(r.netAvantIrAn) + " − " + EA.euros(r.impotAn) + " = " + EA.euros(r.netApresIrAn) },
       { libelle: "Cotisations patronales", calcul: brut + " × " + pat + " = " + EA.euros(r.cotPatAn), hypothese: r.tauxPatronal === null ? taux : saisi },
       { libelle: "Coût total employeur", calcul: brut + " + " + EA.euros(r.cotPatAn) + " + " + EA.euros(r.avantagesAn) + " de coûts complémentaires saisis = " + EA.euros(r.coutCompletAn) }
@@ -249,7 +249,7 @@
       titre: "Ce salaire vous coûte " + (coutPlafond(r) ? "au plus " : "environ ") + entiers(r.coutCompletMensuel) + " par mois.",
       paragraphes: phrases,
       verifier: verifier,
-      reserve: "Estimation indicative avec " + (r.tauxSalarial !== null && r.tauxPatronal !== null ? "les taux de cotisations saisis" : "des taux moyens") + " et le barème d’impôt de 2026. Un bulletin de paie réel peut donner un autre montant."
+      reserve: "Estimation indicative avec " + (r.tauxSalarial !== null && r.tauxPatronal !== null ? "les taux de cotisations saisis" : "des taux moyens") + " et le barème d’impôt des revenus de 2026. Un bulletin de paie réel peut donner un autre montant."
     };
   }
 

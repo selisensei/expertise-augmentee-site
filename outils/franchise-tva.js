@@ -182,7 +182,7 @@
         )));
       }
       if (r.alerte2027) {
-        noeuds.push(EA.el("p", { "class": "alerte" }, "Pour 2027, le simulateur applique les seuils vérifiés le 6" + NBSP + "décembre 2026. La loi de finances pour 2027 ne les modifie pas."));
+        noeuds.push(EA.el("p", { "class": "alerte" }, "Pour 2027, les seuils sont les mêmes qu’en 2026. La loi de finances pour 2027 ne les modifie pas."));
       }
     }
     var zone = document.getElementById("resultat-contenu");

@@ -7,10 +7,10 @@
   }
 
   function detailTranches(quotient) {
-    var t1 = c("ir_tranche_1_max", 11600);
-    var t2 = c("ir_tranche_2_max", 29579);
-    var t3 = c("ir_tranche_3_max", 84577);
-    var t4 = c("ir_tranche_4_max", 181917);
+    var t1 = c("ir_tranche_1_max", 11855);
+    var t2 = c("ir_tranche_2_max", 30230);
+    var t3 = c("ir_tranche_3_max", 86438);
+    var t4 = c("ir_tranche_4_max", 185919);
     var bornes = [
       { min: 0, max: t1, taux: 0 },
       { min: t1, max: t2, taux: 11 },
@@ -49,11 +49,11 @@
     var impotSansPlafond = trParts.total * partsEff;
     var impotBase = trBase.total * baseParts;
     var demiPartsSupp = Math.max(0, (partsEff - baseParts) * 2);
-    var plafondGain = demiPartsSupp * c("ir_plafond_demi_part", 1807);
+    var plafondGain = demiPartsSupp * c("ir_plafond_demi_part", 1847);
     var plafonne = (impotBase - impotSansPlafond) > plafondGain + 1e-6;
     var impotBrut = plafonne ? (impotBase - plafondGain) : impotSansPlafond;
 
-    var forfait = couple ? c("ir_decote_couple", 1483) : c("ir_decote_seul", 897);
+    var forfait = couple ? c("ir_decote_couple", 1513) : c("ir_decote_seul", 915);
     var tauxDec = c("ir_decote_taux", 45.25) / 100;
     var decote = Math.max(0, forfait - impotBrut * tauxDec);
     var impotNet = Math.max(0, Math.round(impotBrut - decote));
@@ -135,8 +135,8 @@
   }
 
   function reponse(r) {
-    return r.impotNet > 0 ? entiers(r.impotNet) + " d’impôt pour " + entiers(r.revenu) + " de revenu, barème 2026"
-      : "Aucun impôt pour " + entiers(r.revenu) + " de revenu, barème 2026";
+    return r.impotNet > 0 ? entiers(r.impotNet) + " d’impôt pour " + entiers(r.revenu) + " de revenu, déclaré en 2027"
+      : "Aucun impôt pour " + entiers(r.revenu) + " de revenu, déclaré en 2027";
   }
 
   /* Impôt et revenu restant selon le revenu du foyer. */
@@ -195,7 +195,7 @@
     lignes.push({ libelle: "Revenu imposable", calcul: EA.euros(r.revenu) + " − " + EA.euros(r.abattement) + " = " + EA.euros(r.rni),
       hypothese: s.frais === "aucun" ? "Aucun abattement, selon votre saisie" : undefined });
     lignes.push({ libelle: "Quotient familial", calcul: EA.euros(r.rni) + " ÷ " + nbParts(r.parts) + " = " + EA.euros(r.quotient), hypothese: r.parts === Number(s.parts) ? "Nombre de parts saisi par vous" : "Un couple compte au moins 2 parts" });
-    lignes.push({ libelle: "Impôt selon le barème", calcul: "Barème 2026 sur " + EA.euros(r.quotient) + ", multiplié par " + nbParts(r.parts) + " = " + EA.euros(r.impotSansPlafond), cle: "ir_tranche_2_max" });
+    lignes.push({ libelle: "Impôt selon le barème", calcul: "Barème des revenus de 2026 sur " + EA.euros(r.quotient) + ", multiplié par " + nbParts(r.parts) + " = " + EA.euros(r.impotSansPlafond), cle: "ir_tranche_2_max" });
     if (r.plafonne) {
       lignes.push({ libelle: "Plafonnement du quotient familial", calcul: "Impôt avec " + nbParts(r.parts0) + ", " + EA.euros(r.impotBase) + " − " + EA.euros(r.plafondGain) + " = " + EA.euros(r.impotBrut), cle: "ir_plafond_demi_part" });
     }
@@ -238,13 +238,14 @@
     var verifier = ["Le nombre de parts du foyer\u202f: ici, " + nbParts(r.parts) + "."];
     if (r.reels) { verifier.push("Vos justificatifs de frais. " + phraseReels(r)); }
     else if (r.abattement > 0) { verifier.push("Vos frais professionnels réels\u202f: s’ils dépassent " + entiers(r.abattement) + ", les déclarer peut être plus intéressant."); }
+    if (!r.reels && (r.abattement === c("ir_abattement_10_max", 14555) || r.abattement === c("ir_abattement_10_min", 509))) { verifier.push("L’abattement de 10\u00a0% : " + entiers(r.abattement) + " est le dernier montant publié (revenus de 2025). Il reste à confirmer pour ceux de 2026."); }
     verifier.push("Les réductions et crédits d’impôt, qui ne sont pas comptés ici.");
     verifier.push(r.preleve > 0 ? "Le montant déjà prélevé à la source, indiqué sur vos bulletins de paie." : "Les sommes déjà prélevées à la source, qui ne sont pas déduites ici.");
     return {
       titre: r.impotNet > 0 ? "Votre impôt serait d’environ " + entiers(r.impotNet) + " pour l’année." : "Vous n’auriez pas d’impôt sur le revenu à payer.",
       paragraphes: phrases,
       verifier: verifier,
-      reserve: "Estimation indicative avec le barème 2026, qui porte sur les revenus de 2025. Elle ne remplace pas l’étude de votre dossier."
+      reserve: "Estimation indicative avec le barème des revenus de 2026, déclarés en 2027. Elle ne remplace pas l’étude de votre dossier."
     };
   }
 
@@ -300,7 +301,7 @@
         ));
       }
       if (r.plafonne) {
-        noeuds.push(EA.el("p", { "class": "alerte" }, "Plafonnement du quotient familial appliqué (" + EA.euros(c("ir_plafond_demi_part", 1807)) + " par demi-part supplémentaire)."));
+        noeuds.push(EA.el("p", { "class": "alerte" }, "Plafonnement du quotient familial appliqué (" + EA.euros(c("ir_plafond_demi_part", 1847)) + " par demi-part supplémentaire)."));
       }
       if (r.decote > 0) {
         detail.push(EA.el("p", null, "Décote appliquée" + NNBSP + ": ", EA.el("strong", null, "−" + EA.euros(r.decote)), "."));

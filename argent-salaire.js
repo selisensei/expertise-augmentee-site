@@ -51,7 +51,7 @@
         cotisations: ["Les cotisations sociales sont calculées sur le salaire brut. Ici, elles prennent " + euro(c.cent.cotisations) + " sur 100" + NB + "€.",
           "Il y en a deux sortes" + NN + ": " + euro(c.cent.salarie) + " sont retirés du salaire brut du salarié, et " + euro(c.cent.employeur) + " sont payés en plus par l’employeur."],
         impot: ["C’est l’impôt sur le revenu du salarié. Il est retenu chaque mois sur sa paie, avant le versement.",
-          "Ici, il prend " + centImpot(c) + " sur 100" + NB + "€, avec le barème " + annee + ", pour une personne seule qui n’a que ce salaire."],
+          "Ici, il prend " + centImpot(c) + " sur 100" + NB + "€, avec le barème des revenus de " + annee + ", pour une personne seule qui n’a que ce salaire."],
         net: ["C’est ce qui arrive sur le compte du salarié, une fois les cotisations et l’impôt enlevés" + NN + ": " + euro(c.cent.net) + ".",
           "Avant l’impôt, il y avait " + euro(c.cent.net + c.cent.impot) + ". Quand on parle de «" + NB + "salaire net" + NB + "», demandez toujours" + NN + ": avant ou après impôt" + NN + "?"]
       }
@@ -66,7 +66,7 @@
     return ["Où va l’argent d’un salaire" + NN + "?",
       (estExemple(c) ? "Exemple" : "Réglage") + NN + ": " + profil(c) + ", une part fiscale, sans avantages.",
       "Sur 100" + NB + "€ payés par l’employeur" + NN + ": " + euro(c.cent.net) + " pour le salarié après impôt, " + centImpot(c) + " d’impôt sur le revenu, " + euro(c.cent.cotisations) + " de cotisations.",
-      phraseReglage(c), RESERVE + " Barème de l’impôt " + annee + ".", ADRESSE].join("\n");
+      phraseReglage(c), RESERVE + " Barème de l’impôt sur les revenus de " + annee + ".", ADRESSE].join("\n");
   }
 
   /* --- Géométrie, sur une hauteur de 100. Un fil = 1 € sur 100. Chaque groupe garde la place de son étiquette. --- */
@@ -199,7 +199,7 @@
       ecrire(p.cle === "impot" ? centImpot(c) : euro(p.fils), 600, centre + 46, 60, 820, blanc);
     });
     ecrire((estExemple(c) ? "Exemple" : "Votre réglage") + NN + ": " + profil(c) + ".", 70, 895, 30, 700, blanc);
-    ecrire("Une part fiscale, sans avantages. Barème de l’impôt " + annee + ".", 70, 938, 30, 500, blanc);
+    ecrire("Une part fiscale, sans avantages. Barème de l’impôt sur les revenus de " + annee + ".", 70, 938, 30, 500, blanc);
     ecrire("Estimation" + NN + ": taux moyens, sans les réductions de cotisations.", 70, 981, 30, 500, blanc);
     ecrire("expertise-augmentee.fr", 70, 1036, 30, 750, blanc);
     return toile;
@@ -263,7 +263,7 @@
         $("sal-c-" + k).textContent = k === "total" ? euro(FILS) : k === "impot" ? centImpot(c) : euro(c.cent[k]);
       });
       $("sal-suite").href = "../outils/salaire-brut-net-employeur.html#s=" + new URLSearchParams({ sens: "brut_annuel", montant: c.brut, statut: c.statut, parts: 1, avantages: 0 });
-      $("sal-profil").textContent = (estExemple(c) ? "Exemple" : "Votre réglage") + NN + ": " + profil(c) + ", une part fiscale, sans avantages. Barème de l’impôt " + annee + ".";
+      $("sal-profil").textContent = (estExemple(c) ? "Exemple" : "Votre réglage") + NN + ": " + profil(c) + ", une part fiscale, sans avantages. Barème de l’impôt sur les revenus de " + annee + ".";
       $("sal-prevenir").hidden = estExemple(c);
     }
     function changer() {
